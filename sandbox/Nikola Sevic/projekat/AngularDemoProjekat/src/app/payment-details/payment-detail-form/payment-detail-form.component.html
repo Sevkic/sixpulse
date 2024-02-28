@@ -1,4 +1,4 @@
-<form action="">
+<form #form="ngForm" (submit)="onSubmit(form)" [class.submitted] = "service.formSubmitted"  autocomplete="off" novalidate>
   <input type="hidden" name="paymentDetailId" [value]="service.formData.id" />
   <div class="mb-3">
     <label for="">Card Owner Name</label>
@@ -8,7 +8,7 @@
       #cardHolderName="ngModel"
       name="cardHolderName"
       [(ngModel)]="service.formData.cardHolderName"
-    />
+      required />
   </div>
   <div class="mb-3">
     <label for="">cardNumber</label>
@@ -17,8 +17,9 @@
       placeholder="16 digits number"
       #cardNumber="ngModel"
       name="cardNumber"
-      [(ngModel)]="service.formData.cardNumber"
-    />
+      [(ngModel)]="service.formData.cardNumber" 
+      (input)="detectCardType(service.formData.cardNumber)"
+      required minlength="16" maxlength="16"/>
   </div>
 
   <div class="row">
@@ -30,7 +31,7 @@
         #expirationDate="ngModel"
         name="expirationDate"
         [(ngModel)]="service.formData.expirationDate"
-      />
+        required minlength="5" maxlength="5"/>
     </div>
     <div class="mb-3 col-6 ">
       <label for="">Security Code</label>
@@ -41,7 +42,7 @@
         type="password"
         name="cvc"
         [(ngModel)]="service.formData.cvc"
-      />
+        required minlength="3" maxlength="3"/>
     </div>
   </div>
   <div class="d-grid">

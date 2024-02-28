@@ -69,7 +69,7 @@ namespace DemoProjekat.Controllers
                 }
             }
 
-            return NoContent();
+            return Ok(await _context.PaymentCard.ToListAsync());
         }
 
         // POST: api/PaymentCard
@@ -80,7 +80,7 @@ namespace DemoProjekat.Controllers
             _context.PaymentCard.Add(paymentCard);
             await _context.SaveChangesAsync();
 
-            return CreatedAtAction("GetPaymentCard", new { id = paymentCard.Id }, paymentCard);
+            return Ok(await _context.PaymentCard.ToListAsync());
         }
 
         // DELETE: api/PaymentCard/5
@@ -96,7 +96,7 @@ namespace DemoProjekat.Controllers
             _context.PaymentCard.Remove(paymentCard);
             await _context.SaveChangesAsync();
 
-            return NoContent();
+            return Ok(await _context.PaymentCard.ToListAsync());
         }
 
         private bool PaymentCardExists(int id)
