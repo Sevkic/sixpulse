@@ -1,0 +1,50 @@
+<form action="">
+  <input type="hidden" name="paymentDetailId" [value]="service.formData.id" />
+  <div class="mb-3">
+    <label for="">Card Owner Name</label>
+    <input
+      class="form-control form-contro-lg"
+      placeholder="Name on Card"
+      #cardHolderName="ngModel"
+      name="cardHolderName"
+      [(ngModel)]="service.formData.cardHolderName"
+    />
+  </div>
+  <div class="mb-3">
+    <label for="">cardNumber</label>
+    <input
+      class="form-control form-contro-lg"
+      placeholder="16 digits number"
+      #cardNumber="ngModel"
+      name="cardNumber"
+      [(ngModel)]="service.formData.cardNumber"
+    />
+  </div>
+
+  <div class="row">
+    <div class="mb-3 col-6 ">
+      <label for="">Valid Trough</label>
+      <input
+        class="form-control form-contro-lg"
+        placeholder="MM/YY"
+        #expirationDate="ngModel"
+        name="expirationDate"
+        [(ngModel)]="service.formData.expirationDate"
+      />
+    </div>
+    <div class="mb-3 col-6 ">
+      <label for="">Security Code</label>
+      <input
+        class="form-control form-contro-lg"
+        placeholder="CVC"
+        #cvc="ngModel"
+        type="password"
+        name="cvc"
+        [(ngModel)]="service.formData.cvc"
+      />
+    </div>
+  </div>
+  <div class="d-grid">
+    <button class="btn btn-lg btn-success" type="submit">Submit</button>
+  </div>
+</form>
