@@ -32,32 +32,23 @@ namespace Shop.Controllers
             }
         }
 
-        [HttpGet("{id}")]
-        public async Task<ActionResult<Product>> getProduct(long id)
-        {
-            return new Product
-            {
-                Name = "p2",
-                Price = 200
-            };
-        }
-
         [HttpPost]
-        public async void createProduct(Product p)
+        public void createProduct(Product p)
         {
+            productRepository.AddProduct(p);
             Console.WriteLine("Product created");
         }
 
-        [HttpPut("{id}")]
-        public async void updateProduct(long id)
+        [HttpPut]
+        public void updateProduct(Product p)
         {
-            Console.WriteLine("Product with id = " + id + " updated");
+            productRepository.UpdateProduct(p);
         }
 
         [HttpDelete("{id}")]
-        public async void deleteProduct(long id)
+        public void deleteProduct(long id)
         {
-            Console.WriteLine("Product with id = " + id + " deleted");
+            productRepository.DeleteProduct(id);
         }
     }
 }
