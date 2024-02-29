@@ -1,20 +1,30 @@
-<div>
-  <input [(ngModel)] = "name" type="text" placeholder="Name"><br>
-  <input [(ngModel)] = "price" type="number" placeholder="Price"><br>
-  <button class="btn btn-primary" (click)="add()">Add/Update</button>
-</div>
+
+<div class="container">
+	<div class="row justify-content-center d-flex">
+		<div class="row justify-content-center d-flex w-25 m-5">
+		  <input [(ngModel)] = "name" type="text" placeholder="Name"><br>
+		  <input [(ngModel)] = "price" type="number" placeholder="Price"><br>
+		  <button class="btn btn-secondary" (click)="add()">Add/Update</button>
+		</div>
+	</div>
 <br><br>
-<table>
-  <thead>
-    <th>Name</th>
-    <th>Price</th>
-  </thead>
-  <tbody>
-    <tr *ngFor="let p of products">
-      <td>{{p.name}}</td>
-      <td>{{p.price}}</td>
-      <td><button (click)="delete(p.id)">Delete</button></td>
-      <td><button (click)="update(p)">Update</button></td>
-    </tr>
-  </tbody>
-</table>
+
+	<table class="table">
+	  <thead class="thead-dark">
+		<tr scope="row">
+			<th scope="col">Name</th>
+			<th scope="col">Price</th>
+			<th scope="col">Action</th>
+			<th scope="col">Action</th>
+		</tr>
+	  </thead>
+	  <tbody>
+		<tr *ngFor="let p of products" scope="row">
+		  <td scope="col">{{p.name}}</td>
+		  <td scope="col">{{p.price}}</td>
+		  <td scope="col"><button class="btn btn-secondary" (click)="delete(p.id)">Delete</button></td>
+		  <td scope="col"><button class="btn btn-secondary" (click)="update(p)">Update</button></td>
+		</tr>
+	  </tbody>
+	</table>
+</div>
