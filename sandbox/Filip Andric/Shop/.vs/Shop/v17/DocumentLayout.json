@@ -1,37 +1,37 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\PC\\Desktop\\si\\projekat\\Filip\\Shop\\",
+  "WorkspaceRootPath": "C:\\Users\\PC\\Desktop\\si\\repository\\sixpulse\\sandbox\\Filip Andric\\Shop\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{4F75574A-C5A9-4F6C-97D1-43B680D59018}|Shop\\Shop.csproj|C:\\Users\\PC\\Desktop\\si\\projekat\\Filip\\Shop\\shop\\repository\\iproductrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4F75574A-C5A9-4F6C-97D1-43B680D59018}|Shop\\Shop.csproj|solutionrelative:shop\\repository\\iproductrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4F75574A-C5A9-4F6C-97D1-43B680D59018}|Shop\\Shop.csproj|C:\\Users\\PC\\Desktop\\si\\projekat\\Filip\\Shop\\shop\\repository\\productrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4F75574A-C5A9-4F6C-97D1-43B680D59018}|Shop\\Shop.csproj|solutionrelative:shop\\repository\\productrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4F75574A-C5A9-4F6C-97D1-43B680D59018}|Shop\\Shop.csproj|C:\\Users\\PC\\Desktop\\si\\projekat\\Filip\\Shop\\shop\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{4F75574A-C5A9-4F6C-97D1-43B680D59018}|Shop\\Shop.csproj|C:\\Users\\PC\\Desktop\\si\\repository\\sixpulse\\sandbox\\Filip Andric\\Shop\\shop\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{4F75574A-C5A9-4F6C-97D1-43B680D59018}|Shop\\Shop.csproj|solutionrelative:shop\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{4F75574A-C5A9-4F6C-97D1-43B680D59018}|Shop\\Shop.csproj|C:\\Users\\PC\\Desktop\\si\\projekat\\Filip\\Shop\\shop\\data\\datacontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{4F75574A-C5A9-4F6C-97D1-43B680D59018}|Shop\\Shop.csproj|C:\\Users\\PC\\Desktop\\si\\repository\\sixpulse\\sandbox\\Filip Andric\\Shop\\shop\\repository\\productrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4F75574A-C5A9-4F6C-97D1-43B680D59018}|Shop\\Shop.csproj|solutionrelative:shop\\repository\\productrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4F75574A-C5A9-4F6C-97D1-43B680D59018}|Shop\\Shop.csproj|c:\\users\\pc\\desktop\\si\\repository\\sixpulse\\sandbox\\filip andric\\shop\\shop\\repository\\iproductrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4F75574A-C5A9-4F6C-97D1-43B680D59018}|Shop\\Shop.csproj|solutionrelative:shop\\repository\\iproductrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4F75574A-C5A9-4F6C-97D1-43B680D59018}|Shop\\Shop.csproj|C:\\Users\\PC\\Desktop\\si\\repository\\sixpulse\\sandbox\\Filip Andric\\Shop\\shop\\data\\datacontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{4F75574A-C5A9-4F6C-97D1-43B680D59018}|Shop\\Shop.csproj|solutionrelative:shop\\data\\datacontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{4F75574A-C5A9-4F6C-97D1-43B680D59018}|Shop\\Shop.csproj|c:\\users\\pc\\desktop\\si\\projekat\\filip\\shop\\shop\\models\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{4F75574A-C5A9-4F6C-97D1-43B680D59018}|Shop\\Shop.csproj|C:\\Users\\PC\\Desktop\\si\\repository\\sixpulse\\sandbox\\Filip Andric\\Shop\\shop\\models\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{4F75574A-C5A9-4F6C-97D1-43B680D59018}|Shop\\Shop.csproj|solutionrelative:shop\\models\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{4F75574A-C5A9-4F6C-97D1-43B680D59018}|Shop\\Shop.csproj|C:\\Users\\PC\\Desktop\\si\\projekat\\Filip\\Shop\\shop\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "AbsoluteMoniker": "D:0:0:{4F75574A-C5A9-4F6C-97D1-43B680D59018}|Shop\\Shop.csproj|C:\\Users\\PC\\Desktop\\si\\repository\\sixpulse\\sandbox\\Filip Andric\\Shop\\shop\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{4F75574A-C5A9-4F6C-97D1-43B680D59018}|Shop\\Shop.csproj|solutionrelative:shop\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{4F75574A-C5A9-4F6C-97D1-43B680D59018}|Shop\\Shop.csproj|C:\\Users\\PC\\Desktop\\si\\projekat\\Filip\\Shop\\shop\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{4F75574A-C5A9-4F6C-97D1-43B680D59018}|Shop\\Shop.csproj|C:\\Users\\PC\\Desktop\\si\\repository\\sixpulse\\sandbox\\Filip Andric\\Shop\\shop\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{4F75574A-C5A9-4F6C-97D1-43B680D59018}|Shop\\Shop.csproj|solutionrelative:shop\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{4F75574A-C5A9-4F6C-97D1-43B680D59018}|Shop\\Shop.csproj|C:\\Users\\PC\\Desktop\\si\\projekat\\Filip\\Shop\\shop\\seed.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{4F75574A-C5A9-4F6C-97D1-43B680D59018}|Shop\\Shop.csproj|C:\\Users\\PC\\Desktop\\si\\repository\\sixpulse\\sandbox\\Filip Andric\\Shop\\shop\\seed.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{4F75574A-C5A9-4F6C-97D1-43B680D59018}|Shop\\Shop.csproj|solutionrelative:shop\\seed.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -42,7 +42,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Bookmark",
@@ -52,24 +52,24 @@
               "$type": "Document",
               "DocumentIndex": 1,
               "Title": "ProductRepository.cs",
-              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\si\\projekat\\Filip\\Shop\\Shop\\Repository\\ProductRepository.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\si\\repository\\sixpulse\\sandbox\\Filip Andric\\Shop\\Shop\\Repository\\ProductRepository.cs",
               "RelativeDocumentMoniker": "Shop\\Repository\\ProductRepository.cs",
-              "ToolTip": "C:\\Users\\PC\\Desktop\\si\\projekat\\Filip\\Shop\\Shop\\Repository\\ProductRepository.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\si\\repository\\sixpulse\\sandbox\\Filip Andric\\Shop\\Shop\\Repository\\ProductRepository.cs",
               "RelativeToolTip": "Shop\\Repository\\ProductRepository.cs",
-              "ViewState": "AQIAABoAAAAAAAAAAAAwwD8AAAABAAAA",
+              "ViewState": "AQIAABoAAAAAAAAAAAA9wD8AAAABAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-02-28T20:39:33.952Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "IProductRepository.cs",
-              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\si\\projekat\\Filip\\Shop\\Shop\\Repository\\IProductRepository.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\si\\repository\\sixpulse\\sandbox\\Filip Andric\\Shop\\Shop\\Repository\\IProductRepository.cs",
               "RelativeDocumentMoniker": "Shop\\Repository\\IProductRepository.cs",
-              "ToolTip": "C:\\Users\\PC\\Desktop\\si\\projekat\\Filip\\Shop\\Shop\\Repository\\IProductRepository.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\si\\repository\\sixpulse\\sandbox\\Filip Andric\\Shop\\Shop\\Repository\\IProductRepository.cs",
               "RelativeToolTip": "Shop\\Repository\\IProductRepository.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAqwAwAAAAaAAAA",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAqwAwAAAAkAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-02-28T20:38:24.195Z",
               "EditorCaption": ""
@@ -78,24 +78,23 @@
               "$type": "Document",
               "DocumentIndex": 4,
               "Title": "Product.cs",
-              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\si\\projekat\\Filip\\Shop\\Shop\\Models\\Product.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\si\\repository\\sixpulse\\sandbox\\Filip Andric\\Shop\\Shop\\Models\\Product.cs",
               "RelativeDocumentMoniker": "Shop\\Models\\Product.cs",
-              "ToolTip": "C:\\Users\\PC\\Desktop\\si\\projekat\\Filip\\Shop\\Shop\\Models\\Product.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\si\\repository\\sixpulse\\sandbox\\Filip Andric\\Shop\\Shop\\Models\\Product.cs",
               "RelativeToolTip": "Shop\\Models\\Product.cs",
               "ViewState": "AQIAAAAAAAAAAAAAAAAAABAAAAAoAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-02-28T20:30:16.38Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-02-28T20:30:16.38Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 0,
               "Title": "ProductController.cs",
-              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\si\\projekat\\Filip\\Shop\\Shop\\Controllers\\ProductController.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\si\\repository\\sixpulse\\sandbox\\Filip Andric\\Shop\\Shop\\Controllers\\ProductController.cs",
               "RelativeDocumentMoniker": "Shop\\Controllers\\ProductController.cs",
-              "ToolTip": "C:\\Users\\PC\\Desktop\\si\\projekat\\Filip\\Shop\\Shop\\Controllers\\ProductController.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\si\\repository\\sixpulse\\sandbox\\Filip Andric\\Shop\\Shop\\Controllers\\ProductController.cs",
               "RelativeToolTip": "Shop\\Controllers\\ProductController.cs",
-              "ViewState": "AQIAABsAAAAAAAAAAAAowDIAAAAMAAAA",
+              "ViewState": "AQIAABsAAAAAAAAAAAAowDIAAAAwAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-02-28T20:29:59.845Z",
               "EditorCaption": ""
@@ -104,9 +103,9 @@
               "$type": "Document",
               "DocumentIndex": 7,
               "Title": "Seed.cs",
-              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\si\\projekat\\Filip\\Shop\\Shop\\Seed.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\si\\repository\\sixpulse\\sandbox\\Filip Andric\\Shop\\Shop\\Seed.cs",
               "RelativeDocumentMoniker": "Shop\\Seed.cs",
-              "ToolTip": "C:\\Users\\PC\\Desktop\\si\\projekat\\Filip\\Shop\\Shop\\Seed.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\si\\repository\\sixpulse\\sandbox\\Filip Andric\\Shop\\Shop\\Seed.cs",
               "RelativeToolTip": "Shop\\Seed.cs",
               "ViewState": "AQIAAAAAAAAAAAAAAAAAABkAAAAhAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -116,35 +115,33 @@
               "$type": "Document",
               "DocumentIndex": 5,
               "Title": "appsettings.json",
-              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\si\\projekat\\Filip\\Shop\\Shop\\appsettings.json",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\si\\repository\\sixpulse\\sandbox\\Filip Andric\\Shop\\Shop\\appsettings.json",
               "RelativeDocumentMoniker": "Shop\\appsettings.json",
-              "ToolTip": "C:\\Users\\PC\\Desktop\\si\\projekat\\Filip\\Shop\\Shop\\appsettings.json",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\si\\repository\\sixpulse\\sandbox\\Filip Andric\\Shop\\Shop\\appsettings.json",
               "RelativeToolTip": "Shop\\appsettings.json",
               "ViewState": "AQIAAAAAAAAAAAAAAAAAAAMAAAAEAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2024-02-28T20:05:35.604Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-02-28T20:05:35.604Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
               "Title": "DataContext.cs",
-              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\si\\projekat\\Filip\\Shop\\Shop\\Data\\DataContext.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\si\\repository\\sixpulse\\sandbox\\Filip Andric\\Shop\\Shop\\Data\\DataContext.cs",
               "RelativeDocumentMoniker": "Shop\\Data\\DataContext.cs",
-              "ToolTip": "C:\\Users\\PC\\Desktop\\si\\projekat\\Filip\\Shop\\Shop\\Data\\DataContext.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\si\\repository\\sixpulse\\sandbox\\Filip Andric\\Shop\\Shop\\Data\\DataContext.cs",
               "RelativeToolTip": "Shop\\Data\\DataContext.cs",
               "ViewState": "AQIAAAAAAAAAAAAAAAAAAAUAAAAcAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-02-28T18:53:33.186Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-02-28T18:53:33.186Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 6,
               "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\si\\projekat\\Filip\\Shop\\Shop\\Program.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\si\\repository\\sixpulse\\sandbox\\Filip Andric\\Shop\\Shop\\Program.cs",
               "RelativeDocumentMoniker": "Shop\\Program.cs",
-              "ToolTip": "C:\\Users\\PC\\Desktop\\si\\projekat\\Filip\\Shop\\Shop\\Program.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\si\\repository\\sixpulse\\sandbox\\Filip Andric\\Shop\\Shop\\Program.cs",
               "RelativeToolTip": "Shop\\Program.cs",
               "ViewState": "AQIAAAAAAAAAAAAAAAAAAA8AAAA1AAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",

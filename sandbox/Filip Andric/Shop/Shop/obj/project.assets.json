@@ -4660,11 +4660,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\PC\\Desktop\\si\\projekat\\Filip\\Shop\\Shop\\Shop.csproj",
+      "projectUniqueName": "C:\\Users\\PC\\Desktop\\si\\repository\\sixpulse\\sandbox\\Filip Andric\\Shop\\Shop\\Shop.csproj",
       "projectName": "Shop",
-      "projectPath": "C:\\Users\\PC\\Desktop\\si\\projekat\\Filip\\Shop\\Shop\\Shop.csproj",
+      "projectPath": "C:\\Users\\PC\\Desktop\\si\\repository\\sixpulse\\sandbox\\Filip Andric\\Shop\\Shop\\Shop.csproj",
       "packagesPath": "C:\\Users\\PC\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\PC\\Desktop\\si\\projekat\\Filip\\Shop\\Shop\\obj\\",
+      "outputPath": "C:\\Users\\PC\\Desktop\\si\\repository\\sixpulse\\sandbox\\Filip Andric\\Shop\\Shop\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\PC\\AppData\\Roaming\\NuGet\\NuGet.Config",

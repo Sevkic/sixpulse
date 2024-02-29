@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "K/z31mQjs4EwkzaIW6/z6lQztlcAuSoykWqL/q2GfdJDeVVNUBTKkz0VMBT+rCfJOqlTogF4JWpdgLJGdnus4A==",
+  "dgSpecHash": "oODXMgx0YBQT/8w9R/NqvN2Ut9cIcJFZ1lLcTS8jUoe91m95Yef++E0hcM7xITls8rM1KkK1K8op2GxEmWFhbw==",
   "success": true,
-  "projectFilePath": "C:\\Users\\PC\\Desktop\\si\\projekat\\Filip\\Shop\\Shop\\Shop.csproj",
+  "projectFilePath": "C:\\Users\\PC\\Desktop\\si\\repository\\sixpulse\\sandbox\\Filip Andric\\Shop\\Shop\\Shop.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\PC\\.nuget\\packages\\azure.core\\1.35.0\\azure.core.1.35.0.nupkg.sha512",
     "C:\\Users\\PC\\.nuget\\packages\\azure.identity\\1.10.3\\azure.identity.1.10.3.nupkg.sha512",
