@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Magacin.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ff11cbe51291deca8f723bec67cf4c71f0e440df")]
 [assembly: System.Reflection.AssemblyProductAttribute("Magacin.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Magacin.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

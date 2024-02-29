@@ -4819,11 +4819,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Jovan\\Desktop\\Jovan Faks\\III godina\\mini projekat\\API\\Magacin\\Magacin.API\\Magacin.API.csproj",
+      "projectUniqueName": "C:\\Users\\Jovan\\Desktop\\Jovan Faks\\III godina\\Letnji semestar\\SI\\sixpulse\\sandbox\\Jovan Sretenovic\\demo projekat\\API\\Magacin\\Magacin.API\\Magacin.API.csproj",
       "projectName": "Magacin.API",
-      "projectPath": "C:\\Users\\Jovan\\Desktop\\Jovan Faks\\III godina\\mini projekat\\API\\Magacin\\Magacin.API\\Magacin.API.csproj",
+      "projectPath": "C:\\Users\\Jovan\\Desktop\\Jovan Faks\\III godina\\Letnji semestar\\SI\\sixpulse\\sandbox\\Jovan Sretenovic\\demo projekat\\API\\Magacin\\Magacin.API\\Magacin.API.csproj",
       "packagesPath": "C:\\Users\\Jovan\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Jovan\\Desktop\\Jovan Faks\\III godina\\mini projekat\\API\\Magacin\\Magacin.API\\obj\\",
+      "outputPath": "C:\\Users\\Jovan\\Desktop\\Jovan Faks\\III godina\\Letnji semestar\\SI\\sixpulse\\sandbox\\Jovan Sretenovic\\demo projekat\\API\\Magacin\\Magacin.API\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\Jovan\\AppData\\Roaming\\NuGet\\NuGet.Config",

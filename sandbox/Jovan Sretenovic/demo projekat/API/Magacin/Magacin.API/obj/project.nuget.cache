@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "0b7gMNB4xEnEexaNFKsvt5Q9Gk+G01nyd5C/u54qg0kTkpdVuugBUb7wdJta1HgU20Y3BsM1Aolf2ST4oZmKEQ==",
+  "dgSpecHash": "9J0qrBmiyLdGhnExIt4Vai7s8q131XVEyBmJW2ElfkIEBmvDb3UUUj0mEqsINsmx3P1yEFdfyIeyViYCKyd5tw==",
   "success": true,
-  "projectFilePath": "C:\\Users\\Jovan\\Desktop\\Jovan Faks\\III godina\\mini projekat\\API\\Magacin\\Magacin.API\\Magacin.API.csproj",
+  "projectFilePath": "C:\\Users\\Jovan\\Desktop\\Jovan Faks\\III godina\\Letnji semestar\\SI\\sixpulse\\sandbox\\Jovan Sretenovic\\demo projekat\\API\\Magacin\\Magacin.API\\Magacin.API.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Jovan\\.nuget\\packages\\azure.core\\1.35.0\\azure.core.1.35.0.nupkg.sha512",
     "C:\\Users\\Jovan\\.nuget\\packages\\azure.identity\\1.10.3\\azure.identity.1.10.3.nupkg.sha512",
