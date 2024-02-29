@@ -1,0 +1,140 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\JANA\\Documents\\JANA\\fax\\tre\u0107a godina\\letnji semestar\\softversko\\Demo project\\DemoProjectAPI\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{367F5A3C-FECE-4D34-A7B0-86746E30BA85}|DemoProjectAPI\\DemoProjectAPI.csproj|c:\\users\\jana\\documents\\jana\\fax\\tre\u0107a godina\\letnji semestar\\softversko\\demo project\\demoprojectapi\\demoprojectapi\\migrations\\demoprojectdbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{367F5A3C-FECE-4D34-A7B0-86746E30BA85}|DemoProjectAPI\\DemoProjectAPI.csproj|solutionrelative:demoprojectapi\\migrations\\demoprojectdbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{367F5A3C-FECE-4D34-A7B0-86746E30BA85}|DemoProjectAPI\\DemoProjectAPI.csproj|c:\\users\\jana\\documents\\jana\\fax\\tre\u0107a godina\\letnji semestar\\softversko\\demo project\\demoprojectapi\\demoprojectapi\\models\\zaposleni.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{367F5A3C-FECE-4D34-A7B0-86746E30BA85}|DemoProjectAPI\\DemoProjectAPI.csproj|solutionrelative:demoprojectapi\\models\\zaposleni.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{367F5A3C-FECE-4D34-A7B0-86746E30BA85}|DemoProjectAPI\\DemoProjectAPI.csproj|c:\\users\\jana\\documents\\jana\\fax\\tre\u0107a godina\\letnji semestar\\softversko\\demo project\\demoprojectapi\\demoprojectapi\\data\\demoprojectdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{367F5A3C-FECE-4D34-A7B0-86746E30BA85}|DemoProjectAPI\\DemoProjectAPI.csproj|solutionrelative:demoprojectapi\\data\\demoprojectdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{367F5A3C-FECE-4D34-A7B0-86746E30BA85}|DemoProjectAPI\\DemoProjectAPI.csproj|c:\\users\\jana\\documents\\jana\\fax\\tre\u0107a godina\\letnji semestar\\softversko\\demo project\\demoprojectapi\\demoprojectapi\\controllers\\zaposlenicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{367F5A3C-FECE-4D34-A7B0-86746E30BA85}|DemoProjectAPI\\DemoProjectAPI.csproj|solutionrelative:demoprojectapi\\controllers\\zaposlenicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{367F5A3C-FECE-4D34-A7B0-86746E30BA85}|DemoProjectAPI\\DemoProjectAPI.csproj|c:\\users\\jana\\documents\\jana\\fax\\tre\u0107a godina\\letnji semestar\\softversko\\demo project\\demoprojectapi\\demoprojectapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{367F5A3C-FECE-4D34-A7B0-86746E30BA85}|DemoProjectAPI\\DemoProjectAPI.csproj|solutionrelative:demoprojectapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{367F5A3C-FECE-4D34-A7B0-86746E30BA85}|DemoProjectAPI\\DemoProjectAPI.csproj|c:\\users\\jana\\documents\\jana\\fax\\tre\u0107a godina\\letnji semestar\\softversko\\demo project\\demoprojectapi\\demoprojectapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{367F5A3C-FECE-4D34-A7B0-86746E30BA85}|DemoProjectAPI\\DemoProjectAPI.csproj|solutionrelative:demoprojectapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{367F5A3C-FECE-4D34-A7B0-86746E30BA85}|DemoProjectAPI\\DemoProjectAPI.csproj|c:\\users\\jana\\documents\\jana\\fax\\tre\u0107a godina\\letnji semestar\\softversko\\demo project\\demoprojectapi\\demoprojectapi\\demoprojectapi.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{367F5A3C-FECE-4D34-A7B0-86746E30BA85}|DemoProjectAPI\\DemoProjectAPI.csproj|solutionrelative:demoprojectapi\\demoprojectapi.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "DemoProjectDbContextModelSnapshot.cs",
+              "DocumentMoniker": "C:\\Users\\JANA\\Documents\\JANA\\fax\\tre\u0107a godina\\letnji semestar\\softversko\\Demo project\\DemoProjectAPI\\DemoProjectAPI\\Migrations\\DemoProjectDbContextModelSnapshot.cs",
+              "RelativeDocumentMoniker": "DemoProjectAPI\\Migrations\\DemoProjectDbContextModelSnapshot.cs",
+              "ToolTip": "C:\\Users\\JANA\\Documents\\JANA\\fax\\tre\u0107a godina\\letnji semestar\\softversko\\Demo project\\DemoProjectAPI\\DemoProjectAPI\\Migrations\\DemoProjectDbContextModelSnapshot.cs",
+              "RelativeToolTip": "DemoProjectAPI\\Migrations\\DemoProjectDbContextModelSnapshot.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-02-29T11:24:36.654Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Zaposleni.cs",
+              "DocumentMoniker": "C:\\Users\\JANA\\Documents\\JANA\\fax\\tre\u0107a godina\\letnji semestar\\softversko\\Demo project\\DemoProjectAPI\\DemoProjectAPI\\Models\\Zaposleni.cs",
+              "RelativeDocumentMoniker": "DemoProjectAPI\\Models\\Zaposleni.cs",
+              "ToolTip": "C:\\Users\\JANA\\Documents\\JANA\\fax\\tre\u0107a godina\\letnji semestar\\softversko\\Demo project\\DemoProjectAPI\\DemoProjectAPI\\Models\\Zaposleni.cs",
+              "RelativeToolTip": "DemoProjectAPI\\Models\\Zaposleni.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAwAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-02-29T11:24:04.529Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ZaposleniController.cs",
+              "DocumentMoniker": "C:\\Users\\JANA\\Documents\\JANA\\fax\\tre\u0107a godina\\letnji semestar\\softversko\\Demo project\\DemoProjectAPI\\DemoProjectAPI\\Controllers\\ZaposleniController.cs",
+              "RelativeDocumentMoniker": "DemoProjectAPI\\Controllers\\ZaposleniController.cs",
+              "ToolTip": "C:\\Users\\JANA\\Documents\\JANA\\fax\\tre\u0107a godina\\letnji semestar\\softversko\\Demo project\\DemoProjectAPI\\DemoProjectAPI\\Controllers\\ZaposleniController.cs",
+              "RelativeToolTip": "DemoProjectAPI\\Controllers\\ZaposleniController.cs",
+              "ViewState": "AQIAAEAAAAAAAAAAAAAkwFkAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-02-29T04:02:50.212Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "DemoProjectDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\JANA\\Documents\\JANA\\fax\\tre\u0107a godina\\letnji semestar\\softversko\\Demo project\\DemoProjectAPI\\DemoProjectAPI\\Data\\DemoProjectDbContext.cs",
+              "RelativeDocumentMoniker": "DemoProjectAPI\\Data\\DemoProjectDbContext.cs",
+              "ToolTip": "C:\\Users\\JANA\\Documents\\JANA\\fax\\tre\u0107a godina\\letnji semestar\\softversko\\Demo project\\DemoProjectAPI\\DemoProjectAPI\\Data\\DemoProjectDbContext.cs",
+              "RelativeToolTip": "DemoProjectAPI\\Data\\DemoProjectDbContext.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAA4AAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-02-29T03:52:32.753Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\JANA\\Documents\\JANA\\fax\\tre\u0107a godina\\letnji semestar\\softversko\\Demo project\\DemoProjectAPI\\DemoProjectAPI\\appsettings.json",
+              "RelativeDocumentMoniker": "DemoProjectAPI\\appsettings.json",
+              "ToolTip": "C:\\Users\\JANA\\Documents\\JANA\\fax\\tre\u0107a godina\\letnji semestar\\softversko\\Demo project\\DemoProjectAPI\\DemoProjectAPI\\appsettings.json",
+              "RelativeToolTip": "DemoProjectAPI\\appsettings.json",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAkAAABZAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2024-02-29T04:00:56.805Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\JANA\\Documents\\JANA\\fax\\tre\u0107a godina\\letnji semestar\\softversko\\Demo project\\DemoProjectAPI\\DemoProjectAPI\\Program.cs",
+              "RelativeDocumentMoniker": "DemoProjectAPI\\Program.cs",
+              "ToolTip": "C:\\Users\\JANA\\Documents\\JANA\\fax\\tre\u0107a godina\\letnji semestar\\softversko\\Demo project\\DemoProjectAPI\\DemoProjectAPI\\Program.cs",
+              "RelativeToolTip": "DemoProjectAPI\\Program.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAACEAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-02-29T03:56:22.856Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "DemoProjectAPI.csproj",
+              "DocumentMoniker": "C:\\Users\\JANA\\Documents\\JANA\\fax\\tre\u0107a godina\\letnji semestar\\softversko\\Demo project\\DemoProjectAPI\\DemoProjectAPI\\DemoProjectAPI.csproj",
+              "RelativeDocumentMoniker": "DemoProjectAPI\\DemoProjectAPI.csproj",
+              "ToolTip": "C:\\Users\\JANA\\Documents\\JANA\\fax\\tre\u0107a godina\\letnji semestar\\softversko\\Demo project\\DemoProjectAPI\\DemoProjectAPI\\DemoProjectAPI.csproj",
+              "RelativeToolTip": "DemoProjectAPI\\DemoProjectAPI.csproj",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2024-02-29T03:49:47.26Z"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
