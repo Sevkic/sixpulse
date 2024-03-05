@@ -1,6 +1,7 @@
 
 using Microsoft.EntityFrameworkCore;
-using project_api.db;
+using project_api.Data;
+using project_api.Interfaces;
 using project_api.Repository;
 
 namespace project_api

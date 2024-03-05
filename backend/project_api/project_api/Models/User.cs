@@ -11,5 +11,6 @@
         public GlobalRole GlobalRole { get; set; }
         public ICollection<Comment> Comments { get; set; }
         public ICollection<UserActivity> userActivities { get; set; }
+        public ICollection<ProjectRole> projectRoles { get; set; }
     }
 }

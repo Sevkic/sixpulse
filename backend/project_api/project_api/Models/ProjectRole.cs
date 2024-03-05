@@ -4,6 +4,6 @@
     {
         public long id { get; set; }
         public ProjectRoleType name { get; set; }
-        public long projectId { get; set; }
+        public Project project { get; set; }
     }
 }

@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using project_api.Models;
 
-namespace project_api.db
+namespace project_api.Data
 {
     public class DataContext : DbContext
     {
