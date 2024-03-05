@@ -1,0 +1,31 @@
+﻿using project_api.db;
+using project_api.Model;
+
+namespace project_api.Repository
+{
+    public class ProjectRepository : IProjectRepository
+    {
+
+        private readonly DataContext context;
+
+        public ProjectRepository(DataContext context)
+        {
+            this.context = context;
+        }
+
+        public void Add(Project project)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void Delete(int Id)
+        {
+            throw new NotImplementedException();
+        }
+
+        public ICollection<Project> GetItems()
+        {
+            return context.projects.ToList();
+        }
+    }
+}

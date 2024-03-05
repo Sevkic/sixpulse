@@ -1,0 +1,11 @@
+﻿using project_api.Model;
+
+namespace project_api.Repository
+{
+    public interface IProjectRepository
+    {
+        ICollection<Project> GetItems();
+        void Add(Project project);
+        void Delete(int Id);
+    }
+}

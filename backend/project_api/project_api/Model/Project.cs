@@ -2,10 +2,10 @@
 {
     public class Project
     {
-        private long id {  get; set; }
-        private long parentId { get; set; }
-        private string name { get; set; }
-        private DateTime deadline { get; set; }
+        public long id {  get; set; }
+        public long parentId { get; set; }
+        public string name { get; set; }
+        public DateTime deadline { get; set; }
 
     }
 }

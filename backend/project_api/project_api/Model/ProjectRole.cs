@@ -2,8 +2,8 @@
 {
     public class ProjectRole
     {
-        private long id {  get; set; }
-        private ProjectRoleType name { get; set; }
-        private long projectId { get; set; }
+        public long id {  get; set; }
+        public ProjectRoleType name { get; set; }
+        public long projectId { get; set; }
     }
 }
