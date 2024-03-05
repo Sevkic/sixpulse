@@ -1,4 +1,9 @@
 
+using Microsoft.EntityFrameworkCore;
+using project_api.Data;
+using project_api.Interfaces;
+using project_api.Repository;
+
 namespace project_api
 {
     public class Program
@@ -14,7 +19,18 @@ namespace project_api
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
+            builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+
+            builder.Services.AddDbContext<DataContext>(options =>
+            {
+                string connString = builder.Configuration.GetConnectionString("projectDB");
+                options.UseMySql(connString, ServerVersion.AutoDetect(connString));
+            });
+
             var app = builder.Build();
+
+            //enable CORS
+            app.UseCors(c => c.AllowAnyHeader().AllowAnyOrigin().AllowAnyMethod());
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
