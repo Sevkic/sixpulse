@@ -8,8 +8,8 @@
         public string Username { get; set; }
         public string Password { get; set; }
         public string Email { get; set; }
-        public long GlobalRoleId { get; set; }
         public GlobalRole GlobalRole { get; set; }
         public ICollection<Comment> Comments { get; set; }
+        public ICollection<UserActivity> userActivities { get; set; }
     }
 }
