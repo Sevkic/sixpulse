@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "k3dsE5Tevd7L0FH5A22HVdSVzdsJ0O3mnUXBV3Dmt5CAC3qn2tO9O1qqZtX3DF2h5pXPvQlO6yyVBPfc58g4Kw==",
+  "dgSpecHash": "hHGfWSZbUBIK36St08DFe5PM/AJshHAxXlrei00gUhM4psgSiNPmDuCzhP0NnD7iaKMSL2Uk2XVx4TW4tc12vQ==",
   "success": true,
-  "projectFilePath": "C:\\Users\\vujan\\OneDrive\\Desktop\\sandbox\\Backend\\MiniProject\\MiniProject.csproj",
+  "projectFilePath": "C:\\Users\\vujan\\OneDrive\\Desktop\\sixpulse\\sandbox\\Uros Vujanac\\Backend\\MiniProject\\MiniProject.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\vujan\\.nuget\\packages\\azure.core\\1.35.0\\azure.core.1.35.0.nupkg.sha512",
     "C:\\Users\\vujan\\.nuget\\packages\\azure.identity\\1.10.3\\azure.identity.1.10.3.nupkg.sha512",

@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\vujan\\OneDrive\\Desktop\\sandbox\\Backend\\MiniProject\\MiniProject.csproj": {}
+    "C:\\Users\\vujan\\OneDrive\\Desktop\\sixpulse\\sandbox\\Uros Vujanac\\Backend\\MiniProject\\MiniProject.csproj": {}
   },
   "projects": {
-    "C:\\Users\\vujan\\OneDrive\\Desktop\\sandbox\\Backend\\MiniProject\\MiniProject.csproj": {
+    "C:\\Users\\vujan\\OneDrive\\Desktop\\sixpulse\\sandbox\\Uros Vujanac\\Backend\\MiniProject\\MiniProject.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\vujan\\OneDrive\\Desktop\\sandbox\\Backend\\MiniProject\\MiniProject.csproj",
+        "projectUniqueName": "C:\\Users\\vujan\\OneDrive\\Desktop\\sixpulse\\sandbox\\Uros Vujanac\\Backend\\MiniProject\\MiniProject.csproj",
         "projectName": "MiniProject",
-        "projectPath": "C:\\Users\\vujan\\OneDrive\\Desktop\\sandbox\\Backend\\MiniProject\\MiniProject.csproj",
+        "projectPath": "C:\\Users\\vujan\\OneDrive\\Desktop\\sixpulse\\sandbox\\Uros Vujanac\\Backend\\MiniProject\\MiniProject.csproj",
         "packagesPath": "C:\\Users\\vujan\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\vujan\\OneDrive\\Desktop\\sandbox\\Backend\\MiniProject\\obj\\",
+        "outputPath": "C:\\Users\\vujan\\OneDrive\\Desktop\\sixpulse\\sandbox\\Uros Vujanac\\Backend\\MiniProject\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\vujan\\AppData\\Roaming\\NuGet\\NuGet.Config",
