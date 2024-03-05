@@ -1,4 +1,4 @@
-﻿namespace project_api.Model
+﻿namespace project_api.Models
 {
     public enum ProjectRoleType
     {

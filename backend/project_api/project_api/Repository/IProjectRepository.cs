@@ -1,4 +1,4 @@
-﻿using project_api.Model;
+﻿using project_api.Models;
 
 namespace project_api.Repository
 {
