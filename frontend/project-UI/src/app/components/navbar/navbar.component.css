@@ -1,0 +1,23 @@
+.appLogo
+{
+    margin-left: 30px;
+}
+
+.pageRoutes
+{
+    margin-left: 30px;
+}
+
+.mat-icon-size
+{
+    transform: scale(1.5);
+}
+
+.userDetails
+{
+    float: right;
+}
+
+.spacer {
+    flex: 1 1 auto;
+  }
