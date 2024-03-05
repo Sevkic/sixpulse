@@ -2,8 +2,8 @@
 {
     public class Activity
     {
-        public int ActivityId { get; set; }
-        public int ProjectId { get; set; }
+        public long ActivityId { get; set; }
+        public long ProjectId { get; set; }
         public DateTime StartTime { get; set; }
         public DateTime EndTime { get; set; }
         public int Priority { get; set; }

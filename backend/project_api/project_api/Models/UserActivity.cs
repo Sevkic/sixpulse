@@ -2,8 +2,8 @@
 {
     public class UserActivity
     {
-        public int UserId { get; set; }
-        public int ActivityId { get; set; }
+        public long UserId { get; set; }
+        public long ActivityId { get; set; }
 
 
         public User User { get; set; }

@@ -2,8 +2,8 @@
 {
     public class LinkedActivities
     {
-        public int FirstActivityId { get; set; }
-        public int SecondActivityId { get; set; }
+        public long FirstActivityId { get; set; }
+        public long SecondActivityId { get; set; }
 
 
         public Activity FirstActivity { get; set; }
