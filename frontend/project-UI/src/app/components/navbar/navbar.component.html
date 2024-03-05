@@ -14,9 +14,14 @@
     <span class="spacer"></span>
 
     <div class="userDetails">
-        <span>John Doe</span>
-        <button mat-button>
+        <button mat-button extended [matMenuTriggerFor]="userIconMenu">
+            <span>John Doe</span>
             <mat-icon class="mat-icon-size">account_circle</mat-icon>
         </button>
     </div>
+
+    <mat-menu #userIconMenu="matMenu">
+        <button mat-menu-item>Account</button>
+        <button mat-menu-item>Log out</button>
+    </mat-menu>
 </mat-toolbar>
