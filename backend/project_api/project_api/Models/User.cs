@@ -10,7 +10,6 @@
         public string Email { get; set; }
         public long GlobalRoleId { get; set; }
         public GlobalRole Role { get; set; }
-
-        
+        public ICollection<Comment> Comments { get; set; }
     }
 }
