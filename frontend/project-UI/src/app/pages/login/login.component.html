@@ -1,1 +1,24 @@
-<p>login works!</p>
+<div class="container">
+    <div class="form">
+        <div class="logo"></div>
+        <form (submit)="login()" class="formContainer">
+            <div class="username">
+                <label for="username" class="textUsername">Username:</label>
+                <input placeholder="john.doe" type="text" id="username" name="username" [(ngModel)]="username" required>
+            </div>
+            <div class="password">
+                <label for="password" class="textPassword">Password:</label>
+                <input placeholder="*************" type="password" id="password" name="password" [(ngModel)]="password"
+                    required>
+            </div>
+            <div class="buttons">
+                <a href="" class="forgotPassword">Forgot password?</a>
+                <button type="submit" mat-stroked-button class="sgnButton">Sign in</button>
+            </div>
+            <div class="register">
+                Don't have an account?
+                <a href="register" class="buttonRegister">Sign up</a>
+            </div>
+        </form>
+    </div>
+</div>
