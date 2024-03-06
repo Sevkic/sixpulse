@@ -28,7 +28,6 @@ namespace project_api.Controllers
                 return Unauthorized("Neispravno korisničko ime ili lozinka.");
             }
 
-            // Generisanje JWT tokena ili druge autentifikacije preskočeno za jednostavnost
             return Ok(new { poruka = "Uspešno prijavljivanje" });
         }
     }
