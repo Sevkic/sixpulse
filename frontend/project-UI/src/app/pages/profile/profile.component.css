@@ -1,6 +1,6 @@
 
 .wrapper{
-    padding: auto;
+    margin-top: 10px;
 }
 
 .box{
@@ -12,4 +12,43 @@
     width: 110px;
     height: 110px;
     background-color: blue;
+}
+
+.linija{
+    border: 1px solid black;
+}
+
+input, label{
+    display: block;
+}
+
+.ime{
+    float: left;
+    margin-right: 20px;
+}
+.prezime{
+    float: left;
+}
+
+.polje{
+    margin-bottom: 10px;
+}
+
+span{
+    width: 100px;
+    margin-right: 220px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.item{
+    display: flex;
+}
+
+.levi{
+    width: 40%;
+}
+
+.submit{
+    display: none;
 }
