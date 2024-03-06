@@ -5,7 +5,7 @@ import { HomeComponent } from './pages/home/home.component';
 import { ProfileComponent } from './pages/profile/profile.component';
 
 const routes: Routes = [
-  {
+  /*{
     path: "",
     component: HomeComponent, 
     children: [
@@ -15,8 +15,8 @@ const routes: Routes = [
         outlet: "header"
       }
     ]
-  },
-  {path: 'profile', component: ProfileComponent, children: [{path: '', component: NavbarComponent,outlet: "profile"}]}
+  },*/
+  {path: '', component: ProfileComponent, children: [{path: '', component: NavbarComponent,outlet: "profile"}]}
 ];
 
 @NgModule({

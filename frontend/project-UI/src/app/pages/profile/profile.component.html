@@ -1,14 +1,5 @@
 <router-outlet name="profile"></router-outlet>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="profile.component.css">
-    <title>Document</title>
-</head>
-<body>
     <div class="wrapper">
         <div class="box">
             <a href="">Home</a> / <a href="">Profile settings</a>
@@ -17,32 +8,32 @@
             <hr class="linija">
             <span>Profile photo</span>
             <div class="slika">
-                <img src="profilepic.png" alt="ne radi">
+                <img src="" alt="ne radi">
             </div>
             <br><br>
 
-            <form action="">
                 <div class="ime">
                     <label for="First">First name</label>
-                    <input class="polje" type="text" name="" id="First" disabled>
+                    <input class="polje" type="text" name="" id="First" [disabled]="!edit" placeholder="John">
                 </div>
                 <div class="prezime">
                     <label for="Last">Last name</label>
-                    <input class="polje" type="text" name="" id="Last" disabled>
+                    <input class="polje" type="text" name="" id="Last" [disabled]="!edit" placeholder="Doe">
                 </div>
 
                 <br style="clear:both">
 
                 <label for="User">Username</label>
-                <input class="polje" type="text" name="" id="User" disabled>
+                <input class="polje" type="text" name="" id="User" [disabled]="!edit" placeholder="john.doe">
                 <label for="Role">Account role</label>
-                <input class="polje" type="text" name="" id="Role" disabled>
+                <input class="polje" type="text" id="Role" disabled placeholder="Developer">
                 <div class="edit-div">
-                    <button>Edit</button>
+                    <button (click)="enableEdit()"  mat-raised-button color="primary" [hidden]="edit">Edit</button>
                 </div>
-                <button hidden>Cancel</button>
-                <input type="submit" value="Confirm" class="submit">
-            </form>
+
+                <button [hidden]="!edit" (click)="disableEdit()">Cancel</button>
+                <br><br>
+                <button  mat-raised-button color="primary" [hidden]="!edit">Confirm</button>
             <br>
 
             <h1>Projects</h1>
@@ -76,6 +67,4 @@
             
         </div>
     </div>
-</body>
-</html>
 
