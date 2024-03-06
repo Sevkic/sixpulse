@@ -1,25 +1,24 @@
-<body>
-    <div class="container">
-        <div class="logo">
-            SIXPULSE IMAGE
-        </div>
-        <form (submit)="login()">
+<div class="container">
+    <div class="form">
+        <div class="logo"></div>
+        <form (submit)="login()" class="formContainer">
             <div class="username">
-                <label for="username">Username:</label>
-                <input type="text" id="username" name="username" [(ngModel)]="username" required>
+                <label for="username" class="textUsername">Username:</label>
+                <input placeholder="john.doe" type="text" id="username" name="username" [(ngModel)]="username" required>
             </div>
             <div class="password">
-                <label for="password">Password:</label>
-                <input type="password" id="password" name="password" [(ngModel)]="password" required>
+                <label for="password" class="textPassword">Password:</label>
+                <input placeholder="*************" type="password" id="password" name="password" [(ngModel)]="password"
+                    required>
             </div>
             <div class="buttons">
-                <button>Forgot password?</button>
-                <button type="submit">Sign in</button>
+                <a href="" class="forgotPassword">Forgot password?</a>
+                <button type="submit" mat-stroked-button class="sgnButton">Sign in</button>
             </div>
             <div class="register">
-                <p>Don't have an account?</p>
-                <button class="buttonRegister">Sign up</button>
+                Don't have an account?
+                <a href="" class="buttonRegister">Sign up</a>
             </div>
         </form>
     </div>
-</body>
+</div>
