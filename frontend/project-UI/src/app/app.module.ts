@@ -13,6 +13,10 @@ import { ProfileComponent } from './pages/profile/profile.component';
 import { LandingComponent } from './pages/landing/landing.component';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
+import { RegisterComponent } from './pages/register/register.component';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
+
 
 
 @NgModule({
@@ -24,6 +28,8 @@ import { MatButtonModule } from '@angular/material/button';
     LoginComponent,
     ProfileComponent,
     LandingComponent,
+    RegisterComponent,
+    
     
   ],
   imports: [
@@ -31,7 +37,10 @@ import { MatButtonModule } from '@angular/material/button';
     AppRoutingModule,
     MaterialModule,
     FormsModule,
-    MatButtonModule
+    MatButtonModule,
+    MatFormFieldModule,
+    MatSelectModule
+    
   ],
   providers: [
     provideClientHydration(),
