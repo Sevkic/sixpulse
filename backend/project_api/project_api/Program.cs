@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using project_api.Data;
 using project_api.Interfaces;
 using project_api.Repository;
+using project_api.Services;
 
 namespace project_api
 {
@@ -15,9 +16,12 @@ namespace project_api
             // Add services to the container.
 
             builder.Services.AddControllers();
+            builder.Services.AddScoped<IUserService, UserService>();
+            builder.Services.AddScoped<IUserRepository, UserRepository>();
+
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
-            builder.Services.AddSwaggerGen();
+            object value = builder.Services.AddSwaggerGen();
 
             builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
 
