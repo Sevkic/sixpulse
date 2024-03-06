@@ -46,6 +46,18 @@ namespace project_api.Data
                 .WithMany(l => l.LinkedActivities)
                 .HasForeignKey(la => la.SecondActivityId);
 
+            modelBuilder.Entity<BlockedActivities>()
+                .HasKey(ba => new { ba.FromActivityId, ba.ToActivityId });
+            modelBuilder.Entity<BlockedActivities>()
+                .HasOne(ba => ba.FromActivity)
+                .WithMany(b => b.BlockedActivities)
+                .HasForeignKey(ba => ba.FromActivityId);
+
+            modelBuilder.Entity<BlockedActivities>()
+                .HasOne(ba => ba.ToActivity)
+                .WithMany(b => b.BlockedActivities)
+                .HasForeignKey(ba => ba.ToActivityId);
+
 
         }
     }
