@@ -34,7 +34,17 @@ namespace project_api.Data
                 .WithMany(a => a.UserActivities)
                 .HasForeignKey(ua => ua.ActivityId);
 
-          
+            modelBuilder.Entity<LinkedActivities>()
+                .HasKey(la => new { la.FirstActivityId, la.SecondActivityId });
+            modelBuilder.Entity<LinkedActivities>()
+                .HasOne(la => la.FirstActivity)
+                .WithMany(l => l.LinkedActivities)
+                .HasForeignKey(la => la.FirstActivityId);
+
+            modelBuilder.Entity<LinkedActivities>()
+                .HasOne(la => la.SecondActivity)
+                .WithMany(l => l.LinkedActivities)
+                .HasForeignKey(la => la.SecondActivityId);
 
 
         }
