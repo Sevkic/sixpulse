@@ -3,10 +3,19 @@ import { RouterModule, Routes } from '@angular/router';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { HomeComponent } from './pages/home/home.component';
 import { LandingComponent } from './pages/landing/landing.component';
+import { LoginComponent } from './pages/login/login.component';
 
 const routes: Routes = [
   {
     path: "",
+    component: LandingComponent
+  },
+  {
+    path: "login",
+    component: LoginComponent
+  },
+  {
+    path: "home",
     component: HomeComponent, 
     children: [
       {
@@ -15,10 +24,6 @@ const routes: Routes = [
         outlet: "header"
       }
     ]
-  },
-  {
-    path: "landing",
-    component: LandingComponent
   }
 ];
 

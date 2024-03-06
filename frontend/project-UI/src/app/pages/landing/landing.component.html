@@ -2,8 +2,8 @@
     <mat-toolbar class="landingNav">
         <span class="spacer"></span>
 
-        <div>
-            <span>noname</span>
+        <div class="logo">
+            <img src="/assets/images/logo1.png">
         </div>
 
         <span class="spacer"></span>
@@ -15,9 +15,9 @@
         </div>
 
         <div>
-            <button mat-button>Sign in</button>
+            <button mat-button routerLink="login">Sign in</button>
             &nbsp;
-            <button mat-raised-button>Sign up</button>
+            <button mat-raised-button routerLink="register">Sign up</button>
         </div>
 
         <span class="spacer"></span>
@@ -36,7 +36,7 @@
                 <mat-icon class="check-display">done</mat-icon> A range of views - for everyone's needs.
             </p>
             <br>
-            <button mat-raised-button color="primary">Get started</button>
+            <button mat-raised-button color="primary" routerLink="register">Get started</button>
         </div>
 
         <div class="gif">
