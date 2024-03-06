@@ -1,22 +1,46 @@
-<mat-toolbar class="landingNav">
-    <span class="spacer"></span>
+<div class="content">
+    <mat-toolbar class="landingNav">
+        <span class="spacer"></span>
 
-    <div>
-        <span>noname</span>
+        <div>
+            <span>noname</span>
+        </div>
+
+        <span class="spacer"></span>
+        <span class="spacer"></span>
+
+        <div class="someLinks">
+            <button mat-button>How it works</button>
+            <button mat-button>Why noname?</button>
+        </div>
+
+        <div>
+            <button mat-button>Sign in</button>
+            &nbsp;
+            <button mat-raised-button>Sign up</button>
+        </div>
+
+        <span class="spacer"></span>
+    </mat-toolbar>
+
+    <div class="main">
+        <div class="inner">
+            <h1>Make planning & collaboration <span class="accentColor">easy</span>.</h1>
+            <p>
+                <mat-icon class="check-display">done</mat-icon> One app for multiple teams.
+            </p>
+            <p>
+                <mat-icon class="check-display">done</mat-icon> Simple and easy project management.
+            </p>
+            <p>
+                <mat-icon class="check-display">done</mat-icon> A range of views - for everyone's needs.
+            </p>
+            <br>
+            <button mat-raised-button color="primary">Get started</button>
+        </div>
+
+        <div class="gif">
+            <img src="/assets/images/landing_gif.gif">
+        </div>
     </div>
-
-    <span class="spacer"></span>
-
-    <div class="someLinks">
-        <button mat-button>How it works</button>
-        <button mat-button>Why noname?</button>
-    </div>
-
-    <div>
-        <button mat-button>Sign in</button>
-        &nbsp;
-        <button mat-raised-button>Sign up</button>
-    </div>
-
-    <span class="spacer"></span>
-</mat-toolbar>
+</div>
