@@ -36,6 +36,7 @@ namespace project_api.Data
 
             modelBuilder.Entity<LinkedActivities>()
                 .HasKey(la => new { la.FirstActivityId, la.SecondActivityId });
+
             modelBuilder.Entity<LinkedActivities>()
                 .HasOne(la => la.FirstActivity)
                 .WithMany(l => l.LinkedActivities)
@@ -43,7 +44,7 @@ namespace project_api.Data
 
             modelBuilder.Entity<LinkedActivities>()
                 .HasOne(la => la.SecondActivity)
-                .WithMany(l => l.LinkedActivities)
+                .WithMany()
                 .HasForeignKey(la => la.SecondActivityId);
 
             modelBuilder.Entity<BlockedActivities>()
@@ -55,7 +56,7 @@ namespace project_api.Data
 
             modelBuilder.Entity<BlockedActivities>()
                 .HasOne(ba => ba.ToActivity)
-                .WithMany(b => b.BlockedActivities)
+                .WithMany()
                 .HasForeignKey(ba => ba.ToActivityId);
 
 
