@@ -1,0 +1,9 @@
+﻿using project_api.Models;
+
+namespace project_api.Interfaces
+{
+    public interface IUserRepository
+    {
+        Task<User> Get(string username, string password);
+    }
+}
