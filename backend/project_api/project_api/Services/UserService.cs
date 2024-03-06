@@ -1,5 +1,7 @@
-﻿using project_api.Interfaces;
+﻿using Microsoft.EntityFrameworkCore;
+using project_api.Interfaces;
 using project_api.Models;
+using project_api.Models.DTOs;
 
 namespace project_api.Services
 {
@@ -15,6 +17,11 @@ namespace project_api.Services
         public async Task<User> Authenticate(string username, string password)
         {
             return await _userRepository.Get(username, password);
+        }
+
+        public async Task<User> RegisterUserAsync(User user)
+        {
+            return await _userRepository.Add(user);
         }
     }
 }

@@ -1,6 +1,9 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Org.BouncyCastle.Crypto.Generators;
 using project_api.Interfaces;
+using project_api.Models;
 using project_api.Models.DTOs;
+using project_api.Repository;
 using project_api.Services;
 using System.Threading.Tasks;
 
@@ -12,10 +15,13 @@ namespace project_api.Controllers
     public class AuthController : ControllerBase
     {
         private readonly IUserService _userService;
+        private readonly IUserRepository _userRepository;
 
-        public AuthController(IUserService userService)
+
+        public AuthController(IUserService userService, IUserRepository userRepository)
         {
             _userService = userService;
+            _userRepository = userRepository;
         }
 
         [HttpPost("login")]
@@ -29,6 +35,25 @@ namespace project_api.Controllers
             }
 
             return Ok(new { poruka = "Uspešno prijavljivanje" });
+        }
+
+        [HttpPost("register")]
+        public async Task<IActionResult> Register([FromBody] UserRegistrationRequest registerDto)
+        {
+            var user = new User
+            {
+                Username = registerDto.Username,
+                Password = registerDto.Password,
+                Email = registerDto.Email,
+                FirstName = registerDto.FirstName,
+                LastName = registerDto.LastName,
+                GlobalRole = registerDto.Role,
+            };
+            //user.Password = BCrypt.PasswordToByteArray(registerDto.Password);
+
+            var createdUser = await _userService.RegisterUserAsync(user);
+
+            return Ok(new { UserId = createdUser.UserId, createdUser.Username, createdUser.Email });
         }
     }
 }

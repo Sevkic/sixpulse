@@ -18,5 +18,12 @@ namespace project_api.Repository
             return await _context.users
                  .FirstOrDefaultAsync(u => u.Username == username && u.Password == password);
         }
+
+        public async Task<User> Add(User user)
+        {
+            _context.users.Add(user);
+            await _context.SaveChangesAsync();
+            return user; 
+        }
     }
 }
