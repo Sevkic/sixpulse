@@ -3,7 +3,7 @@
     public class BlockedActivities
     {
         public long FromActivityId { get; set; }
-        public long ActivityId { get; set; }
+        public long ToActivityId { get; set; }
 
 
         public Activity FromActivity { get; set; }
