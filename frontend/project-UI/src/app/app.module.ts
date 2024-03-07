@@ -17,6 +17,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { RegisterComponent } from './pages/register/register.component';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
+import { MatIconModule } from '@angular/material/icon';
 
 import { FormControl, FormGroup, ReactiveFormsModule} from '@angular/forms'
 
@@ -29,7 +30,7 @@ import { FormControl, FormGroup, ReactiveFormsModule} from '@angular/forms'
     LoginComponent,
     ProfileComponent,
     LandingComponent,
-    RegisterComponent,
+    RegisterComponent
     
     
   ],
@@ -41,7 +42,8 @@ import { FormControl, FormGroup, ReactiveFormsModule} from '@angular/forms'
     MatButtonModule,
     MatFormFieldModule,
     MatSelectModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    MatIconModule
   ],
   providers: [
     provideClientHydration(),

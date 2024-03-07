@@ -1,6 +1,6 @@
 .content
 {
-    background-image: url('/assets/images/background.png');
+    background-image: url("./../../components/Images/shape.png");
     background-size: cover;
     background-position: center;
     height: 100%;
@@ -52,7 +52,7 @@
 
 .gif img
 {
-    width: 80%;
+    width: 100%;
     margin-left: 50px;
 }
 
