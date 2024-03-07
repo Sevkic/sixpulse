@@ -8,11 +8,7 @@
     margin: auto;
 }
 
-.slika{
-    width: 110px;
-    height: 110px;
-    background-color: blue;
-}
+
 
 .linija{
     border: 1px solid black;
@@ -49,3 +45,8 @@ span{
     width: 40%;
 }
 
+.pic{
+    width: 100px;
+    height: 100px;
+    margin-top: 15px;
+}
