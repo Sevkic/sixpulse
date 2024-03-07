@@ -40,5 +40,9 @@ namespace project_api.Services
         {
             return await _globalRoleRepository.GetById(roleId);
         }
+        public async Task<IEnumerable<User>> GetAllUsersAsync()
+        {
+            return await _userRepository.GetAllUsersAsync();
+        }
     }
 }
