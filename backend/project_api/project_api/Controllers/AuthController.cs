@@ -16,12 +16,18 @@ namespace project_api.Controllers
     {
         private readonly IUserService _userService;
         private readonly IUserRepository _userRepository;
+        private readonly ITokenService _tokenService;
 
 
-        public AuthController(IUserService userService, IUserRepository userRepository)
+        public AuthController(
+            IUserService userService,
+            IUserRepository userRepository,
+            ITokenService tokenService
+            )
         {
             _userService = userService;
             _userRepository = userRepository;
+            _tokenService = tokenService;
         }
 
         [HttpPost("login")]
@@ -34,7 +40,9 @@ namespace project_api.Controllers
                 return Unauthorized("Neispravno korisničko ime ili lozinka.");
             }
 
-            return Ok(new { poruka = "Uspešno prijavljivanje" });
+            var token = _tokenService.GenerateToken(user);
+
+            return Ok(new { token = token });
         }
 
         [HttpPost("register")]
@@ -54,7 +62,7 @@ namespace project_api.Controllers
 
             var createdUser = await _userService.RegisterUserAsync(user);
 
-            return Ok(new { UserId = createdUser.UserId, createdUser.Username, createdUser.Email });
+            return Ok(new { createdUser.Username, createdUser.Email });
         }
     }
 }
