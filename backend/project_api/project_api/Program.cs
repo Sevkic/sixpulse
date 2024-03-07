@@ -46,6 +46,7 @@ namespace project_api
             builder.Services.AddEndpointsApiExplorer();
             object value = builder.Services.AddSwaggerGen();
 
+
             builder.Services.AddSwaggerGen(c =>
             {
                 c.SwaggerDoc("v1", new OpenApiInfo { Title = "My API", Version = "v1" });
