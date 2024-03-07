@@ -18,9 +18,6 @@ export class LoginComponent {
 
   constructor() {}
 
-  username: string  = "";
-  password: string = "";
-
   login() {
     this.userService.submitLogin(
       this.loginForm.value.username ?? '',
