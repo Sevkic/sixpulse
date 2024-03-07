@@ -40,6 +40,7 @@ namespace project_api.Controllers
         [HttpPost("register")]
         public async Task<IActionResult> Register([FromBody] UserRegistrationRequest registerDto)
         {
+            var globalRole = await _userService.GetGlobal(registerDto.RoleId);
             var user = new User
             {
                 Username = registerDto.Username,
@@ -47,9 +48,9 @@ namespace project_api.Controllers
                 Email = registerDto.Email,
                 FirstName = registerDto.FirstName,
                 LastName = registerDto.LastName,
-                GlobalRole = registerDto.Role,
+                GlobalRole = globalRole,
             };
-            //user.Password = BCrypt.PasswordToByteArray(registerDto.Password);
+            user.Password = BCrypt.Net.BCrypt.HashPassword(registerDto.Password);
 
             var createdUser = await _userService.RegisterUserAsync(user);
 

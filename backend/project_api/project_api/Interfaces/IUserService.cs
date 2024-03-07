@@ -9,6 +9,7 @@ namespace project_api.Interfaces
     {
         Task<User> Authenticate(string username, string password);
         Task<User> RegisterUserAsync(User user);
+        Task<GlobalRole> GetGlobal(long roleId);
     }
 
 
