@@ -25,5 +25,10 @@ namespace project_api.Repository
             await _context.SaveChangesAsync();
             return user; 
         }
+
+        public async Task<User> GetByUsername(string username, string password)
+        {
+            return await _context.users.FirstOrDefaultAsync(u => u.Username == username);
+        }
     }
 }
