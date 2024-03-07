@@ -3,6 +3,12 @@
     margin-left: 30px;
 }
 
+.appLogo img
+{
+    width: 120px;
+    margin-top: 5px;
+}
+
 .pageRoutes
 {
     margin-left: 30px;
