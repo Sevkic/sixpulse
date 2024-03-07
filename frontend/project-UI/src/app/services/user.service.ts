@@ -7,6 +7,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 })
 export class UserService {
   urlLogin = "https://localhost:7276/Auth/login";
+  urlRegister = "https://localhost:7276/Auth/register";
   protected user? : User;
 
   constructor(protected http: HttpClient) { }
@@ -17,5 +18,9 @@ export class UserService {
 
   submitLogin(username: string, password: string) {
     this.http.post(this.urlLogin, {'username': username, 'password': password}).subscribe((result)=>{console.log(result)})
+  }
+
+  submitRegister(firstName: string, lastName: string, username: string, password: string, email: string, role: string) {
+    this.http.post(this.urlRegister, {"firstName": firstName, "lastName": lastName, "username": username, "password": password, "email": email, "roleId": 1}).subscribe((result)=>{console.log(result)})
   }
 }
