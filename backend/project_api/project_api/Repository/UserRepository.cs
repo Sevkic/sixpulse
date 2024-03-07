@@ -1,0 +1,39 @@
+﻿using Microsoft.EntityFrameworkCore;
+using project_api.Data;
+using project_api.Interfaces;
+using project_api.Models;
+
+namespace project_api.Repository
+{
+    public class UserRepository : IUserRepository
+    {
+        private readonly DataContext _context;
+
+        public UserRepository(DataContext context)
+        {
+            _context = context;
+        }
+        public async Task<User> Get(string username, string password)
+        {
+            return await _context.users
+                 .FirstOrDefaultAsync(u => u.Username == username && u.Password == password);
+        }
+
+        public async Task<User> Add(User user)
+        {
+            _context.users.Add(user);
+            await _context.SaveChangesAsync();
+            return user; 
+        }
+
+        public async Task<User> GetByUsername(string username, string password)
+        {
+            return await _context.users.FirstOrDefaultAsync(u => u.Username == username);
+        }
+
+        public async Task<IEnumerable<User>> GetAllUsersAsync()
+        {
+            return await _context.users.ToListAsync();
+        }
+    }
+}

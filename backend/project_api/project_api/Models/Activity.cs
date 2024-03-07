@@ -11,10 +11,10 @@
 
 
         public Project Project { get; set; }
-        public ICollection<User> UserActivities { get; set; }
+        public ICollection<UserActivity> UserActivities { get; set; }
         public ICollection<Comment> Comments { get; set; }
-        public ICollection<Activity> LinkedActivities { get; set; }
-        public ICollection<Activity> BlockedActivities { get; set; }
+        public ICollection<LinkedActivities> LinkedActivities { get; set; }
+        public ICollection<BlockedActivities> BlockedActivities { get; set; }
 
     }
 }

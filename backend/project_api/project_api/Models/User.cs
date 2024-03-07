@@ -10,7 +10,7 @@
         public string Email { get; set; }
         public GlobalRole GlobalRole { get; set; }
         public ICollection<Comment> Comments { get; set; }
-        public ICollection<Activity> userActivities { get; set; }
+        public ICollection<UserActivity> UserActivities { get; set; }
         public ICollection<ProjectRole> projectRoles { get; set; }
     }
 }
