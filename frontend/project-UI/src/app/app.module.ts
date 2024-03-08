@@ -31,8 +31,6 @@ import { FormControl, FormGroup, ReactiveFormsModule} from '@angular/forms'
     ProfileComponent,
     LandingComponent,
     RegisterComponent
-    
-    
   ],
   imports: [
     BrowserModule,
