@@ -1,16 +1,24 @@
 <mat-toolbar color="primary">
+    <span class="spacer"></span>
+
     <div class="appLogo">
-        <span>noname</span>
+        <img src="/assets/images/logo1.png">
     </div>
 
     <div class="pageRoutes">
-        <button mat-button extended>
+        <button mat-button extended routerLink="../home">
             <mat-icon>home</mat-icon>
             Home
         </button>
-        <button mat-button>Projects</button>
+        <button mat-button routerLink="../projects">Projects</button>
     </div>
 
+    <span class="spacer"></span>
+    <span class="spacer"></span>
+    <span class="spacer"></span>
+    <span class="spacer"></span>
+    <span class="spacer"></span>
+    <span class="spacer"></span>
     <span class="spacer"></span>
 
     <div class="userDetails">
@@ -21,7 +29,8 @@
     </div>
 
     <mat-menu #userIconMenu="matMenu">
-        <button mat-menu-item>Account</button>
+        <button mat-menu-item routerLink="../profile">Account</button>
         <button mat-menu-item>Log out</button>
     </mat-menu>
+    <span class="spacer"></span>
 </mat-toolbar>
