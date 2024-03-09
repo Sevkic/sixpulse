@@ -20,7 +20,8 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatIconModule } from '@angular/material/icon';
 
 import { FormControl, FormGroup, ReactiveFormsModule} from '@angular/forms';
-import { BaseComponent } from './pages/base/base.component'
+import { BaseComponent } from './pages/base/base.component';
+import { ProjectComponent } from './pages/project/project.component'
 
 @NgModule({
   declarations: [
@@ -32,7 +33,8 @@ import { BaseComponent } from './pages/base/base.component'
     ProfileComponent,
     LandingComponent,
     RegisterComponent,
-    BaseComponent
+    BaseComponent,
+    ProjectComponent
   ],
   imports: [
     BrowserModule,

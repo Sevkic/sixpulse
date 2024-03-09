@@ -7,6 +7,7 @@ import { RegisterComponent } from './pages/register/register.component';
 import { LandingComponent } from './pages/landing/landing.component';
 import { ProfileComponent } from './pages/profile/profile.component';
 import { ProjectsComponent } from './pages/projects/projects.component';
+import { ProjectComponent } from './pages/project/project.component';
 import { BaseComponent } from './pages/base/base.component';
 
 const routes: Routes = [
@@ -25,6 +26,26 @@ const routes: Routes = [
       {
         path: "profile",
         component: ProfileComponent
+      },
+      {
+        path: "profile",
+        component: ProfileComponent,
+        title: "Profile"
+      },
+      {
+        path: "projects/project/:id",
+        component: ProjectComponent
+      },
+      {
+        path: "projects",
+        component: ProjectsComponent,
+        title: "Projects",
+        children: [
+          {
+            path: "project/:id",
+            component: ProjectComponent
+          }
+        ]
       }
     ]
   },
@@ -49,16 +70,7 @@ const routes: Routes = [
     path: "register",
     component: RegisterComponent
   },
-  {
-    path: "profile",
-    component: ProfileComponent,
-    title: "Profile"
-  },
-  {
-    path: "projects",
-    component: ProjectsComponent,
-    title: "Projects"
-  }
+  
 ];
 
 @NgModule({
