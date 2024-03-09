@@ -1,0 +1,53 @@
+<div class="container">
+    <div class="form">
+        <div class="logo"></div>
+        <form (submit)="signIn()" class="formContainer">
+            <div class="firstName">
+                <label for="firstname" class="textUsername">First Name:</label>
+                <input placeholder="John" type="text" id="firstname" name="firstName" [(ngModel)]="FirstName" required>
+            </div>
+            <div class="LastName">
+                <label for="lastname" class="textUsername">Last Name:</label>
+                <input placeholder="Doe" type="text" id="lastname" name="lastName" [(ngModel)]="LastName" required>
+            </div>
+            <div class="username">
+                <label for="username" class="textUsername">Username:</label>
+                <input placeholder="john.doe" type="text" id="username" name="username" [(ngModel)]="username" required>
+            </div>
+            <div class="email">
+                <label for="email" class="textUsername">E-mail:</label>
+                <input placeholder="john.doe@gmail.com" type="text" id="email" name="email" [(ngModel)]="Email"
+                    required>
+            </div>
+            <div class="password">
+                <label for="password" class="textUsername">Password:</label>
+                <input placeholder="*************" type="password" id="password" name="password" [(ngModel)]="password"
+                    required>
+            </div>
+            <div class="confirmPassword">
+                <label for="confirmPassword" class="textUsername">Confirm Password:</label>
+                <input placeholder="*************" type="password" id="confirmpassword" name="confirmpassword"
+                    [(ngModel)]="confirmpassword" required>
+            </div>
+            <div class="role">
+                <label for="role" class="textUsername">Role:</label>
+                <div class="custom-select">
+                    <select [(ngModel)]="selectedRole" name="role">
+                        <option value="" disabled>Select role</option>
+                        <option value="admin">Admin</option>
+                        <option value="user">User</option>
+                        <option value="student">Student</option>
+                        <option value="baba">Moja Baba</option>
+                    </select>
+                </div>
+            </div>
+            <div class="buttonContainer">
+                <button type="submit" mat-stroked-button class="sgnButton">Sign up</button>
+            </div>
+            <div class="register">
+                Already have an account?
+                <a href="login" class="buttonRegister">Sign in</a>
+            </div>
+        </form>
+    </div>
+</div>

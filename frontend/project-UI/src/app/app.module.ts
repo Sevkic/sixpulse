@@ -11,6 +11,13 @@ import { MaterialModule } from './material/material.module';
 import { LoginComponent } from './pages/login/login.component';
 import { ProfileComponent } from './pages/profile/profile.component';
 import { LandingComponent } from './pages/landing/landing.component';
+import { FormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { RegisterComponent } from './pages/register/register.component';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
+
+
 
 @NgModule({
   declarations: [
@@ -20,12 +27,20 @@ import { LandingComponent } from './pages/landing/landing.component';
     ProjectsComponent,
     LoginComponent,
     ProfileComponent,
-    LandingComponent
+    LandingComponent,
+    RegisterComponent,
+    
+    
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
-    MaterialModule
+    MaterialModule,
+    FormsModule,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatSelectModule
+    
   ],
   providers: [
     provideClientHydration(),
