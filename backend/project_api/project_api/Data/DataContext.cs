@@ -13,6 +13,7 @@ namespace project_api.Data
         public DbSet<Project> projects { get; set; }
         public DbSet<ProjectRole> roles { get; set; }
         public DbSet<Activity> activities { get; set; }
+        public DbSet<ProjectRoleType> ProjectRoleTypes { get; set; }
         public DbSet<Comment> comments { get; set; }
         public DbSet<GlobalRole> globalRoles { get; set; }
         public DbSet<User> users { get; set; }

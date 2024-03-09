@@ -43,6 +43,32 @@ namespace project_api.Data
                 _dataContext.SaveChanges();
             }
 
+            if (!_dataContext.ProjectRoleTypes.Any())
+            {
+
+                var projectRolesTypes = new List<ProjectRoleType>
+                {
+                    new ProjectRoleType
+                    {
+                        Id = 1,
+                        Name = "TEAM LEADER"
+                    },
+                    new ProjectRoleType
+                    {
+                        Id = 2,
+                        Name = "DEVELOPER"
+                    },
+                    new ProjectRoleType
+                    {
+                        Id = 3,
+                        Name = "BASIC"
+                    },
+                };
+
+                _dataContext.ProjectRoleTypes.AddRange(projectRolesTypes);
+                _dataContext.SaveChanges();
+            }
+
             if (!_dataContext.users.Any())
             {
                 var users = new List<User>
@@ -80,6 +106,33 @@ namespace project_api.Data
                 };
 
                 _dataContext.users.AddRange(users);
+                _dataContext.SaveChanges();
+            }
+            if (!_dataContext.users.Any())
+            {
+                var projects = new List<Project>
+                {
+                    new Project
+                    {
+                        id = 1,
+                        name = "Project 1",
+                        deadline = DateTime.Now.AddDays(30)
+                    },
+                    new Project
+                    {
+                         id = 3,
+                        name = "Project 3",
+                        deadline = DateTime.Now.AddDays(30),
+                        parent = new Project
+                        {
+                            id = 2, 
+                            name = "Project 2", 
+                            deadline = DateTime.Now.AddDays(30)
+                        }
+                    },
+                };
+
+                _dataContext.projects.AddRange(projects);
                 _dataContext.SaveChanges();
             }
         }
