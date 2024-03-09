@@ -20,6 +20,7 @@ namespace project_api.Data
         public DbSet<UserActivity> userActivities { get; set; }
         public DbSet<LinkedActivities> linkedActivites { get; set; }
         public DbSet<BlockedActivities> blockedActivities { get; set; }
+        public DbSet<AcitivityStatus> acitivityStatuses { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

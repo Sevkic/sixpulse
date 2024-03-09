@@ -41,6 +41,37 @@ namespace project_api.Data
                 _dataContext.SaveChanges();
             }
 
+            if (!_dataContext.acitivityStatuses.Any())
+            {
+
+                var statuses = new List<AcitivityStatus>
+                {
+                    new AcitivityStatus
+                    {
+                        Id = 1,
+                        Name = "TO DO"
+                    },
+                    new AcitivityStatus
+                    {
+                        Id = 2,
+                        Name = "IN PROGRESS"
+                    },
+                    new AcitivityStatus
+                    {
+                        Id = 3,
+                        Name = "CODE REVIEW"
+                    },
+                    new AcitivityStatus
+                    {
+                        Id = 4,
+                        Name = "DONE"
+                    },
+                };
+
+                _dataContext.acitivityStatuses.AddRange(statuses);
+                _dataContext.SaveChanges();
+            }
+
             if (!_dataContext.ProjectRoleTypes.Any())
             {
 
@@ -117,6 +148,7 @@ namespace project_api.Data
                 _dataContext.users.AddRange(users);
                 _dataContext.SaveChanges();
             }
+
             if (!_dataContext.projects.Any())
             {
                 var projects = new List<Project>
@@ -137,13 +169,76 @@ namespace project_api.Data
                     {
                         id = 3,
                         name = "Project 3",
+                        deadline = DateTime.Now.AddDays(30)
+                    },
+                    new Project
+                    {
+                        id = 4,
+                        name = "Project 4",
                         deadline = DateTime.Now.AddDays(30),
-                        parent = _dataContext.projects.FirstOrDefault(p => p.id == 2)
+                        parent = new Project
+                        {
+                            id = 5,
+                            name = "Project 5",
+                            deadline = DateTime.Now.AddDays(30)
+                        },
                     },
                 };
                 _dataContext.projects.AddRange(projects);
                 _dataContext.SaveChanges();
             }
+
+
+            if (!_dataContext.activities.Any())
+            {
+                var activities = new List<Activity>
+                {
+                    new Activity
+                    {
+                        ActivityId = 1,
+                        Name = "Task 1",
+                        StartTime = DateTime.Now,
+                        EndTime = DateTime.Now.AddHours(8),
+                        Priority = 1,
+                        Status = _dataContext.acitivityStatuses.FirstOrDefault(ac => ac.Id == 1),
+                        Project = _dataContext.projects.FirstOrDefault(pr => pr.id == 1)
+                    },
+                    new Activity
+                    {
+                        ActivityId = 2,
+                        Name = "Task 2",
+                        StartTime = DateTime.Now,
+                        EndTime = DateTime.Now.AddHours(8),
+                        Priority = 2,
+                        Status = _dataContext.acitivityStatuses.FirstOrDefault(ac => ac.Id == 1),
+                        Project = _dataContext.projects.FirstOrDefault(pr => pr.id == 1)
+                    },
+                    new Activity
+                    {
+                        ActivityId = 3,
+                        Name = "Task 3",
+                        StartTime = DateTime.Now,
+                        EndTime = DateTime.Now.AddHours(8),
+                        Priority = 3,
+                        Status = _dataContext.acitivityStatuses.FirstOrDefault(ac => ac.Id == 2),
+                        Project = _dataContext.projects.FirstOrDefault(pr => pr.id == 2)
+                    },
+                     new Activity
+                    {
+                        ActivityId = 4,
+                        Name = "Task 4",
+                        StartTime = DateTime.Now,
+                        EndTime = DateTime.Now.AddHours(8),
+                        Priority = 1,
+                        Status = _dataContext.acitivityStatuses.FirstOrDefault(ac => ac.Id == 1),
+                        Project = _dataContext.projects.FirstOrDefault(pr => pr.id == 2)
+                    },
+
+                };
+                _dataContext.activities.AddRange(activities);
+                _dataContext.SaveChanges();
+            }
+
         }
     }
 }
