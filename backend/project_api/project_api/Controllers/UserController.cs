@@ -10,21 +10,31 @@ namespace project_api.Controllers
     public class UserController : ControllerBase
     {
 
-        private readonly IProjectRepository projectRepository;
+        private readonly IUserService userService;
 
-        public UserController(IProjectRepository projectRepository)
+        public UserController(IUserService userService)
         {
-            this.projectRepository = projectRepository;
+            this.userService = userService;
         }
 
         [HttpGet]
         public UserDetailsDTO getUserDetails()
         {
-            UserDetailsDTO dto = new UserDetailsDTO();
-            dto.firstName = "test";
-            dto.lastName = "test2";
-            dto.username = "test";
-            return dto;
+            return userService.GetUserDetails();
+        }
+
+        [HttpPut]
+        public UserDetailsDTO updateUserDetails(UserDetailsDTO dto)
+        {
+            // TODO:
+            //return userService.
+            return null;
+        }
+
+        [HttpPut]
+        public void leaveProject(long projectId)
+        {
+            // TODO:
         }
     }
 }
