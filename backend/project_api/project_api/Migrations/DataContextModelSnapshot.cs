@@ -101,11 +101,11 @@ namespace project_api.Migrations
 
             modelBuilder.Entity("project_api.Models.GlobalRole", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("bigint");
 
-                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -164,22 +164,41 @@ namespace project_api.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("id"));
 
-                    b.Property<long?>("UserId")
+                    b.Property<long>("RoleTypeId")
                         .HasColumnType("bigint");
 
-                    b.Property<int>("name")
-                        .HasColumnType("int");
+                    b.Property<long?>("UserId")
+                        .HasColumnType("bigint");
 
                     b.Property<long>("projectid")
                         .HasColumnType("bigint");
 
                     b.HasKey("id");
 
+                    b.HasIndex("RoleTypeId");
+
                     b.HasIndex("UserId");
 
                     b.HasIndex("projectid");
 
                     b.ToTable("roles");
+                });
+
+            modelBuilder.Entity("project_api.Models.ProjectRoleType", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ProjectRoleTypes");
                 });
 
             modelBuilder.Entity("project_api.Models.User", b =>
@@ -198,8 +217,8 @@ namespace project_api.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
-                    b.Property<int>("GlobalRoleId")
-                        .HasColumnType("int");
+                    b.Property<long>("GlobalRoleId")
+                        .HasColumnType("bigint");
 
                     b.Property<string>("LastName")
                         .IsRequired()
@@ -314,6 +333,12 @@ namespace project_api.Migrations
 
             modelBuilder.Entity("project_api.Models.ProjectRole", b =>
                 {
+                    b.HasOne("project_api.Models.ProjectRoleType", "RoleType")
+                        .WithMany()
+                        .HasForeignKey("RoleTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("project_api.Models.User", null)
                         .WithMany("projectRoles")
                         .HasForeignKey("UserId");
@@ -323,6 +348,8 @@ namespace project_api.Migrations
                         .HasForeignKey("projectid")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("RoleType");
 
                     b.Navigation("project");
                 });

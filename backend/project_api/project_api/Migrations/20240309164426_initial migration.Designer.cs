@@ -12,8 +12,8 @@ using project_api.Data;
 namespace project_api.Migrations
 {
     [DbContext(typeof(DataContext))]
-    [Migration("20240305221727_Initial migration")]
-    partial class Initialmigration
+    [Migration("20240309164426_initial migration")]
+    partial class initialmigration
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -24,36 +24,6 @@ namespace project_api.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 64);
 
             MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
-
-            modelBuilder.Entity("ActivityActivity", b =>
-                {
-                    b.Property<long>("BlockedActivitiesActivityId")
-                        .HasColumnType("bigint");
-
-                    b.Property<long>("LinkedActivitiesActivityId")
-                        .HasColumnType("bigint");
-
-                    b.HasKey("BlockedActivitiesActivityId", "LinkedActivitiesActivityId");
-
-                    b.HasIndex("LinkedActivitiesActivityId");
-
-                    b.ToTable("ActivityActivity");
-                });
-
-            modelBuilder.Entity("ActivityUser", b =>
-                {
-                    b.Property<long>("UserActivitiesUserId")
-                        .HasColumnType("bigint");
-
-                    b.Property<long>("userActivitiesActivityId")
-                        .HasColumnType("bigint");
-
-                    b.HasKey("UserActivitiesUserId", "userActivitiesActivityId");
-
-                    b.HasIndex("userActivitiesActivityId");
-
-                    b.ToTable("ActivityUser");
-                });
 
             modelBuilder.Entity("project_api.Models.Activity", b =>
                 {
@@ -90,6 +60,21 @@ namespace project_api.Migrations
                     b.ToTable("activities");
                 });
 
+            modelBuilder.Entity("project_api.Models.BlockedActivities", b =>
+                {
+                    b.Property<long>("FromActivityId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("ToActivityId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("FromActivityId", "ToActivityId");
+
+                    b.HasIndex("ToActivityId");
+
+                    b.ToTable("blockedActivities");
+                });
+
             modelBuilder.Entity("project_api.Models.Comment", b =>
                 {
                     b.Property<int>("CommentId")
@@ -119,11 +104,11 @@ namespace project_api.Migrations
 
             modelBuilder.Entity("project_api.Models.GlobalRole", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("bigint");
 
-                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -132,6 +117,21 @@ namespace project_api.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("globalRoles");
+                });
+
+            modelBuilder.Entity("project_api.Models.LinkedActivities", b =>
+                {
+                    b.Property<long>("FirstActivityId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("SecondActivityId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("FirstActivityId", "SecondActivityId");
+
+                    b.HasIndex("SecondActivityId");
+
+                    b.ToTable("linkedActivites");
                 });
 
             modelBuilder.Entity("project_api.Models.Project", b =>
@@ -167,22 +167,41 @@ namespace project_api.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("id"));
 
-                    b.Property<long?>("UserId")
+                    b.Property<long>("RoleTypeId")
                         .HasColumnType("bigint");
 
-                    b.Property<int>("name")
-                        .HasColumnType("int");
+                    b.Property<long?>("UserId")
+                        .HasColumnType("bigint");
 
                     b.Property<long>("projectid")
                         .HasColumnType("bigint");
 
                     b.HasKey("id");
 
+                    b.HasIndex("RoleTypeId");
+
                     b.HasIndex("UserId");
 
                     b.HasIndex("projectid");
 
                     b.ToTable("roles");
+                });
+
+            modelBuilder.Entity("project_api.Models.ProjectRoleType", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ProjectRoleTypes");
                 });
 
             modelBuilder.Entity("project_api.Models.User", b =>
@@ -201,8 +220,8 @@ namespace project_api.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
-                    b.Property<int>("GlobalRoleId")
-                        .HasColumnType("int");
+                    b.Property<long>("GlobalRoleId")
+                        .HasColumnType("bigint");
 
                     b.Property<string>("LastName")
                         .IsRequired()
@@ -223,34 +242,19 @@ namespace project_api.Migrations
                     b.ToTable("users");
                 });
 
-            modelBuilder.Entity("ActivityActivity", b =>
+            modelBuilder.Entity("project_api.Models.UserActivity", b =>
                 {
-                    b.HasOne("project_api.Models.Activity", null)
-                        .WithMany()
-                        .HasForeignKey("BlockedActivitiesActivityId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
 
-                    b.HasOne("project_api.Models.Activity", null)
-                        .WithMany()
-                        .HasForeignKey("LinkedActivitiesActivityId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
+                    b.Property<long>("ActivityId")
+                        .HasColumnType("bigint");
 
-            modelBuilder.Entity("ActivityUser", b =>
-                {
-                    b.HasOne("project_api.Models.User", null)
-                        .WithMany()
-                        .HasForeignKey("UserActivitiesUserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.HasKey("UserId", "ActivityId");
 
-                    b.HasOne("project_api.Models.Activity", null)
-                        .WithMany()
-                        .HasForeignKey("userActivitiesActivityId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.HasIndex("ActivityId");
+
+                    b.ToTable("userActivities");
                 });
 
             modelBuilder.Entity("project_api.Models.Activity", b =>
@@ -262,6 +266,25 @@ namespace project_api.Migrations
                         .IsRequired();
 
                     b.Navigation("Project");
+                });
+
+            modelBuilder.Entity("project_api.Models.BlockedActivities", b =>
+                {
+                    b.HasOne("project_api.Models.Activity", "FromActivity")
+                        .WithMany("BlockedActivities")
+                        .HasForeignKey("FromActivityId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("project_api.Models.Activity", "ToActivity")
+                        .WithMany()
+                        .HasForeignKey("ToActivityId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("FromActivity");
+
+                    b.Navigation("ToActivity");
                 });
 
             modelBuilder.Entity("project_api.Models.Comment", b =>
@@ -283,6 +306,25 @@ namespace project_api.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("project_api.Models.LinkedActivities", b =>
+                {
+                    b.HasOne("project_api.Models.Activity", "FirstActivity")
+                        .WithMany("LinkedActivities")
+                        .HasForeignKey("FirstActivityId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("project_api.Models.Activity", "SecondActivity")
+                        .WithMany()
+                        .HasForeignKey("SecondActivityId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("FirstActivity");
+
+                    b.Navigation("SecondActivity");
+                });
+
             modelBuilder.Entity("project_api.Models.Project", b =>
                 {
                     b.HasOne("project_api.Models.Project", "parent")
@@ -294,6 +336,12 @@ namespace project_api.Migrations
 
             modelBuilder.Entity("project_api.Models.ProjectRole", b =>
                 {
+                    b.HasOne("project_api.Models.ProjectRoleType", "RoleType")
+                        .WithMany()
+                        .HasForeignKey("RoleTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("project_api.Models.User", null)
                         .WithMany("projectRoles")
                         .HasForeignKey("UserId");
@@ -303,6 +351,8 @@ namespace project_api.Migrations
                         .HasForeignKey("projectid")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("RoleType");
 
                     b.Navigation("project");
                 });
@@ -318,14 +368,41 @@ namespace project_api.Migrations
                     b.Navigation("GlobalRole");
                 });
 
+            modelBuilder.Entity("project_api.Models.UserActivity", b =>
+                {
+                    b.HasOne("project_api.Models.Activity", "Activity")
+                        .WithMany("UserActivities")
+                        .HasForeignKey("ActivityId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("project_api.Models.User", "User")
+                        .WithMany("UserActivities")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Activity");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("project_api.Models.Activity", b =>
                 {
+                    b.Navigation("BlockedActivities");
+
                     b.Navigation("Comments");
+
+                    b.Navigation("LinkedActivities");
+
+                    b.Navigation("UserActivities");
                 });
 
             modelBuilder.Entity("project_api.Models.User", b =>
                 {
                     b.Navigation("Comments");
+
+                    b.Navigation("UserActivities");
 
                     b.Navigation("projectRoles");
                 });

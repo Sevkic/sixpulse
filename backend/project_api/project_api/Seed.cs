@@ -1,7 +1,6 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using BCrypt.Net;
-using project_api.Models;
+﻿using project_api.Models;
+using System;
+
 
 namespace project_api.Data
 {
@@ -11,13 +10,12 @@ namespace project_api.Data
 
         public Seed(DataContext dataContext)
         {
-            _dataContext = dataContext;
+            this._dataContext = dataContext;
         }
 
         public void SeedDataContext()
         {
-
-            if(!_dataContext.globalRoles.Any())
+            if (!_dataContext.globalRoles.Any())
             {
 
                 var roles = new List<GlobalRole>
@@ -81,7 +79,8 @@ namespace project_api.Data
                         Username = "johndoe",
                         Password = BCrypt.Net.BCrypt.HashPassword("password1"),
                         Email = "john@gmail.com",
-                        GlobalRole = _dataContext.globalRoles.FirstOrDefault(gr => gr.Name == "ADMIN")
+                        GlobalRole = _dataContext.globalRoles.FirstOrDefault(gr => gr.Name == "ADMIN"),
+
                     },
                     new User
                     {
@@ -102,13 +101,23 @@ namespace project_api.Data
                         Password = BCrypt.Net.BCrypt.HashPassword("password3"),
                         Email = "mike@gmail.com",
                         GlobalRole = _dataContext.globalRoles.FirstOrDefault(gr => gr.Name == "DEVELOPER")
-                    }
+                    },
+                     new User
+                    {
+                        UserId = 4,
+                        FirstName = "Derick",
+                        LastName = "Rose",
+                        Username = "derickrose",
+                        Password = BCrypt.Net.BCrypt.HashPassword("password4"),
+                        Email = "derick@gmail.com",
+                        GlobalRole = _dataContext.globalRoles.FirstOrDefault(gr => gr.Name == "DEVELOPER")
+                    },
                 };
 
                 _dataContext.users.AddRange(users);
                 _dataContext.SaveChanges();
             }
-            if (!_dataContext.users.Any())
+            if (!_dataContext.projects.Any())
             {
                 var projects = new List<Project>
                 {
@@ -120,18 +129,18 @@ namespace project_api.Data
                     },
                     new Project
                     {
-                         id = 3,
+                        id = 2,
+                        name = "Project 2",
+                        deadline = DateTime.Now.AddDays(30)
+                    },
+                    new Project
+                    {
+                        id = 3,
                         name = "Project 3",
                         deadline = DateTime.Now.AddDays(30),
-                        parent = new Project
-                        {
-                            id = 2, 
-                            name = "Project 2", 
-                            deadline = DateTime.Now.AddDays(30)
-                        }
+                        parent = _dataContext.projects.FirstOrDefault(p => p.id == 2)
                     },
                 };
-
                 _dataContext.projects.AddRange(projects);
                 _dataContext.SaveChanges();
             }
