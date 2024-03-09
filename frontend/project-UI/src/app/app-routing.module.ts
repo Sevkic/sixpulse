@@ -9,6 +9,7 @@ import { ProfileComponent } from './pages/profile/profile.component';
 import { ProjectsComponent } from './pages/projects/projects.component';
 import { ProjectComponent } from './pages/project/project.component';
 import { BaseComponent } from './pages/base/base.component';
+import { ProjectDetailsComponent } from './pages/project-details/project-details.component';
 
 const routes: Routes = [
   {
@@ -33,19 +34,17 @@ const routes: Routes = [
         title: "Profile"
       },
       {
+        path: "projects/project/:id/details",
+        component: ProjectDetailsComponent
+      },
+      {
         path: "projects/project/:id",
         component: ProjectComponent
       },
       {
         path: "projects",
         component: ProjectsComponent,
-        title: "Projects",
-        children: [
-          {
-            path: "project/:id",
-            component: ProjectComponent
-          }
-        ]
+        title: "Projects"
       }
     ]
   },

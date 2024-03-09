@@ -21,7 +21,8 @@ import { MatIconModule } from '@angular/material/icon';
 
 import { FormControl, FormGroup, ReactiveFormsModule} from '@angular/forms';
 import { BaseComponent } from './pages/base/base.component';
-import { ProjectComponent } from './pages/project/project.component'
+import { ProjectComponent } from './pages/project/project.component';
+import { ProjectDetailsComponent } from './pages/project-details/project-details.component'
 
 @NgModule({
   declarations: [
@@ -34,7 +35,8 @@ import { ProjectComponent } from './pages/project/project.component'
     LandingComponent,
     RegisterComponent,
     BaseComponent,
-    ProjectComponent
+    ProjectComponent,
+    ProjectDetailsComponent
   ],
   imports: [
     BrowserModule,
