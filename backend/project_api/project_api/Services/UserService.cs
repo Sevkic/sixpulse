@@ -49,5 +49,7 @@ namespace project_api.Services
             dto.username = "test";
             return dto;
         }
+
+        // TODO: create getCurrentUser
     }
 }

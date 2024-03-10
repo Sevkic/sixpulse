@@ -36,5 +36,7 @@ namespace project_api.Controllers
         {
             // TODO:
         }
+
+        // TODO: upload/update user image
     }
 }
