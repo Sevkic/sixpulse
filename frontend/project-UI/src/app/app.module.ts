@@ -19,7 +19,10 @@ import { LandingComponent } from './pages/landing/landing.component';
 import { RegisterComponent } from './pages/register/register.component';
 import { BaseComponent } from './pages/base/base.component';
 import { ProjectComponent } from './pages/project/project.component';
-import { ProjectDetailsComponent } from './pages/project-details/project-details.component'
+import { ProjectDetailsComponent } from './pages/project-details/project-details.component';
+import { ListViewComponent } from './components/list-view/list-view.component';
+import { BoardViewComponent } from './components/board-view/board-view.component';
+import { TimelineViewComponent } from './components/timeline-view/timeline-view.component'
 
 @NgModule({
   declarations: [
@@ -33,7 +36,10 @@ import { ProjectDetailsComponent } from './pages/project-details/project-details
     RegisterComponent,
     BaseComponent,
     ProjectComponent,
-    ProjectDetailsComponent
+    ProjectDetailsComponent,
+    ListViewComponent,
+    BoardViewComponent,
+    TimelineViewComponent
   ],
   imports: [
     BrowserModule,

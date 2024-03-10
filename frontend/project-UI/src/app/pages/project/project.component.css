@@ -1,6 +1,6 @@
-button{
+.viewButtons{
     border-radius: 50px;
-    background-color: darkgray;
+    background-color: rgb(65, 78, 161);
     font-size: 16px;
 }
 
@@ -17,4 +17,23 @@ button{
     position: absolute;
     right: 0px;
     top: 30px;
+    border-radius: 50px;
+    font-size: 16px;
+}
+
+#taskViewButtons{
+    position: relative;
+
+    button{
+        margin-left: 10px;
+    }
+}
+
+#addButton{
+    position: absolute;
+    right: 0px;
+}
+
+.mat-light-blue{
+    background-color: rgb(160, 192, 239);
 }

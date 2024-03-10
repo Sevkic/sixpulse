@@ -10,6 +10,9 @@ import { ProjectsComponent } from './pages/projects/projects.component';
 import { ProjectComponent } from './pages/project/project.component';
 import { BaseComponent } from './pages/base/base.component';
 import { ProjectDetailsComponent } from './pages/project-details/project-details.component';
+import { ListViewComponent } from './components/list-view/list-view.component';
+import { BoardViewComponent } from './components/board-view/board-view.component';
+import { TimelineViewComponent } from './components/timeline-view/timeline-view.component';
 
 const routes: Routes = [
   {
@@ -27,11 +30,6 @@ const routes: Routes = [
       {
         path: "profile",
         component: ProfileComponent
-      },
-      {
-        path: "profile",
-        component: ProfileComponent,
-        title: "Profile"
       },
       {
         path: "projects/project/:id/details",
