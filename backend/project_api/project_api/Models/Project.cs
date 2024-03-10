@@ -2,7 +2,7 @@
 {
     public class Project
     {
-        public long id { get; set; }
+        public long Id { get; set; }
         public Project? parent { get; set; }
         public string name { get; set; }
         public DateTime deadline { get; set; }

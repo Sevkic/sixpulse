@@ -16,7 +16,7 @@ namespace project_api.Repository
 
         public async Task<GlobalRole> GetById(long roleId)
         {
-            return await _context.globalRoles.FindAsync(roleId);
+            return await _context.GlobalRole.FindAsync(roleId);
         }
 
     }

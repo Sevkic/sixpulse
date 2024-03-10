@@ -10,15 +10,17 @@ namespace project_api.Data
         }
 
 
-        public DbSet<Project> projects { get; set; }
-        public DbSet<ProjectRole> roles { get; set; }
-        public DbSet<Activity> activities { get; set; }
-        public DbSet<Comment> comments { get; set; }
-        public DbSet<GlobalRole> globalRoles { get; set; }
-        public DbSet<User> users { get; set; }
-        public DbSet<UserActivity> userActivities { get; set; }
-        public DbSet<LinkedActivities> linkedActivites { get; set; }
-        public DbSet<BlockedActivities> blockedActivities { get; set; }
+        public DbSet<Project> Project { get; set; }
+        public DbSet<ProjectRole> ProjectRole { get; set; }
+        public DbSet<Activity> Activity { get; set; }
+        public DbSet<ProjectRoleType> ProjectRoleType { get; set; }
+        public DbSet<Comment> Comment { get; set; }
+        public DbSet<GlobalRole> GlobalRole { get; set; }
+        public DbSet<User> User { get; set; }
+        public DbSet<UserActivity> UserActivities { get; set; }
+        public DbSet<LinkedActivities> LinkedActivites { get; set; }
+        public DbSet<BlockedActivities> BlockedActivities { get; set; }
+        public DbSet<ActivityStatus> ActivityStatus { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
