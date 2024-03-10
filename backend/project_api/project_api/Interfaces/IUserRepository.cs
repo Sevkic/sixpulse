@@ -5,7 +5,10 @@ namespace project_api.Interfaces
     public interface IUserRepository
     {
         Task<User> Get(string username, string password);
+        Task<User> GetByUsername(string username, string password);
         Task<User> Add(User user);
+        Task<IEnumerable<User>> GetAllUsersAsync();
+
 
     }
 }

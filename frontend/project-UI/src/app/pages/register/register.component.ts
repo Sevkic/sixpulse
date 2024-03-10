@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { UserService } from '../../services/user.service';
+import { FormGroup, FormControl } from '@angular/forms';
+import { User } from '../../interfaces/user';
 
 @Component({
   selector: 'app-register',
@@ -6,7 +9,17 @@ import { Component } from '@angular/core';
   styleUrl: './register.component.css'
 })
 export class RegisterComponent {
-
+  userService: UserService = inject(UserService);
+  user: User | undefined;
+  registerForm = new FormGroup({
+    firstName: new FormControl(''),
+    lastName: new FormControl(''),
+    username: new FormControl(''),
+    email: new FormControl(''),
+    password: new FormControl(''),
+    confirmPassword: new FormControl(''),
+    role: new FormControl('')
+  });
 
   FirstName: string = "";
   LastName: string = "";
@@ -16,14 +29,15 @@ export class RegisterComponent {
   confirmpassword: string = "";
   selectedRole: string | undefined;
 
-  signIn() {
-    console.log('First Name:', this.FirstName);
-    console.log('Last Name:', this.LastName);
-    console.log('Username:', this.username);
-    console.log('Email:', this.Email);
-    console.log('Password:', this.password);
-    console.log('Confirm Password:', this.confirmpassword);
-    console.log('Selected Role:', this.selectedRole);
+  signUp() {
+    this.userService.submitRegister(
+      this.registerForm.value.firstName ?? '',
+      this.registerForm.value.lastName ?? '',
+      this.registerForm.value.username ?? '',
+      this.registerForm.value.password ?? '',
+      this.registerForm.value.email ?? '',
+      this.registerForm.value.role ?? ''
+    )
   }
   
 

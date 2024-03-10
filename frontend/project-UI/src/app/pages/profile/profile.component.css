@@ -1,0 +1,52 @@
+
+.wrapper{
+    margin-top: 10px;
+}
+
+.box{
+    width: 80%;
+    margin: auto;
+}
+
+
+
+.linija{
+    border: 1px solid black;
+}
+
+input, label{
+    display: block;
+}
+
+.ime{
+    float: left;
+    margin-right: 20px;
+}
+.prezime{
+    float: left;
+}
+
+.polje{
+    margin-bottom: 10px;
+}
+
+span{
+    width: 100px;
+    margin-right: 220px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.item{
+    display: flex;
+}
+
+.levi{
+    width: 40%;
+}
+
+.pic{
+    width: 100px;
+    height: 100px;
+    margin-top: 15px;
+}

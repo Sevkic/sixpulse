@@ -1,1 +1,70 @@
-<p>profile works!</p>
+<router-outlet name="profile"></router-outlet>
+
+    <div class="wrapper">
+        <div class="box">
+            <a href="">Home</a> / <a href="">Profile settings</a>
+            <br>
+            <h1>Account information</h1>
+            <hr class="linija">
+            <span>Profile photo</span>
+            <div class="slika">
+                <img class="pic" src="assets/images/profilepic.png" alt="ne radi">
+            </div>
+            <br><br>
+
+                <div class="ime">
+                    <label for="First">First name</label>
+                    <input class="polje" type="text" name="" id="First" [disabled]="!edit" placeholder="John">
+                </div>
+                <div class="prezime">
+                    <label for="Last">Last name</label>
+                    <input class="polje" type="text" name="" id="Last" [disabled]="!edit" placeholder="Doe">
+                </div>
+
+                <br style="clear:both">
+
+                <label for="User">Username</label>
+                <input class="polje" type="text" name="" id="User" [disabled]="!edit" placeholder="john.doe">
+                <label for="Role">Account role</label>
+                <input class="polje" type="text" id="Role" disabled placeholder="Developer">
+                <div class="edit-div">
+                    <button (click)="enableEdit()"  mat-raised-button color="primary" [hidden]="edit">Edit</button>
+                </div>
+
+                <button [hidden]="!edit" (click)="disableEdit()">Cancel</button>
+                <br><br>
+                <button  mat-raised-button color="primary" [hidden]="!edit">Confirm</button>
+            <br>
+
+            <h1>Projects</h1>
+            <hr class="linija">
+            <div class="item">
+                <div class="levi">
+                    <span>Name 1</span>
+                </div>
+                <div class="desni">
+                    <span>Role in project</span>
+                </div>
+            </div>
+            <hr>
+            <div class="item">
+                <div class="levi">
+                    <span>Project 1</span>
+                </div>
+                <div class="desni">
+                    <span>Owner</span>
+                </div>
+            </div>
+            <hr>
+            <div class="item">
+                <div class="levi">
+                    <span>Project 2</span>
+                </div>
+                <div class="desni">
+                    <span>Developer</span>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+

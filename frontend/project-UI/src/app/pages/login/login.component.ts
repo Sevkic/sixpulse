@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { User } from '../../interfaces/user';
+import { UserService } from '../../services/user.service';
+import { FormControl, FormGroup } from '@angular/forms';
 
 @Component({
   selector: 'app-login',
@@ -6,13 +9,20 @@ import { Component } from '@angular/core';
   styleUrl: 'login.component.css'
 })
 export class LoginComponent {
+  userService: UserService = inject(UserService);
+  user: User | undefined;
+  loginForm = new FormGroup({
+    username: new FormControl(''),
+    password: new FormControl('')
+  });
 
-  username: string  = "";
-  password: string = "";
+  constructor() {}
 
   login() {
-    console.log("Username: ", this.username);
-    console.log("Passowrd: ", this.password);
+    this.userService.submitLogin(
+      this.loginForm.value.username ?? '',
+      this.loginForm.value.password ?? ''
+    )
   }
 
 }

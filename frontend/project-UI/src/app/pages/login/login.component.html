@@ -1,15 +1,14 @@
 <div class="container">
     <div class="form">
         <div class="logo"></div>
-        <form (submit)="login()" class="formContainer">
+        <form (submit)="login()" class="formContainer" [formGroup]="loginForm">
             <div class="username">
                 <label for="username" class="textUsername">Username:</label>
-                <input placeholder="john.doe" type="text" id="username" name="username" [(ngModel)]="username" required>
+                <input placeholder="john.doe" type="text" id="username" name="username" required formControlName="username">
             </div>
             <div class="password">
                 <label for="password" class="textPassword">Password:</label>
-                <input placeholder="*************" type="password" id="password" name="password" [(ngModel)]="password"
-                    required>
+                <input placeholder="*************" type="password" id="password" name="password" required formControlName="password">
             </div>
             <div class="buttons">
                 <a href="" class="forgotPassword">Forgot password?</a>
@@ -17,7 +16,7 @@
             </div>
             <div class="register">
                 Don't have an account?
-                <a href="register" class="buttonRegister">Sign up</a>
+                <a href="" routerLink="../register" class="buttonRegister">Sign up</a>
             </div>
         </form>
     </div>
