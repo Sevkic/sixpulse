@@ -5,7 +5,7 @@
 
         <div id="titleButton">
             <h1>{{project?.name}}</h1>
-            <span id="projectDetailsButton"><button mat-flat-button color="gray" routerLink="details">Project details and members</button></span>
+            <button mat-flat-button id="projectDetailsButton" color="gray" routerLink="details">Project details and members</button>
         </div>
 
         <!--Filter-->
@@ -16,21 +16,36 @@
                 color="{{(selected == 1) ? 'primary' : 'gray'}}" 
                 (click)="onClick(1)"
                 #list
+                class="viewButtons"
             >List</button>
     
             <button 
                 mat-flat-button 
                 color="{{(selected == 2) ? 'primary' : 'gray'}}" 
                 (click)="onClick(2)"
+                class="viewButtons"
             >Board</button>
 
             <button 
                 mat-flat-button 
                 color="{{(selected == 3) ? 'primary' : 'gray'}}" 
                 (click)="onClick(3)"
+                class="viewButtons"
             >Timeline</button>
 
-            <button mat-flat-button id="addButton" color="light-blue">+ Add</button>
+            <button 
+                mat-flat-button 
+                id="addButton" 
+                color="light-blue" 
+                [matMenuTriggerFor]="addButton"
+                class="viewButtons"
+            >+ Add</button>
+
+            <mat-menu #addButton="matMenu" xPosition="before">
+                <button mat-menu-item>Task</button>
+                <button mat-menu-item>Milestone</button>
+                <button mat-menu-item>Subproject</button>
+            </mat-menu>
         </div>
 
         <!--Task view-->
