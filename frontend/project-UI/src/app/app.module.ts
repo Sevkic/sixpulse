@@ -22,7 +22,9 @@ import { ProjectComponent } from './pages/project/project.component';
 import { ProjectDetailsComponent } from './pages/project-details/project-details.component';
 import { ListViewComponent } from './components/list-view/list-view.component';
 import { BoardViewComponent } from './components/board-view/board-view.component';
-import { TimelineViewComponent } from './components/timeline-view/timeline-view.component'
+import { TimelineViewComponent } from './components/timeline-view/timeline-view.component';
+import { NewTaskDialogComponent } from './components/new-task-dialog/new-task-dialog.component'
+import { DEFAULT_DIALOG_CONFIG } from '@angular/cdk/dialog';
 
 @NgModule({
   declarations: [
@@ -52,7 +54,8 @@ import { TimelineViewComponent } from './components/timeline-view/timeline-view.
   providers: [
     provideClientHydration(),
     provideAnimationsAsync(),
-    provideHttpClient(withFetch())
+    provideHttpClient(withFetch()),
+    {provide: DEFAULT_DIALOG_CONFIG, useValue: {hasBackdrop: true}}
   ],
   bootstrap: [AppComponent]
 })

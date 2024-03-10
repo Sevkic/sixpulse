@@ -6,6 +6,7 @@ import {MatMenuModule} from '@angular/material/menu';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import {MatButtonToggleModule} from '@angular/material/button-toggle';
+import { MatDialogModule } from '@angular/material/dialog'
 
 const MaterialComponents = [
   MatToolbarModule,
@@ -14,7 +15,8 @@ const MaterialComponents = [
   MatMenuModule,
   MatFormFieldModule,
   MatSelectModule,
-  MatButtonToggleModule
+  MatButtonToggleModule,
+  MatDialogModule
 ];
 
 @NgModule({
