@@ -209,7 +209,7 @@ namespace project_api.Data
                         EndTime = DateTime.Now.AddHours(8),
                         Priority = 3,
                         Status = _dataContext.ActivityStatus.FirstOrDefault(ac => ac.Id == 2),
-                        Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 2)
+                        Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1)
                     },
                      new Activity
                     {
@@ -219,7 +219,7 @@ namespace project_api.Data
                         EndTime = DateTime.Now.AddHours(8),
                         Priority = 1,
                         Status = _dataContext.ActivityStatus.FirstOrDefault(ac => ac.Id == 1),
-                        Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 2)
+                        Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1)
                     },
 
                 };
@@ -256,6 +256,37 @@ namespace project_api.Data
                 };
 
                 _dataContext.ProjectRole.AddRange(project_roles);
+                _dataContext.SaveChanges();
+            }
+
+            if (!_dataContext.UserActivities.Any())
+            {
+
+                var userActivities = new List<UserActivity>
+                {
+                    new UserActivity
+                    {
+                        User = _dataContext.User.FirstOrDefault(u => u.UserId == 3),
+                        Activity = _dataContext.Activity.FirstOrDefault(pr => pr.ActivityId == 1),
+                    },
+                    new UserActivity
+                    {
+                        User = _dataContext.User.FirstOrDefault(u => u.UserId == 3),
+                        Activity = _dataContext.Activity.FirstOrDefault(pr => pr.ActivityId == 2),
+                    },
+                    new UserActivity
+                    {
+                        User = _dataContext.User.FirstOrDefault(u => u.UserId == 4),
+                        Activity = _dataContext.Activity.FirstOrDefault(pr => pr.ActivityId == 3),
+                    },
+                    new UserActivity
+                    {
+                        User = _dataContext.User.FirstOrDefault(u => u.UserId == 4),
+                        Activity = _dataContext.Activity.FirstOrDefault(pr => pr.ActivityId == 4),
+                    }
+                };
+
+                _dataContext.UserActivities.AddRange(userActivities);
                 _dataContext.SaveChanges();
             }
 
