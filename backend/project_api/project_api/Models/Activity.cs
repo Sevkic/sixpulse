@@ -10,7 +10,7 @@
 
 
         public Project Project { get; set; }
-        public AcitivityStatus Status { get; set; }
+        public ActivityStatus Status { get; set; }
         public ICollection<UserActivity> UserActivities { get; set; }
         public ICollection<Comment> Comments { get; set; }
         public ICollection<LinkedActivities> LinkedActivities { get; set; }

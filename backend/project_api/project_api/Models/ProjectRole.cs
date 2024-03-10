@@ -2,8 +2,9 @@
 {
     public class ProjectRole
     {
-        public long id { get; set; }
+        public long Id { get; set; }
         public ProjectRoleType RoleType { get; set; }
         public Project project { get; set; }
+        public User user { get; set; }
     }
 }

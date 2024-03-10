@@ -16,6 +16,21 @@ namespace project_api.Migrations
                 .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
+                name: "acitivityStatuses",
+                columns: table => new
+                {
+                    Id = table.Column<long>(type: "bigint", nullable: false)
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
+                    Name = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4")
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_acitivityStatuses", x => x.Id);
+                })
+                .Annotation("MySql:CharSet", "utf8mb4");
+
+            migrationBuilder.CreateTable(
                 name: "globalRoles",
                 columns: table => new
                 {
@@ -106,15 +121,20 @@ namespace project_api.Migrations
                     StartTime = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     EndTime = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     Priority = table.Column<int>(type: "int", nullable: false),
-                    Status = table.Column<string>(type: "longtext", nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
                     Name = table.Column<string>(type: "longtext", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
-                    Projectid = table.Column<long>(type: "bigint", nullable: false)
+                    Projectid = table.Column<long>(type: "bigint", nullable: false),
+                    StatusId = table.Column<long>(type: "bigint", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_activities", x => x.ActivityId);
+                    table.ForeignKey(
+                        name: "FK_activities_acitivityStatuses_StatusId",
+                        column: x => x.StatusId,
+                        principalTable: "acitivityStatuses",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_activities_projects_Projectid",
                         column: x => x.Projectid,
@@ -267,6 +287,11 @@ namespace project_api.Migrations
                 column: "Projectid");
 
             migrationBuilder.CreateIndex(
+                name: "IX_activities_StatusId",
+                table: "activities",
+                column: "StatusId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_blockedActivities_ToActivityId",
                 table: "blockedActivities",
                 column: "ToActivityId");
@@ -343,6 +368,9 @@ namespace project_api.Migrations
 
             migrationBuilder.DropTable(
                 name: "users");
+
+            migrationBuilder.DropTable(
+                name: "acitivityStatuses");
 
             migrationBuilder.DropTable(
                 name: "projects");

@@ -12,7 +12,7 @@ using project_api.Data;
 namespace project_api.Migrations
 {
     [DbContext(typeof(DataContext))]
-    [Migration("20240309164426_initial migration")]
+    [Migration("20240309183008_initial migration")]
     partial class initialmigration
     {
         /// <inheritdoc />
@@ -24,6 +24,23 @@ namespace project_api.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 64);
 
             MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
+
+            modelBuilder.Entity("project_api.Models.AcitivityStatus", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("acitivityStatuses");
+                });
 
             modelBuilder.Entity("project_api.Models.Activity", b =>
                 {
@@ -49,13 +66,14 @@ namespace project_api.Migrations
                     b.Property<DateTime>("StartTime")
                         .HasColumnType("datetime(6)");
 
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasColumnType("longtext");
+                    b.Property<long>("StatusId")
+                        .HasColumnType("bigint");
 
                     b.HasKey("ActivityId");
 
                     b.HasIndex("Projectid");
+
+                    b.HasIndex("StatusId");
 
                     b.ToTable("activities");
                 });
@@ -265,7 +283,15 @@ namespace project_api.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("project_api.Models.AcitivityStatus", "Status")
+                        .WithMany()
+                        .HasForeignKey("StatusId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("Project");
+
+                    b.Navigation("Status");
                 });
 
             modelBuilder.Entity("project_api.Models.BlockedActivities", b =>

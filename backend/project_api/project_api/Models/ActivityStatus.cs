@@ -1,6 +1,6 @@
 ﻿namespace project_api.Models
 {
-    public class AcitivityStatus
+    public class ActivityStatus
     {
         public long Id { get; set; }
         public string Name { get; set; }

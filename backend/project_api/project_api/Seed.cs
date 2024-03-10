@@ -15,7 +15,7 @@ namespace project_api.Data
 
         public void SeedDataContext()
         {
-            if (!_dataContext.globalRoles.Any())
+            if (!_dataContext.GlobalRole.Any())
             {
 
                 var roles = new List<GlobalRole>
@@ -37,42 +37,42 @@ namespace project_api.Data
                     },
                 };
 
-                _dataContext.globalRoles.AddRange(roles);
+                _dataContext.GlobalRole.AddRange(roles);
                 _dataContext.SaveChanges();
             }
 
-            if (!_dataContext.acitivityStatuses.Any())
+            if (!_dataContext.ActivityStatus.Any())
             {
 
-                var statuses = new List<AcitivityStatus>
+                var statuses = new List<ActivityStatus>
                 {
-                    new AcitivityStatus
+                    new ActivityStatus
                     {
                         Id = 1,
                         Name = "TO DO"
                     },
-                    new AcitivityStatus
+                    new ActivityStatus
                     {
                         Id = 2,
                         Name = "IN PROGRESS"
                     },
-                    new AcitivityStatus
+                    new ActivityStatus
                     {
                         Id = 3,
                         Name = "CODE REVIEW"
                     },
-                    new AcitivityStatus
+                    new ActivityStatus
                     {
                         Id = 4,
                         Name = "DONE"
                     },
                 };
 
-                _dataContext.acitivityStatuses.AddRange(statuses);
+                _dataContext.ActivityStatus.AddRange(statuses);
                 _dataContext.SaveChanges();
             }
 
-            if (!_dataContext.ProjectRoleTypes.Any())
+            if (!_dataContext.ProjectRoleType.Any())
             {
 
                 var projectRolesTypes = new List<ProjectRoleType>
@@ -94,11 +94,11 @@ namespace project_api.Data
                     },
                 };
 
-                _dataContext.ProjectRoleTypes.AddRange(projectRolesTypes);
+                _dataContext.ProjectRoleType.AddRange(projectRolesTypes);
                 _dataContext.SaveChanges();
             }
 
-            if (!_dataContext.users.Any())
+            if (!_dataContext.User.Any())
             {
                 var users = new List<User>
                 {
@@ -110,7 +110,7 @@ namespace project_api.Data
                         Username = "johndoe",
                         Password = BCrypt.Net.BCrypt.HashPassword("password1"),
                         Email = "john@gmail.com",
-                        GlobalRole = _dataContext.globalRoles.FirstOrDefault(gr => gr.Name == "ADMIN"),
+                        GlobalRole = _dataContext.GlobalRole.FirstOrDefault(gr => gr.Name == "ADMIN"),
 
                     },
                     new User
@@ -121,7 +121,7 @@ namespace project_api.Data
                         Username = "janesmith",
                         Password = BCrypt.Net.BCrypt.HashPassword("password2"),
                         Email = "jane@gmail.com",
-                        GlobalRole = _dataContext.globalRoles.FirstOrDefault(gr => gr.Name == "PROJECT MANAGER")
+                        GlobalRole = _dataContext.GlobalRole.FirstOrDefault(gr => gr.Name == "PROJECT MANAGER")
                     },
                     new User
                     {
@@ -131,7 +131,7 @@ namespace project_api.Data
                         Username = "mikejohnson",
                         Password = BCrypt.Net.BCrypt.HashPassword("password3"),
                         Email = "mike@gmail.com",
-                        GlobalRole = _dataContext.globalRoles.FirstOrDefault(gr => gr.Name == "DEVELOPER")
+                        GlobalRole = _dataContext.GlobalRole.FirstOrDefault(gr => gr.Name == "DEVELOPER")
                     },
                      new User
                     {
@@ -141,55 +141,43 @@ namespace project_api.Data
                         Username = "derickrose",
                         Password = BCrypt.Net.BCrypt.HashPassword("password4"),
                         Email = "derick@gmail.com",
-                        GlobalRole = _dataContext.globalRoles.FirstOrDefault(gr => gr.Name == "DEVELOPER")
+                        GlobalRole = _dataContext.GlobalRole.FirstOrDefault(gr => gr.Name == "DEVELOPER")
                     },
                 };
 
-                _dataContext.users.AddRange(users);
+                _dataContext.User.AddRange(users);
                 _dataContext.SaveChanges();
             }
 
-            if (!_dataContext.projects.Any())
+            if (!_dataContext.Project.Any())
             {
                 var projects = new List<Project>
                 {
                     new Project
                     {
-                        id = 1,
+                        Id = 1,
                         name = "Project 1",
                         deadline = DateTime.Now.AddDays(30)
                     },
                     new Project
                     {
-                        id = 2,
+                        Id = 2,
                         name = "Project 2",
-                        deadline = DateTime.Now.AddDays(30)
-                    },
-                    new Project
-                    {
-                        id = 3,
-                        name = "Project 3",
-                        deadline = DateTime.Now.AddDays(30)
-                    },
-                    new Project
-                    {
-                        id = 4,
-                        name = "Project 4",
                         deadline = DateTime.Now.AddDays(30),
                         parent = new Project
                         {
-                            id = 5,
-                            name = "Project 5",
+                            Id = 3,
+                            name = "Project 3",
                             deadline = DateTime.Now.AddDays(30)
                         },
                     },
                 };
-                _dataContext.projects.AddRange(projects);
+                _dataContext.Project.AddRange(projects);
                 _dataContext.SaveChanges();
             }
 
 
-            if (!_dataContext.activities.Any())
+            if (!_dataContext.Activity.Any())
             {
                 var activities = new List<Activity>
                 {
@@ -200,8 +188,8 @@ namespace project_api.Data
                         StartTime = DateTime.Now,
                         EndTime = DateTime.Now.AddHours(8),
                         Priority = 1,
-                        Status = _dataContext.acitivityStatuses.FirstOrDefault(ac => ac.Id == 1),
-                        Project = _dataContext.projects.FirstOrDefault(pr => pr.id == 1)
+                        Status = _dataContext.ActivityStatus.FirstOrDefault(ac => ac.Id == 1),
+                        Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1)
                     },
                     new Activity
                     {
@@ -210,8 +198,8 @@ namespace project_api.Data
                         StartTime = DateTime.Now,
                         EndTime = DateTime.Now.AddHours(8),
                         Priority = 2,
-                        Status = _dataContext.acitivityStatuses.FirstOrDefault(ac => ac.Id == 1),
-                        Project = _dataContext.projects.FirstOrDefault(pr => pr.id == 1)
+                        Status = _dataContext.ActivityStatus.FirstOrDefault(ac => ac.Id == 1),
+                        Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1)
                     },
                     new Activity
                     {
@@ -220,8 +208,8 @@ namespace project_api.Data
                         StartTime = DateTime.Now,
                         EndTime = DateTime.Now.AddHours(8),
                         Priority = 3,
-                        Status = _dataContext.acitivityStatuses.FirstOrDefault(ac => ac.Id == 2),
-                        Project = _dataContext.projects.FirstOrDefault(pr => pr.id == 2)
+                        Status = _dataContext.ActivityStatus.FirstOrDefault(ac => ac.Id == 2),
+                        Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 2)
                     },
                      new Activity
                     {
@@ -230,12 +218,31 @@ namespace project_api.Data
                         StartTime = DateTime.Now,
                         EndTime = DateTime.Now.AddHours(8),
                         Priority = 1,
-                        Status = _dataContext.acitivityStatuses.FirstOrDefault(ac => ac.Id == 1),
-                        Project = _dataContext.projects.FirstOrDefault(pr => pr.id == 2)
+                        Status = _dataContext.ActivityStatus.FirstOrDefault(ac => ac.Id == 1),
+                        Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 2)
                     },
 
                 };
-                _dataContext.activities.AddRange(activities);
+                _dataContext.Activity.AddRange(activities);
+                _dataContext.SaveChanges();
+            }
+
+            if (!_dataContext.ProjectRole.Any())
+            {
+
+                var project_roles = new List<ProjectRole>
+                {
+                    new ProjectRole
+                    {
+                        Id = 1,
+                        user = _dataContext.User.FirstOrDefault(u => u.UserId == 2),
+                        RoleType = _dataContext.ProjectRoleType.FirstOrDefault(pr => pr.Id == 1),
+                        project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1),
+
+                    },
+                };
+
+                _dataContext.ProjectRole.AddRange(project_roles);
                 _dataContext.SaveChanges();
             }
 

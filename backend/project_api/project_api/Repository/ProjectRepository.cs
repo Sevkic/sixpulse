@@ -26,7 +26,7 @@ namespace project_api.Repository
 
         public ICollection<Project> GetItems()
         {
-            return context.projects.ToList();
+            return context.Project.ToList();
         }
     }
 }
