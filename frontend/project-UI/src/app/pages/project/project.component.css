@@ -1,0 +1,20 @@
+button{
+    border-radius: 50px;
+    background-color: darkgray;
+    font-size: 16px;
+}
+
+.mat-gray{
+    background-color: lightgray;  
+}
+
+#titleButton{
+    position: relative;
+    display: flex;
+}
+
+#projectDetailsButton{
+    position: absolute;
+    right: 0px;
+    top: 30px;
+}

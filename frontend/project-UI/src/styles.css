@@ -2,3 +2,17 @@
 
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+.wrapper{
+    margin-top: 10px;
+    height: 100%;
+}
+
+.box{
+    width: 80%;
+    margin: auto;
+}
+
+h1{
+    font-weight: lighter;
+}
