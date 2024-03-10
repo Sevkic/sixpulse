@@ -1,9 +1,111 @@
-<h1>New Task</h1>
-<div>
-  <label id="favorite-animal">What's your favorite animal?</label>
-  <input for="favorite-animal" placeholder="Enter your name">
-</div>
-<div>
-  <button (click)="dialogRef.close()">OK</button>
-  <button (click)="dialogRef.close()">Cancel</button>
+<h2>New Task</h2>
+<div id="wrapper">
+    <div>
+        <mat-grid-list cols="2" rowHeight="7:3" gutterSize="10px">
+            <mat-grid-tile rowspan="3" id="generalInfo" class="panel">
+                <div class="inner">
+                    <h4>General Information</h4>
+
+                    <div>
+                        <label>Title</label><br>
+                        <input matInput type="text">
+                    </div>
+
+                    <div class="double">
+                        <div>
+                            <label>Priority</label><br>
+                            <mat-select style="width: 165px; height: 20px; border: 1px solid rgb(73, 73, 73); padding: 5px; border-radius: 4px;">
+                                <mat-option>Jedan</mat-option>
+                                <mat-option>Dva</mat-option>
+                                <mat-option>Tri</mat-option>
+                            </mat-select>
+                        </div>
+                        <div>
+                            <label>Subproject</label><br>
+                            <mat-select style="width: 165px; height: 20px; border: 1px solid rgb(73, 73, 73); padding: 5px; border-radius: 4px;">
+                                <mat-option>Jedan</mat-option>
+                                <mat-option>Dva</mat-option>
+                                <mat-option>Tri</mat-option>
+                            </mat-select>
+                        </div>
+                    </div>
+
+                    <div class="double">
+                        <div style="margin-right: 50px;">
+                            <label>Start Date:</label><br>
+                            <input matInput
+                            [matDatepicker]="releasedAtPicker"
+                            (click)="releasedAtPicker.open()"
+                            style="height: 30px; 
+                            width: 130px;
+                            border-radius: 4px; 
+                            border: 1px solid rgb(74, 74, 74);">
+
+                            <mat-datepicker-toggle 
+                            matSuffix 
+                            [for]="releasedAtPicker"
+                            style="padding: 0px; position: absolute;"
+                            >
+                            </mat-datepicker-toggle>
+
+                            <mat-datepicker #releasedAtPicker>
+                            </mat-datepicker>
+                        </div>
+                        <div>
+                            <label>End Date:</label><br>
+                            <input matInput
+                            [matDatepicker]="releasedAtPicker"
+                            (click)="releasedAtPicker.open()"
+                            style="height: 30px; 
+                            width: 130px;
+                            border-radius: 4px; 
+                            border: 1px solid rgb(74, 74, 74);">
+
+                            <mat-datepicker-toggle 
+                            matSuffix 
+                            [for]="releasedAtPicker"
+                            style="padding: 0px; position: absolute;"
+                            >
+                            </mat-datepicker-toggle>
+
+                            <mat-datepicker #releasedAtPicker>
+                            </mat-datepicker>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label>Description</label><br>
+                        <textarea></textarea>
+                    </div>
+
+                    <div>
+                        <label>To-Dos</label><br>
+                    </div>
+                </div>
+            </mat-grid-tile>
+
+            <mat-grid-tile id="people" class="panel">
+                <div class="inner">
+                    <h4>People</h4>
+                </div>
+            </mat-grid-tile>
+
+            <mat-grid-tile id="linkedTasks" class="panel">
+                <div class="inner">
+                    <h4>Linked Tasks</h4>
+                </div>
+            </mat-grid-tile>
+
+            <mat-grid-tile id="attachments" class="panel">
+                <div class="inner">
+                    <h4>Attachments</h4>
+                </div>
+            </mat-grid-tile>
+
+        </mat-grid-list>
+    </div>
+    <div id="dialogButtons">
+        <button mat-flat-button (click)="dialogRef.close()">Cancel</button>
+        <button mat-flat-button id="createBtn" (click)="dialogRef.close()">Create</button>
+    </div>
 </div>

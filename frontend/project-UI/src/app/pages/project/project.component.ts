@@ -2,7 +2,6 @@ import { Component, ViewChild, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Project } from '../../models/project.model';
 import { ProjectService } from '../../services/project.service';
-import { MatButton } from '@angular/material/button';
 import { Dialog } from '@angular/cdk/dialog';
 import { NewTaskDialogComponent } from '../../components/new-task-dialog/new-task-dialog.component';
 
@@ -36,9 +35,7 @@ export class ProjectComponent {
   }
 
   openDialog(): void {
-    const dialogRef = this.dialog.open<string>(NewTaskDialogComponent, {
-      width: '250px'
-    });
+    const dialogRef = this.dialog.open<string>(NewTaskDialogComponent);
 
     dialogRef.closed.subscribe(result => {
       console.log('The dialog was closed')

@@ -3,6 +3,7 @@
     background: #ffffff;
     border-radius: 8px;
     padding: 8px 16px 16px;
+    width: 800px;
 }
 
 input {
@@ -11,4 +12,81 @@ input {
 
 button + button {
     margin-left: 8px;
+}
+
+#wrapper{
+    width: 100%;
+}
+
+#dialogButtons{
+    position: relative;
+    width: 100%;
+    margin-top: 20px;
+}
+
+#createBtn{
+    position: absolute;
+    right: 0px;
+}
+
+.panel{
+    border: 1px solid rgb(155, 155, 155);
+    border-radius: 4px;
+}
+
+h4{
+    color: rgb(155, 155, 155);
+    margin: 0px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.inner{
+    height: 100%;
+    width: 100%;
+    margin: 10px;   
+}
+
+label{
+    color: rgb(79, 79, 79);
+    font-size: 13px;
+}
+
+input[type='text']{
+    height: 20px;
+    padding: 5px;
+    border: 1px solid rgb(72, 72, 72);
+    border-radius: 4px;
+}
+
+.mat-mdc-option{
+    min-height: 35px;
+    font-size: 15px;
+}
+
+.double{
+    display: flex;
+
+    div{
+        margin-right: 10px;
+    }
+    margin-bottom: 10px;
+}
+
+.mat-mdc-form-field-infix.ng-tns-c2608167813-4{
+    min-height: 20px;
+}
+
+.mat-mdc-form-field-infix{
+    height: 20px;
+}
+.mat-mdc-icon-button{
+    padding: 0px;
+}
+
+textarea{
+    width: 360px;
+    border: 1px solid rgb(74, 74, 74);
+    border-radius: 4px;
+    height: 100px;
 }

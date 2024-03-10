@@ -25,6 +25,7 @@ import { BoardViewComponent } from './components/board-view/board-view.component
 import { TimelineViewComponent } from './components/timeline-view/timeline-view.component';
 import { NewTaskDialogComponent } from './components/new-task-dialog/new-task-dialog.component'
 import { DEFAULT_DIALOG_CONFIG } from '@angular/cdk/dialog';
+import { provideNativeDateAdapter } from '@angular/material/core';
 
 @NgModule({
   declarations: [
