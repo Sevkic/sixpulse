@@ -6,11 +6,11 @@
         public DateTime StartTime { get; set; }
         public DateTime EndTime { get; set; }
         public int Priority { get; set; }
-        public string Status { get; set; }
         public string Name { get; set; }
 
 
         public Project Project { get; set; }
+        public ActivityStatus Status { get; set; }
         public ICollection<UserActivity> UserActivities { get; set; }
         public ICollection<Comment> Comments { get; set; }
         public ICollection<LinkedActivities> LinkedActivities { get; set; }

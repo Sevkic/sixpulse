@@ -21,6 +21,7 @@ namespace project_api
 
             builder.Services.AddControllers();
             builder.Services.AddScoped<IUserService, UserService>();
+            builder.Services.AddTransient<Seed>();
             builder.Services.AddScoped<IUserRepository, UserRepository>();
             builder.Services.AddScoped<IGlobalRoleRepository, GlobalRoleRepository>();
             builder.Services.AddScoped<ITokenService, TokenService>();
@@ -88,6 +89,20 @@ namespace project_api
             });
 
             var app = builder.Build();
+
+            if (args.Length == 1 && args[0].ToLower() == "seeddata")
+                SeedData(app);
+
+            void SeedData(IHost app)
+            {
+                var scopedFactory = app.Services.GetService<IServiceScopeFactory>();
+
+                using (var scope = scopedFactory.CreateScope())
+                {
+                    var service = scope.ServiceProvider.GetService<Seed>();
+                    service.SeedDataContext();
+                }
+            }
 
             //enable CORS
             app.UseCors(c => c.AllowAnyHeader().AllowAnyOrigin().AllowAnyMethod());
