@@ -1,8 +1,8 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using project_api.dto;
 using project_api.Interfaces;
 using project_api.Models;
-using project_api.Models.DTOs;
 
 namespace project_api.Services
 {
@@ -10,14 +10,17 @@ namespace project_api.Services
     {
         private readonly IUserRepository _userRepository;
         private readonly IGlobalRoleRepository _globalRoleRepository;
+        private readonly UserManager<User> _userManager;
 
         public UserService(
             IUserRepository userRepository,
-            IGlobalRoleRepository globalRoleRepository
+            IGlobalRoleRepository globalRoleRepository,
+            UserManager<User> userManager
             )
         {
             _userRepository = userRepository;
             _globalRoleRepository = globalRoleRepository;
+            _userManager = userManager;
         }
 
         public async Task<User> Authenticate(string username, string password)
@@ -44,12 +47,27 @@ namespace project_api.Services
 
         public UserDetailsDTO GetUserDetails()
         {
-            return null;
+            User? user = _userManager.Users.FirstOrDefault();
+            if (user != null)
+            {
+                // TODO: use mapper 
+                UserDetailsDTO dto = new UserDetailsDTO();
+                dto.username = user.Username;
+                dto.firstName = user.FirstName;
+                dto.lastName = user.LastName;
+                return dto;
+            }
+            else
+            {
+                return null;
+            }
+            
         }
 
-        public UserDetailsDTO UpdateUserInfo()
+        public UserDetailsDTO UpdateUserInfo(UserDetailsDTO userDetailsDTO)
         {
-            // TODO: da se prepravi kad se merguje branch na kom radi nikola
+            // edit password username?
+            // edit project list
             UserDetailsDTO dto = new UserDetailsDTO();
             dto.firstName = "test";
             dto.lastName = "test2";
@@ -57,6 +75,5 @@ namespace project_api.Services
             return dto;
         }
 
-        // TODO: create getCurrentUser
     }
 }

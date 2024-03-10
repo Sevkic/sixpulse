@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using project_api.dto;
 using project_api.Interfaces;
+using project_api.Services;
 
 namespace project_api.Controllers
 {
@@ -26,15 +27,7 @@ namespace project_api.Controllers
         [HttpPut]
         public UserDetailsDTO updateUserDetails(UserDetailsDTO dto)
         {
-            // TODO:
-            //return userService.
-            return null;
-        }
-
-        [HttpPut]
-        public void leaveProject(long projectId)
-        {
-            // TODO:
+            return userService.UpdateUserInfo(dto);
         }
 
         // TODO: upload/update user image
