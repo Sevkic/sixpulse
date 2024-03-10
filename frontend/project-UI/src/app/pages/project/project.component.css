@@ -18,3 +18,20 @@ button{
     right: 0px;
     top: 30px;
 }
+
+#taskViewButtons{
+    position: relative;
+
+    button{
+        margin-left: 10px;
+    }
+}
+
+#addButton{
+    position: absolute;
+    right: 0px;
+}
+
+.mat-light-blue{
+    background-color: rgb(160, 192, 239);
+}
