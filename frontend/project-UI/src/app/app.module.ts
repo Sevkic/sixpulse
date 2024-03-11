@@ -22,7 +22,10 @@ import { ProjectComponent } from './pages/project/project.component';
 import { ProjectDetailsComponent } from './pages/project-details/project-details.component';
 import { ListViewComponent } from './components/list-view/list-view.component';
 import { BoardViewComponent } from './components/board-view/board-view.component';
-import { TimelineViewComponent } from './components/timeline-view/timeline-view.component'
+import { TimelineViewComponent } from './components/timeline-view/timeline-view.component';
+import { DetectFilterExpandableBarComponent } from './components/detect-filter-expandable-bar/detect-filter-expandable-bar.component';
+
+
 
 @NgModule({
   declarations: [
@@ -39,7 +42,8 @@ import { TimelineViewComponent } from './components/timeline-view/timeline-view.
     ProjectDetailsComponent,
     ListViewComponent,
     BoardViewComponent,
-    TimelineViewComponent
+    TimelineViewComponent,
+    DetectFilterExpandableBarComponent
   ],
   imports: [
     BrowserModule,
