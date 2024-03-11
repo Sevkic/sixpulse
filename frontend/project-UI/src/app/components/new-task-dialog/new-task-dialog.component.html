@@ -14,19 +14,19 @@
                     <div class="double">
                         <div>
                             <label>Priority</label><br>
-                            <mat-select style="width: 165px; height: 20px; border: 1px solid rgb(73, 73, 73); padding: 5px; border-radius: 4px;">
-                                <mat-option>Jedan</mat-option>
-                                <mat-option>Dva</mat-option>
-                                <mat-option>Tri</mat-option>
-                            </mat-select>
+                                <select>
+                                    <option>Jedan</option>
+                                    <option>Dva</option>
+                                    <option>Tri</option>
+                                </select>
                         </div>
                         <div>
                             <label>Subproject</label><br>
-                            <mat-select style="width: 165px; height: 20px; border: 1px solid rgb(73, 73, 73); padding: 5px; border-radius: 4px;">
-                                <mat-option>Jedan</mat-option>
-                                <mat-option>Dva</mat-option>
-                                <mat-option>Tri</mat-option>
-                            </mat-select>
+                            <select>
+                                <option>Jedan</option>
+                                <option>Dva</option>
+                                <option>Tri</option>
+                            </select>
                         </div>
                     </div>
 
@@ -34,8 +34,8 @@
                         <div style="margin-right: 50px;">
                             <label>Start Date:</label><br>
                             <input matInput
-                            [matDatepicker]="releasedAtPicker"
-                            (click)="releasedAtPicker.open()"
+                            [matDatepicker]="startDate"
+                            (click)="startDate.open()"
                             style="height: 30px; 
                             width: 130px;
                             border-radius: 4px; 
@@ -43,19 +43,19 @@
 
                             <mat-datepicker-toggle 
                             matSuffix 
-                            [for]="releasedAtPicker"
+                            [for]="startDate"
                             style="padding: 0px; position: absolute;"
                             >
                             </mat-datepicker-toggle>
 
-                            <mat-datepicker #releasedAtPicker>
+                            <mat-datepicker #startDate>
                             </mat-datepicker>
                         </div>
                         <div>
                             <label>End Date:</label><br>
                             <input matInput
-                            [matDatepicker]="releasedAtPicker"
-                            (click)="releasedAtPicker.open()"
+                            [matDatepicker]="endDate"
+                            (click)="endDate.open()"
                             style="height: 30px; 
                             width: 130px;
                             border-radius: 4px; 
@@ -63,12 +63,12 @@
 
                             <mat-datepicker-toggle 
                             matSuffix 
-                            [for]="releasedAtPicker"
+                            [for]="endDate"
                             style="padding: 0px; position: absolute;"
                             >
                             </mat-datepicker-toggle>
 
-                            <mat-datepicker #releasedAtPicker>
+                            <mat-datepicker #endDate>
                             </mat-datepicker>
                         </div>
                     </div>
@@ -80,6 +80,7 @@
 
                     <div>
                         <label>To-Dos</label><br>
+                        <!--??????-->
                     </div>
                 </div>
             </mat-grid-tile>
@@ -87,18 +88,88 @@
             <mat-grid-tile id="people" class="panel">
                 <div class="inner">
                     <h4>People</h4>
+                    <div class="double">
+                        <div>
+                            <label>Responsible:</label><br>
+                            <select>
+                                <option>Jedan</option>
+                                <option>Dva</option>
+                                <option>Tri</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Assignees:</label><br>
+                            <select>
+                                <option>Jedan</option>
+                                <option>Dva</option>
+                                <option>Tri</option>
+                            </select>
+                        </div>
+                    </div>
                 </div>
             </mat-grid-tile>
 
             <mat-grid-tile id="linkedTasks" class="panel">
                 <div class="inner">
                     <h4>Linked Tasks</h4>
+                    <div class="double">
+                        <div>
+                            <label>Blocked by:</label><br>
+                            <select>
+                                <option>Jedan</option>
+                                <option>Dva</option>
+                                <option>Tri</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Blocking:</label><br>
+                            <select>
+                                <option>Jedan</option>
+                                <option>Dva</option>
+                                <option>Tri</option>
+                            </select>
+                        </div>
+                    </div>
                 </div>
             </mat-grid-tile>
 
             <mat-grid-tile id="attachments" class="panel">
                 <div class="inner">
                     <h4>Attachments</h4>
+                    <div class="double">
+                        <div id="drop">
+                            <ngx-file-drop 
+                            dropZoneLabel="Drop files here" (onFileDrop)="dropped($event)" 
+                            (onFileOver)="fileOver($event)" (onFileLeave)="fileLeave($event)"
+                            dropZoneClassName="myDropZone"
+                            contentClassName="myContent">
+                                <ng-template 
+                                ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
+                                Drag and drop files or
+                                <button type="button" 
+                                    (click)="openFileSelector()"
+                                    class="myBrowseBtn"
+                                >
+                                    Click to browse
+                                </button>
+                                </ng-template>
+                            </ngx-file-drop>
+                        </div>
+                        <div id="chips">
+                            <mat-chip-set>
+                                <mat-chip-option 
+                                    *ngFor="let item of files" 
+                                    (removed)="removeFile(item)"
+                                    style="font-size: 13px; height: 25px;"
+                                >
+                                    {{item.relativePath}}
+                                    <button matChipRemove>
+                                        <mat-icon>cancel</mat-icon>
+                                    </button>
+                                </mat-chip-option>
+                            </mat-chip-set>
+                        </div>
+                    </div>
                 </div>
             </mat-grid-tile>
 
