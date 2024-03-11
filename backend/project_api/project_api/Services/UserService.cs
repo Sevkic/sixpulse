@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using project_api.dto;
 using project_api.Interfaces;
@@ -11,16 +12,19 @@ namespace project_api.Services
         private readonly IUserRepository _userRepository;
         private readonly IGlobalRoleRepository _globalRoleRepository;
         private readonly UserManager<User> _userManager;
+        private readonly IMapper mapper;
 
         public UserService(
             IUserRepository userRepository,
             IGlobalRoleRepository globalRoleRepository,
-            UserManager<User> userManager
+            UserManager<User> userManager,
+            IMapper mapper
             )
         {
             _userRepository = userRepository;
             _globalRoleRepository = globalRoleRepository;
             _userManager = userManager;
+            this.mapper = mapper;
         }
 
         public async Task<User> Authenticate(string username, string password)
@@ -50,12 +54,7 @@ namespace project_api.Services
             User? user = _userManager.Users.FirstOrDefault();
             if (user != null)
             {
-                // TODO: use mapper 
-                UserDetailsDTO dto = new UserDetailsDTO();
-                dto.username = user.Username;
-                dto.firstName = user.FirstName;
-                dto.lastName = user.LastName;
-                return dto;
+                return mapper.Map<UserDetailsDTO>(user);
             }
             else
             {
@@ -66,8 +65,7 @@ namespace project_api.Services
 
         public UserDetailsDTO UpdateUserInfo(UserDetailsDTO userDetailsDTO)
         {
-            // edit password username?
-            // edit project list
+
             UserDetailsDTO dto = new UserDetailsDTO();
             dto.firstName = "test";
             dto.lastName = "test2";

@@ -35,5 +35,11 @@ namespace project_api.Repository
         {
             return await _context.User.ToListAsync();
         }
+
+        public async void UpdateUser(User user)
+        {
+            _context.Update(user);
+            await _context.SaveChangesAsync();
+        }
     }
 }

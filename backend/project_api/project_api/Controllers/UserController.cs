@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using project_api.dto;
 using project_api.Interfaces;
@@ -12,7 +13,7 @@ namespace project_api.Controllers
     {
 
         private readonly IUserService userService;
-
+        
         public UserController(IUserService userService)
         {
             this.userService = userService;
