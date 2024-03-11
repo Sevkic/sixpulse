@@ -1,0 +1,35 @@
+.wrapper{
+    width: 80%;
+    margin: auto;
+}
+
+
+.header{
+    margin-top: 50px;
+    overflow: hidden;
+}
+
+.left-header{
+    margin: 0px;
+    float: left;
+}
+
+.projects-heading{
+    margin: 0px;
+    font-size: 40px;
+    font-weight: 500;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.right-header{
+    float: right;
+}
+
+.add-projects{
+    border-radius: 28px;
+    height: 35px;
+    background-color: cornflowerblue;
+    color: black;
+    opacity: 80%;
+    margin-top: 5px;
+}
