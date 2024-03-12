@@ -1,22 +1,26 @@
-import { Component } from '@angular/core';
-import { Router } from '@angular/router';
-import { ExpandableBarConfig } from './detect-filter-expandable-bar-config.interface';
+import { Component, OnInit } from '@angular/core';
+import { ExpandableBarConfig } from '../../interface/filter-bar-config.interface';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-detect-filter-expandable-bar',
   templateUrl: './detect-filter-expandable-bar.component.html',
   styleUrls: ['./detect-filter-expandable-bar.component.css']
 })
-export class DetectFilterExpandableBarComponent {
+export class DetectFilterExpandableBarComponent implements OnInit {
   config!: ExpandableBarConfig;
   expanded = false; // Define expanded property
 
-  constructor(private router: Router) {
-    if (this.router.url === '/projects') {
-      this.config = this.projectConfig;
-    } else if (this.router.url === '/tasks') {
-      this.config = this.taskConfig;
-    }
+  constructor(private route: ActivatedRoute) {}
+
+  ngOnInit() {
+    this.route.url.subscribe(segments => {
+      if (segments.length === 1 && segments[0].path === 'projects') {
+        this.config = this.projectConfig;
+      } else if (segments.length > 1 && segments[0].path === 'projects' && segments[1].path === 'project') {
+        this.config = this.projectConfig;
+      }
+    });
   }
 
   toggleExpand(event: Event) {
@@ -24,7 +28,6 @@ export class DetectFilterExpandableBarComponent {
     this.expanded = !this.expanded;
   }
   projectConfig: ExpandableBarConfig = {
-    title: 'Filters',
     inputs: [
       { label: 'Title', type: 'text' },
       { label: 'Start Date', type: 'date'}, 
@@ -51,7 +54,6 @@ export class DetectFilterExpandableBarComponent {
   };
   
   taskConfig: ExpandableBarConfig = {
-    title: 'Filters',
     inputs: [
       { label: 'Title', type: 'text' },
       { label: 'Start Date', type: 'date' }, 

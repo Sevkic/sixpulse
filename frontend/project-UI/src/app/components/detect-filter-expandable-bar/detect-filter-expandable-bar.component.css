@@ -1,10 +1,12 @@
 .expandable-bar {
-    justify-content: center;
-    margin: 0px 100px;
     box-sizing: border-box;
     border: 1px solid #AAAAAA;
     padding: 15px;
     border-radius: 4px;
+   
+}
+.expandable-bar-bottom{
+    margin-bottom: 20px;
 }
 
 .bar-header {

@@ -1,5 +1,4 @@
 export interface ExpandableBarConfig {
-  title: string;
   inputs: ExpandableBarInput[];
   buttons: ExpandableBarButton[];
 }
