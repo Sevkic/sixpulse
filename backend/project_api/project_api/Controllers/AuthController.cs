@@ -16,7 +16,7 @@ namespace project_api.Controllers
     {
         private readonly IUserService _userService;
         private readonly ITokenService _tokenService;
-        private readonly ILogger<AuthController> _logger; // Dodaj ILogger
+        private readonly ILogger<AuthController> _logger;
 
 
 
