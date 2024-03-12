@@ -69,6 +69,27 @@ input[type='text']{
     margin-bottom: 10px;
 }
 
+#doubleInner{
+    select{
+        width: 178px;
+        margin-right: 0px;
+    }
+}
+
+#doubleInner2{
+    padding-left: 0px;
+    margin-right: 0px;
+}
+
+.doubleLinks{
+    display: flex;
+
+    .doubleLinksInner{
+        margin-right: 10px;
+    }
+    margin-bottom: 0px;
+}
+
 .mat-mdc-form-field-infix.ng-tns-c2608167813-4{
     min-height: 20px;
 }

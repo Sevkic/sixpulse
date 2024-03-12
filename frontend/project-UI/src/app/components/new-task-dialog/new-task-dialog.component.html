@@ -106,7 +106,7 @@
                 <div class="inner">
                     <h4>People</h4>
                     <div class="double">
-                        <div>
+                        <div id="doubleInner">
                             <label>Responsible:</label><br>
                             <select>
                                 <option>Jedan</option>
@@ -114,7 +114,7 @@
                                 <option>Tri</option>
                             </select>
                         </div>
-                        <div>
+                        <div id="doubleInner2">
                             <label>Assignees:</label><br>
                             <div id="customMultiselect" 
                                 (click)="showMultiselect(customMultiselectOptions)">
@@ -149,22 +149,66 @@
             <mat-grid-tile id="linkedTasks" class="panel">
                 <div class="inner">
                     <h4>Linked Tasks</h4>
-                    <div class="double">
-                        <div>
+                    <div class="doubleLinks">
+                        <div class="doubleLinksInner">
                             <label>Blocked by:</label><br>
-                            <select>
-                                <option>Jedan</option>
-                                <option>Dva</option>
-                                <option>Tri</option>
-                            </select>
+                            <div>
+                                <div id="customMultiselect" 
+                                    (click)="showMultiselect(customMultiselectBlockedByOptions)">
+                                    Select
+                                    <mat-icon class="expandIcon">expand_more</mat-icon>
+                                </div>
+                                <div id="customMultiselectOptions" #customMultiselectBlockedByOptions >
+                                    <div class="option" *ngFor="let option of optionsBlockedBy" (click)="addBlockedBy(option.title)">
+                                        <span>{{option.title}}</span>
+                                        <input type="checkbox" (mouseup)="addBlockedBy(option.title)" [checked]="option.checked" style="z-index: -1;">
+                                    </div>
+                                </div>
+                                <div id="selectedAssignees">
+                                    <mat-chip-set>
+                                        <mat-chip-option 
+                                            *ngFor="let block of blockedBy" 
+                                            (removed)="removeBlockedBy(block)"
+                                            style="font-size: 13px; height: 25px;"
+                                        >
+                                            {{block}}
+                                            <button matChipRemove>
+                                                <mat-icon>cancel</mat-icon>
+                                            </button>
+                                        </mat-chip-option>
+                                    </mat-chip-set>
+                                </div>
+                            </div>
                         </div>
-                        <div>
+                        <div class="doubleLinksInner">
                             <label>Blocking:</label><br>
-                            <select>
-                                <option>Jedan</option>
-                                <option>Dva</option>
-                                <option>Tri</option>
-                            </select>
+                            <div>
+                                <div id="customMultiselect" 
+                                    (click)="showMultiselect(customMultiselectBlockingOptions)">
+                                    Select
+                                    <mat-icon class="expandIcon">expand_more</mat-icon>
+                                </div>
+                                <div id="customMultiselectOptions" #customMultiselectBlockingOptions >
+                                    <div class="option" *ngFor="let option of optionsBlocking" (click)="addBlocking(option.title)">
+                                        <span>{{option.title}}</span>
+                                        <input type="checkbox" (mouseup)="addBlocking(option.title)" [checked]="option.checked" style="z-index: -1;">
+                                    </div>
+                                </div>
+                                <div id="selectedAssignees">
+                                    <mat-chip-set>
+                                        <mat-chip-option 
+                                            *ngFor="let block of blocking" 
+                                            (removed)="removeBlocking(block)"
+                                            style="font-size: 13px; height: 25px;"
+                                        >
+                                            {{block}}
+                                            <button matChipRemove>
+                                                <mat-icon>cancel</mat-icon>
+                                            </button>
+                                        </mat-chip-option>
+                                    </mat-chip-set>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
