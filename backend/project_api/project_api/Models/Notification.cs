@@ -3,7 +3,7 @@
     public class Notification
     {
         public long NotificationId { get; set; }
-        public string Name { get; set; }
+        public string Title { get; set; }
         public string Content { get; set; }
         public bool Status { get; set; }
         public DateTime StartTime { get; set; }
