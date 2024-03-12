@@ -10,10 +10,6 @@ import { ExpandableBarConfig } from './detect-filter-expandable-bar-config.inter
 export class DetectFilterExpandableBarComponent {
   config!: ExpandableBarConfig;
   expanded = false; // Define expanded property
-  toggleExpand(event: Event) {
-    event.stopPropagation(); // Stop event propagation
-    this.expanded = !this.expanded;
-  }
 
   constructor(private router: Router) {
     if (this.router.url === '/projects') {
@@ -23,37 +19,78 @@ export class DetectFilterExpandableBarComponent {
     }
   }
 
+  toggleExpand(event: Event) {
+    event.stopPropagation(); // Stop event propagation
+    this.expanded = !this.expanded;
+  }
   projectConfig: ExpandableBarConfig = {
     title: 'Filters',
     inputs: [
       { label: 'Title', type: 'text' },
-      { label: 'Start Date', type: 'date' },
-      { label: 'End Date', type: 'date' },
-      { label: 'Status', type: 'select' },
-      { label: 'Owner', type: 'select' }
+      { label: 'Start Date', type: 'date'}, 
+      { label: 'End Date', type: 'date'}, 
+      { label: 'Status', type: 'select', options: [
+          { label: '', value: '' }, // Empty default option
+          { label: 'Option 1', value: 'option1' },
+          { label: 'Option 2', value: 'option2' },
+          // Add more options as needed
+        ]
+      },
+      { label: 'Owner', type: 'select', options: [
+          { label: '', value: '' }, // Empty default option
+          { label: 'Option A', value: 'optionA' },
+          { label: 'Option B', value: 'optionB' },
+          // Add more options as needed
+        ]
+      }
     ],
     buttons: [
-      { text: 'Clear', action: () => this.clearFilters() },
-      { text: 'Apply Filters', action: () => this.applyFilters() }
+      { text: 'CLEAR', action: () => this.clearFilters() },
+      { text: 'APPLY FILTERS', action: () => this.applyFilters() }
     ]
   };
-
+  
   taskConfig: ExpandableBarConfig = {
     title: 'Filters',
     inputs: [
       { label: 'Title', type: 'text' },
-      { label: 'Start Date', type: 'date' },
-      { label: 'End Date', type: 'date' },
-      { label: 'Priority', type: 'select' },
-      { label: 'Status', type: 'select' },
-      { label: 'Assignee', type: 'select' },
-      { label: 'Subproject', type: 'select' }
+      { label: 'Start Date', type: 'date' }, 
+      { label: 'End Date', type: 'date'}, 
+      { label: 'Priority', type: 'select', options: [
+          { label: '', value: '' }, // Empty default option
+          { label: 'Option 1', value: 'option1' },
+          { label: 'Option 2', value: 'option2' },
+          // Add more options as needed
+        ]
+      },
+      { label: 'Status', type: 'select', options: [
+          { label: '', value: '' }, // Empty default option
+          { label: 'Option A', value: 'optionA' },
+          { label: 'Option B', value: 'optionB' },
+          // Add more options as needed
+        ]
+      },
+      { label: 'Assignee', type: 'select', options: [
+          { label: '', value: '' }, // Empty default option
+          { label: 'Option X', value: 'optionX' },
+          { label: 'Option Y', value: 'optionY' },
+          // Add more options as needed
+        ]
+      },
+      { label: 'Subproject', type: 'select', options: [
+          { label: '', value: '' }, // Empty default option
+          { label: 'Subproject 1', value: 'subproject1' },
+          { label: 'Subproject 2', value: 'subproject2' },
+          // Add more options as needed
+        ]
+      }
     ],
     buttons: [
-      { text: 'Clear', action: () => this.clearFilters() },
-      { text: 'Apply Filters', action: () => this.applyFilters() }
+      { text: 'CLEAR', action: () => this.clearFilters() },
+      { text: 'APPLY FILTERS', action: () => this.applyFilters() }
     ]
   };
+  
 
   clearFilters() {
     // Logic to clear filters
