@@ -83,4 +83,43 @@ export class NewTaskDialogComponent {
     this.todos.splice(index, 1);
     
   }
+
+  //multiselect
+  public assignees: string[] = [];
+  public options = [{name: "Option 1", checked: false}, {name: "Option 2", checked: false}, {name: "Option 3", checked: false}];
+
+  public showMultiselect(multiselect: HTMLDivElement){
+    if(multiselect.style.display == 'block')
+      multiselect.style.display = 'none';
+    else
+      multiselect.style.display = 'block';
+  }
+
+  public addAssignee(span: string){
+    for(let option of this.options){
+      if(option.name == span)
+      {
+        option.checked = !option.checked
+
+        if(option.checked == true)
+        {
+          this.assignees.push(span ?? "");
+        }
+        else
+        {
+          this.removeAssignee(span);
+        }
+      }
+    }
+  }
+
+  public removeAssignee(assignee: string){
+    let index = this.assignees.indexOf(assignee);
+    this.assignees.splice(index, 1);
+
+    for(let option of this.options){
+      if(option.name == assignee)
+        option.checked = false;
+    }
+  }
 }

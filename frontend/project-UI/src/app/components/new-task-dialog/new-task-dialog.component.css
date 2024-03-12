@@ -5,15 +5,11 @@
     padding: 8px 16px 16px;
     width: 800px;
 }
-
-input {
-    margin: 8px 0;
-}
-
+/*
 button + button {
     margin-left: 8px;
 }
-
+*/
 #wrapper{
     width: 100%;
 }
@@ -165,4 +161,50 @@ select{
 
 #addTodoBtn:hover, #removeTodoBtn:hover{
     background-color: rgb(184, 184, 184);
+}
+
+#customMultiselect{
+    border: 1px solid rgb(72, 72, 72);
+    border-radius: 4px;
+    width: 165px;
+    padding: 6px 6px;
+    padding-bottom: 6px;
+    position: relative;
+    font-size: 13px;
+}
+
+#customMultiselectOptions{
+    border: 1px solid rgb(72, 72, 72);
+    border-radius: 4px;
+    width: 165px;
+    padding: 4px 3px;
+    display: none;
+    position: absolute; /*???*/
+    z-index: 1;
+    background-color: #ffffff;
+}
+
+.expandIcon{
+    transform: scale(0.75);
+    position: absolute;
+    right: 0px;
+    top: 3px;
+}
+
+.option{
+    padding: 3px 5px;
+    font-size: 13px;
+    position: relative;
+
+    input[type='checkbox']{
+        position: absolute;
+        right: 0px;
+        bottom: 0.5px;
+        width: 30px;
+    }
+}
+
+#selectedAssignees{
+    height: 70px;
+    overflow-y: scroll;
 }

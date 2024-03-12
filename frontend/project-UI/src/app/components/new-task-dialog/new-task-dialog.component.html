@@ -116,11 +116,31 @@
                         </div>
                         <div>
                             <label>Assignees:</label><br>
-                            <select>
-                                <option>Jedan</option>
-                                <option>Dva</option>
-                                <option>Tri</option>
-                            </select>
+                            <div id="customMultiselect" 
+                                (click)="showMultiselect(customMultiselectOptions)">
+                                Select
+                                <mat-icon class="expandIcon">expand_more</mat-icon>
+                            </div>
+                            <div id="customMultiselectOptions" #customMultiselectOptions >
+                                <div class="option" *ngFor="let option of options" (click)="addAssignee(option.name)">
+                                    <span>{{option.name}}</span>
+                                    <input type="checkbox" (mouseup)="addAssignee(option.name)" [checked]="option.checked" style="z-index: -1;">
+                                </div>
+                            </div>
+                            <div id="selectedAssignees">
+                                <mat-chip-set>
+                                    <mat-chip-option 
+                                        *ngFor="let assignee of assignees" 
+                                        (removed)="removeAssignee(assignee)"
+                                        style="font-size: 13px; height: 25px;"
+                                    >
+                                        {{assignee}}
+                                        <button matChipRemove>
+                                            <mat-icon>cancel</mat-icon>
+                                        </button>
+                                    </mat-chip-option>
+                                </mat-chip-set>
+                            </div>
                         </div>
                     </div>
                 </div>
