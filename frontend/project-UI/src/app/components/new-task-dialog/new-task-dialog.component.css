@@ -108,3 +108,61 @@ select{
     height: 115px;
 }
 
+.newTodo{
+    input[type='text']{
+        height: 15px;
+        width: 250px;
+        max-width: 300px;
+        overflow-wrap: break-word;
+    }
+}
+
+.todos{
+    textarea{
+        border: none;
+        width: fit-content;
+        height: fit-content;
+        min-width: 257px;
+        position: relative;
+        top: 20px;
+        font-family: 'Roboto';
+        resize: none;
+        overflow-y: initial;
+    }
+    textarea[disabled]{
+        color: black;
+        background-color: #ffffff;
+    }
+}
+
+#todoList{
+    overflow-y: scroll;
+    height: 115px;
+}
+
+.checkIcon
+{
+    transform: scale(0.65);
+    color: green;
+}
+
+.cancelIcon
+{
+    transform: scale(0.75);
+    color: rgb(128, 0, 0); 
+    position: relative;
+    top: 2px;
+}
+
+#addTodoBtn, #removeTodoBtn{
+    background-color: transparent;
+    border: none;
+    position: relative;
+    top: 5px;
+    border-radius: 5px;
+    margin-left: 3px;
+}
+
+#addTodoBtn:hover, #removeTodoBtn:hover{
+    background-color: rgb(184, 184, 184);
+}

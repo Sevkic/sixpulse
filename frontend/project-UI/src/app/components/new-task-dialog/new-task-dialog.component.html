@@ -78,9 +78,26 @@
                         <textarea></textarea>
                     </div>
 
-                    <div>
-                        <label>To-Dos</label><br>
+                    <label>To-Dos</label>
+                    <div id="todoList">
                         <!--??????-->
+                        <div class="newTodo">
+                            -
+                            <input type="text" #newTodo>
+                            <button (click)="addToDo(newTodo, newTodo.value);" id="addTodoBtn">
+                                <mat-icon class="checkIcon">
+                                    check
+                                </mat-icon>
+                            </button>
+                        </div>
+
+                        <div class="todos" *ngFor="let item of todos">
+                            -
+                            <textarea type="text" #todo value="{{item}}" disabled></textarea>
+                            <button (click)="removeToDo(todo.value)" id="removeTodoBtn">
+                                <mat-icon class="cancelIcon">cancel</mat-icon>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </mat-grid-tile>
