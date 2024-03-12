@@ -15,32 +15,38 @@ namespace project_api.Controllers
     public class AuthController : ControllerBase
     {
         private readonly IUserService _userService;
-        private readonly IUserRepository _userRepository;
         private readonly ITokenService _tokenService;
+        private readonly ILogger<AuthController> _logger; // Dodaj ILogger
+
 
 
         public AuthController(
             IUserService userService,
             IUserRepository userRepository,
-            ITokenService tokenService
+            ITokenService tokenService,
+            ILogger<AuthController> logger
             )
         {
             _userService = userService;
-            _userRepository = userRepository;
             _tokenService = tokenService;
+            _logger = logger;
         }
 
         [HttpPost("login")]
         public async Task<IActionResult> Login(LoginRequest loginRequest)
         {
+            _logger.LogInformation($"Login attempt for {loginRequest.Username}");
+
             var user = await _userService.Authenticate(loginRequest.Username, loginRequest.Password);
 
             if (user == null)
             {
+                _logger.LogWarning($"Login failed for {loginRequest.Username}: Invalid username or password");
                 return Unauthorized("Neispravno korisničko ime ili lozinka.");
             }
 
             var token = _tokenService.GenerateToken(user);
+            _logger.LogInformation($"User {loginRequest.Username} logged in successfully");
 
             return Ok(new { token = token });
         }
@@ -48,19 +54,21 @@ namespace project_api.Controllers
         [HttpPost("register")]
         public async Task<IActionResult> Register([FromBody] UserRegistrationRequest registerDto)
         {
+            _logger.LogInformation($"Registration attempt for {registerDto.Username}");
+
             var globalRole = await _userService.GetGlobal(registerDto.RoleId);
             var user = new User
             {
                 Username = registerDto.Username,
-                Password = registerDto.Password,
+                Password = BCrypt.Net.BCrypt.HashPassword(registerDto.Password),
                 Email = registerDto.Email,
                 FirstName = registerDto.FirstName,
                 LastName = registerDto.LastName,
                 GlobalRole = globalRole,
             };
-            user.Password = BCrypt.Net.BCrypt.HashPassword(registerDto.Password);
 
             var createdUser = await _userService.RegisterUserAsync(user);
+            _logger.LogInformation($"User {createdUser.Username} registered successfully");
 
             return Ok(new { createdUser.Username, createdUser.Email });
         }
