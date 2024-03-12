@@ -26,12 +26,13 @@ namespace project_api.Services
         {
             _logger.LogInformation($"Authenticating user: {username}");
 
-            var user =  _userRepository.GetByUsername(username,password);
+            var user = await _userRepository.GetByUsername(username, password);
 
-            if (user != null && BCrypt.Net.BCrypt.Verify(password, user.Result.Password))
+
+            if (user != null && BCrypt.Net.BCrypt.Verify(password, user.Password))
             {
                 _logger.LogInformation($"User authenticated successfully: {username}");
-                return user.Result; 
+                return user; 
             }
 
             _logger.LogWarning($"Authentication failed for user: {username}");

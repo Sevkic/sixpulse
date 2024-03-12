@@ -15,32 +15,35 @@ namespace project_api.Controllers
     public class AuthController : ControllerBase
     {
         private readonly IUserService _userService;
-        private readonly IUserRepository _userRepository;
         private readonly ITokenService _tokenService;
+        private readonly ILogger<AuthController> _logger;
 
 
         public AuthController(
             IUserService userService,
-            IUserRepository userRepository,
-            ITokenService tokenService
+            ITokenService tokenService,
+            ILogger<AuthController> logger
             )
         {
             _userService = userService;
-            _userRepository = userRepository;
             _tokenService = tokenService;
+            _logger = logger;
         }
 
         [HttpPost("login")]
         public async Task<IActionResult> Login(LoginRequest loginRequest)
         {
+
             var user = await _userService.Authenticate(loginRequest.Username, loginRequest.Password);
 
             if (user == null)
             {
+                _logger.LogWarning("Login failed for {Username}: Invalid username or password", loginRequest.Username); 
                 return Unauthorized("Neispravno korisničko ime ili lozinka.");
             }
 
             var token = _tokenService.GenerateToken(user);
+
 
             return Ok(new { token = token });
         }
