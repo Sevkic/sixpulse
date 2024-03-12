@@ -9,31 +9,51 @@ namespace project_api.Services
     {
         private readonly IUserRepository _userRepository;
         private readonly IGlobalRoleRepository _globalRoleRepository;
+        private readonly ILogger<UserService> _logger;
 
         public UserService(
             IUserRepository userRepository,
-            IGlobalRoleRepository globalRoleRepository
+            IGlobalRoleRepository globalRoleRepository,
+            ILogger<UserService> logger
             )
         {
             _userRepository = userRepository;
             _globalRoleRepository = globalRoleRepository;
+            _logger = logger;
         }
 
         public async Task<User> Authenticate(string username, string password)
         {
+            _logger.LogInformation($"Authenticating user: {username}");
+
             var user =  _userRepository.GetByUsername(username,password);
 
             if (user != null && BCrypt.Net.BCrypt.Verify(password, user.Result.Password))
             {
+                _logger.LogInformation($"User authenticated successfully: {username}");
                 return user.Result; 
             }
 
+            _logger.LogWarning($"Authentication failed for user: {username}");
             return null;
         }
 
         public async Task<User> RegisterUserAsync(User user)
         {
-            return await _userRepository.Add(user);
+            _logger.LogInformation($"Registering user: {user.Username}");
+
+            try
+            {
+                var registeredUser = await _userRepository.Add(user);
+                _logger.LogInformation($"User registered successfully: {user.Username}");
+                return registeredUser;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, $"Error registering user: {user.Username}");
+                throw;
+            }
+
         }
 
         public async Task<GlobalRole> GetGlobal(long roleId)
