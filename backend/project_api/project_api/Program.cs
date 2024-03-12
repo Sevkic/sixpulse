@@ -28,6 +28,8 @@ namespace project_api
             builder.Services.AddScoped<ITokenService, TokenService>();
             builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
 
+            builder.Services.AddHttpContextAccessor();
+
 
             // Konfiguracija JWT autentifikacije
             builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)

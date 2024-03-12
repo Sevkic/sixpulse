@@ -8,6 +8,7 @@ namespace project_api.Interfaces
         Task<User> GetByUsername(string username, string password);
         Task<User> Add(User user);
         Task<IEnumerable<User>> GetAllUsersAsync();
+        Task<User> GetByUsername(string username);
 
 
     }

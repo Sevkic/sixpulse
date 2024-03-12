@@ -31,6 +31,11 @@ namespace project_api.Repository
             return await _context.User.FirstOrDefaultAsync(u => u.Username == username);
         }
 
+        public async Task<User> GetByUsername(string username)
+        {
+            return await _context.User.FirstOrDefaultAsync(u => u.Username == username);
+        }
+
         public async Task<IEnumerable<User>> GetAllUsersAsync()
         {
             return await _context.User.ToListAsync();

@@ -1,9 +1,8 @@
 ﻿using AutoMapper;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
 using project_api.dto;
 using project_api.Interfaces;
 using project_api.Models;
+using System.Security.Claims;
 
 namespace project_api.Services
 {
@@ -11,20 +10,20 @@ namespace project_api.Services
     {
         private readonly IUserRepository _userRepository;
         private readonly IGlobalRoleRepository _globalRoleRepository;
-        private readonly UserManager<User> _userManager;
         private readonly IMapper mapper;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
         public UserService(
             IUserRepository userRepository,
             IGlobalRoleRepository globalRoleRepository,
-            UserManager<User> userManager,
-            IMapper mapper
+            IMapper mapper,
+            IHttpContextAccessor httpContextAccessor
             )
         {
             _userRepository = userRepository;
             _globalRoleRepository = globalRoleRepository;
-            _userManager = userManager;
             this.mapper = mapper;
+            _httpContextAccessor = httpContextAccessor;
         }
 
         public async Task<User> Authenticate(string username, string password)
@@ -51,10 +50,17 @@ namespace project_api.Services
 
         public UserDetailsDTO GetUserDetails()
         {
-            User? user = _userManager.Users.FirstOrDefault();
+            string username = _httpContextAccessor.HttpContext.User.FindFirstValue(ClaimTypes.Name);
+
+            User? user = _userRepository.GetByUsername(username).Result;
             if (user != null)
             {
-                return mapper.Map<UserDetailsDTO>(user);
+                //return mapper.Map<UserDetailsDTO>(user);
+                UserDetailsDTO dto = new UserDetailsDTO();
+                dto.username = user.Username;
+                dto.firstName = user.FirstName;
+                dto.lastName = user.LastName;
+                return dto;
             }
             else
             {
