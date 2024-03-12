@@ -58,11 +58,35 @@ namespace project_api.Services
 
         public async Task<GlobalRole> GetGlobal(long roleId)
         {
-            return await _globalRoleRepository.GetById(roleId);
+            _logger.LogInformation($"Retrieving global role: {roleId}");
+
+            try
+            {
+                var role = await _globalRoleRepository.GetById(roleId);
+                _logger.LogInformation($"Global role retrieved: {roleId}");
+                return role;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, $"Error retrieving global role: {roleId}");
+                throw;
+            }
         }
         public async Task<IEnumerable<User>> GetAllUsersAsync()
         {
-            return await _userRepository.GetAllUsersAsync();
+            _logger.LogInformation("Retrieving all users");
+
+            try
+            {
+                var users = await _userRepository.GetAllUsersAsync();
+                _logger.LogInformation("All users retrieved successfully");
+                return users;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving all users");
+                throw;
+            }
         }
     }
 }
