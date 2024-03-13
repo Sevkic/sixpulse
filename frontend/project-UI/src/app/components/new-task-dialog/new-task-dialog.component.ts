@@ -30,7 +30,7 @@ export class NewTaskDialogComponent {
     description: [(''), Validators.required],
     todos: [['']],
     responsible: [(''), Validators.required],
-    assignees: [[''], Validators.required],
+    assignees: [[''], [Validators.required, Validators.minLength(1)]],
     blockedBy: [['']],
     blocking: [['']],
     attachments: [['']]
@@ -45,8 +45,15 @@ export class NewTaskDialogComponent {
     this.newTaskForm.controls.blocking.setValue(this.blocking);
 
     console.log("reactive form submitted");
-    console.log(this.newTaskForm);
+    console.log(this.newTaskForm.controls);
   }
+
+  public validateInputs(){
+    if(this.newTaskForm.valid){
+      this.createTask();
+    }
+  }
+
 
   //DRAG AND DROP
   public files: NgxFileDropEntry[] = [];
@@ -84,7 +91,8 @@ export class NewTaskDialogComponent {
   public todos: string[] = [];
 
   public addToDo(input:HTMLInputElement, todo: string){
-    this.todos.push(todo);
+    if(todo.trim().length > 0)
+      this.todos.push(todo);
     input.value = "";
   }
 

@@ -239,3 +239,13 @@ select{
     position: relative;
     top: 6px;
 }
+
+small{
+    color: red;
+    font-size: 10px;
+    font-style: italic;
+}
+
+.validationMessage{
+    color: red;
+}
