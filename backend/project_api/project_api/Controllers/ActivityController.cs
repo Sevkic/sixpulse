@@ -26,10 +26,10 @@ namespace project_api.Controllers
         [HttpGet]
         [Route("User/{Id:long}")]
         [ProducesResponseType(200, Type = typeof(List<ActivityDto>))]
-        public async Task<IActionResult> getAllActivityForUser(long Id)
+        public async Task<IActionResult> getAllActivityForUser(long Id, [FromQuery] string? filterName, int pageNumber = 1, int pageSize = 1000)
         {
             //proveriti da li user postoji,sacekati UserService
-            var domainActivities = await _activityService.GetAllActivityForUserAsync(Id);
+            var domainActivities = await _activityService.GetAllActivityForUserAsync(Id, filterName,pageNumber,pageSize);
 
             if(domainActivities == null)
             {

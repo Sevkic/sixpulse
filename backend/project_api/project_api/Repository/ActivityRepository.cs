@@ -14,15 +14,23 @@ namespace project_api.Repository
             _dataContext = dataContext;
         }
 
-        public async Task<List<Activity>> GetAllActivityForUserAsync(long UserId)
+        public async Task<List<Activity>> GetAllActivityForUserAsync(long UserId, string? filterName, int pageNumber = 1, int pageSize = 1000)
         {
-            return await _dataContext.UserActivities
-             .Where(x => x.UserId == UserId)
-             .Include(ua => ua.Activity)
-             .Include(ua => ua.Activity.Status)
-             .Include(ua => ua.Activity.Project)
-             .Select(y => y.Activity)
-             .ToListAsync();
+            var activities = _dataContext.UserActivities
+                .Where(x => x.UserId == UserId)
+                .Include(ua => ua.Activity)
+                    .ThenInclude(a => a.Status)
+                .Include(ua => ua.Activity.Project)
+                .Select(y => y.Activity);
+
+            if (!string.IsNullOrWhiteSpace(filterName))
+            {
+                activities = activities.Where(a => a.Name.Contains(filterName));
+            }
+
+            var skipResults = (pageNumber - 1) * pageSize;
+
+            return await activities.Skip(skipResults).Take(pageSize).ToListAsync();
         }
 
         public async Task<Activity> GetByIdAsync(long Id)
