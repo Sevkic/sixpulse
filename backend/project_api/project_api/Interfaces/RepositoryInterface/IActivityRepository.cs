@@ -4,7 +4,7 @@ namespace project_api.Interfaces.RepositoryInterface
 {
     public interface IActivityRepository
     {
-        Task<IEnumerable<Activity>> GetAllActivityForUserAsync(long UserId);
+        Task<List<Activity>> GetAllActivityForUserAsync(long UserId);
         public Task<Activity> GetByIdAsync(long Id);
     }
 }

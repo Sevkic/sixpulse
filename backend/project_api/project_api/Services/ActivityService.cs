@@ -13,7 +13,7 @@ namespace project_api.Services
             this._activityRepository = activityRepository;
         }
 
-        public async Task<IEnumerable<Activity>> GetAllActivityForUserAsync(long UserId)
+        public async Task<List<Activity>> GetAllActivityForUserAsync(long UserId)
         {
             return await _activityRepository.GetAllActivityForUserAsync(UserId);
         }

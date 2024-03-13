@@ -14,11 +14,11 @@ namespace project_api.Repository
             _dataContext = dataContext;
         }
 
-        public async Task<IEnumerable<Activity>> GetAllActivityForUserAsync(long UserId)
+        public async Task<List<Activity>> GetAllActivityForUserAsync(long UserId)
         {
             return await _dataContext.UserActivities
                 .Where(x => x.UserId == UserId)
-                .Select(x => x.Activity)
+                .Select(y => y.Activity)
                 .ToListAsync();
         }
 

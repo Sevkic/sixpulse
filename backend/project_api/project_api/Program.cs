@@ -27,6 +27,8 @@ namespace project_api
             builder.Services.AddScoped<IGlobalRoleRepository, GlobalRoleRepository>();
             builder.Services.AddScoped<ITokenService, TokenService>();
             builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+            builder.Services.AddScoped<IActivityRepository, ActivityRepository>();
+            builder.Services.AddScoped<IActivityService, ActivityService>();
 
 
             // Konfiguracija JWT autentifikacije
