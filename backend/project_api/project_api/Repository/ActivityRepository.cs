@@ -17,14 +17,25 @@ namespace project_api.Repository
         public async Task<List<Activity>> GetAllActivityForUserAsync(long UserId)
         {
             return await _dataContext.UserActivities
-                .Where(x => x.UserId == UserId)
-                .Select(y => y.Activity)
-                .ToListAsync();
+             .Where(x => x.UserId == UserId)
+             .Include(ua => ua.Activity)
+             .Include(ua => ua.Activity.Status)
+             .Include(ua => ua.Activity.Project)
+             .Select(y => y.Activity)
+             .ToListAsync();
         }
 
         public async Task<Activity> GetByIdAsync(long Id)
         {
-            return await _dataContext.Activity.FirstOrDefaultAsync(a => a.ActivityId == Id);
+            if(await _dataContext.Activity.FirstOrDefaultAsync(a => a.ActivityId == Id) == null)
+            {
+                return null; 
+            }
+
+            return await _dataContext.Activity
+               .Include("Status")
+               .FirstOrDefaultAsync(a => a.ActivityId == Id);
+
         }
     }
 }

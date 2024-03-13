@@ -6,6 +6,7 @@ using Microsoft.OpenApi.Models;
 using project_api.Data;
 using project_api.Interfaces.RepositoryInterface;
 using project_api.Interfaces.ServiceInterface;
+using project_api.Mappings;
 using project_api.Repository;
 using project_api.Services;
 using System.Text;
@@ -30,6 +31,7 @@ namespace project_api
             builder.Services.AddScoped<IActivityRepository, ActivityRepository>();
             builder.Services.AddScoped<IActivityService, ActivityService>();
 
+            builder.Services.AddAutoMapper(typeof(AutoMapperActivity));
 
             // Konfiguracija JWT autentifikacije
             builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
