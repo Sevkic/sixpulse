@@ -31,11 +31,10 @@ namespace project_api.Repository
             {
                 return null; 
             }
-
             return await _dataContext.Activity
-               .Include("Status")
-               .FirstOrDefaultAsync(a => a.ActivityId == Id);
-
+            .Include(a => a.Status)
+            .Include(a => a.Project)
+            .FirstOrDefaultAsync(a => a.ActivityId == Id);
         }
     }
 }

@@ -1,4 +1,6 @@
-﻿namespace project_api.Models.DTOs
+﻿using System.Runtime.CompilerServices;
+
+namespace project_api.Models.DTOs
 {
     public class ActivityDto
     {
@@ -9,5 +11,6 @@
         public string Name { get; set; }
         public string Project { get; set; }
         public string Status { get; set; }
+
     }
 }

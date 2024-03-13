@@ -8,7 +8,7 @@ namespace project_api.Mappings
     {
         public AutoMapperActivity()
         {
-            CreateMap<Activity, AllActivityDto>()
+            CreateMap<Activity, ActivityDto>()
                 .ForMember(dest => dest.Project, opt => opt.MapFrom(src => src.Project.name))
                 .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.Name))
                 ;

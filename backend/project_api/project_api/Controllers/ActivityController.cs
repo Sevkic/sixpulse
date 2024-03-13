@@ -25,39 +25,40 @@ namespace project_api.Controllers
 
         [HttpGet]
         [Route("User/{Id:long}")]
-        [ProducesResponseType(200, Type = typeof(List<AllActivityDto>))]
+        [ProducesResponseType(200, Type = typeof(List<ActivityDto>))]
         public async Task<IActionResult> getAllActivityForUser(long Id)
         {
             //proveriti da li user postoji,sacekati UserService
-            var domain_activities = await _activityService.GetAllActivityForUserAsync(Id);
+            var domainActivities = await _activityService.GetAllActivityForUserAsync(Id);
 
-            if(domain_activities == null)
+            if(domainActivities == null)
             {
                 return NotFound();
             }
 
             //mapirati podatke u DTO
 
-            var activitiesDto = mapper.Map<List<AllActivityDto>>(domain_activities);
+            var activitiesDto = mapper.Map<List<ActivityDto>>(domainActivities);
 
             return Ok(activitiesDto);
         }
 
         [HttpGet]
         [Route("{Id:long}")]
-        [ProducesResponseType(200, Type = typeof(Activity))]
+        [ProducesResponseType(200, Type = typeof(ActivityDto))]
         public async Task<IActionResult> getActivityById([FromRoute]long Id)
         {   
             //uzeti activity model iz baze
-            var activity = await _activityService.GetByIdAsync(Id);
-            if(activity == null)
+            var domainActivity = await _activityService.GetByIdAsync(Id);
+            if(domainActivity == null)
             {
                 return NotFound();
             }
-
             //mapirati ti ga u dto
 
-            return Ok(activity);
+            var activityDto = mapper.Map<ActivityDto>(domainActivity);
+
+            return Ok(activityDto);
         }
     }
 }
