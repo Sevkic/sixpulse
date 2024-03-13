@@ -1,0 +1,48 @@
+
+div{
+    vertical-align: top;
+}
+
+.row{
+    border: 1px solid black;
+    justify-content: space-between;
+    text-align: center;
+    width: 100%;
+}
+
+.row-el{
+    display: inline-block;
+    margin: 15px auto;
+    width: 11%;
+    text-align: center;
+    height: 1.5rem;
+    line-height: 1.5rem;
+}
+
+.row-subproject{
+    border: 1px solid black;
+    display: inline-block;
+    width: 100%;
+    padding: 15px 0px;
+    margin: none;
+    height: 1.5rem;
+    line-height: 1.5rem;
+}
+
+.subproject-left{
+    float: left;
+    margin-left: 15px;
+}
+
+.subproject-right{
+    float: right;
+    margin-right: 15px;
+}
+
+.view{
+    height: fit-content;
+    border-radius: 15px;
+}
+
+
+
