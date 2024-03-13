@@ -1,10 +1,10 @@
 ﻿using project_api.Data;
-using project_api.Interfaces;
+using project_api.Interfaces.RepositoryInterface;
 using project_api.Models;
 
 namespace project_api.Repository
 {
-   
+
     public class GlobalRoleRepository : IGlobalRoleRepository
     {
         private readonly DataContext _context;

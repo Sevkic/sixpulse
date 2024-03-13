@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using project_api.Interfaces;
+using project_api.Interfaces.RepositoryInterface;
+using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
 using project_api.Models.DTOs;
 

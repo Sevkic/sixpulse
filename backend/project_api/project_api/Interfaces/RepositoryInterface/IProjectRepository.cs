@@ -1,6 +1,6 @@
 ﻿using project_api.Models;
 
-namespace project_api.Interfaces
+namespace project_api.Interfaces.RepositoryInterface
 {
     public interface IProjectRepository
     {

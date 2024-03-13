@@ -1,5 +1,5 @@
 ﻿using Microsoft.IdentityModel.Tokens;
-using project_api.Interfaces;
+using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
