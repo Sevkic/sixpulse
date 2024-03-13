@@ -1,141 +1,257 @@
 <h2>New Task</h2>
-<div id="wrapper">
-    <div>
-        <mat-grid-list cols="2" rowHeight="7:3" gutterSize="10px">
-            <mat-grid-tile rowspan="3" id="generalInfo" class="panel">
-                <div class="inner">
-                    <h4>General Information</h4>
+<div id="wrapper" >
+    <form [formGroup]="newTaskForm" (submit)="createTask()">
+        <div>
+            <mat-grid-list cols="2" rowHeight="7:3" gutterSize="10px">
+                <mat-grid-tile rowspan="3" id="generalInfo" class="panel">
+                    <div class="inner">
 
-                    <div>
-                        <label>Title</label><br>
-                        <input matInput type="text">
-                    </div>
-
-                    <div class="double">
+                        <h4>General Information</h4>
                         <div>
-                            <label>Priority</label><br>
-                                <select>
+                            <label>Title</label><br>
+                            <input matInput type="text" formControlName="title">
+                        </div>
+
+                        <div class="double">
+                            <div>
+                                <label>Priority</label><br>
+                                <select formControlName="priority">
+                                    <option value="0"></option>
+                                    <option value="1">Jedan</option>
+                                    <option value="2">Dva</option>
+                                    <option value="3">Tri</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label>Subproject</label><br>
+                                <select formControlName="subproject">
+                                    <option value="0"></option>
+                                    <option value="1">Jedan</option>
+                                    <option value="2">Dva</option>
+                                    <option value="3">Tri</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="double">
+                            <div style="margin-right: 50px;">
+                                <label>Start Date:</label><br>
+                                <input matInput
+                                [matDatepicker]="startDate"
+                                (click)="startDate.open()"
+                                style="height: 30px; 
+                                width: 130px;
+                                border-radius: 4px; 
+                                border: 1px solid rgb(74, 74, 74);"
+                                formControlName="startDate">
+
+                                <mat-datepicker-toggle 
+                                matSuffix 
+                                [for]="startDate"
+                                style="padding: 0px; position: absolute;"
+                                >
+                                </mat-datepicker-toggle>
+
+                                <mat-datepicker #startDate>
+                                </mat-datepicker>
+                            </div>
+                            <div>
+                                <label>End Date:</label><br>
+                                <input matInput
+                                [matDatepicker]="endDate"
+                                (click)="endDate.open()"
+                                style="height: 30px; 
+                                width: 130px;
+                                border-radius: 4px; 
+                                border: 1px solid rgb(74, 74, 74);"
+                                formControlName="endDate">
+
+                                <mat-datepicker-toggle 
+                                matSuffix 
+                                [for]="endDate"
+                                style="padding: 0px; position: absolute;"
+                                >
+                                </mat-datepicker-toggle>
+
+                                <mat-datepicker #endDate>
+                                </mat-datepicker>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label>Description</label><br>
+                            <textarea formControlName="description"></textarea>
+                        </div>
+
+                        <label>To-Dos</label>
+                        <div id="todoList">
+                            <!--??????-->
+                            <div class="newTodo">
+                                <mat-icon class="todoIcon">add</mat-icon>
+                                <input type="text" #newTodo>
+                                <button type="button" (click)="addToDo(newTodo, newTodo.value);" id="addTodoBtn">
+                                    <mat-icon class="checkIcon">
+                                        check
+                                    </mat-icon>
+                                </button>
+                            </div>
+
+                            <div class="todos" *ngFor="let item of todos">
+                                <mat-icon class="todoIcon">remove</mat-icon>
+                                <textarea type="text" #todo value="{{item}}" disabled></textarea>
+                                <button type="button" (click)="removeToDo(todo.value)" id="removeTodoBtn">
+                                    <mat-icon class="cancelIcon">cancel</mat-icon>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </mat-grid-tile>
+
+                <mat-grid-tile id="people" class="panel">
+                    <div class="inner">
+                        <h4>People</h4>
+                        <div class="double">
+                            <div id="doubleInner">
+                                <label>Responsible:</label><br>
+                                <select formControlName="responsible">
+                                    <option></option>
                                     <option>Jedan</option>
                                     <option>Dva</option>
                                     <option>Tri</option>
                                 </select>
-                        </div>
-                        <div>
-                            <label>Subproject</label><br>
-                            <select>
-                                <option>Jedan</option>
-                                <option>Dva</option>
-                                <option>Tri</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="double">
-                        <div style="margin-right: 50px;">
-                            <label>Start Date:</label><br>
-                            <input matInput
-                            [matDatepicker]="startDate"
-                            (click)="startDate.open()"
-                            style="height: 30px; 
-                            width: 130px;
-                            border-radius: 4px; 
-                            border: 1px solid rgb(74, 74, 74);">
-
-                            <mat-datepicker-toggle 
-                            matSuffix 
-                            [for]="startDate"
-                            style="padding: 0px; position: absolute;"
-                            >
-                            </mat-datepicker-toggle>
-
-                            <mat-datepicker #startDate>
-                            </mat-datepicker>
-                        </div>
-                        <div>
-                            <label>End Date:</label><br>
-                            <input matInput
-                            [matDatepicker]="endDate"
-                            (click)="endDate.open()"
-                            style="height: 30px; 
-                            width: 130px;
-                            border-radius: 4px; 
-                            border: 1px solid rgb(74, 74, 74);">
-
-                            <mat-datepicker-toggle 
-                            matSuffix 
-                            [for]="endDate"
-                            style="padding: 0px; position: absolute;"
-                            >
-                            </mat-datepicker-toggle>
-
-                            <mat-datepicker #endDate>
-                            </mat-datepicker>
-                        </div>
-                    </div>
-
-                    <div>
-                        <label>Description</label><br>
-                        <textarea></textarea>
-                    </div>
-
-                    <label>To-Dos</label>
-                    <div id="todoList">
-                        <!--??????-->
-                        <div class="newTodo">
-                            -
-                            <input type="text" #newTodo>
-                            <button (click)="addToDo(newTodo, newTodo.value);" id="addTodoBtn">
-                                <mat-icon class="checkIcon">
-                                    check
-                                </mat-icon>
-                            </button>
-                        </div>
-
-                        <div class="todos" *ngFor="let item of todos">
-                            -
-                            <textarea type="text" #todo value="{{item}}" disabled></textarea>
-                            <button (click)="removeToDo(todo.value)" id="removeTodoBtn">
-                                <mat-icon class="cancelIcon">cancel</mat-icon>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </mat-grid-tile>
-
-            <mat-grid-tile id="people" class="panel">
-                <div class="inner">
-                    <h4>People</h4>
-                    <div class="double">
-                        <div id="doubleInner">
-                            <label>Responsible:</label><br>
-                            <select>
-                                <option>Jedan</option>
-                                <option>Dva</option>
-                                <option>Tri</option>
-                            </select>
-                        </div>
-                        <div id="doubleInner2">
-                            <label>Assignees:</label><br>
-                            <div id="customMultiselect" 
-                                (click)="showMultiselect(customMultiselectOptions)">
-                                Select
-                                <mat-icon class="expandIcon">expand_more</mat-icon>
                             </div>
-                            <div id="customMultiselectOptions" #customMultiselectOptions >
-                                <div class="option" *ngFor="let option of options" (click)="addAssignee(option.name)">
-                                    <span>{{option.name}}</span>
-                                    <input type="checkbox" (mouseup)="addAssignee(option.name)" [checked]="option.checked" style="z-index: -1;">
+                            <div id="doubleInner2">
+                                <label>Assignees:</label><br>
+                                <div id="customMultiselect" 
+                                    (click)="showMultiselect(customMultiselectOptions)">
+                                    &nbsp;
+                                    <mat-icon class="expandIcon">expand_more</mat-icon>
+                                </div>
+                                <div id="customMultiselectOptions" #customMultiselectOptions >
+                                    <div class="option" *ngFor="let option of options" (click)="addAssignee(option.name)">
+                                        <span>{{option.name}}</span>
+                                        <input type="checkbox" (mouseup)="addAssignee(option.name)" [checked]="option.checked" style="z-index: -1;">
+                                    </div>
+                                </div>
+                                <div id="selectedAssignees">
+                                    <mat-chip-set>
+                                        <mat-chip-option 
+                                            *ngFor="let assignee of assignees" 
+                                            (removed)="removeAssignee(assignee)"
+                                            style="font-size: 13px; height: 25px;"
+                                        >
+                                            {{assignee}}
+                                            <button type="button" matChipRemove>
+                                                <mat-icon>cancel</mat-icon>
+                                            </button>
+                                        </mat-chip-option>
+                                    </mat-chip-set>
                                 </div>
                             </div>
-                            <div id="selectedAssignees">
+                        </div>
+                    </div>
+                </mat-grid-tile>
+
+                <mat-grid-tile id="linkedTasks" class="panel">
+                    <div class="inner">
+                        <h4>Linked Tasks</h4>
+                        <div class="doubleLinks">
+                            <div class="doubleLinksInner">
+                                <label>Blocked by:</label><br>
+                                <div>
+                                    <div id="customMultiselect" 
+                                        (click)="showMultiselect(customMultiselectBlockedByOptions)">
+                                        &nbsp;
+                                        <mat-icon class="expandIcon">expand_more</mat-icon>
+                                    </div>
+                                    <div id="customMultiselectOptions" #customMultiselectBlockedByOptions >
+                                        <div class="option" *ngFor="let option of optionsBlockedBy" (click)="addBlockedBy(option.title)">
+                                            <span>{{option.title}}</span>
+                                            <input type="checkbox" (mouseup)="addBlockedBy(option.title)" [checked]="option.checked" style="z-index: -1;">
+                                        </div>
+                                    </div>
+                                    <div id="selectedAssignees">
+                                        <mat-chip-set>
+                                            <mat-chip-option 
+                                                *ngFor="let block of blockedBy" 
+                                                (removed)="removeBlockedBy(block)"
+                                                style="font-size: 13px; height: 25px;"
+                                            >
+                                                {{block}}
+                                                <button type="button" matChipRemove>
+                                                    <mat-icon>cancel</mat-icon>
+                                                </button>
+                                            </mat-chip-option>
+                                        </mat-chip-set>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="doubleLinksInner">
+                                <label>Blocking:</label><br>
+                                <div>
+                                    <div id="customMultiselect" 
+                                        (click)="showMultiselect(customMultiselectBlockingOptions)">
+                                        &nbsp;
+                                        <mat-icon class="expandIcon">expand_more</mat-icon>
+                                    </div>
+                                    <div id="customMultiselectOptions" #customMultiselectBlockingOptions >
+                                        <div class="option" *ngFor="let option of optionsBlocking" (click)="addBlocking(option.title)">
+                                            <span>{{option.title}}</span>
+                                            <input type="checkbox" (mouseup)="addBlocking(option.title)" [checked]="option.checked" style="z-index: -1;">
+                                        </div>
+                                    </div>
+                                    <div id="selectedAssignees">
+                                        <mat-chip-set>
+                                            <mat-chip-option 
+                                                *ngFor="let block of blocking" 
+                                                (removed)="removeBlocking(block)"
+                                                style="font-size: 13px; height: 25px;"
+                                            >
+                                                {{block}}
+                                                <button type="button" matChipRemove>
+                                                    <mat-icon>cancel</mat-icon>
+                                                </button>
+                                            </mat-chip-option>
+                                        </mat-chip-set>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </mat-grid-tile>
+
+                <mat-grid-tile id="attachments" class="panel">
+                    <div class="inner">
+                        <h4>Attachments</h4>
+                        <div class="double">
+                            <div id="drop">
+                                <ngx-file-drop 
+                                dropZoneLabel="Drop files here" (onFileDrop)="dropped($event)" 
+                                (onFileOver)="fileOver($event)" (onFileLeave)="fileLeave($event)"
+                                dropZoneClassName="myDropZone"
+                                contentClassName="myContent">
+                                    <ng-template 
+                                    ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
+                                    Drag and drop files or
+                                    <button type="button" 
+                                        (click)="openFileSelector()"
+                                        class="myBrowseBtn"
+                                    >
+                                        Click to browse
+                                    </button>
+                                    </ng-template>
+                                </ngx-file-drop>
+                            </div>
+                            <div id="chips">
                                 <mat-chip-set>
                                     <mat-chip-option 
-                                        *ngFor="let assignee of assignees" 
-                                        (removed)="removeAssignee(assignee)"
+                                        *ngFor="let item of files" 
+                                        (removed)="removeFile(item)"
                                         style="font-size: 13px; height: 25px;"
                                     >
-                                        {{assignee}}
-                                        <button matChipRemove>
+                                        {{item.relativePath}}
+                                        <button type="button"  matChipRemove>
                                             <mat-icon>cancel</mat-icon>
                                         </button>
                                     </mat-chip-option>
@@ -143,121 +259,13 @@
                             </div>
                         </div>
                     </div>
-                </div>
-            </mat-grid-tile>
+                </mat-grid-tile>
 
-            <mat-grid-tile id="linkedTasks" class="panel">
-                <div class="inner">
-                    <h4>Linked Tasks</h4>
-                    <div class="doubleLinks">
-                        <div class="doubleLinksInner">
-                            <label>Blocked by:</label><br>
-                            <div>
-                                <div id="customMultiselect" 
-                                    (click)="showMultiselect(customMultiselectBlockedByOptions)">
-                                    Select
-                                    <mat-icon class="expandIcon">expand_more</mat-icon>
-                                </div>
-                                <div id="customMultiselectOptions" #customMultiselectBlockedByOptions >
-                                    <div class="option" *ngFor="let option of optionsBlockedBy" (click)="addBlockedBy(option.title)">
-                                        <span>{{option.title}}</span>
-                                        <input type="checkbox" (mouseup)="addBlockedBy(option.title)" [checked]="option.checked" style="z-index: -1;">
-                                    </div>
-                                </div>
-                                <div id="selectedAssignees">
-                                    <mat-chip-set>
-                                        <mat-chip-option 
-                                            *ngFor="let block of blockedBy" 
-                                            (removed)="removeBlockedBy(block)"
-                                            style="font-size: 13px; height: 25px;"
-                                        >
-                                            {{block}}
-                                            <button matChipRemove>
-                                                <mat-icon>cancel</mat-icon>
-                                            </button>
-                                        </mat-chip-option>
-                                    </mat-chip-set>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="doubleLinksInner">
-                            <label>Blocking:</label><br>
-                            <div>
-                                <div id="customMultiselect" 
-                                    (click)="showMultiselect(customMultiselectBlockingOptions)">
-                                    Select
-                                    <mat-icon class="expandIcon">expand_more</mat-icon>
-                                </div>
-                                <div id="customMultiselectOptions" #customMultiselectBlockingOptions >
-                                    <div class="option" *ngFor="let option of optionsBlocking" (click)="addBlocking(option.title)">
-                                        <span>{{option.title}}</span>
-                                        <input type="checkbox" (mouseup)="addBlocking(option.title)" [checked]="option.checked" style="z-index: -1;">
-                                    </div>
-                                </div>
-                                <div id="selectedAssignees">
-                                    <mat-chip-set>
-                                        <mat-chip-option 
-                                            *ngFor="let block of blocking" 
-                                            (removed)="removeBlocking(block)"
-                                            style="font-size: 13px; height: 25px;"
-                                        >
-                                            {{block}}
-                                            <button matChipRemove>
-                                                <mat-icon>cancel</mat-icon>
-                                            </button>
-                                        </mat-chip-option>
-                                    </mat-chip-set>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </mat-grid-tile>
-
-            <mat-grid-tile id="attachments" class="panel">
-                <div class="inner">
-                    <h4>Attachments</h4>
-                    <div class="double">
-                        <div id="drop">
-                            <ngx-file-drop 
-                            dropZoneLabel="Drop files here" (onFileDrop)="dropped($event)" 
-                            (onFileOver)="fileOver($event)" (onFileLeave)="fileLeave($event)"
-                            dropZoneClassName="myDropZone"
-                            contentClassName="myContent">
-                                <ng-template 
-                                ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
-                                Drag and drop files or
-                                <button type="button" 
-                                    (click)="openFileSelector()"
-                                    class="myBrowseBtn"
-                                >
-                                    Click to browse
-                                </button>
-                                </ng-template>
-                            </ngx-file-drop>
-                        </div>
-                        <div id="chips">
-                            <mat-chip-set>
-                                <mat-chip-option 
-                                    *ngFor="let item of files" 
-                                    (removed)="removeFile(item)"
-                                    style="font-size: 13px; height: 25px;"
-                                >
-                                    {{item.relativePath}}
-                                    <button matChipRemove>
-                                        <mat-icon>cancel</mat-icon>
-                                    </button>
-                                </mat-chip-option>
-                            </mat-chip-set>
-                        </div>
-                    </div>
-                </div>
-            </mat-grid-tile>
-
-        </mat-grid-list>
-    </div>
-    <div id="dialogButtons">
-        <button mat-flat-button (click)="dialogRef.close()">Cancel</button>
-        <button mat-flat-button id="createBtn" (click)="dialogRef.close()">Create</button>
-    </div>
+            </mat-grid-list>
+        </div>
+        <div id="dialogButtons">
+            <button mat-flat-button type="button" (click)="dialogRef.close()">Cancel</button>
+            <button mat-flat-button type="submit" id="createBtn">Create</button>
+        </div>
+    </form>
 </div>

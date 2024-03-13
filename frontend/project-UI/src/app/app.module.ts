@@ -4,7 +4,6 @@ import { BrowserModule, provideClientHydration } from '@angular/platform-browser
 import { HttpClientModule, provideHttpClient, withFetch } from '@angular/common/http';
 import { AppRoutingModule } from './app-routing.module';
 import { MaterialModule } from './material/material.module'; //<-- ovde importovati module iz Angular Material biblioteke
-import { FormsModule } from '@angular/forms';
 import { ReactiveFormsModule} from '@angular/forms';
 
 /* COMPONENTS */
@@ -48,7 +47,6 @@ import { provideNativeDateAdapter } from '@angular/material/core';
     BrowserModule,
     AppRoutingModule,
     MaterialModule,
-    FormsModule,
     ReactiveFormsModule,
     HttpClientModule
   ],

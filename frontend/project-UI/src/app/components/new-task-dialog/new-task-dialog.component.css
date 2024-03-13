@@ -103,9 +103,11 @@ input[type='text']{
 
 textarea{
     width: 360px;
+    max-width: 360px;
     border: 1px solid rgb(74, 74, 74);
     border-radius: 4px;
     height: 100px;
+    max-height: 100px;
 }
 
 select{
@@ -154,7 +156,9 @@ select{
 
 #todoList{
     overflow-y: scroll;
-    height: 115px;
+    min-height: 115px;
+    height: 140px;
+    max-height: 140px;
 }
 
 .checkIcon
@@ -228,4 +232,10 @@ select{
 #selectedAssignees{
     height: 70px;
     overflow-y: scroll;
+}
+
+.todoIcon{
+    transform: scale(0.65);
+    position: relative;
+    top: 6px;
 }

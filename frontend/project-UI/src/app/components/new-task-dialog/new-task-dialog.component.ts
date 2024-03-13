@@ -1,6 +1,6 @@
 import { DialogRef, DIALOG_DATA } from '@angular/cdk/dialog';
-import { Component, Inject } from '@angular/core';
-import { FormControl, FormGroup, FormsModule } from '@angular/forms';
+import { Component, Inject, inject } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { MaterialModule } from '../../material/material.module';
 import { NgxFileDropModule } from 'ngx-file-drop';
 import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from 'ngx-file-drop';
@@ -12,31 +12,41 @@ import { CommonModule } from '@angular/common';
   templateUrl: './new-task-dialog.component.html',
   styleUrl: './new-task-dialog.component.css',
   imports: [
-    FormsModule,
     MaterialModule,
     NgxFileDropModule,
-    CommonModule]
+    CommonModule,
+    ReactiveFormsModule]
 })
 export class NewTaskDialogComponent {
 
-  newTaskForm = new FormGroup({
-    title: new FormControl(''),
-    priority: new FormControl(''),
-    subproject: new FormControl(''),
-    startDate: new FormControl(''),
-    endDate: new FormControl(''),
-    description: new FormControl(''),
-    todos: new FormControl(''),
-    responsible: new FormControl(''),
-    assignees: new FormControl(''),
-    blockedBy: new FormControl(''),
-    blocks: new FormControl(''),
-    attachments: new FormControl('')
+  fb = inject(FormBuilder)
+
+  newTaskForm = this.fb.group({
+    title: [(''), Validators.required],
+    priority: [(''), Validators.required],
+    subproject: [(''), Validators.required],
+    startDate: [(''), Validators.required],
+    endDate: [(''), Validators.required],
+    description: [(''), Validators.required],
+    todos: [['']],
+    responsible: [(''), Validators.required],
+    assignees: [[''], Validators.required],
+    blockedBy: [['']],
+    blocking: [['']],
+    attachments: [['']]
   });
   
-  constructor(
-    public dialogRef: DialogRef<string>
-  ) {}
+  constructor(public dialogRef: DialogRef<string>, fb: FormBuilder) {}
+
+  public createTask(){
+    this.newTaskForm.controls.todos.setValue(this.todos);
+    this.newTaskForm.controls.assignees.setValue(this.assignees);
+    this.newTaskForm.controls.blockedBy.setValue(this.blockedBy);
+    this.newTaskForm.controls.blocking.setValue(this.blocking);
+
+    console.log("reactive form submitted");
+    console.log(this.newTaskForm);
+  }
 
   //DRAG AND DROP
   public files: NgxFileDropEntry[] = [];
@@ -184,4 +194,5 @@ export class NewTaskDialogComponent {
         option.checked = false;
     }
   }
+
 }
