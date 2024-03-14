@@ -18,7 +18,6 @@
     margin: 0px;
     font-size: 40px;
     font-weight: 500;
-    font-family: 'Times New Roman', Times, serif;
 }
 
 .right-header{
@@ -31,7 +30,7 @@
     background-color: cornflowerblue;
     color: black;
     opacity: 80%;
-    margin-top: 5px;
+    margin-top: 25px;
 }
 
 .route{

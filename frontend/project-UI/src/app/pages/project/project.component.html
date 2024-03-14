@@ -42,7 +42,7 @@
             >+ Add</button>
 
             <mat-menu #addButton="matMenu" xPosition="before">
-                <button mat-menu-item>Task</button>
+                <button mat-menu-item (click)="openDialog()">Task</button>
                 <button mat-menu-item>Milestone</button>
                 <button mat-menu-item>Subproject</button>
             </mat-menu>
