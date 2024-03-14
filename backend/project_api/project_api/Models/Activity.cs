@@ -8,7 +8,6 @@
         public int Priority { get; set; }
         public string Name { get; set; }
 
-
         public Project Project { get; set; }
         public ActivityStatus Status { get; set; }
         public ICollection<UserActivity> UserActivities { get; set; }

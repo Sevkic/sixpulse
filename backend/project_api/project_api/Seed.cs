@@ -15,6 +15,47 @@ namespace project_api.Data
 
         public void SeedDataContext()
         {
+            if (!_dataContext.NotificationsType.Any())
+            {
+
+                var notificationtypes = new List<NotificationType>
+                {
+                    new NotificationType
+                    {
+                        Id = 1,
+                        Name = "Dodat na projekat"
+                    },
+                    new NotificationType
+                    {
+                        Id = 2,
+                        Name = "Dodjenjen novi task"
+                    },
+                    new NotificationType
+                    {
+                        Id = 3,
+                        Name = "Uklonjen sa projekta"
+                    },
+                    new NotificationType
+                    {
+                        Id = 4,
+                        Name = "Dobio komentar"
+                    },
+                    new NotificationType
+                    {
+                        Id = 5,
+                        Name = "Istekao rok za task"
+                    },
+                    new NotificationType
+                    {
+                        Id = 6,
+                        Name = "Promena statusa task"
+                    },
+                };
+
+                _dataContext.NotificationsType.AddRange(notificationtypes);
+                _dataContext.SaveChanges();
+            }
+
             if (!_dataContext.GlobalRole.Any())
             {
 

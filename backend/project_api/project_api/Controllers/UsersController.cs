@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using project_api.Interfaces;
+using project_api.Interfaces.ServiceInterface;
 
 namespace project_api.Controllers
 {
