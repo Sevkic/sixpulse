@@ -25,6 +25,9 @@ import { TimelineViewComponent } from './components/timeline-view/timeline-view.
 import { NewTaskDialogComponent } from './components/new-task-dialog/new-task-dialog.component'
 import { DEFAULT_DIALOG_CONFIG } from '@angular/cdk/dialog';
 import { provideNativeDateAdapter } from '@angular/material/core';
+import { DetectFilterExpandableBarComponent } from './components/detect-filter-expandable-bar/detect-filter-expandable-bar.component';
+
+
 
 @NgModule({
   declarations: [
@@ -41,7 +44,8 @@ import { provideNativeDateAdapter } from '@angular/material/core';
     ProjectDetailsComponent,
     ListViewComponent,
     BoardViewComponent,
-    TimelineViewComponent
+    TimelineViewComponent,
+    DetectFilterExpandableBarComponent
   ],
   imports: [
     BrowserModule,
