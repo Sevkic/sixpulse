@@ -8,14 +8,14 @@
 
                         <h4>General Information</h4>
                         <div>
-                            <label *ngIf="newTaskForm.get('title')?.untouched || newTaskForm.get('title')?.valid">Title</label>
+                            <label *ngIf="newTaskForm.get('title')?.untouched || newTaskForm.get('title')?.valid">Title *</label>
                             <label class="validationMessage" *ngIf="newTaskForm.get('title')?.invalid  && newTaskForm.get('title')?.touched">Title *</label><br>
                             <input matInput type="text" formControlName="title">
                         </div>
 
                         <div class="double">
                             <div>
-                                <label *ngIf="newTaskForm.get('priority')?.untouched || newTaskForm.get('priority')?.valid">Priority</label>
+                                <label *ngIf="newTaskForm.get('priority')?.untouched || newTaskForm.get('priority')?.valid">Priority *</label>
                                 <label class="validationMessage" *ngIf="newTaskForm.get('priority')?.invalid  && newTaskForm.get('priority')?.touched">Priority *</label><br>
                                 <select formControlName="priority">
                                     <option value="0"></option>
@@ -26,7 +26,7 @@
                             </div>
 
                             <div>
-                                <label *ngIf="newTaskForm.get('subproject')?.untouched || newTaskForm.get('subproject')?.valid">Subproject</label>
+                                <label *ngIf="newTaskForm.get('subproject')?.untouched || newTaskForm.get('subproject')?.valid">Subproject *</label>
                                 <label class="validationMessage" *ngIf="newTaskForm.get('subproject')?.invalid  && newTaskForm.get('subproject')?.touched">Subproject *</label><br>
                                 <select formControlName="subproject">
                                     <option value="0"></option>
@@ -39,7 +39,7 @@
 
                         <div class="double">
                             <div style="margin-right: 50px;">
-                                <label *ngIf="newTaskForm.get('startDate')?.untouched || newTaskForm.get('startDate')?.valid">Start Date</label>
+                                <label *ngIf="newTaskForm.get('startDate')?.untouched || newTaskForm.get('startDate')?.valid">Start Date *</label>
                                 <label class="validationMessage" *ngIf="newTaskForm.get('startDate')?.invalid  && newTaskForm.get('startDate')?.touched">Start Date *</label><br>
                                 <input matInput
                                 [matDatepicker]="startDate"
@@ -61,7 +61,7 @@
                                 </mat-datepicker>
                             </div>
                             <div>
-                                <label *ngIf="newTaskForm.get('endDate')?.untouched || newTaskForm.get('endDate')?.valid">End Date</label>
+                                <label *ngIf="newTaskForm.get('endDate')?.untouched || newTaskForm.get('endDate')?.valid">End Date *</label>
                                 <label class="validationMessage" *ngIf="newTaskForm.get('endDate')?.invalid  && newTaskForm.get('endDate')?.touched">End Date *</label><br>
                                 <input matInput
                                 [matDatepicker]="endDate"
@@ -85,7 +85,7 @@
                         </div>
 
                         <div>
-                            <label *ngIf="newTaskForm.get('description')?.untouched || newTaskForm.get('description')?.valid">Description</label>
+                            <label *ngIf="newTaskForm.get('description')?.untouched || newTaskForm.get('description')?.valid">Description *</label>
                             <label class="validationMessage" *ngIf="newTaskForm.get('description')?.invalid  && newTaskForm.get('description')?.touched">Description *</label><br>
                             <textarea formControlName="description"></textarea>
                         </div>
@@ -94,7 +94,6 @@
                         <div id="todoList">
                             <!--??????-->
                             <div class="newTodo">
-                                <mat-icon class="todoIcon">add</mat-icon>
                                 <input type="text" #newTodo>
                                 <button type="button" (click)="addToDo(newTodo, newTodo.value);" id="addTodoBtn">
                                     <mat-icon class="checkIcon">
@@ -104,10 +103,9 @@
                             </div>
 
                             <div class="todos" *ngFor="let item of todos">
-                                <mat-icon class="todoIcon">remove</mat-icon>
                                 <textarea type="text" #todo value="{{item}}" disabled></textarea>
                                 <button type="button" (click)="removeToDo(todo.value)" id="removeTodoBtn">
-                                    <mat-icon class="cancelIcon">cancel</mat-icon>
+                                    <mat-icon class="cancelIcon">close</mat-icon>
                                 </button>
                             </div>
                         </div>
@@ -119,7 +117,7 @@
                         <h4>People</h4>
                         <div class="double">
                             <div id="doubleInner">
-                                <label>Responsible:</label><br>
+                                <label>Responsible *</label><br>
                                 <select formControlName="responsible">
                                     <option></option>
                                     <option>Jedan</option>
@@ -128,19 +126,19 @@
                                 </select>
                             </div>
                             <div id="doubleInner2">
-                                <label>Assignees:</label><br>
+                                <label>Assignees</label><br>
                                 <div id="customMultiselect" 
                                     (click)="showMultiselect(customMultiselectOptions)">
                                     &nbsp;
                                     <mat-icon class="expandIcon">expand_more</mat-icon>
                                 </div>
-                                <div id="customMultiselectOptions" #customMultiselectOptions >
+                                <div id="customMultiselectOptions" #customMultiselectOptions>
                                     <div class="option" *ngFor="let option of options" (click)="addAssignee(option.name)">
                                         <span>{{option.name}}</span>
                                         <input type="checkbox" (mouseup)="addAssignee(option.name)" [checked]="option.checked" style="z-index: -1;">
                                     </div>
                                 </div>
-                                <div id="selectedAssignees">
+                                <div id="selectedAssignees" *ngIf="assignees.length > 0">
                                     <mat-chip-set>
                                         <mat-chip-option 
                                             *ngFor="let assignee of assignees" 
@@ -164,7 +162,7 @@
                         <h4>Linked Tasks</h4>
                         <div class="doubleLinks">
                             <div class="doubleLinksInner">
-                                <label>Blocked by:</label><br>
+                                <label>Blocked by</label><br>
                                 <div>
                                     <div id="customMultiselect" 
                                         (click)="showMultiselect(customMultiselectBlockedByOptions)">
@@ -177,7 +175,7 @@
                                             <input type="checkbox" (mouseup)="addBlockedBy(option.title)" [checked]="option.checked" style="z-index: -1;">
                                         </div>
                                     </div>
-                                    <div id="selectedAssignees">
+                                    <div id="selectedAssignees" *ngIf="blockedBy.length > 0">
                                         <mat-chip-set>
                                             <mat-chip-option 
                                                 *ngFor="let block of blockedBy" 
@@ -194,7 +192,7 @@
                                 </div>
                             </div>
                             <div class="doubleLinksInner">
-                                <label>Blocking:</label><br>
+                                <label>Blocking</label><br>
                                 <div>
                                     <div id="customMultiselect" 
                                         (click)="showMultiselect(customMultiselectBlockingOptions)">
@@ -207,7 +205,7 @@
                                             <input type="checkbox" (mouseup)="addBlocking(option.title)" [checked]="option.checked" style="z-index: -1;">
                                         </div>
                                     </div>
-                                    <div id="selectedAssignees">
+                                    <div id="selectedAssignees" *ngIf="blocking.length > 0">
                                         <mat-chip-set>
                                             <mat-chip-option 
                                                 *ngFor="let block of blocking" 
@@ -249,7 +247,7 @@
                                     </ng-template>
                                 </ngx-file-drop>
                             </div>
-                            <div id="chips">
+                            <div id="chips" *ngIf="files.length > 0">
                                 <mat-chip-set>
                                     <mat-chip-option 
                                         *ngFor="let item of files" 
