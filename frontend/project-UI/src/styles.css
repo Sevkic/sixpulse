@@ -13,6 +13,34 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
     margin: auto;
 }
 
-h1{
+h1, h2, h3, h4, h5{
     font-weight: lighter;
 }
+
+/*DRAG AND DROP STYLES*/
+
+.myDropZone{
+    border: 1px dashed rgb(151, 151, 151);
+    border-radius: 4px;
+}
+
+.myContent{
+    color: rgb(150, 150, 150);
+    padding: 25% 15%;
+    font-size: 10px;
+    text-align: center;
+}
+
+.myBrowseBtn{
+    border: none;
+    background-color: transparent;
+    color:cornflowerblue;
+    display: block;
+    margin: auto;
+    font-size: 10px;
+}
+.myBrowseBtn:hover{
+    color:rgb(17, 56, 128);
+}
+
+/**/

@@ -2,7 +2,8 @@ import { Component, ViewChild, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Project } from '../../models/project.model';
 import { ProjectService } from '../../services/project.service';
-import { MatButton } from '@angular/material/button';
+import { Dialog } from '@angular/cdk/dialog';
+import { NewTaskDialogComponent } from '../../components/new-task-dialog/new-task-dialog.component';
 
 @Component({
   selector: 'app-project',
@@ -13,13 +14,8 @@ export class ProjectComponent {
   projectService: ProjectService = inject(ProjectService);
   project?: Project | undefined;
   projectId: number = 0;
-  style = "colorBtn";
-  active = "primary";
-  @ViewChild('list') listBtn = MatButton;
-  @ViewChild('board') boardBtn = MatButton;
-  @ViewChild('timeline') timelineBtn = MatButton;
 
-  constructor(private route: ActivatedRoute){
+  constructor(private route: ActivatedRoute, public dialog: Dialog){
   }
 
   ngOnInit(){
@@ -36,5 +32,13 @@ export class ProjectComponent {
   onClick(num: number)
   {
     this.selected = num;
+  }
+
+  openDialog(): void {
+    const dialogRef = this.dialog.open<string>(NewTaskDialogComponent);
+
+    dialogRef.closed.subscribe(result => {
+      console.log('The dialog was closed')
+    });
   }
 }
