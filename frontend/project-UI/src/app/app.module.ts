@@ -1,25 +1,33 @@
+/* MODULES */
 import { NgModule } from '@angular/core';
 import { BrowserModule, provideClientHydration } from '@angular/platform-browser';
-import { HttpClient, provideHttpClient, withFetch } from '@angular/common/http';
-
+import { HttpClientModule, provideHttpClient, withFetch } from '@angular/common/http';
 import { AppRoutingModule } from './app-routing.module';
+import { MaterialModule } from './material/material.module'; //<-- ovde importovati module iz Angular Material biblioteke
+import { ReactiveFormsModule} from '@angular/forms';
+
+/* COMPONENTS */
 import { AppComponent } from './app.component';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { HomeComponent } from './pages/home/home.component';
 import { ProjectsComponent } from './pages/projects/projects.component';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
-import { MaterialModule } from './material/material.module';
 import { LoginComponent } from './pages/login/login.component';
 import { ProfileComponent } from './pages/profile/profile.component';
 import { LandingComponent } from './pages/landing/landing.component';
-import { FormsModule } from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
 import { RegisterComponent } from './pages/register/register.component';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatSelectModule } from '@angular/material/select';
-import { MatIconModule } from '@angular/material/icon';
+import { BaseComponent } from './pages/base/base.component';
+import { ProjectComponent } from './pages/project/project.component';
+import { ProjectDetailsComponent } from './pages/project-details/project-details.component';
+import { ListViewComponent } from './components/list-view/list-view.component';
+import { BoardViewComponent } from './components/board-view/board-view.component';
+import { TimelineViewComponent } from './components/timeline-view/timeline-view.component';
+import { NewTaskDialogComponent } from './components/new-task-dialog/new-task-dialog.component'
+import { DEFAULT_DIALOG_CONFIG } from '@angular/cdk/dialog';
+import { provideNativeDateAdapter } from '@angular/material/core';
+import { DetectFilterExpandableBarComponent } from './components/detect-filter-expandable-bar/detect-filter-expandable-bar.component';
 
-import { FormControl, FormGroup, ReactiveFormsModule} from '@angular/forms'
+
 
 @NgModule({
   declarations: [
@@ -30,23 +38,27 @@ import { FormControl, FormGroup, ReactiveFormsModule} from '@angular/forms'
     LoginComponent,
     ProfileComponent,
     LandingComponent,
-    RegisterComponent
+    RegisterComponent,
+    BaseComponent,
+    ProjectComponent,
+    ProjectDetailsComponent,
+    ListViewComponent,
+    BoardViewComponent,
+    TimelineViewComponent,
+    DetectFilterExpandableBarComponent
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     MaterialModule,
-    FormsModule,
-    MatButtonModule,
-    MatFormFieldModule,
-    MatSelectModule,
     ReactiveFormsModule,
-    MatIconModule
+    HttpClientModule
   ],
   providers: [
     provideClientHydration(),
     provideAnimationsAsync(),
-    provideHttpClient(withFetch())
+    provideHttpClient(withFetch()),
+    {provide: DEFAULT_DIALOG_CONFIG, useValue: {hasBackdrop: true}}
   ],
   bootstrap: [AppComponent]
 })

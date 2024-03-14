@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { User } from '../../interfaces/user';
+import { User } from '../../models/user.model';
 import { UserService } from '../../services/user.service';
 import { FormControl, FormGroup } from '@angular/forms';
 

@@ -1,0 +1,49 @@
+<div class="wrapper">
+    <div class="box">
+
+        <!--Breadcrumb-->
+        <a style="color: blue;">Project / Project 1</a>
+
+        <div id="titleButton">
+            <h1>{{project?.name}}</h1>
+            <button mat-flat-button id="projectDetailsButton" color="gray" routerLink="details">Project details and
+                members</button>
+        </div>
+
+        <app-detect-filter-expandable-bar></app-detect-filter-expandable-bar>
+
+        <div id="taskViewButtons">
+            <button mat-flat-button color="{{(selected == 1) ? 'primary' : 'gray'}}" (click)="onClick(1)" #list
+                class="viewButtons">List</button>
+
+            <button mat-flat-button color="{{(selected == 2) ? 'primary' : 'gray'}}" (click)="onClick(2)"
+                class="viewButtons">Board</button>
+
+            <button mat-flat-button color="{{(selected == 3) ? 'primary' : 'gray'}}" (click)="onClick(3)"
+                class="viewButtons">Timeline</button>
+
+            <button mat-flat-button id="addButton" color="light-blue" [matMenuTriggerFor]="addButton"
+                class="viewButtons">+ Add</button>
+
+            <mat-menu #addButton="matMenu" xPosition="before">
+                <button mat-menu-item (click)="openDialog()">Task</button>
+                <button mat-menu-item>Milestone</button>
+                <button mat-menu-item>Subproject</button>
+            </mat-menu>
+        </div>
+
+        <!--Task view-->
+        <div [ngStyle]="{'display': selected == 1 ? 'block' :'none'}">
+            <app-list-view></app-list-view>
+        </div>
+
+        <div [ngStyle]="{'display': selected == 2 ? 'block' :'none'}">
+            <app-board-view></app-board-view>
+        </div>
+
+        <div [ngStyle]="{'display': selected == 3 ? 'block' :'none'}">
+            <app-timeline-view></app-timeline-view>
+        </div>
+
+    </div>
+</div>

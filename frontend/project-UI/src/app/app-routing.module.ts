@@ -7,19 +7,54 @@ import { RegisterComponent } from './pages/register/register.component';
 import { LandingComponent } from './pages/landing/landing.component';
 import { ProfileComponent } from './pages/profile/profile.component';
 import { ProjectsComponent } from './pages/projects/projects.component';
+import { ProjectComponent } from './pages/project/project.component';
+import { BaseComponent } from './pages/base/base.component';
+import { ProjectDetailsComponent } from './pages/project-details/project-details.component';
+import { ListViewComponent } from './components/list-view/list-view.component';
+import { BoardViewComponent } from './components/board-view/board-view.component';
+import { TimelineViewComponent } from './components/timeline-view/timeline-view.component';
 
 const routes: Routes = [
   {
     path: "",
-    component: LandingComponent
+    component: BaseComponent,
+    children: [
+      {
+        path: "home",
+        component: HomeComponent
+      },
+      {
+        path: "projects",
+        component: ProjectsComponent
+      },
+      {
+        path: "profile",
+        component: ProfileComponent
+      },
+      {
+        path: "projects/project/:id/details",
+        component: ProjectDetailsComponent
+      },
+      {
+        path: "projects/project/:id",
+        component: ProjectComponent
+      },
+      {
+        path: "projects",
+        component: ProjectsComponent,
+        title: "Projects"
+      }
+    ]
   },
   {
     path: "login",
-    component: LoginComponent
+    component: LoginComponent,
+    title: "Sign in",
   },
   {
     path: "home",
     component: HomeComponent, 
+    title: "Home page",
     children: [
       {
         path: "", 
@@ -32,14 +67,7 @@ const routes: Routes = [
     path: "register",
     component: RegisterComponent
   },
-  {
-    path: "profile",
-    component: ProfileComponent
-  },
-  {
-    path: "projects",
-    component: ProjectsComponent
-  }
+  
 ];
 
 @NgModule({

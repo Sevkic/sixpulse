@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { User } from '../interfaces/user';
+import { User } from '../models/user.model';
 import { HttpClient, HttpParams } from '@angular/common/http';
 
 @Injectable({

@@ -1,1 +1,81 @@
-<p>projects works!</p>
+<div class="wrapper">
+    <a class="route" href="http://localhost:4200/projects">Projects</a>
+    <div class="header">
+        <div class="left-header">
+            <h1>Projects</h1>
+        </div>
+        <div class="right-header">
+            <button class="add-projects" mat-flat-button>+ Add projects</button>
+        </div>
+    </div>
+    <div class="filter">
+        <!-- TODO !-->
+        <app-detect-filter-expandable-bar></app-detect-filter-expandable-bar>
+    </div>
+    
+    <div class="table">
+        <div class="row">
+            <div class="row-el">
+                <span>Title</span>
+            </div>
+            <div class="row-el">
+                <span>Status</span>
+            </div>
+            <div class="row-el">
+                <span>Start date</span>
+            </div>
+            <div class="row-el">
+                <span>Deadline</span>
+            </div>
+            <div class="row-el">
+                <span>Owner</span>
+            </div>
+            <div class="row-el">
+                <span></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="row-el">
+                <span>Project 1</span>
+            </div>
+            
+            <div class="row-el">
+                <div class="status">Active</div>
+            </div>
+            <div class="row-el">
+                <span>September 12,2022</span>
+            </div>
+            <div class="row-el">
+                <span>March 12,2023</span>
+            </div>
+            <div class="row-el">
+                <img src="assets/images/profilepic.png" alt="">
+            </div>
+            <div class="row-el">
+                <button class="view" mat-flat-button routerLink="project/3">View</button>
+            </div>
+        </div>
+        <div class="row">
+            <div class="row-el">
+                <span>Project 2</span>
+            </div>
+            <div class="row-el">
+                <div class="status">Active</div>
+            </div>
+            <div class="row-el">
+                <span>October 10,2022</span>
+            </div>
+            <div class="row-el">
+                <span>January 10,2023</span>
+            </div>
+            <div class="row-el">
+                <img src="assets/images/profilepic.png" alt="">
+            </div>
+            <div class="row-el">
+                <button class="view" mat-flat-button routerLink="project/3">View</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--<button mat-button routerLink="project/3">Projekat 3</button> -->

@@ -3,7 +3,7 @@ using project_api.dto;
 using project_api.Models;
 
 
-namespace project_api.Interfaces
+namespace project_api.Interfaces.ServiceInterface
 {
     public interface IUserService
     {

@@ -18,6 +18,11 @@ namespace project_api
         {
             var builder = WebApplication.CreateBuilder(args);
 
+            // Konfiguracija Logger
+
+            builder.Logging.ClearProviders();
+            builder.Logging.AddProvider(new FileLoggerProvider(builder.Configuration));
+
             // Add services to the container.
 
             builder.Services.AddControllers();
@@ -27,7 +32,10 @@ namespace project_api
             builder.Services.AddScoped<IGlobalRoleRepository, GlobalRoleRepository>();
             builder.Services.AddScoped<ITokenService, TokenService>();
             builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+            builder.Services.AddScoped<IActivityRepository, ActivityRepository>();
+            builder.Services.AddScoped<IActivityService, ActivityService>();
 
+            builder.Services.AddAutoMapper(typeof(AutoMapperActivity));
             builder.Services.AddHttpContextAccessor();
 
 

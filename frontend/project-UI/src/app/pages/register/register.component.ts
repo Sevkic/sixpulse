@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { UserService } from '../../services/user.service';
 import { FormGroup, FormControl } from '@angular/forms';
-import { User } from '../../interfaces/user';
+import { User } from '../../models/user.model';
 
 @Component({
   selector: 'app-register',
@@ -20,14 +20,6 @@ export class RegisterComponent {
     confirmPassword: new FormControl(''),
     role: new FormControl('')
   });
-
-  FirstName: string = "";
-  LastName: string = "";
-  username: string  = "";
-  Email: string = "";
-  password: string = "";
-  confirmpassword: string = "";
-  selectedRole: string | undefined;
 
   signUp() {
     this.userService.submitRegister(

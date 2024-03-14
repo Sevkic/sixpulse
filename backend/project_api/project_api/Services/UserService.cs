@@ -12,40 +12,74 @@ namespace project_api.Services
         private readonly IGlobalRoleRepository _globalRoleRepository;
         private readonly IMapper mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly ILogger<UserService> _logger;
 
         public UserService(
             IUserRepository userRepository,
             IGlobalRoleRepository globalRoleRepository,
             IMapper mapper,
             IHttpContextAccessor httpContextAccessor
+            IGlobalRoleRepository globalRoleRepository,
+            ILogger<UserService> logger
             )
         {
             _userRepository = userRepository;
             _globalRoleRepository = globalRoleRepository;
             this.mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
+            _logger = logger;
         }
 
         public async Task<User> Authenticate(string username, string password)
         {
-            var user =  _userRepository.GetByUsername(username,password);
+            _logger.LogInformation($"Authenticating user: {username}");
 
-            if (user != null && BCrypt.Net.BCrypt.Verify(password, user.Result.Password))
+            var user = await _userRepository.GetByUsername(username, password);
+
+
+            if (user != null && BCrypt.Net.BCrypt.Verify(password, user.Password))
             {
-                return user.Result; 
+                _logger.LogInformation($"User authenticated successfully: {username}");
+                return user; 
             }
 
+            _logger.LogWarning($"Authentication failed for user: {username}");
             return null;
         }
 
         public async Task<User> RegisterUserAsync(User user)
         {
-            return await _userRepository.Add(user);
+            _logger.LogInformation($"Registering user: {user.Username}");
+
+            try
+            {
+                var registeredUser = await _userRepository.Add(user);
+                _logger.LogInformation($"User registered successfully: {user.Username}");
+                return registeredUser;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, $"Error registering user: {user.Username}");
+                throw;
+            }
+
         }
 
         public async Task<GlobalRole> GetGlobal(long roleId)
         {
-            return await _globalRoleRepository.GetById(roleId);
+            _logger.LogInformation($"Retrieving global role: {roleId}");
+
+            try
+            {
+                var role = await _globalRoleRepository.GetById(roleId);
+                _logger.LogInformation($"Global role retrieved: {roleId}");
+                return role;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, $"Error retrieving global role: {roleId}");
+                throw;
+            }
         }
 
         public UserDetailsDTO GetUserDetails()
