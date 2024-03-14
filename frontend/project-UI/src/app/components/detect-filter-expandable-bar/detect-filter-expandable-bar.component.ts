@@ -30,32 +30,6 @@ export class DetectFilterExpandableBarComponent implements OnInit {
   projectConfig: ExpandableBarConfig = {
     inputs: [
       { label: 'Title', type: 'text' },
-      { label: 'Start Date', type: 'date'}, 
-      { label: 'End Date', type: 'date'}, 
-      { label: 'Status', type: 'select', options: [
-          { label: '', value: '' }, // Empty default option
-          { label: 'Option 1', value: 'option1' },
-          { label: 'Option 2', value: 'option2' },
-          // Add more options as needed
-        ]
-      },
-      { label: 'Owner', type: 'select', options: [
-          { label: '', value: '' }, // Empty default option
-          { label: 'Option A', value: 'optionA' },
-          { label: 'Option B', value: 'optionB' },
-          // Add more options as needed
-        ]
-      }
-    ],
-    buttons: [
-      { text: 'CLEAR', action: () => this.clearFilters() },
-      { text: 'APPLY FILTERS', action: () => this.applyFilters() }
-    ]
-  };
-  
-  taskConfig: ExpandableBarConfig = {
-    inputs: [
-      { label: 'Title', type: 'text' },
       { label: 'Start Date', type: 'date' }, 
       { label: 'End Date', type: 'date'}, 
       { label: 'Priority', type: 'select', options: [
@@ -91,6 +65,33 @@ export class DetectFilterExpandableBarComponent implements OnInit {
       { text: 'CLEAR', action: () => this.clearFilters() },
       { text: 'APPLY FILTERS', action: () => this.applyFilters() }
     ]
+  };
+  
+  taskConfig: ExpandableBarConfig = {
+    inputs: [
+      { label: 'Title', type: 'text' },
+      { label: 'Start Date', type: 'date'}, 
+      { label: 'End Date', type: 'date'}, 
+      { label: 'Status', type: 'select', options: [
+          { label: '', value: '' }, // Empty default option
+          { label: 'Option 1', value: 'option1' },
+          { label: 'Option 2', value: 'option2' },
+          // Add more options as needed
+        ]
+      },
+      { label: 'Owner', type: 'select', options: [
+          { label: '', value: '' }, // Empty default option
+          { label: 'Option A', value: 'optionA' },
+          { label: 'Option B', value: 'optionB' },
+          // Add more options as needed
+        ]
+      }
+    ],
+    buttons: [
+      { text: 'CLEAR', action: () => this.clearFilters() },
+      { text: 'APPLY FILTERS', action: () => this.applyFilters() }
+    ]
+    
   };
   
 

@@ -13,7 +13,7 @@
                 <input [type]="input.type" [id]="input.label" (click)="$event.stopPropagation()">
             </ng-container>
             <ng-template #selectDropdown>
-                <select [id]="input.label">
+                <select [id]="input.label" (click)="$event.stopPropagation()">
                     <option *ngFor="let option of input.options" [value]="option.value">{{ option.label }}</option>
                 </select>
             </ng-template>

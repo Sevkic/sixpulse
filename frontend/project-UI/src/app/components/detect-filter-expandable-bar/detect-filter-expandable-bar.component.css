@@ -35,26 +35,29 @@
 
 
 .input-group {
-    align-items: center;
+    display: flex;
+    flex-direction: row;
     text-align: start;
-    padding: 10px;
+    margin: 10px;
+    flex-wrap: wrap;
+    align-items: center;
 }
 
 .input-group input{
     padding: 10px;
+    width: 200px;
 }
 
 .input-group label {
     margin-right: 10px;
+    width: 100px;
 }
 
 .input-group select{
     padding: 10px;
+    width: 200px;
 }
 
-.input-group label {
-    margin-right: 10px;
-}
 
 .item-0 {
     grid-column-start: 1;
@@ -84,9 +87,6 @@
 .item-5 {
     grid-column: 4;
     grid-row: 2;
-    padding: 10px 39px 8px 50px;
-    font-size: 15px;
-    margin-right: 25px;
 }
 
 .item-6 {
@@ -94,13 +94,14 @@
     grid-row: 2;
 }
 
-
 .button-group {
     display: flex;
     flex-direction: column;
     grid-column: 5 / span 2;
     grid-row: 1 / span 2;
     align-items: end;
+    text-align: end;
+    
 }
 
 .button-group a {
@@ -117,38 +118,6 @@
 
 .a-item-1 {
     margin-top: 30px;
-}
-
-.item-1 input{
-    padding: 8px 33px;
-    font-size: 15px;
-}
-.item-2 input{
-    padding: 8px 33px;
-    font-size: 15px;
-    margin-left: 6px;
-}
-
-.item-3 select{
-    padding: 9px 56px;
-    font-size: 15px;
-}
-
-.item-4 select{
-    padding: 9px 56px;
-    font-size: 15px;
-}
-
-.item-5 select {
-    padding: 9px 56px;
-    font-size: 15px;
-}
-
-
-.item-6 select{
-    margin-right: 25px;
-    padding: 9px 42px;
-    font-size: 15px;
 }
 
 
