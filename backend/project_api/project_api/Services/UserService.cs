@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using project_api.dto;
-using project_api.Interfaces;
+using project_api.Interfaces.RepositoryInterface;
+using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
 using System.Security.Claims;
 
@@ -18,8 +19,7 @@ namespace project_api.Services
             IUserRepository userRepository,
             IGlobalRoleRepository globalRoleRepository,
             IMapper mapper,
-            IHttpContextAccessor httpContextAccessor
-            IGlobalRoleRepository globalRoleRepository,
+            IHttpContextAccessor httpContextAccessor,
             ILogger<UserService> logger
             )
         {
@@ -89,29 +89,19 @@ namespace project_api.Services
             User? user = _userRepository.GetByUsername(username).Result;
             if (user != null)
             {
-                //return mapper.Map<UserDetailsDTO>(user);
-                UserDetailsDTO dto = new UserDetailsDTO();
-                dto.username = user.Username;
-                dto.firstName = user.FirstName;
-                dto.lastName = user.LastName;
-                return dto;
+                return mapper.Map<UserDetailsDTO>(user);
             }
             else
             {
                 return null;
             }
-            
         }
 
-        public UserDetailsDTO UpdateUserInfo(UserDetailsDTO userDetailsDTO)
+        public void UpdateUserInfo(UserDetailsDTO userDetailsDTO)
         {
-
-            UserDetailsDTO dto = new UserDetailsDTO();
-            dto.firstName = "test";
-            dto.lastName = "test2";
-            dto.username = "test";
-            return dto;
+            User? user = _userRepository.GetByUsername(userDetailsDTO.Username).Result;
+            user = mapper.Map<UserDetailsDTO, User>(userDetailsDTO, user);
+            _userRepository.UpdateUser(user);
         }
-
     }
 }

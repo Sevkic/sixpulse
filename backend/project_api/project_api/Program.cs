@@ -5,6 +5,10 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using project_api.Data;
 using project_api.Interfaces;
+using project_api.Interfaces.RepositoryInterface;
+using project_api.Interfaces.ServiceInterface;
+using project_api.Logger;
+using project_api.Mappings;
 using project_api.Models;
 using project_api.Repository;
 using project_api.Services;
@@ -36,6 +40,7 @@ namespace project_api
             builder.Services.AddScoped<IActivityService, ActivityService>();
 
             builder.Services.AddAutoMapper(typeof(AutoMapperActivity));
+            builder.Services.AddAutoMapper(typeof(AutoMapperUser));
             builder.Services.AddHttpContextAccessor();
 
 
@@ -99,7 +104,6 @@ namespace project_api
                 options.UseMySql(connString, ServerVersion.AutoDetect(connString));
             });
 
-            builder.Services.AddAutoMapper(typeof(User).Assembly);
 
             var app = builder.Build();
 

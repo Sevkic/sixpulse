@@ -10,7 +10,7 @@ namespace project_api.Interfaces.ServiceInterface
         Task<User> Authenticate(string username, string password);
         Task<User> RegisterUserAsync(User user);
         Task<GlobalRole> GetGlobal(long roleId);
-        UserDetailsDTO UpdateUserInfo(UserDetailsDTO dto);
+        void UpdateUserInfo(UserDetailsDTO dto);
         UserDetailsDTO GetUserDetails();
     }
 

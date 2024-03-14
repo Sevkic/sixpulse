@@ -1,11 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Org.BouncyCastle.Crypto.Generators;
 using project_api.dto;
-using project_api.Interfaces;
+using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
-using project_api.Repository;
-using project_api.Services;
-using System.Threading.Tasks;
 
 
 namespace project_api.Controllers

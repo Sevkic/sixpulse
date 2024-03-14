@@ -9,7 +9,7 @@ namespace project_api.Interfaces.RepositoryInterface
         Task<User> Add(User user);
         Task<IEnumerable<User>> GetAllUsersAsync();
         Task<User> GetByUsername(string username);
-
+        void UpdateUser(User user);
 
     }
 }

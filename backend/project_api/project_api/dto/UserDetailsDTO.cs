@@ -2,11 +2,12 @@
 {
     public class UserDetailsDTO
     {
-        public string firstName {  get; set; }
-        public string lastName {  get; set; }
-        public string username {  get; set; }
+        public string FirstName {  get; set; }
+        public string LastName {  get; set; }
+        public string Username {  get; set; }
+        public string Email { get; set; }
         // ovo nam treba za account update?
         //private string password;
-        public List<ProjectDTO> userProjects {  get; set; }
+        //public List<ProjectDTO> userProjects {  get; set; }
     }
 }

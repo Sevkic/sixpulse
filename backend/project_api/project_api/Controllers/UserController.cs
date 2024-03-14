@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using project_api.dto;
 using project_api.Interfaces;
+using project_api.Interfaces.ServiceInterface;
 using project_api.Services;
 
 namespace project_api.Controllers
@@ -28,9 +29,9 @@ namespace project_api.Controllers
         }
 
         [HttpPut]
-        public UserDetailsDTO updateUserDetails(UserDetailsDTO dto)
+        public void updateUserDetails(UserDetailsDTO dto)
         {
-            return userService.UpdateUserInfo(dto);
+            userService.UpdateUserInfo(dto);
         }
 
         // TODO: upload/update user image
