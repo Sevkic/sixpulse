@@ -3,7 +3,7 @@ using project_api.Models.DTOs;
 using System.Threading.Tasks;
 
 
-namespace project_api.Interfaces
+namespace project_api.Interfaces.ServiceInterface
 {
     public interface IUserService
     {

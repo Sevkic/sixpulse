@@ -4,7 +4,6 @@ import { BrowserModule, provideClientHydration } from '@angular/platform-browser
 import { HttpClientModule, provideHttpClient, withFetch } from '@angular/common/http';
 import { AppRoutingModule } from './app-routing.module';
 import { MaterialModule } from './material/material.module'; //<-- ovde importovati module iz Angular Material biblioteke
-import { FormsModule } from '@angular/forms';
 import { ReactiveFormsModule} from '@angular/forms';
 
 /* COMPONENTS */
@@ -23,6 +22,9 @@ import { ProjectDetailsComponent } from './pages/project-details/project-details
 import { ListViewComponent } from './components/list-view/list-view.component';
 import { BoardViewComponent } from './components/board-view/board-view.component';
 import { TimelineViewComponent } from './components/timeline-view/timeline-view.component';
+import { NewTaskDialogComponent } from './components/new-task-dialog/new-task-dialog.component'
+import { DEFAULT_DIALOG_CONFIG } from '@angular/cdk/dialog';
+import { provideNativeDateAdapter } from '@angular/material/core';
 import { DetectFilterExpandableBarComponent } from './components/detect-filter-expandable-bar/detect-filter-expandable-bar.component';
 
 
@@ -49,14 +51,14 @@ import { DetectFilterExpandableBarComponent } from './components/detect-filter-e
     BrowserModule,
     AppRoutingModule,
     MaterialModule,
-    FormsModule,
     ReactiveFormsModule,
     HttpClientModule
   ],
   providers: [
     provideClientHydration(),
     provideAnimationsAsync(),
-    provideHttpClient(withFetch())
+    provideHttpClient(withFetch()),
+    {provide: DEFAULT_DIALOG_CONFIG, useValue: {hasBackdrop: true}}
   ],
   bootstrap: [AppComponent]
 })
