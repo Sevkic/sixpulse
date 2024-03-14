@@ -15,8 +15,8 @@ div{
     margin: 15px auto;
     width: 11%;
     text-align: center;
-    height: 1.5rem;
-    line-height: 1.5rem;
+    height: 2rem;
+    line-height: 2rem;
 }
 
 .row-subproject{
@@ -25,8 +25,8 @@ div{
     width: 100%;
     padding: 15px 0px;
     margin: none;
-    height: 1.5rem;
-    line-height: 1.5rem;
+    height: 2rem;
+    line-height: 2rem;
 }
 
 .subproject-left{
@@ -42,6 +42,37 @@ div{
 .view{
     height: fit-content;
     border-radius: 15px;
+}
+
+.priority{
+    position: relative;
+    vertical-align: middle;
+    width: 35px;
+    height: 35px;
+}
+
+.status-wrap-inprogress{
+    background-color: rgb(104, 236, 0);
+    width: 70%;
+    margin: auto;
+    border-radius: 5px;
+}
+
+.status-wrap-onhold{
+    background-color: rgb(255, 214, 0);
+    width: 70%;
+    margin: auto;
+    border-radius: 5px;
+}
+
+.view{
+    background-color: rgb(189, 189, 189);
+    color: black;
+}
+
+.assignee{
+    width: 35px;
+    height: 35px;
 }
 
 
