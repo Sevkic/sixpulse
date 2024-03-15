@@ -4,7 +4,7 @@
     {
         public void SaveFile(IFormFile file)
         {
-            var folder = Path.Combine(Directory.GetCurrentDirectory(), "..\\..\\..\\Files\\UserImages");
+            var folder = Path.Combine(Directory.GetCurrentDirectory(), "..\\..\\..\\..\\Files\\UserImages");
             if (!Directory.Exists(folder))
             {
                 Directory.CreateDirectory(folder);
