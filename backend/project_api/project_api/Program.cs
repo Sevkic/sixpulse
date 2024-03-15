@@ -4,9 +4,12 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using project_api.Data;
+using project_api.Interfaces;
 using project_api.Interfaces.RepositoryInterface;
 using project_api.Interfaces.ServiceInterface;
+using project_api.Logger;
 using project_api.Mappings;
+using project_api.Models;
 using project_api.Repository;
 using project_api.Services;
 using System.Text;
@@ -37,6 +40,9 @@ namespace project_api
             builder.Services.AddScoped<IActivityService, ActivityService>();
 
             builder.Services.AddAutoMapper(typeof(AutoMapperActivity));
+            builder.Services.AddAutoMapper(typeof(AutoMapperUser));
+            builder.Services.AddHttpContextAccessor();
+
 
             // Konfiguracija JWT autentifikacije
             builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -60,7 +66,7 @@ namespace project_api
 
             builder.Services.AddSwaggerGen(c =>
             {
-                c.SwaggerDoc("v1", new OpenApiInfo { Title = "My API", Version = "v1" });
+                c.SwaggerDoc("v1", new OpenApiInfo { Title = "Project API", Version = "v1" });
 
                 c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
                 {
@@ -97,6 +103,7 @@ namespace project_api
                 string connString = builder.Configuration.GetConnectionString("projectDB");
                 options.UseMySql(connString, ServerVersion.AutoDetect(connString));
             });
+
 
             var app = builder.Build();
 

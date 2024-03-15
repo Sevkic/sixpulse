@@ -1,8 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using AutoMapper;
+using project_api.dto;
 using project_api.Interfaces.RepositoryInterface;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
-using project_api.Models.DTOs;
+using System.Security.Claims;
 
 namespace project_api.Services
 {
@@ -10,16 +11,22 @@ namespace project_api.Services
     {
         private readonly IUserRepository _userRepository;
         private readonly IGlobalRoleRepository _globalRoleRepository;
+        private readonly IMapper mapper;
+        private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly ILogger<UserService> _logger;
 
         public UserService(
             IUserRepository userRepository,
             IGlobalRoleRepository globalRoleRepository,
+            IMapper mapper,
+            IHttpContextAccessor httpContextAccessor,
             ILogger<UserService> logger
             )
         {
             _userRepository = userRepository;
             _globalRoleRepository = globalRoleRepository;
+            this.mapper = mapper;
+            _httpContextAccessor = httpContextAccessor;
             _logger = logger;
         }
 
@@ -74,21 +81,27 @@ namespace project_api.Services
                 throw;
             }
         }
-        public async Task<IEnumerable<User>> GetAllUsersAsync()
-        {
-            _logger.LogInformation("Retrieving all users");
 
-            try
+        public UserDetailsDTO GetUserDetails()
+        {
+            string username = _httpContextAccessor.HttpContext.User.FindFirstValue(ClaimTypes.Name);
+
+            User? user = _userRepository.GetByUsername(username).Result;
+            if (user != null)
             {
-                var users = await _userRepository.GetAllUsersAsync();
-                _logger.LogInformation("All users retrieved successfully");
-                return users;
+                return mapper.Map<UserDetailsDTO>(user);
             }
-            catch (Exception ex)
+            else
             {
-                _logger.LogError(ex, "Error retrieving all users");
-                throw;
+                return null;
             }
+        }
+
+        public void UpdateUserInfo(UserDetailsDTO userDetailsDTO)
+        {
+            User? user = _userRepository.GetByUsername(userDetailsDTO.Username).Result;
+            user = mapper.Map<UserDetailsDTO, User>(userDetailsDTO, user);
+            _userRepository.UpdateUser(user);
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿namespace project_api.Models.DTOs
+﻿namespace project_api.dto
 {
     public class LoginRequest
     {

@@ -1,6 +1,6 @@
-﻿using project_api.Models;
-using project_api.Models.DTOs;
-using System.Threading.Tasks;
+﻿using Microsoft.AspNetCore.Mvc;
+using project_api.dto;
+using project_api.Models;
 
 
 namespace project_api.Interfaces.ServiceInterface
@@ -10,7 +10,8 @@ namespace project_api.Interfaces.ServiceInterface
         Task<User> Authenticate(string username, string password);
         Task<User> RegisterUserAsync(User user);
         Task<GlobalRole> GetGlobal(long roleId);
-        Task<IEnumerable<User>> GetAllUsersAsync();
+        void UpdateUserInfo(UserDetailsDTO dto);
+        UserDetailsDTO GetUserDetails();
     }
 
 
