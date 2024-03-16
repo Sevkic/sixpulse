@@ -23,16 +23,68 @@
         </div>
     </div>
 
-    <div class="row-subproject">
-        <div class="subproject-left">
-            <span>Subproject 1</span>
+    <div *ngFor="let pp of podProjekti; index as i" class="row-wrap">
+        <div class="row-subproject" (click)="divClick(i)">
+            <div class="subproject-left">
+                <span>{{pp.name}}</span>
+            </div>
+            <div class="subproject-right">
+                <span id="{{i}}">></span>
+            </div>
         </div>
-        <div class="subproject-right">
-            <span>v</span>
+        <!---->
+
+        <div *ngIf="show[i]" class="task-wrap">
+            <div *ngFor="let task of taskovi" class="row">
+                <div class="row-el">
+                    <span></span>
+                </div>
+                <div class="row-el">
+                    <span>{{task.name}}</span>
+                </div>
+                <div [ngSwitch]="task.priority" class="row-el">
+                    <img *ngSwitchCase="'high'" class="priority" src="assets/images/priority-high.png" >
+                    <img *ngSwitchCase="'very_high'" class="priority" src="assets/images/priority-very high.png" >
+                    <img *ngSwitchCase="'medium'" class="priority" src="assets/images/priority-medium.png" >
+                    <img *ngSwitchCase="'low'" class="priority" src="assets/images/priority-low.png" >
+                    <img *ngSwitchCase="'very_low'" class="priority" src="assets/images/priority-very low.png" >
+                </div>
+                <div [ngSwitch]="task.status" class="row-el">
+                    <div *ngSwitchCase="'past_due'" class="status-wrap" style="background-color: red;">
+                        <span class="status">Past due</span>
+                    </div>
+                    <div *ngSwitchCase="'in_progress'" class="status-wrap" style="background-color: greenyellow;">
+                        <span class="status">In progress</span>
+                    </div>
+                    <div *ngSwitchCase="'on_hold'" class="status-wrap" style="background-color: rgb(244, 220, 10);">
+                        <span class="status">On Hold</span>
+                    </div>
+                    <div *ngSwitchCase="'done'" class="status-wrap" style="background-color: blue;">
+                        <span class="status">Done</span>
+                    </div>
+                </div>
+                <div class="row-el">
+                    <span>{{task.process}}%</span>
+                </div>
+                <div [ngSwitch]="task.type" class="row-el">
+                    <span *ngSwitchCase="'task'" >Task</span>
+                    <span *ngSwitchCase="'milestone'" >Milestone</span>
+                </div>
+                <div class="row-el">
+                    <span>{{task.due}} days</span>
+                </div>
+                <div class="row-el">
+                    <img src="assets/images/profilepic-overlap.png" >
+                </div>
+                <div class="row-el">
+                    <button class="view" mat-flat-button color="primary">View</button>
+                </div>
+            </div>
         </div>
     </div>
 
-    <div class="row">
+    <!--
+        <div class="row">
         <div class="row-el">
             <span></span>
         </div>
@@ -104,4 +156,5 @@
             <span>></span>
         </div>
     </div>
+    -->
 </div>

@@ -6,23 +6,34 @@ export class Task{
     status: Status = Status.past_due;
     process: number = 0;
     type: Type = Type.task;
-    Due: number = 0;
+    due: number = 0;
     //Assignees ?
+
+    constructor(parentProjectId: number,taskId: number,name: string,priority: Priority,status: Status, process: number,type: Type,due: number){
+        this.parentProjectId = parentProjectId;
+        this.taskId = taskId;
+        this.name=name;
+        this.priority=priority;
+        this.status=status;
+        this.process=process;
+        this.type = type;
+        this.due = due;
+    }
 }
-enum Priority{
-    very_low,
-    low,
-    medium,
-    high,
-    very_high
+export enum Priority{
+    very_low = 'very_low',
+    low = 'low',
+    medium = 'medium',
+    high = 'high',
+    very_high = 'very_high'
 }
-enum Status{
-    past_due,
-    in_progress,
-    on_hold,
-    done
+export enum Status{
+    past_due = 'past_due',
+    in_progress = 'in_progress',
+    on_hold = 'on_hold',
+    done = 'done'
 }
-enum Type{
-    task,
-    milestone
+export enum Type{
+    task = 'task',
+    milestone = 'milestone'
 }

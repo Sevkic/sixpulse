@@ -51,7 +51,7 @@ div{
     height: 35px;
 }
 
-.status-wrap-inprogress{
+.status-wrap{
     background-color: rgb(104, 236, 0);
     width: 70%;
     margin: auto;
