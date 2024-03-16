@@ -46,6 +46,21 @@ namespace project_api.Migrations
                 .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
+                name: "NotificationsType",
+                columns: table => new
+                {
+                    Id = table.Column<long>(type: "bigint", nullable: false)
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
+                    Name = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4")
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_NotificationsType", x => x.Id);
+                })
+                .Annotation("MySql:CharSet", "utf8mb4");
+
+            migrationBuilder.CreateTable(
                 name: "Project",
                 columns: table => new
                 {
@@ -140,6 +155,46 @@ namespace project_api.Migrations
                         column: x => x.ProjectId,
                         principalTable: "Project",
                         principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                })
+                .Annotation("MySql:CharSet", "utf8mb4");
+
+            migrationBuilder.CreateTable(
+                name: "Notifications",
+                columns: table => new
+                {
+                    NotificationId = table.Column<long>(type: "bigint", nullable: false)
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
+                    Title = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    Content = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    Status = table.Column<bool>(type: "tinyint(1)", nullable: false),
+                    StartTime = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    notificationTypeId = table.Column<long>(type: "bigint", nullable: false),
+                    SenderUserId = table.Column<long>(type: "bigint", nullable: false),
+                    ReceiverUserId = table.Column<long>(type: "bigint", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Notifications", x => x.NotificationId);
+                    table.ForeignKey(
+                        name: "FK_Notifications_NotificationsType_notificationTypeId",
+                        column: x => x.notificationTypeId,
+                        principalTable: "NotificationsType",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_Notifications_User_ReceiverUserId",
+                        column: x => x.ReceiverUserId,
+                        principalTable: "User",
+                        principalColumn: "UserId",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_Notifications_User_SenderUserId",
+                        column: x => x.SenderUserId,
+                        principalTable: "User",
+                        principalColumn: "UserId",
                         onDelete: ReferentialAction.Cascade);
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
@@ -313,6 +368,21 @@ namespace project_api.Migrations
                 column: "SecondActivityId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Notifications_notificationTypeId",
+                table: "Notifications",
+                column: "notificationTypeId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Notifications_ReceiverUserId",
+                table: "Notifications",
+                column: "ReceiverUserId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Notifications_SenderUserId",
+                table: "Notifications",
+                column: "SenderUserId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Project_parentId",
                 table: "Project",
                 column: "parentId");
@@ -356,10 +426,16 @@ namespace project_api.Migrations
                 name: "LinkedActivites");
 
             migrationBuilder.DropTable(
+                name: "Notifications");
+
+            migrationBuilder.DropTable(
                 name: "ProjectRole");
 
             migrationBuilder.DropTable(
                 name: "UserActivities");
+
+            migrationBuilder.DropTable(
+                name: "NotificationsType");
 
             migrationBuilder.DropTable(
                 name: "ProjectRoleType");
