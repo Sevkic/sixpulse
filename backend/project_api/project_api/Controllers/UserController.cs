@@ -1,11 +1,7 @@
-﻿using AutoMapper;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using project_api.dto;
-using project_api.Interfaces;
 using project_api.Interfaces.ServiceInterface;
-using project_api.Services;
 
 namespace project_api.Controllers
 {
@@ -33,7 +29,5 @@ namespace project_api.Controllers
         {
             userService.UpdateUserInfo(dto);
         }
-
-        // TODO: upload/update user image
     }
 }

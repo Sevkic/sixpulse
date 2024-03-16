@@ -301,3 +301,29 @@ FROM `User` AS `u`
 WHERE `u`.`Username` = @__username_0
 LIMIT 1
 2024-03-14T19:38:33.4512781Z [Information] Application is shutting down...
+2024-03-15T19:02:41.1276205Z [Information] Now listening on: https://localhost:7276
+2024-03-15T19:02:41.1301842Z [Information] Now listening on: http://localhost:5002
+2024-03-15T19:02:41.1774638Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-15T19:02:41.1779579Z [Information] Hosting environment: Development
+2024-03-15T19:02:41.1781873Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-15T19:04:11.7378458Z [Information] Now listening on: https://localhost:7276
+2024-03-15T19:04:11.7403518Z [Information] Now listening on: http://localhost:5002
+2024-03-15T19:04:11.7753395Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-15T19:04:11.7756843Z [Information] Hosting environment: Development
+2024-03-15T19:04:11.7758451Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-15T19:06:35.0577214Z [Information] Now listening on: https://localhost:7276
+2024-03-15T19:06:35.0604264Z [Information] Now listening on: http://localhost:5002
+2024-03-15T19:06:35.0976530Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-15T19:06:35.0980127Z [Information] Hosting environment: Development
+2024-03-15T19:06:35.0982083Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-15T19:06:51.4054024Z [Error] An unhandled exception has occurred while executing the request.
+2024-03-15T19:09:05.4007847Z [Information] Now listening on: https://localhost:7276
+2024-03-15T19:09:05.4035813Z [Information] Now listening on: http://localhost:5002
+2024-03-15T19:09:05.4405467Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-15T19:09:05.4409945Z [Information] Hosting environment: Development
+2024-03-15T19:09:05.4411744Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-15T19:30:27.4942234Z [Information] Now listening on: https://localhost:7276
+2024-03-15T19:30:27.4965057Z [Information] Now listening on: http://localhost:5002
+2024-03-15T19:30:27.5274943Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-15T19:30:27.5278822Z [Information] Hosting environment: Development
+2024-03-15T19:30:27.5280361Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
