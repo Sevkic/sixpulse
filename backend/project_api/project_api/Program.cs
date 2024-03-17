@@ -30,19 +30,27 @@ namespace project_api
             // Add services to the container.
 
             builder.Services.AddControllers();
-            builder.Services.AddScoped<IUserService, UserService>();
             builder.Services.AddTransient<Seed>();
+
+            //Repository
             builder.Services.AddScoped<IUserRepository, UserRepository>();
             builder.Services.AddScoped<IGlobalRoleRepository, GlobalRoleRepository>();
-            builder.Services.AddScoped<ITokenService, TokenService>();
             builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
             builder.Services.AddScoped<IActivityRepository, ActivityRepository>();
+            builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+
+            //Services
+            builder.Services.AddScoped<IUserService, UserService>();
+            builder.Services.AddScoped<ITokenService, TokenService>();
             builder.Services.AddScoped<IActivityService, ActivityService>();
+            builder.Services.AddScoped<IProjectService, ProjectService>();
             builder.Services.AddScoped<FileService>();
             builder.Services.AddScoped<IEmailService,EmailService>();
 
             builder.Services.AddAutoMapper(typeof(AutoMapperActivity));
             builder.Services.AddAutoMapper(typeof(AutoMapperUser));
+            builder.Services.AddAutoMapper(typeof(AutoMapperProject));
+
             builder.Services.AddHttpContextAccessor();
 
 

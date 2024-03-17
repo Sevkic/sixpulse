@@ -1,9 +1,9 @@
-﻿`using project_api.Models;
+﻿using project_api.Models;
 
 namespace project_api.Interfaces.ServiceInterface
 {
     public interface IProjectService
     {
-        Task<List<Project>> GetAllProjectForUser(long Id);
+        Task<List<Project>> GetAllProjectForUser(long Id,string filterName);
     }
 }

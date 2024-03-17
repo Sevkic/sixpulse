@@ -1,0 +1,21 @@
+﻿using project_api.Interfaces.RepositoryInterface;
+using project_api.Interfaces.ServiceInterface;
+using project_api.Models;
+
+namespace project_api.Services
+{
+    public class ProjectService : IProjectService
+    {
+        private readonly IProjectRepository projectRepository;
+
+        public ProjectService(IProjectRepository projectRepository)
+        {
+            this.projectRepository = projectRepository;
+        }
+
+        public async Task<List<Project>> GetAllProjectForUser(long Id, string filterName)
+        {
+            return await projectRepository.GetAllProjectForUser(Id,filterName);
+        }
+    }
+}

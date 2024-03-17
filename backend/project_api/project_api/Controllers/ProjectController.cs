@@ -1,5 +1,7 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+using project_api.dto;
+using project_api.Interfaces.ServiceInterface;
 using project_api.Models.DTOs;
 
 namespace project_api.Controllers
@@ -8,26 +10,23 @@ namespace project_api.Controllers
     [ApiController]
     public class ProjectController : ControllerBase
     {
+        private readonly IProjectService projectService;
+        private readonly IMapper mapper;
+
+        public ProjectController(IProjectService projectService,IMapper mapper)
+        {
+            this.projectService = projectService;
+            this.mapper = mapper;
+        }
+
         [HttpGet]
         [Route("User/{Id:long}")]
         [ProducesResponseType(200, Type = typeof(List<ActivityDto>))]
         public async Task<IActionResult> getAllProjectForUser(long Id, [FromQuery] string? filterName, int pageNumber = 1, int pageSize = 1000)
         {
-            //proveriti da li user postoji,sacekati UserService
-            //var domainProjects = await _activityService.GetAllActivityForUserAsync(Id, filterName, pageNumber, pageSize);
-            //var domainProjects = await _activityService.GetAllActivityForUserAsync(Id, filterName, pageNumber, pageSize);
+            var projects = await projectService.GetAllProjectForUser(Id,filterName);
 
-            //if (domainProjects == null)
-            //{
-            //    return NotFound();
-            //}
-
-            ////mapirati podatke u DTO
-
-            //var activitiesDto = mapper.Map<List<ActivityDto>>(domainActivities);
-
-            //return Ok(activitiesDto);
-            return Ok();
+            return Ok(mapper.Map<List<ProjectDTO>>(projects));
         }
     }
 }

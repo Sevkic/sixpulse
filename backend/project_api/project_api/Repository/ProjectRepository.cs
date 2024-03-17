@@ -15,15 +15,25 @@ namespace project_api.Repository
             this.context = context;
         }
 
-        public Task<List<Project>> GetAllProjectForUser(long Id)
+        public async Task<List<Project>> GetAllProjectForUser(long Id, string filterName)
         {
+            if(!await context.User.AnyAsync(u => u.UserId == Id))
+            {
+                return null;
+            }
+
             var projects = context.ProjectRole
                 .Where(x => x.user.UserId == Id)
                 .Include(x => x.project)
                     .ThenInclude(x => x.Status)
                 .Select(x => x.project);
 
-            return null;
+            if (!string.IsNullOrWhiteSpace(filterName))
+            {
+                projects = projects.Where(p => p.name.Contains(filterName));
+            }
+
+            return await projects.ToListAsync();
         }
     }
 }
