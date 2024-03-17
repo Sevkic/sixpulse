@@ -39,6 +39,7 @@ namespace project_api
             builder.Services.AddScoped<IActivityRepository, ActivityRepository>();
             builder.Services.AddScoped<IActivityService, ActivityService>();
             builder.Services.AddScoped<FileService>();
+            builder.Services.AddScoped<IEmailService,EmailService>();
 
             builder.Services.AddAutoMapper(typeof(AutoMapperActivity));
             builder.Services.AddAutoMapper(typeof(AutoMapperUser));
