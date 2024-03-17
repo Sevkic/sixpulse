@@ -1,0 +1,329 @@
+2024-03-14T18:51:47.0527043Z [Information] Now listening on: https://localhost:7276
+2024-03-14T18:51:47.0554585Z [Information] Now listening on: http://localhost:5002
+2024-03-14T18:51:47.0977474Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-14T18:51:47.0994602Z [Information] Hosting environment: Development
+2024-03-14T18:51:47.0997152Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-14T18:52:37.6427824Z [Information] Now listening on: https://localhost:7276
+2024-03-14T18:52:37.6451735Z [Information] Now listening on: http://localhost:5002
+2024-03-14T18:52:37.6784723Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-14T18:52:37.6788372Z [Information] Hosting environment: Development
+2024-03-14T18:52:37.6791532Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-14T18:52:54.0198880Z [Information] Authenticating user: johndoe
+2024-03-14T18:52:54.9728643Z [Information] Executed DbCommand (39ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-03-14T18:52:55.4432856Z [Information] User authenticated successfully: johndoe
+2024-03-14T18:53:15.7261131Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-03-14T18:53:15.7367857Z [Error] An unhandled exception has occurred while executing the request.
+2024-03-14T19:00:43.2599101Z [Information] Now listening on: https://localhost:7276
+2024-03-14T19:00:43.2622612Z [Information] Now listening on: http://localhost:5002
+2024-03-14T19:00:43.2968039Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-14T19:00:43.2971659Z [Information] Hosting environment: Development
+2024-03-14T19:00:43.2973399Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-14T19:00:56.2275575Z [Information] Authenticating user: johndoe
+2024-03-14T19:00:57.0873726Z [Information] Executed DbCommand (34ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-03-14T19:00:57.5650169Z [Information] User authenticated successfully: johndoe
+2024-03-14T19:01:14.7889515Z [Information] Executed DbCommand (5ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-03-14T19:02:50.2310615Z [Information] Now listening on: https://localhost:7276
+2024-03-14T19:02:50.2340218Z [Information] Now listening on: http://localhost:5002
+2024-03-14T19:02:50.2711910Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-14T19:02:50.2716041Z [Information] Hosting environment: Development
+2024-03-14T19:02:50.2717585Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-14T19:02:58.4037746Z [Information] Now listening on: https://localhost:7276
+2024-03-14T19:02:58.4078785Z [Information] Now listening on: http://localhost:5002
+2024-03-14T19:02:58.4474485Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-14T19:02:58.4478220Z [Information] Hosting environment: Development
+2024-03-14T19:02:58.4479845Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-14T19:03:24.4118464Z [Information] Now listening on: https://localhost:7276
+2024-03-14T19:03:24.4143759Z [Information] Now listening on: http://localhost:5002
+2024-03-14T19:03:24.4514446Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-14T19:03:24.4518205Z [Information] Hosting environment: Development
+2024-03-14T19:03:24.4520219Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-14T19:03:38.3276899Z [Information] Now listening on: https://localhost:7276
+2024-03-14T19:03:38.3340363Z [Information] Now listening on: http://localhost:5002
+2024-03-14T19:03:38.3689423Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-14T19:03:38.3695864Z [Information] Hosting environment: Development
+2024-03-14T19:03:38.3697540Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-14T19:03:50.3157851Z [Information] Now listening on: https://localhost:7276
+2024-03-14T19:03:50.3183400Z [Information] Now listening on: http://localhost:5002
+2024-03-14T19:03:50.3520255Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-14T19:03:50.3524084Z [Information] Hosting environment: Development
+2024-03-14T19:03:50.3525676Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-14T19:04:15.7992883Z [Information] Now listening on: https://localhost:7276
+2024-03-14T19:04:15.8027645Z [Information] Now listening on: http://localhost:5002
+2024-03-14T19:04:15.8369066Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-14T19:04:15.8373625Z [Information] Hosting environment: Development
+2024-03-14T19:04:15.8376948Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-14T19:04:41.0808352Z [Information] Authenticating user: johndoe
+2024-03-14T19:04:41.9121265Z [Information] Executed DbCommand (33ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-03-14T19:04:42.3875762Z [Information] User authenticated successfully: johndoe
+2024-03-14T19:04:59.6312106Z [Information] Executed DbCommand (4ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-03-14T19:04:59.6429000Z [Error] An unhandled exception has occurred while executing the request.
+2024-03-14T19:05:53.4947344Z [Information] Now listening on: https://localhost:7276
+2024-03-14T19:05:53.4975216Z [Information] Now listening on: http://localhost:5002
+2024-03-14T19:05:53.5380825Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-14T19:05:53.5385656Z [Information] Hosting environment: Development
+2024-03-14T19:05:53.5387929Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-14T19:06:05.3940304Z [Information] Authenticating user: johndoe
+2024-03-14T19:06:06.2206904Z [Information] Executed DbCommand (33ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-03-14T19:06:06.6856622Z [Information] User authenticated successfully: johndoe
+2024-03-14T19:06:24.8552664Z [Information] Executed DbCommand (5ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-03-14T19:06:24.8647546Z [Error] An unhandled exception has occurred while executing the request.
+2024-03-14T19:06:43.2371399Z [Information] Now listening on: https://localhost:7276
+2024-03-14T19:06:43.2401731Z [Information] Now listening on: http://localhost:5002
+2024-03-14T19:06:43.2792627Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-14T19:06:43.2797584Z [Information] Hosting environment: Development
+2024-03-14T19:06:43.2799447Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-14T19:06:57.5298826Z [Information] Authenticating user: johndoe
+2024-03-14T19:06:58.3318801Z [Information] Executed DbCommand (33ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-03-14T19:06:58.8094976Z [Information] User authenticated successfully: johndoe
+2024-03-14T19:07:14.8240239Z [Information] Executed DbCommand (4ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-03-14T19:07:14.8344925Z [Error] An unhandled exception has occurred while executing the request.
+2024-03-14T19:07:49.0602289Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-03-14T19:07:49.0614808Z [Error] An unhandled exception has occurred while executing the request.
+2024-03-14T19:09:13.9840951Z [Information] Now listening on: https://localhost:7276
+2024-03-14T19:09:13.9864432Z [Information] Now listening on: http://localhost:5002
+2024-03-14T19:09:14.0197783Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-14T19:09:14.0201674Z [Information] Hosting environment: Development
+2024-03-14T19:09:14.0203399Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-14T19:09:26.7043568Z [Information] Authenticating user: johndoe
+2024-03-14T19:09:27.5494814Z [Information] Executed DbCommand (44ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-03-14T19:09:28.0300575Z [Information] User authenticated successfully: johndoe
+2024-03-14T19:09:42.8664046Z [Information] Executed DbCommand (3ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-03-14T19:12:41.0246189Z [Information] Now listening on: https://localhost:7276
+2024-03-14T19:12:41.0269486Z [Information] Now listening on: http://localhost:5002
+2024-03-14T19:12:41.0595893Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-14T19:12:41.0599660Z [Information] Hosting environment: Development
+2024-03-14T19:12:41.0601539Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-14T19:12:54.9145267Z [Information] Executed DbCommand (34ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-03-14T19:13:04.0173647Z [Information] Application is shutting down...
+2024-03-14T19:18:51.1349778Z [Information] Now listening on: https://localhost:7276
+2024-03-14T19:18:51.1376268Z [Information] Now listening on: http://localhost:5002
+2024-03-14T19:18:51.1710460Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-14T19:18:51.1714228Z [Information] Hosting environment: Development
+2024-03-14T19:18:51.1716117Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-14T19:19:24.7621204Z [Information] Authenticating user: johndoe
+2024-03-14T19:19:25.5573127Z [Information] Executed DbCommand (32ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-03-14T19:19:26.0251318Z [Information] User authenticated successfully: johndoe
+2024-03-14T19:19:42.5602866Z [Information] Executed DbCommand (4ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-03-14T19:20:08.0523189Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-03-14T19:20:08.1587306Z [Error] An exception occurred while iterating over the results of a query for context type 'project_api.Data.DataContext'.
+System.InvalidOperationException: A second operation was started on this context instance before a previous operation completed. This is usually caused by different threads concurrently using the same instance of DbContext. For more information on how to avoid threading issues with DbContext, see https://go.microsoft.com/fwlink/?linkid=2097913.
+   at Microsoft.EntityFrameworkCore.Infrastructure.Internal.ConcurrencyDetector.EnterCriticalSection()
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+2024-03-14T19:20:08.1612073Z [Error] Failed executing DbCommand (4ms) [Parameters=[@p0='?' (Size = 4000), @p1='?' (Size = 4000), @p2='?' (DbType = Int64), @p3='?' (Size = 4000), @p4='?' (Size = 4000), @p5='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+INSERT INTO `User` (`Email`, `FirstName`, `GlobalRoleId`, `LastName`, `Password`, `Username`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5);
+SELECT `UserId`
+FROM `User`
+WHERE ROW_COUNT() = 1 AND `UserId` = LAST_INSERT_ID();
+2024-03-14T19:20:08.1639716Z [Error] An unhandled exception has occurred while executing the request.
+2024-03-14T19:21:41.9820228Z [Information] Now listening on: https://localhost:7276
+2024-03-14T19:21:41.9844149Z [Information] Now listening on: http://localhost:5002
+2024-03-14T19:21:42.0182847Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-14T19:21:42.0186126Z [Information] Hosting environment: Development
+2024-03-14T19:21:42.0187746Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-14T19:21:55.4631840Z [Information] Executed DbCommand (33ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-03-14T19:22:16.9516096Z [Information] Executed DbCommand (3ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-03-14T19:24:00.2841714Z [Information] Now listening on: https://localhost:7276
+2024-03-14T19:24:00.2866035Z [Information] Now listening on: http://localhost:5002
+2024-03-14T19:24:00.3209705Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-14T19:24:00.3213211Z [Information] Hosting environment: Development
+2024-03-14T19:24:00.3214785Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-14T19:24:18.9586740Z [Information] Executed DbCommand (33ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-03-14T19:24:43.7766569Z [Information] Executed DbCommand (3ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-03-14T19:24:43.8880627Z [Error] Failed executing DbCommand (2ms) [Parameters=[@p0='?' (Size = 4000), @p1='?' (Size = 4000), @p2='?' (DbType = Int64), @p3='?' (Size = 4000), @p4='?' (Size = 4000), @p5='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+INSERT INTO `User` (`Email`, `FirstName`, `GlobalRoleId`, `LastName`, `Password`, `Username`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5);
+SELECT `UserId`
+FROM `User`
+WHERE ROW_COUNT() = 1 AND `UserId` = LAST_INSERT_ID();
+2024-03-14T19:24:43.9096816Z [Error] An exception occurred in the database while saving changes for context type 'project_api.Data.DataContext'.
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> MySqlConnector.MySqlException (0x80004005): Column 'Password' cannot be null
+   at MySqlConnector.Core.ServerSession.ReceiveReplyAsync(IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/Core/ServerSession.cs:line 894
+   at MySqlConnector.Core.ResultSet.ReadResultSetHeaderAsync(IOBehavior ioBehavior) in /_/src/MySqlConnector/Core/ResultSet.cs:line 37
+   at MySqlConnector.MySqlDataReader.ActivateResultSet(CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlDataReader.cs:line 130
+   at MySqlConnector.MySqlDataReader.InitAsync(CommandListPosition commandListPosition, ICommandPayloadCreator payloadCreator, IDictionary`2 cachedProcedures, IMySqlCommand command, CommandBehavior behavior, Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlDataReader.cs:line 483
+   at MySqlConnector.Core.CommandExecutor.ExecuteReaderAsync(CommandListPosition commandListPosition, ICommandPayloadCreator payloadCreator, CommandBehavior behavior, Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/Core/CommandExecutor.cs:line 56
+   at MySqlConnector.MySqlCommand.ExecuteReaderAsync(CommandBehavior behavior, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlCommand.cs:line 357
+   at MySqlConnector.MySqlCommand.ExecuteDbDataReader(CommandBehavior behavior) in /_/src/MySqlConnector/MySqlCommand.cs:line 290
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReader(RelationalCommandParameterObject parameterObject)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.Execute(IRelationalConnection connection)
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.Execute(IRelationalConnection connection)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.Execute(IEnumerable`1 commandBatches, IRelationalConnection connection)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChanges(IList`1 entries)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChanges(IList`1 entriesToSave)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChanges(StateManager stateManager, Boolean acceptAllChangesOnSuccess)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.<>c.<SaveChanges>b__112_0(DbContext _, ValueTuple`2 t)
+   at Pomelo.EntityFrameworkCore.MySql.Storage.Internal.MySqlExecutionStrategy.Execute[TState,TResult](TState state, Func`3 operation, Func`3 verifySucceeded)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChanges(Boolean acceptAllChangesOnSuccess)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChanges(Boolean acceptAllChangesOnSuccess)
+2024-03-14T19:24:43.9135691Z [Error] An unhandled exception has occurred while executing the request.
+2024-03-14T19:28:41.0657052Z [Information] Now listening on: https://localhost:7276
+2024-03-14T19:28:41.0713392Z [Information] Now listening on: http://localhost:5002
+2024-03-14T19:28:41.1154142Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-14T19:28:41.1164389Z [Information] Hosting environment: Development
+2024-03-14T19:28:41.1167928Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-14T19:29:02.4369090Z [Information] Executed DbCommand (35ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-03-14T19:29:21.2289211Z [Information] Executed DbCommand (5ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-03-14T19:37:03.6119679Z [Information] Now listening on: https://localhost:7276
+2024-03-14T19:37:03.6144538Z [Information] Now listening on: http://localhost:5002
+2024-03-14T19:37:03.6484986Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-14T19:37:03.6488729Z [Information] Hosting environment: Development
+2024-03-14T19:37:03.6490191Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-14T19:37:08.1642192Z [Information] Now listening on: https://localhost:7276
+2024-03-14T19:37:08.1667772Z [Information] Now listening on: http://localhost:5002
+2024-03-14T19:37:08.2097260Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-14T19:37:08.2101245Z [Information] Hosting environment: Development
+2024-03-14T19:37:08.2103340Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-14T19:37:20.7613869Z [Information] Now listening on: https://localhost:7276
+2024-03-14T19:37:20.7644178Z [Information] Now listening on: http://localhost:5002
+2024-03-14T19:37:20.8062909Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-14T19:37:20.8068825Z [Information] Hosting environment: Development
+2024-03-14T19:37:20.8070408Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-14T19:37:35.7950907Z [Information] Authenticating user: johndoe
+2024-03-14T19:37:36.6439918Z [Information] Executed DbCommand (33ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-03-14T19:37:37.1070140Z [Information] User authenticated successfully: johndoe
+2024-03-14T19:37:57.0246768Z [Information] Executed DbCommand (4ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-03-14T19:38:16.7033969Z [Information] Executed DbCommand (2ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-03-14T19:38:16.7871379Z [Information] Executed DbCommand (10ms) [Parameters=[@p6='?' (DbType = Int64), @p0='?' (Size = 4000), @p1='?' (Size = 4000), @p2='?' (DbType = Int64), @p3='?' (Size = 4000), @p4='?' (Size = 4000), @p5='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+UPDATE `User` SET `Email` = @p0, `FirstName` = @p1, `GlobalRoleId` = @p2, `LastName` = @p3, `Password` = @p4, `Username` = @p5
+WHERE `UserId` = @p6;
+SELECT ROW_COUNT();
+2024-03-14T19:38:22.1114499Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-03-14T19:38:33.4512781Z [Information] Application is shutting down...
+2024-03-15T19:02:41.1276205Z [Information] Now listening on: https://localhost:7276
+2024-03-15T19:02:41.1301842Z [Information] Now listening on: http://localhost:5002
+2024-03-15T19:02:41.1774638Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-15T19:02:41.1779579Z [Information] Hosting environment: Development
+2024-03-15T19:02:41.1781873Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-15T19:04:11.7378458Z [Information] Now listening on: https://localhost:7276
+2024-03-15T19:04:11.7403518Z [Information] Now listening on: http://localhost:5002
+2024-03-15T19:04:11.7753395Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-15T19:04:11.7756843Z [Information] Hosting environment: Development
+2024-03-15T19:04:11.7758451Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-15T19:06:35.0577214Z [Information] Now listening on: https://localhost:7276
+2024-03-15T19:06:35.0604264Z [Information] Now listening on: http://localhost:5002
+2024-03-15T19:06:35.0976530Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-15T19:06:35.0980127Z [Information] Hosting environment: Development
+2024-03-15T19:06:35.0982083Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-15T19:06:51.4054024Z [Error] An unhandled exception has occurred while executing the request.
+2024-03-15T19:09:05.4007847Z [Information] Now listening on: https://localhost:7276
+2024-03-15T19:09:05.4035813Z [Information] Now listening on: http://localhost:5002
+2024-03-15T19:09:05.4405467Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-15T19:09:05.4409945Z [Information] Hosting environment: Development
+2024-03-15T19:09:05.4411744Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-15T19:30:27.4942234Z [Information] Now listening on: https://localhost:7276
+2024-03-15T19:30:27.4965057Z [Information] Now listening on: http://localhost:5002
+2024-03-15T19:30:27.5274943Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-15T19:30:27.5278822Z [Information] Hosting environment: Development
+2024-03-15T19:30:27.5280361Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
