@@ -82,6 +82,32 @@ namespace project_api.Data
                 _dataContext.SaveChanges();
             }
 
+            if (!_dataContext.ProjectStatus.Any())
+            {
+
+                var projectStatuses = new List<ProjectStatus>
+                {
+                    new ProjectStatus
+                    {
+                        Id = 1,
+                        Name = "ACTIVE"
+                    },
+                    new ProjectStatus
+                    {
+                        Id = 2,
+                        Name = "ON HOLD"
+                    },
+                    new ProjectStatus
+                    {
+                        Id = 3,
+                        Name = "CLOSED"
+                    },
+                };
+
+                _dataContext.ProjectStatus.AddRange(projectStatuses);
+                _dataContext.SaveChanges();
+            }
+
             if (!_dataContext.ActivityStatus.Any())
             {
 
@@ -198,17 +224,23 @@ namespace project_api.Data
                     {
                         Id = 1,
                         name = "Project 1",
-                        deadline = DateTime.Now.AddDays(30)
+                        deadline = DateTime.Now.AddDays(30),
+                        startline = DateTime.Now.AddDays(30),
+                        Status = _dataContext.ProjectStatus.FirstOrDefault(ps => ps.Id == 1)
                     },
                     new Project
                     {
                         Id = 2,
                         name = "Project 2",
                         deadline = DateTime.Now.AddDays(30),
+                        startline = DateTime.Now.AddDays(30),
+                        Status = _dataContext.ProjectStatus.FirstOrDefault(ps => ps.Id == 1),
                         parent = new Project
                         {
                             Id = 3,
                             name = "Project 3",
+                            Status = _dataContext.ProjectStatus.FirstOrDefault(ps => ps.Id == 1),
+                            startline = DateTime.Now.AddDays(30),
                             deadline = DateTime.Now.AddDays(30)
                         },
                     },

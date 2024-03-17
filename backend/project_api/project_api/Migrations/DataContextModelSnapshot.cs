@@ -216,6 +216,9 @@ namespace project_api.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
 
+                    b.Property<int>("StatusId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("deadline")
                         .HasColumnType("datetime(6)");
 
@@ -226,7 +229,12 @@ namespace project_api.Migrations
                     b.Property<long?>("parentId")
                         .HasColumnType("bigint");
 
+                    b.Property<DateTime>("startline")
+                        .HasColumnType("datetime(6)");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("StatusId");
 
                     b.HasIndex("parentId");
 
@@ -276,6 +284,23 @@ namespace project_api.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("ProjectRoleType");
+                });
+
+            modelBuilder.Entity("project_api.Models.ProjectStatus", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ProjectStatus");
                 });
 
             modelBuilder.Entity("project_api.Models.User", b =>
@@ -436,9 +461,17 @@ namespace project_api.Migrations
 
             modelBuilder.Entity("project_api.Models.Project", b =>
                 {
+                    b.HasOne("project_api.Models.ProjectStatus", "Status")
+                        .WithMany()
+                        .HasForeignKey("StatusId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("project_api.Models.Project", "parent")
                         .WithMany()
                         .HasForeignKey("parentId");
+
+                    b.Navigation("Status");
 
                     b.Navigation("parent");
                 });
