@@ -35,10 +35,6 @@ namespace project_api.Repository
 
         public async Task<Activity> GetByIdAsync(long Id)
         {
-            if(await _dataContext.Activity.FirstOrDefaultAsync(a => a.ActivityId == Id) == null)
-            {
-                return null; 
-            }
             return await _dataContext.Activity
             .Include(a => a.Status)
             .Include(a => a.Project)

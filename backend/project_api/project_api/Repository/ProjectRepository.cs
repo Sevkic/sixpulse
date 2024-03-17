@@ -15,7 +15,7 @@ namespace project_api.Repository
             this.context = context;
         }
 
-        public async Task<List<Project>> GetAllProjectForUser(long Id, string filterName)
+        public async Task<List<Project>?> GetAllProjectForUser(long Id, string filterName)
         {
             if(!await context.User.AnyAsync(u => u.UserId == Id))
             {
@@ -34,6 +34,13 @@ namespace project_api.Repository
             }
 
             return await projects.ToListAsync();
+        }
+
+        public async Task<Project?> GetByIdAsync(long Id)
+        {
+            return await context.Project
+                .Include(p => p.Status)
+                .SingleOrDefaultAsync(p => p.Id == Id);
         }
     }
 }

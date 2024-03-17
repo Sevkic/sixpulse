@@ -17,5 +17,10 @@ namespace project_api.Services
         {
             return await projectRepository.GetAllProjectForUser(Id,filterName);
         }
+
+        public async Task<Project> GetByIdAsync(long Id)
+        {
+            return await projectRepository.GetByIdAsync(Id);
+        }
     }
 }

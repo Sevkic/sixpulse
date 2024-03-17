@@ -28,5 +28,24 @@ namespace project_api.Controllers
 
             return Ok(mapper.Map<List<ProjectDTO>>(projects));
         }
+
+        [HttpGet]
+        [Route("{Id:long}")]
+        [ProducesResponseType(200,Type = typeof(ProjectDTO))]
+        public async Task<IActionResult> getProjectById([FromRoute] long Id)
+        {
+            var project = await projectService.GetByIdAsync(Id);
+
+            return Ok(mapper.Map<ProjectDTO>(project));
+        }
+
+        [HttpGet]
+        [Route("Members/{Id:long}")]
+        [ProducesResponseType(200, Type = typeof(Nullable))]
+        public async Task<IActionResult> getProjectMembersById([FromRoute] long Id)
+        {
+            return Ok();
+        }
+
     }
 }
