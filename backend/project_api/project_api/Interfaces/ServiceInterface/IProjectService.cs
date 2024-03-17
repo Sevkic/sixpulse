@@ -1,4 +1,5 @@
-﻿using project_api.Models;
+﻿using project_api.dto;
+using project_api.Models;
 
 namespace project_api.Interfaces.ServiceInterface
 {
@@ -6,6 +7,7 @@ namespace project_api.Interfaces.ServiceInterface
     {
         Task<List<Project>> GetAllProjectForUser(long Id,string filterName);
         Task<Project> GetByIdAsync(long Id);
+        Task<List<ProjectMembersInfoDto>> GetProjectMembers(long Id);
 
     }
 }

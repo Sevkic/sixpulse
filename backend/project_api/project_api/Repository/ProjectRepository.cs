@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using project_api.Data;
+using project_api.dto;
 using project_api.Interfaces.RepositoryInterface;
 using project_api.Models;
 
@@ -8,21 +9,21 @@ namespace project_api.Repository
     public class ProjectRepository : IProjectRepository
     {
 
-        private readonly DataContext context;
+        private readonly DataContext dataContext;
 
-        public ProjectRepository(DataContext context)
+        public ProjectRepository(DataContext dataContext)
         {
-            this.context = context;
+            this.dataContext = dataContext;
         }
 
         public async Task<List<Project>?> GetAllProjectForUser(long Id, string filterName)
         {
-            if(!await context.User.AnyAsync(u => u.UserId == Id))
+            if(!await dataContext.User.AnyAsync(u => u.UserId == Id))
             {
                 return null;
             }
 
-            var projects = context.ProjectRole
+            var projects = dataContext.ProjectRole
                 .Where(x => x.user.UserId == Id)
                 .Include(x => x.project)
                     .ThenInclude(x => x.Status)
@@ -38,9 +39,27 @@ namespace project_api.Repository
 
         public async Task<Project?> GetByIdAsync(long Id)
         {
-            return await context.Project
+            return await dataContext.Project
                 .Include(p => p.Status)
                 .SingleOrDefaultAsync(p => p.Id == Id);
         }
+
+        public async Task<List<ProjectMembersInfoDto>> GetProjectMembers(long Id)
+        {
+            var membersInfo = await dataContext.ProjectRole
+             .Where(pr => pr.project.Id == Id)
+             .Include(pr => pr.RoleType)
+             .Include(pr => pr.user)
+             .Select(pr => new ProjectMembersInfoDto
+             {
+                 FirstName = pr.user.FirstName,
+                 LastName = pr.user.LastName,
+                 RoleName = pr.RoleType.Name
+             })
+             .ToListAsync();
+
+            return membersInfo;
+        }
+
     }
 }

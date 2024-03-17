@@ -36,9 +36,9 @@ namespace project_api.Repository
         public async Task<Activity> GetByIdAsync(long Id)
         {
             return await _dataContext.Activity
-            .Include(a => a.Status)
-            .Include(a => a.Project)
-            .FirstOrDefaultAsync(a => a.ActivityId == Id);
+                .Include(a => a.Status)
+                .Include(a => a.Project)
+                .FirstOrDefaultAsync(a => a.ActivityId == Id);
         }
     }
 }

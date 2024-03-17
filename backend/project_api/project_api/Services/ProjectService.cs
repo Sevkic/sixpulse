@@ -1,4 +1,5 @@
-﻿using project_api.Interfaces.RepositoryInterface;
+﻿using project_api.dto;
+using project_api.Interfaces.RepositoryInterface;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
 
@@ -21,6 +22,11 @@ namespace project_api.Services
         public async Task<Project> GetByIdAsync(long Id)
         {
             return await projectRepository.GetByIdAsync(Id);
+        }
+
+        public async Task<List<ProjectMembersInfoDto>> GetProjectMembers(long Id)
+        {
+            return await projectRepository.GetProjectMembers(Id);
         }
     }
 }

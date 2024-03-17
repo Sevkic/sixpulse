@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using project_api.dto;
 using project_api.Interfaces.ServiceInterface;
+using project_api.Models;
 using project_api.Models.DTOs;
 
 namespace project_api.Controllers
@@ -21,10 +22,15 @@ namespace project_api.Controllers
 
         [HttpGet]
         [Route("User/{Id:long}")]
-        [ProducesResponseType(200, Type = typeof(List<ActivityDto>))]
+        [ProducesResponseType(200, Type = typeof(List<ProjectDTO>))]
         public async Task<IActionResult> getAllProjectForUser(long Id, [FromQuery] string? filterName, int pageNumber = 1, int pageSize = 1000)
         {
             var projects = await projectService.GetAllProjectForUser(Id,filterName);
+
+            if(projects == null)
+            {
+                return NotFound();
+            }
 
             return Ok(mapper.Map<List<ProjectDTO>>(projects));
         }
@@ -41,10 +47,17 @@ namespace project_api.Controllers
 
         [HttpGet]
         [Route("Members/{Id:long}")]
-        [ProducesResponseType(200, Type = typeof(Nullable))]
-        public async Task<IActionResult> getProjectMembersById([FromRoute] long Id)
+        [ProducesResponseType(200, Type = typeof(List<ProjectMembersInfoDto>))]
+        public async Task<IActionResult> GetProjectMembersById([FromRoute] long Id)
         {
-            return Ok();
+            var projectMembers = await projectService.GetProjectMembers(Id);
+
+            if (projectMembers == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(projectMembers);
         }
 
     }
