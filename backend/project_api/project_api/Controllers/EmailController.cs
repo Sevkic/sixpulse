@@ -3,6 +3,8 @@ using MailKit.Security;
 using Microsoft.AspNetCore.Mvc;
 using MimeKit;
 using MimeKit.Text;
+using project_api.dto;
+using project_api.Interfaces.ServiceInterface;
 
 namespace project_api.Controllers
 {
@@ -11,25 +13,17 @@ namespace project_api.Controllers
     [ApiController]
     public class EmailController : ControllerBase
     {
+        private readonly IEmailService emailService;
+
+        public EmailController(IEmailService emailService)
+        {
+            this.emailService = emailService;
+        }
 
         [HttpPost]
-        public IActionResult SendEmail(string body)
+        public IActionResult SendEmail([FromBody] EmailDto request)
         {
-            //var email = new MimeMessage();
-            //email.From.Add(MailboxAddress.Parse("freda.klein@ethereal.email"));
-            //email.To.Add(MailboxAddress.Parse("freda.klein@ethereal.email"));
-            //email.Subject = "Test email subject";
-            //email.Body = new TextPart(TextFormat.Html)
-            //{
-            //    Text = body
-            //};
-
-            //using var smtp = new SmtpClient();
-            //smtp.Connect("smtp.ethereal.email",587,SecureSocketOptions.StartTls); //izabrati
-            //smtp.Authenticate("freda.klein@ethereal.email", "7V9TGky1Ga1fWR1Jdp");
-            //smtp.Send(email);
-            //smtp.Disconnect(true);
-
+            emailService.sendEmail(request);
             return Ok();
         }
     }
