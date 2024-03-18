@@ -1,30 +1,34 @@
-<div class="wrapper">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<div class="container">
     <div class="row">
-        <div class="row-el">
+        <div class="col">
             <span>Title</span>
         </div>
-        <div class="row-el">
+        <div class="col">
             <span>Priority</span>
         </div>
-        <div class="row-el">
+        <div class="col">
             <span>Status</span>
         </div>
-        <div class="row-el">
+        <div class="col">
             <span>Process</span>
         </div>
-        <div class="row-el">
+        <div class="col">
             <span>Type</span>
         </div>
-        <div class="row-el">
+        <div class="col">
             <span>Due</span>
         </div>
-        <div class="row-el">
+        <div class="col">
             <span>Assignees</span>
+        </div>
+        <div class="col">
+            <span> </span>
         </div>
     </div>
 
     <div *ngFor="let pp of podProjekti; index as i" class="row-wrap">
-        <div class="row-subproject" (click)="divClick(i)">
+        <div class="row" (click)="divClick(i)">
             <div class="subproject-left">
                 <span>{{pp.name}}</span>
             </div>
@@ -36,20 +40,17 @@
 
         <div *ngIf="show[i]" class="task-wrap">
             <div *ngFor="let task of taskovi" class="row">
-                <div class="row-el">
-                    <span></span>
-                </div>
-                <div class="row-el">
+                <div class="col">
                     <span>{{task.name}}</span>
                 </div>
-                <div [ngSwitch]="task.priority" class="row-el">
+                <div [ngSwitch]="task.priority" class="col">
                     <img *ngSwitchCase="'high'" class="priority" src="assets/images/priority-high.png" >
                     <img *ngSwitchCase="'very_high'" class="priority" src="assets/images/priority-very high.png" >
                     <img *ngSwitchCase="'medium'" class="priority" src="assets/images/priority-medium.png" >
                     <img *ngSwitchCase="'low'" class="priority" src="assets/images/priority-low.png" >
                     <img *ngSwitchCase="'very_low'" class="priority" src="assets/images/priority-very low.png" >
                 </div>
-                <div [ngSwitch]="task.status" class="row-el">
+                <div [ngSwitch]="task.status" class="col">
                     <div *ngSwitchCase="'past_due'" class="status-wrap" style="background-color: red;">
                         <span class="status">Past due</span>
                     </div>
@@ -63,98 +64,25 @@
                         <span class="status">Done</span>
                     </div>
                 </div>
-                <div class="row-el">
+                <div class="col">
                     <span>{{task.process}}%</span>
                 </div>
-                <div [ngSwitch]="task.type" class="row-el">
+                <div [ngSwitch]="task.type" class="col">
                     <span *ngSwitchCase="'task'" >Task</span>
                     <span *ngSwitchCase="'milestone'" >Milestone</span>
                 </div>
-                <div class="row-el">
+                <div class="col">
                     <span>{{task.due}} days</span>
                 </div>
-                <div class="row-el">
+                <div class="col">
                     <img src="assets/images/profilepic-overlap.png" >
                 </div>
-                <div class="row-el">
-                    <button class="view" mat-flat-button color="primary">View</button>
+                <div class="col">
+                    <button class="btn btn-default btn-xs">View</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!--
-        <div class="row">
-        <div class="row-el">
-            <span></span>
-        </div>
-        <div class="row-el">
-            <span>Task 1</span>
-        </div>
-        <div class="row-el">
-            <img class="priority" src="assets/images/priority-high.png" >
-        </div>
-        <div class="row-el">
-            <div class="status-wrap-inprogress">
-                <span class="status">In progress</span>
-            </div>
-        </div>
-        <div class="row-el">
-            <span>0%</span>
-        </div>
-        <div class="row-el">
-            <span>Task</span>
-        </div>
-        <div class="row-el">
-            <span>12 days</span>
-        </div>
-        <div class="row-el">
-            <img src="assets/images/profilepic-overlap.png" >
-        </div>
-        <div class="row-el">
-            <button class="view" mat-flat-button color="primary">View</button>
-        </div>
-    </div>
-
-    <div class="row">
-        <div class="row-el">
-            <span></span>
-        </div>
-        <div class="row-el">
-            <span>Task 2</span>
-        </div>
-        <div class="row-el">
-            <img class="priority" src="assets/images/priority-low.png">
-        </div>
-        <div class="row-el">
-            <div class="status-wrap-onhold">
-                <span class="status">On hold</span>
-            </div>
-        </div>
-        <div class="row-el">
-            <span>70%</span>
-        </div>
-        <div class="row-el">
-            <span>Task</span>
-        </div>
-        <div class="row-el">
-            <span>3 days</span>
-        </div>
-        <div class="row-el">
-            <img class="assignee" src="assets/images/profilepic.png">
-        </div>
-        <div class="row-el">
-            <button class="view" mat-flat-button>View</button>
-        </div>
-    </div>
-
-    <div class="row-subproject">
-        <div class="subproject-left">
-            <span>Subproject 2</span>
-        </div>
-        <div class="subproject-right">
-            <span>></span>
-        </div>
-    </div>
-    -->
+    
 </div>

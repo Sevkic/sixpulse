@@ -3,20 +3,23 @@ div{
     vertical-align: top;
 }
 
+.container{
+    margin-top: 15px;
+}
+
 .row{
     border: 1px solid black;
     justify-content: space-between;
     text-align: center;
-    width: 100%;
+    height: auto;
 }
 
-.row-el{
-    display: inline-block;
-    margin: 15px auto;
-    width: 11%;
+.col{
     text-align: center;
     height: 2rem;
     line-height: 2rem;
+    height: auto;
+    margin: 15px auto;
 }
 
 .row-subproject{
@@ -32,16 +35,21 @@ div{
 .subproject-left{
     float: left;
     margin-left: 15px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    width: fit-content;
+    height: 2rem;
+    line-height: 2rem;
 }
 
 .subproject-right{
     float: right;
     margin-right: 15px;
-}
-
-.view{
-    height: fit-content;
-    border-radius: 15px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    width: fit-content;
+    height: 2rem;
+    line-height: 2rem;
 }
 
 .priority{
@@ -53,27 +61,19 @@ div{
 
 .status-wrap{
     background-color: rgb(104, 236, 0);
-    width: 70%;
+    width: fit-content;
+    padding: 0 3px;
     margin: auto;
     border-radius: 5px;
 }
 
-.status-wrap-onhold{
-    background-color: rgb(255, 214, 0);
-    width: 70%;
-    margin: auto;
-    border-radius: 5px;
-}
-
-.view{
+.btn{
     background-color: rgb(189, 189, 189);
     color: black;
+    border: none;
 }
 
 .assignee{
     width: 35px;
     height: 35px;
 }
-
-
-
