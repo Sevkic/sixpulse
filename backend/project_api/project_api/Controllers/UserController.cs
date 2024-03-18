@@ -36,7 +36,9 @@ namespace project_api.Controllers
         {
             string username = HttpContext.User.Identity.Name;
 
-            var result = await userService.ChangeUserPassword(username, dto.NewPassword);
+            var newPass = BCrypt.Net.BCrypt.HashPassword(dto.NewPassword);
+
+            var result = await userService.ChangeUserPassword(username, newPass);
 
             if (result)
             {
