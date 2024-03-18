@@ -8,6 +8,7 @@ namespace project_api.Interfaces.ServiceInterface
         Task<Notification?> GetByIdAsync(long Id);
         Task<Notification> CreateAsync(Notification notification, long SenderId, long ReceiverId);
         Task<Notification?> DeleteNotificationAsync(long Id);
+        Task<Notification>? UpdateAsync(long Id, Notification notification);
 
     }
 }

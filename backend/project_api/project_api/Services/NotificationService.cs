@@ -32,5 +32,10 @@ namespace project_api.Services
         {
             return await notificationRepository.GetByIdAsync(Id);
         }
+
+        public async Task<Notification>? UpdateAsync(long Id, Notification notification)
+        {
+            return await notificationRepository.UpdateAsync(Id, notification);
+        }
     }
 }

@@ -78,5 +78,22 @@ namespace project_api.Repository
                 .Include(n => n.Receiver)
                 .FirstOrDefaultAsync(p => p.NotificationId == Id);
         }
+
+        public async Task<Notification>? UpdateAsync(long Id, Notification notification)
+        {
+            var existingNotification = await dataContext.Notifications
+                .Include(n => n.Sender)
+                .Include(n => n.Receiver)
+                .FirstOrDefaultAsync(n => n.NotificationId == Id);
+
+            if (existingNotification == null)
+            {
+                return null;
+            }
+            existingNotification.Status = true;
+            dataContext.SaveChangesAsync();
+
+            return existingNotification;
+        }
     }
 }

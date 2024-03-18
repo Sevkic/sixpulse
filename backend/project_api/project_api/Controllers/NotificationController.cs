@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using project_api.Data;
 using project_api.dto;
@@ -84,6 +85,25 @@ namespace project_api.Controllers
             }
 
             return Ok(mapper.Map<NotificationDto>(notificationDomainModel));
+        }
+
+        [HttpPut]
+        [Route("{Id:long}")]
+        public async Task<IActionResult> Update([FromRoute] long Id, [FromBody] UpdateNotificationDto updateRequest)
+        {
+            var NotificationDomainModel = mapper.Map<Notification>(updateRequest);
+
+            NotificationDomainModel = await notificationService.UpdateAsync(Id, NotificationDomainModel);
+
+            if (NotificationDomainModel == null)
+            {
+                return NotFound();
+            }
+
+            //convert Domain Model to DTO
+            var notificationDto = mapper.Map<NotificationDto>(NotificationDomainModel);
+
+            return Ok(notificationDto);
         }
     }
 }

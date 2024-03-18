@@ -8,6 +8,8 @@ namespace project_api.Interfaces.RepositoryInterface
         Task<Notification?> GetByIdAsync(long Id);
         Task<Notification> CreateAsync(Notification notification,long SenderId, long ReceiverId);
         Task<Notification?> DeleteNotificationAsync(long Id);
+        Task<Notification>? UpdateAsync(long Id, Notification notification);
+
 
     }
 }

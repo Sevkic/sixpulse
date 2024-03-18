@@ -14,6 +14,7 @@ namespace project_api.Mappings
                 .ForMember(dest => dest.ReceiverId,opt => opt.MapFrom(src => src.Receiver.UserId))
                 .ReverseMap();
             CreateMap<Notification, AddNotificationRequestDto>().ReverseMap();
+            CreateMap<Notification, UpdateNotificationDto>().ReverseMap();
         }
     }
 }
