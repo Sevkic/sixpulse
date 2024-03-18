@@ -1,7 +1,16 @@
-﻿namespace project_api.dto
+﻿using project_api.Models;
+
+namespace project_api.dto
 {
     public class ProjectDTO
     {
-        // TODO
+        public long Id { get; set; }
+        public string Status { get; set; }
+        public string name { get; set; }
+        public DateTime deadline { get; set; }
+        public string description { get; set; }
+        public DateTime startline { get; set; }
+        public string? profilePicture { get; set; }
+
     }
 }

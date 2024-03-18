@@ -15,6 +15,7 @@ namespace project_api.Data
         public DbSet<ProjectRole> ProjectRole { get; set; }
         public DbSet<Activity> Activity { get; set; }
         public DbSet<ProjectRoleType> ProjectRoleType { get; set; }
+        public DbSet<ProjectStatus> ProjectStatus { get; set; }
         public DbSet<Comment> Comment { get; set; }
         public DbSet<GlobalRole> GlobalRole { get; set; }
         public DbSet<User> User { get; set; }
@@ -23,7 +24,6 @@ namespace project_api.Data
         public DbSet<BlockedActivities> BlockedActivities { get; set; }
         public DbSet<ActivityStatus> ActivityStatus { get; set; }
         public DbSet<Notification> Notifications { get; set; }
-        public DbSet<NotificationType> NotificationsType { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

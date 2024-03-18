@@ -15,50 +15,8 @@ namespace project_api.Data
 
         public void SeedDataContext()
         {
-            if (!_dataContext.NotificationsType.Any())
-            {
-
-                var notificationtypes = new List<NotificationType>
-                {
-                    new NotificationType
-                    {
-                        Id = 1,
-                        Name = "Dodat na projekat"
-                    },
-                    new NotificationType
-                    {
-                        Id = 2,
-                        Name = "Dodjenjen novi task"
-                    },
-                    new NotificationType
-                    {
-                        Id = 3,
-                        Name = "Uklonjen sa projekta"
-                    },
-                    new NotificationType
-                    {
-                        Id = 4,
-                        Name = "Dobio komentar"
-                    },
-                    new NotificationType
-                    {
-                        Id = 5,
-                        Name = "Istekao rok za task"
-                    },
-                    new NotificationType
-                    {
-                        Id = 6,
-                        Name = "Promena statusa task"
-                    },
-                };
-
-                _dataContext.NotificationsType.AddRange(notificationtypes);
-                _dataContext.SaveChanges();
-            }
-
             if (!_dataContext.GlobalRole.Any())
             {
-
                 var roles = new List<GlobalRole>
                 {
                     new GlobalRole
@@ -79,6 +37,32 @@ namespace project_api.Data
                 };
 
                 _dataContext.GlobalRole.AddRange(roles);
+                _dataContext.SaveChanges();
+            }
+
+            if (!_dataContext.ProjectStatus.Any())
+            {
+
+                var projectStatuses = new List<ProjectStatus>
+                {
+                    new ProjectStatus
+                    {
+                        Id = 1,
+                        Name = "ACTIVE"
+                    },
+                    new ProjectStatus
+                    {
+                        Id = 2,
+                        Name = "ON HOLD"
+                    },
+                    new ProjectStatus
+                    {
+                        Id = 3,
+                        Name = "CLOSED"
+                    },
+                };
+
+                _dataContext.ProjectStatus.AddRange(projectStatuses);
                 _dataContext.SaveChanges();
             }
 
@@ -198,17 +182,26 @@ namespace project_api.Data
                     {
                         Id = 1,
                         name = "Project 1",
-                        deadline = DateTime.Now.AddDays(30)
+                        deadline = DateTime.Now.AddDays(30),
+                        startline = DateTime.Now.AddDays(30),
+                        description = "Project 1 description",
+                        Status = _dataContext.ProjectStatus.FirstOrDefault(ps => ps.Id == 1)
                     },
                     new Project
                     {
                         Id = 2,
                         name = "Project 2",
                         deadline = DateTime.Now.AddDays(30),
+                        startline = DateTime.Now.AddDays(30),
+                        description = "Project 2 description",
+                        Status = _dataContext.ProjectStatus.FirstOrDefault(ps => ps.Id == 1),
                         parent = new Project
                         {
                             Id = 3,
                             name = "Project 3",
+                            Status = _dataContext.ProjectStatus.FirstOrDefault(ps => ps.Id == 1),
+                            startline = DateTime.Now.AddDays(30),
+                            description = "Project 3 description",
                             deadline = DateTime.Now.AddDays(30)
                         },
                     },
@@ -229,6 +222,7 @@ namespace project_api.Data
                         StartTime = DateTime.Now,
                         EndTime = DateTime.Now.AddHours(8),
                         Priority = 1,
+                        Description = "Task 1 description",
                         Status = _dataContext.ActivityStatus.FirstOrDefault(ac => ac.Id == 1),
                         Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1)
                     },
@@ -237,6 +231,7 @@ namespace project_api.Data
                         ActivityId = 2,
                         Name = "Task 2",
                         StartTime = DateTime.Now,
+                        Description = "Task 2 description",
                         EndTime = DateTime.Now.AddHours(8),
                         Priority = 2,
                         Status = _dataContext.ActivityStatus.FirstOrDefault(ac => ac.Id == 1),
@@ -247,6 +242,7 @@ namespace project_api.Data
                         ActivityId = 3,
                         Name = "Task 3",
                         StartTime = DateTime.Now,
+                        Description = "Task 3 description",
                         EndTime = DateTime.Now.AddHours(8),
                         Priority = 3,
                         Status = _dataContext.ActivityStatus.FirstOrDefault(ac => ac.Id == 2),
@@ -256,6 +252,7 @@ namespace project_api.Data
                     {
                         ActivityId = 4,
                         Name = "Task 4",
+                        Description = "Task 4 description",
                         StartTime = DateTime.Now,
                         EndTime = DateTime.Now.AddHours(8),
                         Priority = 1,
