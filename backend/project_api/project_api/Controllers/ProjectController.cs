@@ -98,7 +98,6 @@ namespace project_api.Controllers
             }
 
             return Ok(mapper.Map<ProjectDTO>(projectDomainModel));
-
         }
 
 

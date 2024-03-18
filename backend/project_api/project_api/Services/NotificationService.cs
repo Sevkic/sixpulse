@@ -18,6 +18,11 @@ namespace project_api.Services
             return await notificationRepository.CreateAsync(notification, SenderId, ReceiverId);
         }
 
+        public async Task<Notification?> DeleteNotificationAsync(long Id)
+        {
+            return await notificationRepository.DeleteNotificationAsync(Id);
+        }
+
         public async Task<List<Notification>> GetAllNotificationsForUserAsync(long UserId)
         {
             return await notificationRepository.GetAllNotificationsForUserAsync(UserId);

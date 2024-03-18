@@ -35,6 +35,24 @@ namespace project_api.Repository
 
         }
 
+        public async Task<Notification?> DeleteNotificationAsync(long Id)
+        {
+            var existingNotification = await dataContext.Notifications
+                                            .Include(n => n.Sender)
+                                            .Include(n => n.Receiver)
+                                            .FirstOrDefaultAsync(n => n.NotificationId == Id);
+
+            if (existingNotification == null)
+            {
+                return null;
+            }
+
+            dataContext.Remove(existingNotification);
+            await dataContext.SaveChangesAsync();
+
+            return existingNotification;
+        }
+
         public async Task<List<Notification>> GetAllNotificationsForUserAsync(long UserId)
         {
             var existingUser = await dataContext.User.FirstOrDefaultAsync(u => u.UserId == UserId);

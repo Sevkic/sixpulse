@@ -1327,3 +1327,73 @@ INNER JOIN `User` AS `u` ON `n`.`SenderUserId` = `u`.`UserId`
 INNER JOIN `User` AS `u0` ON `n`.`ReceiverUserId` = `u0`.`UserId`
 WHERE `n`.`NotificationId` = @__Id_0
 LIMIT 1
+2024-03-18T20:12:26.3730162Z [Information] Now listening on: https://localhost:7276
+2024-03-18T20:12:26.3761936Z [Information] Now listening on: http://localhost:5002
+2024-03-18T20:12:26.4271694Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-18T20:12:26.4278858Z [Information] Hosting environment: Development
+2024-03-18T20:12:26.4282674Z [Information] Content root path: C:\Users\vujan\OneDrive\Desktop\sixpulse\backend\project_api\project_api
+2024-03-18T20:12:44.4169192Z [Information] Executed DbCommand (39ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `n`.`NotificationId`, `n`.`Content`, `n`.`ReceiverUserId`, `n`.`SenderUserId`, `n`.`StartTime`, `n`.`Status`, `n`.`Title`
+FROM `Notifications` AS `n`
+WHERE `n`.`NotificationId` = @__Id_0
+LIMIT 1
+2024-03-18T20:12:44.5763938Z [Information] Executed DbCommand (10ms) [Parameters=[@p0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+DELETE FROM `Notifications`
+WHERE `NotificationId` = @p0;
+SELECT ROW_COUNT();
+2024-03-18T20:13:42.6693831Z [Information] Now listening on: https://localhost:7276
+2024-03-18T20:13:42.6737726Z [Information] Now listening on: http://localhost:5002
+2024-03-18T20:13:42.7436935Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-18T20:13:42.7454123Z [Information] Hosting environment: Development
+2024-03-18T20:13:42.7459461Z [Information] Content root path: C:\Users\vujan\OneDrive\Desktop\sixpulse\backend\project_api\project_api
+2024-03-18T20:13:53.3370431Z [Information] Executed DbCommand (31ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `n`.`NotificationId`, `n`.`Content`, `n`.`ReceiverUserId`, `n`.`SenderUserId`, `n`.`StartTime`, `n`.`Status`, `n`.`Title`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`, `u0`.`UserId`, `u0`.`Email`, `u0`.`FirstName`, `u0`.`GlobalRoleId`, `u0`.`LastName`, `u0`.`Password`, `u0`.`Username`
+FROM `Notifications` AS `n`
+INNER JOIN `User` AS `u` ON `n`.`SenderUserId` = `u`.`UserId`
+INNER JOIN `User` AS `u0` ON `n`.`ReceiverUserId` = `u0`.`UserId`
+WHERE `n`.`NotificationId` = @__Id_0
+LIMIT 1
+2024-03-18T20:13:58.5332882Z [Information] Executed DbCommand (6ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `n`.`NotificationId`, `n`.`Content`, `n`.`ReceiverUserId`, `n`.`SenderUserId`, `n`.`StartTime`, `n`.`Status`, `n`.`Title`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`, `u0`.`UserId`, `u0`.`Email`, `u0`.`FirstName`, `u0`.`GlobalRoleId`, `u0`.`LastName`, `u0`.`Password`, `u0`.`Username`
+FROM `Notifications` AS `n`
+INNER JOIN `User` AS `u` ON `n`.`SenderUserId` = `u`.`UserId`
+INNER JOIN `User` AS `u0` ON `n`.`ReceiverUserId` = `u0`.`UserId`
+WHERE `n`.`NotificationId` = @__Id_0
+LIMIT 1
+2024-03-18T20:13:58.7121885Z [Information] Executed DbCommand (6ms) [Parameters=[@p0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+DELETE FROM `Notifications`
+WHERE `NotificationId` = @p0;
+SELECT ROW_COUNT();
+2024-03-18T20:14:00.3637399Z [Information] Executed DbCommand (3ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `n`.`NotificationId`, `n`.`Content`, `n`.`ReceiverUserId`, `n`.`SenderUserId`, `n`.`StartTime`, `n`.`Status`, `n`.`Title`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`, `u0`.`UserId`, `u0`.`Email`, `u0`.`FirstName`, `u0`.`GlobalRoleId`, `u0`.`LastName`, `u0`.`Password`, `u0`.`Username`
+FROM `Notifications` AS `n`
+INNER JOIN `User` AS `u` ON `n`.`SenderUserId` = `u`.`UserId`
+INNER JOIN `User` AS `u0` ON `n`.`ReceiverUserId` = `u0`.`UserId`
+WHERE `n`.`NotificationId` = @__Id_0
+LIMIT 1
+2024-03-18T20:14:04.4470716Z [Information] Executed DbCommand (3ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `n`.`NotificationId`, `n`.`Content`, `n`.`ReceiverUserId`, `n`.`SenderUserId`, `n`.`StartTime`, `n`.`Status`, `n`.`Title`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`, `u0`.`UserId`, `u0`.`Email`, `u0`.`FirstName`, `u0`.`GlobalRoleId`, `u0`.`LastName`, `u0`.`Password`, `u0`.`Username`
+FROM `Notifications` AS `n`
+INNER JOIN `User` AS `u` ON `n`.`SenderUserId` = `u`.`UserId`
+INNER JOIN `User` AS `u0` ON `n`.`ReceiverUserId` = `u0`.`UserId`
+WHERE `n`.`NotificationId` = @__Id_0
+LIMIT 1
+2024-03-18T20:14:04.4567853Z [Information] Executed DbCommand (3ms) [Parameters=[@p0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+DELETE FROM `Notifications`
+WHERE `NotificationId` = @p0;
+SELECT ROW_COUNT();
+2024-03-18T20:14:07.9259068Z [Information] Executed DbCommand (3ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `n`.`NotificationId`, `n`.`Content`, `n`.`ReceiverUserId`, `n`.`SenderUserId`, `n`.`StartTime`, `n`.`Status`, `n`.`Title`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`, `u0`.`UserId`, `u0`.`Email`, `u0`.`FirstName`, `u0`.`GlobalRoleId`, `u0`.`LastName`, `u0`.`Password`, `u0`.`Username`
+FROM `Notifications` AS `n`
+INNER JOIN `User` AS `u` ON `n`.`SenderUserId` = `u`.`UserId`
+INNER JOIN `User` AS `u0` ON `n`.`ReceiverUserId` = `u0`.`UserId`
+WHERE `n`.`NotificationId` = @__Id_0
+LIMIT 1
+2024-03-18T20:14:07.9362662Z [Information] Executed DbCommand (6ms) [Parameters=[@p0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+DELETE FROM `Notifications`
+WHERE `NotificationId` = @p0;
+SELECT ROW_COUNT();
