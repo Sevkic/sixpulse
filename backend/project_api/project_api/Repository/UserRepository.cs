@@ -41,6 +41,19 @@ namespace project_api.Repository
             return await _context.User.ToListAsync();
         }
 
+        public async Task<User> UpdatePassword(string username, string newPassword)
+        {
+            var user = await _context.User.FirstOrDefaultAsync(u => u.Username == username);
+
+            if (user != null)
+            {
+                user.Password = newPassword; 
+                await _context.SaveChangesAsync();
+            }
+
+            return user;
+        }
+
         public void UpdateUser(User user)
         {
             _context.Update(user);
