@@ -18,14 +18,14 @@ namespace project_api.Services
             return await notificationRepository.CreateAsync(notification, SenderId, ReceiverId);
         }
 
-        public Task<List<Notification>> GetAllNotificationsForUserAsync(long UserId)
+        public async Task<List<Notification>> GetAllNotificationsForUserAsync(long UserId)
         {
-            throw new NotImplementedException();
+            return await notificationRepository.GetAllNotificationsForUserAsync(UserId);
         }
 
-        public Task<Notification> GetByIdAsync(long Id)
+        public async Task<Notification?> GetByIdAsync(long Id)
         {
-            throw new NotImplementedException();
+            return await notificationRepository.GetByIdAsync(Id);
         }
     }
 }

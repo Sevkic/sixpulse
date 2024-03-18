@@ -53,9 +53,12 @@ namespace project_api.Repository
             return notification;
         }
 
-        public Task<Notification> GetByIdAsync(long Id)
+        public async Task<Notification?> GetByIdAsync(long Id)
         {
-            throw new NotImplementedException();
+            return await dataContext.Notifications
+                .Include(n => n.Sender)
+                .Include(n => n.Receiver)
+                .FirstOrDefaultAsync(p => p.NotificationId == Id);
         }
     }
 }

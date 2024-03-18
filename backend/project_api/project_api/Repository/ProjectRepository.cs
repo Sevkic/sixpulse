@@ -74,7 +74,7 @@ namespace project_api.Repository
         {
             return await dataContext.Project
                 .Include(p => p.Status)
-                .SingleOrDefaultAsync(p => p.Id == Id);
+                .FirstOrDefaultAsync(p => p.Id == Id);
         }
 
         public async Task<List<ProjectMembersInfoDto>> GetProjectMembers(long Id)

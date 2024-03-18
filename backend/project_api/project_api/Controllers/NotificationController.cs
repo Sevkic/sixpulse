@@ -21,12 +21,30 @@ namespace project_api.Controllers
             this.mapper = mapper;
         }
 
+
         [HttpGet]
         [Route("User/{Id:long}")]
         [ProducesResponseType(200, Type = typeof(List<NotificationDto>))]
-        public async Task<IActionResult> getAllUserNotifications(long Id, bool? isReaded)
+        public async Task<IActionResult> getAllUserNotifications(long Id)
         {
-            return Ok();
+            var notifications = await notificationService.GetAllNotificationsForUserAsync(Id);
+
+            if (notifications == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(mapper.Map<List<NotificationDto>>(notifications));
+        }
+
+        [HttpGet]
+        [Route("{Id:long}")]
+        [ProducesResponseType(200, Type = typeof(NotificationDto))]
+        public async Task<IActionResult> getNotificationById([FromRoute] long Id)
+        {
+            var notification = await notificationService.GetByIdAsync(Id);
+
+            return Ok(mapper.Map<NotificationDto>(notification));
         }
 
         [HttpPost]
@@ -51,10 +69,7 @@ namespace project_api.Controllers
             //mapping to dto model
             var NotificationDto = mapper.Map<NotificationDto>(NotificationDomainModel);
 
-            return Ok(NotificationDto);
-            
-            //odraditi CreatedAtAction
-            //return CreatedAtAction(nameof(getProjectById), new { Id = ProjectDomainModel.Id }, ProjectDto);
+            return CreatedAtAction(nameof(getNotificationById), new { Id = NotificationDomainModel.NotificationId}, NotificationDto);
         }
     }
 }
