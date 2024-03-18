@@ -1140,3 +1140,51 @@ INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
 INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
 INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
 WHERE `u`.`UserId` = @__Id_0
+2024-03-18T19:23:50.0645934Z [Information] Now listening on: https://localhost:7276
+2024-03-18T19:23:50.0671352Z [Information] Now listening on: http://localhost:5002
+2024-03-18T19:23:50.1084007Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-18T19:23:50.1089411Z [Information] Hosting environment: Development
+2024-03-18T19:23:50.1092098Z [Information] Content root path: C:\Users\vujan\OneDrive\Desktop\sixpulse\backend\project_api\project_api
+2024-03-18T19:25:10.5998312Z [Error] An unhandled exception has occurred while executing the request.
+2024-03-18T19:26:23.6132599Z [Information] Now listening on: https://localhost:7276
+2024-03-18T19:26:23.6178636Z [Information] Now listening on: http://localhost:5002
+2024-03-18T19:26:23.6911268Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-18T19:26:23.6923965Z [Information] Hosting environment: Development
+2024-03-18T19:26:23.6928679Z [Information] Content root path: C:\Users\vujan\OneDrive\Desktop\sixpulse\backend\project_api\project_api
+2024-03-18T19:26:57.8555650Z [Information] Executed DbCommand (27ms) [Parameters=[@__SenderId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`UserId` = @__SenderId_0
+LIMIT 1
+2024-03-18T19:26:57.9265701Z [Information] Executed DbCommand (6ms) [Parameters=[@__ReceiverId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`UserId` = @__ReceiverId_0
+LIMIT 1
+2024-03-18T19:26:58.0514078Z [Information] Executed DbCommand (4ms) [Parameters=[@p0='?' (Size = 4000), @p1='?' (DbType = Int64), @p2='?' (DbType = Int64), @p3='?' (DbType = DateTime), @p4='?' (DbType = Boolean), @p5='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+INSERT INTO `Notifications` (`Content`, `ReceiverUserId`, `SenderUserId`, `StartTime`, `Status`, `Title`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5);
+SELECT `NotificationId`
+FROM `Notifications`
+WHERE ROW_COUNT() = 1 AND `NotificationId` = LAST_INSERT_ID();
+2024-03-18T19:32:44.3661229Z [Information] Now listening on: https://localhost:7276
+2024-03-18T19:32:44.3736220Z [Information] Now listening on: http://localhost:5002
+2024-03-18T19:32:44.4623288Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-18T19:32:44.4634859Z [Information] Hosting environment: Development
+2024-03-18T19:32:44.4638822Z [Information] Content root path: C:\Users\vujan\OneDrive\Desktop\sixpulse\backend\project_api\project_api
+2024-03-18T19:33:06.4025238Z [Information] Executed DbCommand (29ms) [Parameters=[@__SenderId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`UserId` = @__SenderId_0
+LIMIT 1
+2024-03-18T19:33:06.4701877Z [Information] Executed DbCommand (5ms) [Parameters=[@__ReceiverId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`UserId` = @__ReceiverId_0
+LIMIT 1
+2024-03-18T19:33:06.5890352Z [Information] Executed DbCommand (4ms) [Parameters=[@p0='?' (Size = 4000), @p1='?' (DbType = Int64), @p2='?' (DbType = Int64), @p3='?' (DbType = DateTime), @p4='?' (DbType = Boolean), @p5='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+INSERT INTO `Notifications` (`Content`, `ReceiverUserId`, `SenderUserId`, `StartTime`, `Status`, `Title`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5);
+SELECT `NotificationId`
+FROM `Notifications`
+WHERE ROW_COUNT() = 1 AND `NotificationId` = LAST_INSERT_ID();

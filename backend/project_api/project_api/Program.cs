@@ -39,18 +39,22 @@ namespace project_api
             builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
             builder.Services.AddScoped<IActivityRepository, ActivityRepository>();
             builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+            builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
 
             //Services
             builder.Services.AddScoped<IUserService, UserService>();
             builder.Services.AddScoped<ITokenService, TokenService>();
             builder.Services.AddScoped<IActivityService, ActivityService>();
             builder.Services.AddScoped<IProjectService, ProjectService>();
-            builder.Services.AddScoped<FileService>();
+            builder.Services.AddScoped<INotificationService, NotificationService>();
             builder.Services.AddScoped<IEmailService,EmailService>();
+            builder.Services.AddScoped<FileService>();
 
+            //AutoMapper
             builder.Services.AddAutoMapper(typeof(AutoMapperActivity));
             builder.Services.AddAutoMapper(typeof(AutoMapperUser));
             builder.Services.AddAutoMapper(typeof(AutoMapperProject));
+            builder.Services.AddAutoMapper(typeof(AutoMapperNotification));
 
             builder.Services.AddHttpContextAccessor();
 

@@ -9,6 +9,7 @@ namespace project_api.dto
         public string Content { get; set; }
         public DateTime StartTime { get; set; }
         public long SenderId { get; set; }
+        public string SenderUsername { get; set; }
         public long ReceiverId { get; set; }
     }
 }

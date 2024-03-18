@@ -16,10 +16,18 @@ namespace project_api.Repository
 
         public async Task<Notification> CreateAsync(Notification notification,long SenderId,long ReceiverId)
         {
+            var Sender = await dataContext.User.FirstOrDefaultAsync(u => u.UserId == SenderId); 
+            var Receiver = await dataContext.User.FirstOrDefaultAsync(u => u.UserId == ReceiverId);
+
+            if (Sender == null || Receiver == null)
+            {
+                return null;
+            }
+
             notification.StartTime = DateTime.Now;
             notification.Status = false;
-            notification.Sender = await dataContext.User.FirstOrDefaultAsync(u => u.UserId == SenderId);
-            notification.Receiver = await dataContext.User.FirstOrDefaultAsync(u => u.UserId == ReceiverId);
+            notification.Sender = Sender;
+            notification.Receiver = Receiver;
 
             await dataContext.Notifications.AddAsync(notification);
             await dataContext.SaveChangesAsync();

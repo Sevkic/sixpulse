@@ -12,9 +12,13 @@ namespace project_api.Controllers
     [ApiController]
     public class NotificationController : ControllerBase
     {
-        public NotificationController()
+        private readonly INotificationService notificationService;
+        private readonly IMapper mapper;
+
+        public NotificationController(INotificationService notificationService,IMapper mapper)
         {
-            
+            this.notificationService = notificationService;
+            this.mapper = mapper;
         }
 
         [HttpGet]
@@ -23,6 +27,34 @@ namespace project_api.Controllers
         public async Task<IActionResult> getAllUserNotifications(long Id, bool? isReaded)
         {
             return Ok();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CreateNotification([FromBody] AddNotificationRequestDto requestDto)
+        {
+
+            if (requestDto == null || !ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
+            //map to domain model
+            var NotificationDomainModel = mapper.Map<Notification>(requestDto);
+
+            NotificationDomainModel = await notificationService.CreateAsync(NotificationDomainModel,requestDto.SenderId,requestDto.ReceiverId);
+
+            if (NotificationDomainModel == null)
+            {
+                return BadRequest("Sender/Receiver doesnt exist");
+            }
+
+            //mapping to dto model
+            var NotificationDto = mapper.Map<NotificationDto>(NotificationDomainModel);
+
+            return Ok(NotificationDto);
+            
+            //odraditi CreatedAtAction
+            //return CreatedAtAction(nameof(getProjectById), new { Id = ProjectDomainModel.Id }, ProjectDto);
         }
     }
 }
