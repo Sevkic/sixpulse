@@ -16,6 +16,16 @@ namespace project_api.Repository
             this.dataContext = dataContext;
         }
 
+        public async Task<Project> CreateAsync(Project project)
+        {
+            project.startline = DateTime.Now;
+            project.Status = await dataContext.ProjectStatus.FirstOrDefaultAsync(a => a.Id == 1);
+
+            await dataContext.Project.AddAsync(project);
+            await dataContext.SaveChangesAsync();
+            return project;
+        }
+
         public async Task<List<Project>?> GetAllProjectForUser(long Id, string filterName)
         {
             if(!await dataContext.User.AnyAsync(u => u.UserId == Id))

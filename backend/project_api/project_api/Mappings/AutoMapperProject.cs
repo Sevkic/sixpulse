@@ -12,6 +12,7 @@ namespace project_api.Mappings
             CreateMap<Project, ProjectDTO>()
             .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.Name));
 
+            CreateMap<AddProjectRequestDto, Project>().ReverseMap();
         }
     }
 }

@@ -60,5 +60,25 @@ namespace project_api.Controllers
             return Ok(projectMembers);
         }
 
+        [HttpPost]
+        public async Task<IActionResult> CreateProject([FromBody] AddProjectRequestDto requestDto)
+        {
+
+            if (requestDto == null || !ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
+            //map to domain model
+            var ProjectDomainModel = mapper.Map<Project>(requestDto);
+            
+            ProjectDomainModel = await projectService.CreateAsync(ProjectDomainModel);
+
+            //mapping to dto model
+            var ProjectDto = mapper.Map<ProjectDTO>(ProjectDomainModel);
+
+            return CreatedAtAction(nameof(getProjectById), new { Id = ProjectDomainModel.Id }, ProjectDto);
+        }
+
     }
 }

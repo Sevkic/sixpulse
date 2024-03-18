@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace project_api.Migrations
 {
     /// <inheritdoc />
-    public partial class initialmigraton : Migration
+    public partial class initialmigration : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -42,21 +42,6 @@ namespace project_api.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_GlobalRole", x => x.Id);
-                })
-                .Annotation("MySql:CharSet", "utf8mb4");
-
-            migrationBuilder.CreateTable(
-                name: "NotificationsType",
-                columns: table => new
-                {
-                    Id = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    Name = table.Column<string>(type: "longtext", nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4")
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_NotificationsType", x => x.Id);
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
 
@@ -130,6 +115,8 @@ namespace project_api.Migrations
                     StatusId = table.Column<int>(type: "int", nullable: false),
                     name = table.Column<string>(type: "longtext", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
+                    description = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
                     deadline = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     startline = table.Column<DateTime>(type: "datetime(6)", nullable: false)
                 },
@@ -162,19 +149,12 @@ namespace project_api.Migrations
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     Status = table.Column<bool>(type: "tinyint(1)", nullable: false),
                     StartTime = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    notificationTypeId = table.Column<long>(type: "bigint", nullable: false),
                     SenderUserId = table.Column<long>(type: "bigint", nullable: false),
                     ReceiverUserId = table.Column<long>(type: "bigint", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Notifications", x => x.NotificationId);
-                    table.ForeignKey(
-                        name: "FK_Notifications_NotificationsType_notificationTypeId",
-                        column: x => x.notificationTypeId,
-                        principalTable: "NotificationsType",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_Notifications_User_ReceiverUserId",
                         column: x => x.ReceiverUserId,
@@ -199,6 +179,8 @@ namespace project_api.Migrations
                     StartTime = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     EndTime = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     Priority = table.Column<int>(type: "int", nullable: false),
+                    Description = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
                     Name = table.Column<string>(type: "longtext", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     ProjectId = table.Column<long>(type: "bigint", nullable: false),
@@ -391,11 +373,6 @@ namespace project_api.Migrations
                 column: "SecondActivityId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Notifications_notificationTypeId",
-                table: "Notifications",
-                column: "notificationTypeId");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_Notifications_ReceiverUserId",
                 table: "Notifications",
                 column: "ReceiverUserId");
@@ -461,9 +438,6 @@ namespace project_api.Migrations
 
             migrationBuilder.DropTable(
                 name: "UserActivities");
-
-            migrationBuilder.DropTable(
-                name: "NotificationsType");
 
             migrationBuilder.DropTable(
                 name: "ProjectRoleType");

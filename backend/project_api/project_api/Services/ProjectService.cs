@@ -14,6 +14,11 @@ namespace project_api.Services
             this.projectRepository = projectRepository;
         }
 
+        public async Task<Project> CreateAsync(Project project)
+        {
+            return await projectRepository.CreateAsync(project);
+        }
+
         public async Task<List<Project>> GetAllProjectForUser(long Id, string filterName)
         {
             return await projectRepository.GetAllProjectForUser(Id,filterName);
