@@ -9,6 +9,7 @@ namespace project_api.Interfaces.ServiceInterface
         Task<Project> GetByIdAsync(long Id);
         Task<List<ProjectMembersInfoDto>> GetProjectMembers(long Id);
         Task<Project> CreateAsync(Project project);
+        Task<Project?> DeleteProjectAsync(long Id);
 
     }
 }

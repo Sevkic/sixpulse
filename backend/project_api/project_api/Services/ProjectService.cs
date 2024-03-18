@@ -19,6 +19,11 @@ namespace project_api.Services
             return await projectRepository.CreateAsync(project);
         }
 
+        public async Task<Project?> DeleteProjectAsync(long Id)
+        {
+            return await projectRepository.DeleteProjectAsync(Id);
+        }
+
         public async Task<List<Project>> GetAllProjectForUser(long Id, string filterName)
         {
             return await projectRepository.GetAllProjectForUser(Id,filterName);

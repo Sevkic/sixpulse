@@ -5,10 +5,11 @@ namespace project_api.Interfaces.RepositoryInterface
 {
     public interface IProjectRepository
     {
-        Task<List<Project>> GetAllProjectForUser(long Id, string filterName);
-        Task<Project> GetByIdAsync(long Id);
+        Task<List<Project>?> GetAllProjectForUser(long Id, string filterName);
+        Task<Project?> GetByIdAsync(long Id);
         Task<List<ProjectMembersInfoDto>> GetProjectMembers(long Id);
         Task<Project> CreateAsync(Project project);
+        Task<Project?> DeleteProjectAsync(long Id);
 
     }
 }

@@ -1001,3 +1001,23 @@ INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
 INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
 INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
 WHERE `u`.`UserId` = @__Id_0
+2024-03-18T18:12:24.1708018Z [Information] Now listening on: https://localhost:7276
+2024-03-18T18:12:24.1741263Z [Information] Now listening on: http://localhost:5002
+2024-03-18T18:12:24.2238544Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-18T18:12:24.2244151Z [Information] Hosting environment: Development
+2024-03-18T18:12:24.2247043Z [Information] Content root path: C:\Users\vujan\OneDrive\Desktop\sixpulse\backend\project_api\project_api
+2024-03-18T18:12:50.2024952Z [Information] Executed DbCommand (39ms) [Parameters=[@__project_name_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Project` AS `p`
+WHERE `p`.`name` = @__project_name_0
+LIMIT 1
+2024-03-18T18:14:34.3794423Z [Information] Now listening on: https://localhost:7276
+2024-03-18T18:14:34.3845250Z [Information] Now listening on: http://localhost:5002
+2024-03-18T18:14:34.4498010Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-18T18:14:34.4505698Z [Information] Hosting environment: Development
+2024-03-18T18:14:34.4509555Z [Information] Content root path: C:\Users\vujan\OneDrive\Desktop\sixpulse\backend\project_api\project_api
+2024-03-18T18:14:47.4618189Z [Information] Executed DbCommand (37ms) [Parameters=[@__project_name_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Project` AS `p`
+WHERE `p`.`name` = @__project_name_0
+LIMIT 1

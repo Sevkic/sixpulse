@@ -43,9 +43,8 @@ namespace project_api.Services
             }
             catch (Exception ex)
             {
-                // Handle and log the exception
                 Console.WriteLine($"Error sending email: {ex.Message}");
-                throw; // Rethrow the exception
+                throw;
             }
             finally
             {

@@ -10,7 +10,8 @@ namespace project_api.Mappings
         public AutoMapperProject()
         {
             CreateMap<Project, ProjectDTO>()
-            .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.Name));
+            .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.Name))
+            .ReverseMap();
 
             CreateMap<AddProjectRequestDto, Project>().ReverseMap();
         }

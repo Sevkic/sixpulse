@@ -7,6 +7,9 @@ namespace project_api.dto
         public string Status { get; set; }
         public string name { get; set; }
         public DateTime deadline { get; set; }
+        public string description { get; set; }
         public DateTime startline { get; set; }
+        public string? profilePicture { get; set; }
+
     }
 }

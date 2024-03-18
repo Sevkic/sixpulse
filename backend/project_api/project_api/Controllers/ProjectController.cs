@@ -4,6 +4,7 @@ using project_api.dto;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
 using project_api.Models.DTOs;
+using System.Reflection.Metadata.Ecma335;
 
 namespace project_api.Controllers
 {
@@ -14,7 +15,7 @@ namespace project_api.Controllers
         private readonly IProjectService projectService;
         private readonly IMapper mapper;
 
-        public ProjectController(IProjectService projectService,IMapper mapper)
+        public ProjectController(IProjectService projectService, IMapper mapper)
         {
             this.projectService = projectService;
             this.mapper = mapper;
@@ -25,9 +26,9 @@ namespace project_api.Controllers
         [ProducesResponseType(200, Type = typeof(List<ProjectDTO>))]
         public async Task<IActionResult> getAllProjectForUser(long Id, [FromQuery] string? filterName, int pageNumber = 1, int pageSize = 1000)
         {
-            var projects = await projectService.GetAllProjectForUser(Id,filterName);
+            var projects = await projectService.GetAllProjectForUser(Id, filterName);
 
-            if(projects == null)
+            if (projects == null)
             {
                 return NotFound();
             }
@@ -37,7 +38,7 @@ namespace project_api.Controllers
 
         [HttpGet]
         [Route("{Id:long}")]
-        [ProducesResponseType(200,Type = typeof(ProjectDTO))]
+        [ProducesResponseType(200, Type = typeof(ProjectDTO))]
         public async Task<IActionResult> getProjectById([FromRoute] long Id)
         {
             var project = await projectService.GetByIdAsync(Id);
@@ -71,14 +72,35 @@ namespace project_api.Controllers
 
             //map to domain model
             var ProjectDomainModel = mapper.Map<Project>(requestDto);
-            
+
             ProjectDomainModel = await projectService.CreateAsync(ProjectDomainModel);
+
+            if (ProjectDomainModel == null)
+            {
+                return BadRequest("Already exist project with that name");
+            }
 
             //mapping to dto model
             var ProjectDto = mapper.Map<ProjectDTO>(ProjectDomainModel);
 
             return CreatedAtAction(nameof(getProjectById), new { Id = ProjectDomainModel.Id }, ProjectDto);
         }
+
+        [HttpDelete]
+        [Route("{Id:long}")]
+        public async Task<IActionResult> DeleteProject([FromRoute] long Id)
+        {
+            var projectDomainModel = await projectService.DeleteProjectAsync(Id);
+
+            if(projectDomainModel == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(mapper.Map<ProjectDTO>(projectDomainModel));
+
+        }
+
 
     }
 }

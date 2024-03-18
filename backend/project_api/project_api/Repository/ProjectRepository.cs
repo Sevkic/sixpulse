@@ -18,12 +18,36 @@ namespace project_api.Repository
 
         public async Task<Project> CreateAsync(Project project)
         {
+            var existingProject = await dataContext.Project.FirstOrDefaultAsync(p => p.name == project.name);
+
+            if(existingProject != null)
+            {
+                return null;
+            }
+
+
             project.startline = DateTime.Now;
             project.Status = await dataContext.ProjectStatus.FirstOrDefaultAsync(a => a.Id == 1);
 
             await dataContext.Project.AddAsync(project);
             await dataContext.SaveChangesAsync();
             return project;
+        }
+
+        public async Task<Project?> DeleteProjectAsync(long Id)
+        {
+            var existingProject = await dataContext.Project.Include(p => p.Status).FirstOrDefaultAsync(p => p.Id == Id);
+
+            if(existingProject == null)
+            {
+                return null;
+            }
+
+            dataContext.Remove(existingProject);
+            await dataContext.SaveChangesAsync();
+
+            return existingProject;
+
         }
 
         public async Task<List<Project>?> GetAllProjectForUser(long Id, string filterName)
