@@ -25,7 +25,6 @@ namespace project_api.Repository
                 return null;
             }
 
-
             project.startline = DateTime.Now;
             project.Status = await dataContext.ProjectStatus.FirstOrDefaultAsync(a => a.Id == 1);
 
@@ -86,6 +85,7 @@ namespace project_api.Repository
              .Include(pr => pr.user)
              .Select(pr => new ProjectMembersInfoDto
              {
+                 UserId = pr.user.UserId,
                  FirstName = pr.user.FirstName,
                  LastName = pr.user.LastName,
                  RoleName = pr.RoleType.Name

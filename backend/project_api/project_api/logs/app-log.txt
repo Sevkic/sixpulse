@@ -1021,3 +1021,122 @@ SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, 
 FROM `Project` AS `p`
 WHERE `p`.`name` = @__project_name_0
 LIMIT 1
+2024-03-18T18:17:16.0097917Z [Information] Now listening on: https://localhost:7276
+2024-03-18T18:17:16.0136827Z [Information] Now listening on: http://localhost:5002
+2024-03-18T18:17:16.0674155Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-18T18:17:16.0680876Z [Information] Hosting environment: Development
+2024-03-18T18:17:16.0684230Z [Information] Content root path: C:\Users\vujan\OneDrive\Desktop\sixpulse\backend\project_api\project_api
+2024-03-18T18:25:33.9993203Z [Information] Now listening on: https://localhost:7276
+2024-03-18T18:25:34.0027249Z [Information] Now listening on: http://localhost:5002
+2024-03-18T18:25:34.0489476Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-18T18:25:34.0495633Z [Information] Hosting environment: Development
+2024-03-18T18:25:34.0498571Z [Information] Content root path: C:\Users\vujan\OneDrive\Desktop\sixpulse\backend\project_api\project_api
+2024-03-18T18:25:47.5027895Z [Warning] The query uses a row limiting operator ('Skip'/'Take') without an 'OrderBy' operator. This may lead to unpredictable results. If the 'Distinct' operator is used after 'OrderBy', then make sure to use the 'OrderBy' operator after 'Distinct' as the ordering would otherwise get erased.
+2024-03-18T18:25:47.5038056Z [Warning] The query uses a row limiting operator ('Skip'/'Take') without an 'OrderBy' operator. This may lead to unpredictable results. If the 'Distinct' operator is used after 'OrderBy', then make sure to use the 'OrderBy' operator after 'Distinct' as the ordering would otherwise get erased.
+2024-03-18T18:25:47.7657887Z [Information] Executed DbCommand (37ms) [Parameters=[@__UserId_0='?' (DbType = Int64), @__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`ActivityId`, `a`.`Description`, `a`.`EndTime`, `a`.`Name`, `a`.`Priority`, `a`.`ProjectId`, `a`.`StartTime`, `a`.`StatusId`, `a0`.`Id`, `a0`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM (
+    SELECT `u`.`ActivityId`
+    FROM `UserActivities` AS `u`
+    WHERE `u`.`UserId` = @__UserId_0
+    LIMIT @__p_2 OFFSET @__p_1
+) AS `t`
+INNER JOIN `Activity` AS `a` ON `t`.`ActivityId` = `a`.`ActivityId`
+INNER JOIN `ActivityStatus` AS `a0` ON `a`.`StatusId` = `a0`.`Id`
+INNER JOIN `Project` AS `p` ON `a`.`ProjectId` = `p`.`Id`
+2024-03-18T18:25:52.7708214Z [Information] Executed DbCommand (7ms) [Parameters=[@__UserId_0='?' (DbType = Int64), @__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`ActivityId`, `a`.`Description`, `a`.`EndTime`, `a`.`Name`, `a`.`Priority`, `a`.`ProjectId`, `a`.`StartTime`, `a`.`StatusId`, `a0`.`Id`, `a0`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM (
+    SELECT `u`.`ActivityId`
+    FROM `UserActivities` AS `u`
+    WHERE `u`.`UserId` = @__UserId_0
+    LIMIT @__p_2 OFFSET @__p_1
+) AS `t`
+INNER JOIN `Activity` AS `a` ON `t`.`ActivityId` = `a`.`ActivityId`
+INNER JOIN `ActivityStatus` AS `a0` ON `a`.`StatusId` = `a0`.`Id`
+INNER JOIN `Project` AS `p` ON `a`.`ProjectId` = `p`.`Id`
+2024-03-18T18:26:04.0359149Z [Information] Executed DbCommand (9ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`ActivityId`, `a`.`Description`, `a`.`EndTime`, `a`.`Name`, `a`.`Priority`, `a`.`ProjectId`, `a`.`StartTime`, `a`.`StatusId`, `a0`.`Id`, `a0`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Activity` AS `a`
+INNER JOIN `ActivityStatus` AS `a0` ON `a`.`StatusId` = `a0`.`Id`
+INNER JOIN `Project` AS `p` ON `a`.`ProjectId` = `p`.`Id`
+WHERE `a`.`ActivityId` = @__Id_0
+LIMIT 1
+2024-03-18T18:26:16.1301983Z [Information] Executed DbCommand (2ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__Id_0)
+2024-03-18T18:26:16.1536524Z [Information] Executed DbCommand (2ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+WHERE `u`.`UserId` = @__Id_0
+2024-03-18T18:27:13.4218997Z [Information] Now listening on: https://localhost:7276
+2024-03-18T18:27:13.4263840Z [Information] Now listening on: http://localhost:5002
+2024-03-18T18:27:13.4863854Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-18T18:27:13.4872145Z [Information] Hosting environment: Development
+2024-03-18T18:27:13.4875442Z [Information] Content root path: C:\Users\vujan\OneDrive\Desktop\sixpulse\backend\project_api\project_api
+2024-03-18T18:27:25.5888892Z [Information] Executed DbCommand (33ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__Id_0)
+2024-03-18T18:27:25.7335124Z [Information] Executed DbCommand (6ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+WHERE `u`.`UserId` = @__Id_0
+2024-03-18T18:27:42.3880969Z [Information] Executed DbCommand (6ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`, `p0`.`Id`, `p0`.`Name`
+FROM `Project` AS `p`
+INNER JOIN `ProjectStatus` AS `p0` ON `p`.`StatusId` = `p0`.`Id`
+WHERE `p`.`Id` = @__Id_0
+LIMIT 2
+2024-03-18T18:29:46.4801508Z [Information] Now listening on: https://localhost:7276
+2024-03-18T18:29:46.4832415Z [Information] Now listening on: http://localhost:5002
+2024-03-18T18:29:46.5346379Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-18T18:29:46.5354806Z [Information] Hosting environment: Development
+2024-03-18T18:29:46.5359293Z [Information] Content root path: C:\Users\vujan\OneDrive\Desktop\sixpulse\backend\project_api\project_api
+2024-03-18T18:29:55.2836444Z [Information] Executed DbCommand (31ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`FirstName`, `u`.`LastName`, `p1`.`Name` AS `RoleName`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p1` ON `p`.`RoleTypeId` = `p1`.`Id`
+WHERE `p0`.`Id` = @__Id_0
+2024-03-18T18:30:00.5936851Z [Information] Executed DbCommand (7ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`FirstName`, `u`.`LastName`, `p1`.`Name` AS `RoleName`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p1` ON `p`.`RoleTypeId` = `p1`.`Id`
+WHERE `p0`.`Id` = @__Id_0
+2024-03-18T18:30:14.5679570Z [Information] Executed DbCommand (2ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__Id_0)
+2024-03-18T18:30:14.6180509Z [Information] Executed DbCommand (2ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+WHERE `u`.`UserId` = @__Id_0
+2024-03-18T18:30:22.2445451Z [Information] Executed DbCommand (10ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__Id_0)
+2024-03-18T18:30:22.2499730Z [Information] Executed DbCommand (1ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+WHERE `u`.`UserId` = @__Id_0

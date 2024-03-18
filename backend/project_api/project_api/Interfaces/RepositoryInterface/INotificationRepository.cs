@@ -5,6 +5,7 @@ namespace project_api.Interfaces.RepositoryInterface
     public interface INotificationRepository
     {
         Task<List<Notification>> GetAllNotificationsForUserAsync(long UserId);
-        public Task<Notification> GetByIdAsync(long Id);
+        Task<Notification> GetByIdAsync(long Id);
+        Task<Notification> CreateAsync(Notification notification,long SenderId, long ReceiverId);
     }
 }

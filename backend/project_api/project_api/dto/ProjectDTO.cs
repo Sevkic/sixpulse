@@ -4,6 +4,7 @@ namespace project_api.dto
 {
     public class ProjectDTO
     {
+        public long Id { get; set; }
         public string Status { get; set; }
         public string name { get; set; }
         public DateTime deadline { get; set; }
