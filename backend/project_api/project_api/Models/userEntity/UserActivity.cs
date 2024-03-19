@@ -1,4 +1,4 @@
-﻿namespace project_api.Models.user
+﻿namespace project_api.Models.userEntity
 {
     public class UserActivity
     {

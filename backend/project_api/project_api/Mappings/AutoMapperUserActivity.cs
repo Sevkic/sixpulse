@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
 using project_api.dto.User;
-using project_api.Models.user;
+using project_api.Models.userEntity;
 
 namespace project_api.Mappings
 {
