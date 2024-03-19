@@ -1397,3 +1397,577 @@ SET AUTOCOMMIT = 1;
 DELETE FROM `Notifications`
 WHERE `NotificationId` = @p0;
 SELECT ROW_COUNT();
+2024-03-19T09:27:19.8949670Z [Information] Now listening on: https://localhost:7276
+2024-03-19T09:27:19.8978219Z [Information] Now listening on: http://localhost:5002
+2024-03-19T09:27:19.9465330Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-19T09:27:19.9471084Z [Information] Hosting environment: Development
+2024-03-19T09:27:19.9474663Z [Information] Content root path: C:\Users\vujan\OneDrive\Desktop\sixpulse\backend\project_api\project_api
+2024-03-19T09:30:30.9472153Z [Information] Executed DbCommand (7ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE DATABASE `projectDB`;
+2024-03-19T09:30:31.1253697Z [Information] Executed DbCommand (21ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `__EFMigrationsHistory` (
+    `MigrationId` varchar(150) CHARACTER SET utf8mb4 NOT NULL,
+    `ProductVersion` varchar(32) CHARACTER SET utf8mb4 NOT NULL,
+    CONSTRAINT `PK___EFMigrationsHistory` PRIMARY KEY (`MigrationId`)
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:30:31.1550097Z [Information] Executed DbCommand (8ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='projectDB' AND TABLE_NAME='__EFMigrationsHistory';
+2024-03-19T09:30:31.1620494Z [Information] Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `MigrationId`, `ProductVersion`
+FROM `__EFMigrationsHistory`
+ORDER BY `MigrationId`;
+2024-03-19T09:30:31.1790183Z [Information] Applying migration '20240319093020_initial'.
+2024-03-19T09:30:31.2686072Z [Information] Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+ALTER DATABASE CHARACTER SET utf8mb4;
+2024-03-19T09:30:31.2887396Z [Information] Executed DbCommand (19ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `ActivityStatus` (
+    `Id` bigint NOT NULL AUTO_INCREMENT,
+    `Name` longtext CHARACTER SET utf8mb4 NOT NULL,
+    CONSTRAINT `PK_ActivityStatus` PRIMARY KEY (`Id`)
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:30:31.3086007Z [Information] Executed DbCommand (19ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `GlobalRole` (
+    `Id` bigint NOT NULL AUTO_INCREMENT,
+    `Name` longtext CHARACTER SET utf8mb4 NOT NULL,
+    CONSTRAINT `PK_GlobalRole` PRIMARY KEY (`Id`)
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:30:31.3271292Z [Information] Executed DbCommand (18ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `ProjectRoleType` (
+    `Id` bigint NOT NULL AUTO_INCREMENT,
+    `Name` longtext CHARACTER SET utf8mb4 NOT NULL,
+    CONSTRAINT `PK_ProjectRoleType` PRIMARY KEY (`Id`)
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:30:31.3483073Z [Information] Executed DbCommand (20ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `ProjectStatus` (
+    `Id` int NOT NULL AUTO_INCREMENT,
+    `Name` longtext CHARACTER SET utf8mb4 NOT NULL,
+    CONSTRAINT `PK_ProjectStatus` PRIMARY KEY (`Id`)
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:30:31.3925417Z [Information] Executed DbCommand (43ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `User` (
+    `UserId` bigint NOT NULL AUTO_INCREMENT,
+    `FirstName` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `LastName` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `Username` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `Password` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `Email` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `ProfilePhotoPath` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `GlobalRoleId` bigint NOT NULL,
+    CONSTRAINT `PK_User` PRIMARY KEY (`UserId`),
+    CONSTRAINT `FK_User_GlobalRole_GlobalRoleId` FOREIGN KEY (`GlobalRoleId`) REFERENCES `GlobalRole` (`Id`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:30:31.4464049Z [Information] Executed DbCommand (53ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `Project` (
+    `Id` bigint NOT NULL AUTO_INCREMENT,
+    `parentId` bigint NULL,
+    `StatusId` int NOT NULL,
+    `name` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `description` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `deadline` datetime(6) NOT NULL,
+    `startline` datetime(6) NOT NULL,
+    CONSTRAINT `PK_Project` PRIMARY KEY (`Id`),
+    CONSTRAINT `FK_Project_ProjectStatus_StatusId` FOREIGN KEY (`StatusId`) REFERENCES `ProjectStatus` (`Id`) ON DELETE CASCADE,
+    CONSTRAINT `FK_Project_Project_parentId` FOREIGN KEY (`parentId`) REFERENCES `Project` (`Id`)
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:30:31.4937381Z [Information] Executed DbCommand (46ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `Notifications` (
+    `NotificationId` bigint NOT NULL AUTO_INCREMENT,
+    `Title` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `Content` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `Status` tinyint(1) NOT NULL,
+    `StartTime` datetime(6) NOT NULL,
+    `SenderUserId` bigint NOT NULL,
+    `ReceiverUserId` bigint NOT NULL,
+    CONSTRAINT `PK_Notifications` PRIMARY KEY (`NotificationId`),
+    CONSTRAINT `FK_Notifications_User_ReceiverUserId` FOREIGN KEY (`ReceiverUserId`) REFERENCES `User` (`UserId`) ON DELETE CASCADE,
+    CONSTRAINT `FK_Notifications_User_SenderUserId` FOREIGN KEY (`SenderUserId`) REFERENCES `User` (`UserId`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:30:31.5431858Z [Information] Executed DbCommand (48ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `Activity` (
+    `ActivityId` bigint NOT NULL AUTO_INCREMENT,
+    `StartTime` datetime(6) NOT NULL,
+    `EndTime` datetime(6) NOT NULL,
+    `Priority` int NOT NULL,
+    `Points` int NOT NULL,
+    `Description` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `Name` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `ProjectId` bigint NOT NULL,
+    `StatusId` bigint NOT NULL,
+    CONSTRAINT `PK_Activity` PRIMARY KEY (`ActivityId`),
+    CONSTRAINT `FK_Activity_ActivityStatus_StatusId` FOREIGN KEY (`StatusId`) REFERENCES `ActivityStatus` (`Id`) ON DELETE CASCADE,
+    CONSTRAINT `FK_Activity_Project_ProjectId` FOREIGN KEY (`ProjectId`) REFERENCES `Project` (`Id`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:30:31.5963581Z [Information] Executed DbCommand (52ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `ProjectRole` (
+    `Id` bigint NOT NULL AUTO_INCREMENT,
+    `RoleTypeId` bigint NOT NULL,
+    `projectId` bigint NOT NULL,
+    `UserId` bigint NOT NULL,
+    CONSTRAINT `PK_ProjectRole` PRIMARY KEY (`Id`),
+    CONSTRAINT `FK_ProjectRole_ProjectRoleType_RoleTypeId` FOREIGN KEY (`RoleTypeId`) REFERENCES `ProjectRoleType` (`Id`) ON DELETE CASCADE,
+    CONSTRAINT `FK_ProjectRole_Project_projectId` FOREIGN KEY (`projectId`) REFERENCES `Project` (`Id`) ON DELETE CASCADE,
+    CONSTRAINT `FK_ProjectRole_User_UserId` FOREIGN KEY (`UserId`) REFERENCES `User` (`UserId`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:30:31.6437750Z [Information] Executed DbCommand (46ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `BlockedActivities` (
+    `FromActivityId` bigint NOT NULL,
+    `ToActivityId` bigint NOT NULL,
+    CONSTRAINT `PK_BlockedActivities` PRIMARY KEY (`FromActivityId`, `ToActivityId`),
+    CONSTRAINT `FK_BlockedActivities_Activity_FromActivityId` FOREIGN KEY (`FromActivityId`) REFERENCES `Activity` (`ActivityId`) ON DELETE CASCADE,
+    CONSTRAINT `FK_BlockedActivities_Activity_ToActivityId` FOREIGN KEY (`ToActivityId`) REFERENCES `Activity` (`ActivityId`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:30:31.6943776Z [Information] Executed DbCommand (49ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `Comment` (
+    `CommentId` int NOT NULL AUTO_INCREMENT,
+    `Description` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `StartTime` datetime(6) NOT NULL,
+    `UserId` bigint NOT NULL,
+    `ActivityId` bigint NOT NULL,
+    CONSTRAINT `PK_Comment` PRIMARY KEY (`CommentId`),
+    CONSTRAINT `FK_Comment_Activity_ActivityId` FOREIGN KEY (`ActivityId`) REFERENCES `Activity` (`ActivityId`) ON DELETE CASCADE,
+    CONSTRAINT `FK_Comment_User_UserId` FOREIGN KEY (`UserId`) REFERENCES `User` (`UserId`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:30:31.7413786Z [Information] Executed DbCommand (46ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `LinkedActivites` (
+    `FirstActivityId` bigint NOT NULL,
+    `SecondActivityId` bigint NOT NULL,
+    CONSTRAINT `PK_LinkedActivites` PRIMARY KEY (`FirstActivityId`, `SecondActivityId`),
+    CONSTRAINT `FK_LinkedActivites_Activity_FirstActivityId` FOREIGN KEY (`FirstActivityId`) REFERENCES `Activity` (`ActivityId`) ON DELETE CASCADE,
+    CONSTRAINT `FK_LinkedActivites_Activity_SecondActivityId` FOREIGN KEY (`SecondActivityId`) REFERENCES `Activity` (`ActivityId`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:30:31.7902546Z [Information] Executed DbCommand (48ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `UserActivities` (
+    `UserId` bigint NOT NULL,
+    `ActivityId` bigint NOT NULL,
+    CONSTRAINT `PK_UserActivities` PRIMARY KEY (`UserId`, `ActivityId`),
+    CONSTRAINT `FK_UserActivities_Activity_ActivityId` FOREIGN KEY (`ActivityId`) REFERENCES `Activity` (`ActivityId`) ON DELETE CASCADE,
+    CONSTRAINT `FK_UserActivities_User_UserId` FOREIGN KEY (`UserId`) REFERENCES `User` (`UserId`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:30:31.8467415Z [Information] Executed DbCommand (55ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `Attachments` (
+    `AttachmentId` bigint NOT NULL AUTO_INCREMENT,
+    `EntityId` bigint NOT NULL,
+    `EntityType` int NOT NULL,
+    `Url` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `ActivityId` bigint NULL,
+    `CommentId` int NULL,
+    `ProjectId` bigint NULL,
+    CONSTRAINT `PK_Attachments` PRIMARY KEY (`AttachmentId`),
+    CONSTRAINT `FK_Attachments_Activity_ActivityId` FOREIGN KEY (`ActivityId`) REFERENCES `Activity` (`ActivityId`),
+    CONSTRAINT `FK_Attachments_Comment_CommentId` FOREIGN KEY (`CommentId`) REFERENCES `Comment` (`CommentId`),
+    CONSTRAINT `FK_Attachments_Project_ProjectId` FOREIGN KEY (`ProjectId`) REFERENCES `Project` (`Id`)
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:30:31.8951041Z [Information] Executed DbCommand (47ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Activity_ProjectId` ON `Activity` (`ProjectId`);
+2024-03-19T09:30:31.9411022Z [Information] Executed DbCommand (44ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Activity_StatusId` ON `Activity` (`StatusId`);
+2024-03-19T09:30:31.9707959Z [Information] Executed DbCommand (29ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Attachments_ActivityId` ON `Attachments` (`ActivityId`);
+2024-03-19T09:30:31.9980269Z [Information] Executed DbCommand (26ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Attachments_CommentId` ON `Attachments` (`CommentId`);
+2024-03-19T09:30:32.0177493Z [Information] Executed DbCommand (19ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Attachments_ProjectId` ON `Attachments` (`ProjectId`);
+2024-03-19T09:30:32.0375433Z [Information] Executed DbCommand (19ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_BlockedActivities_ToActivityId` ON `BlockedActivities` (`ToActivityId`);
+2024-03-19T09:30:32.0617091Z [Information] Executed DbCommand (23ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Comment_ActivityId` ON `Comment` (`ActivityId`);
+2024-03-19T09:30:32.0847163Z [Information] Executed DbCommand (22ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Comment_UserId` ON `Comment` (`UserId`);
+2024-03-19T09:30:32.1024353Z [Information] Executed DbCommand (17ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_LinkedActivites_SecondActivityId` ON `LinkedActivites` (`SecondActivityId`);
+2024-03-19T09:30:32.1250107Z [Information] Executed DbCommand (22ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Notifications_ReceiverUserId` ON `Notifications` (`ReceiverUserId`);
+2024-03-19T09:30:32.1439804Z [Information] Executed DbCommand (18ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Notifications_SenderUserId` ON `Notifications` (`SenderUserId`);
+2024-03-19T09:30:32.1764428Z [Information] Executed DbCommand (32ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Project_parentId` ON `Project` (`parentId`);
+2024-03-19T09:30:32.2078460Z [Information] Executed DbCommand (30ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Project_StatusId` ON `Project` (`StatusId`);
+2024-03-19T09:30:32.2326295Z [Information] Executed DbCommand (24ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_ProjectRole_projectId` ON `ProjectRole` (`projectId`);
+2024-03-19T09:30:32.2535688Z [Information] Executed DbCommand (20ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_ProjectRole_RoleTypeId` ON `ProjectRole` (`RoleTypeId`);
+2024-03-19T09:30:32.2747606Z [Information] Executed DbCommand (20ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_ProjectRole_UserId` ON `ProjectRole` (`UserId`);
+2024-03-19T09:30:32.3109694Z [Information] Executed DbCommand (35ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_User_GlobalRoleId` ON `User` (`GlobalRoleId`);
+2024-03-19T09:30:32.3313945Z [Information] Executed DbCommand (19ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_UserActivities_ActivityId` ON `UserActivities` (`ActivityId`);
+2024-03-19T09:30:32.3343948Z [Information] Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+INSERT INTO `__EFMigrationsHistory` (`MigrationId`, `ProductVersion`)
+VALUES ('20240319093020_initial', '8.0.2');
+2024-03-19T09:40:30.4452386Z [Information] Executed DbCommand (10ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE DATABASE `projectDB`;
+2024-03-19T09:40:30.6326227Z [Information] Executed DbCommand (22ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `__EFMigrationsHistory` (
+    `MigrationId` varchar(150) CHARACTER SET utf8mb4 NOT NULL,
+    `ProductVersion` varchar(32) CHARACTER SET utf8mb4 NOT NULL,
+    CONSTRAINT `PK___EFMigrationsHistory` PRIMARY KEY (`MigrationId`)
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:40:30.6660655Z [Information] Executed DbCommand (10ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='projectDB' AND TABLE_NAME='__EFMigrationsHistory';
+2024-03-19T09:40:30.6735083Z [Information] Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `MigrationId`, `ProductVersion`
+FROM `__EFMigrationsHistory`
+ORDER BY `MigrationId`;
+2024-03-19T09:40:30.6907001Z [Information] Applying migration '20240319094019_initiak'.
+2024-03-19T09:40:30.7812102Z [Information] Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+ALTER DATABASE CHARACTER SET utf8mb4;
+2024-03-19T09:40:30.8034289Z [Information] Executed DbCommand (21ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `ActivityStatus` (
+    `Id` bigint NOT NULL AUTO_INCREMENT,
+    `Name` longtext CHARACTER SET utf8mb4 NOT NULL,
+    CONSTRAINT `PK_ActivityStatus` PRIMARY KEY (`Id`)
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:40:30.8262802Z [Information] Executed DbCommand (22ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `Attachments` (
+    `AttachmentId` bigint NOT NULL AUTO_INCREMENT,
+    `EntityId` bigint NOT NULL,
+    `EntityType` int NOT NULL,
+    `Url` longtext CHARACTER SET utf8mb4 NOT NULL,
+    CONSTRAINT `PK_Attachments` PRIMARY KEY (`AttachmentId`)
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:40:30.8462353Z [Information] Executed DbCommand (19ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `GlobalRole` (
+    `Id` bigint NOT NULL AUTO_INCREMENT,
+    `Name` longtext CHARACTER SET utf8mb4 NOT NULL,
+    CONSTRAINT `PK_GlobalRole` PRIMARY KEY (`Id`)
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:40:30.8665722Z [Information] Executed DbCommand (19ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `ProjectRoleType` (
+    `Id` bigint NOT NULL AUTO_INCREMENT,
+    `Name` longtext CHARACTER SET utf8mb4 NOT NULL,
+    CONSTRAINT `PK_ProjectRoleType` PRIMARY KEY (`Id`)
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:40:30.8859086Z [Information] Executed DbCommand (18ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `ProjectStatus` (
+    `Id` int NOT NULL AUTO_INCREMENT,
+    `Name` longtext CHARACTER SET utf8mb4 NOT NULL,
+    CONSTRAINT `PK_ProjectStatus` PRIMARY KEY (`Id`)
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:40:30.9312384Z [Information] Executed DbCommand (45ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `User` (
+    `UserId` bigint NOT NULL AUTO_INCREMENT,
+    `FirstName` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `LastName` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `Username` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `Password` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `Email` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `ProfilePhotoPath` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `GlobalRoleId` bigint NOT NULL,
+    CONSTRAINT `PK_User` PRIMARY KEY (`UserId`),
+    CONSTRAINT `FK_User_GlobalRole_GlobalRoleId` FOREIGN KEY (`GlobalRoleId`) REFERENCES `GlobalRole` (`Id`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:40:30.9980324Z [Information] Executed DbCommand (66ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `Project` (
+    `Id` bigint NOT NULL AUTO_INCREMENT,
+    `parentId` bigint NULL,
+    `StatusId` int NOT NULL,
+    `name` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `description` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `deadline` datetime(6) NOT NULL,
+    `startline` datetime(6) NOT NULL,
+    CONSTRAINT `PK_Project` PRIMARY KEY (`Id`),
+    CONSTRAINT `FK_Project_ProjectStatus_StatusId` FOREIGN KEY (`StatusId`) REFERENCES `ProjectStatus` (`Id`) ON DELETE CASCADE,
+    CONSTRAINT `FK_Project_Project_parentId` FOREIGN KEY (`parentId`) REFERENCES `Project` (`Id`)
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:40:31.0362473Z [Information] Executed DbCommand (37ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `Notifications` (
+    `NotificationId` bigint NOT NULL AUTO_INCREMENT,
+    `Title` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `Content` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `Status` tinyint(1) NOT NULL,
+    `StartTime` datetime(6) NOT NULL,
+    `SenderUserId` bigint NOT NULL,
+    `ReceiverUserId` bigint NOT NULL,
+    CONSTRAINT `PK_Notifications` PRIMARY KEY (`NotificationId`),
+    CONSTRAINT `FK_Notifications_User_ReceiverUserId` FOREIGN KEY (`ReceiverUserId`) REFERENCES `User` (`UserId`) ON DELETE CASCADE,
+    CONSTRAINT `FK_Notifications_User_SenderUserId` FOREIGN KEY (`SenderUserId`) REFERENCES `User` (`UserId`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:40:31.0750770Z [Information] Executed DbCommand (38ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `Activity` (
+    `ActivityId` bigint NOT NULL AUTO_INCREMENT,
+    `StartTime` datetime(6) NOT NULL,
+    `EndTime` datetime(6) NOT NULL,
+    `Priority` int NOT NULL,
+    `Points` int NOT NULL,
+    `Description` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `Name` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `ProjectId` bigint NOT NULL,
+    `StatusId` bigint NOT NULL,
+    CONSTRAINT `PK_Activity` PRIMARY KEY (`ActivityId`),
+    CONSTRAINT `FK_Activity_ActivityStatus_StatusId` FOREIGN KEY (`StatusId`) REFERENCES `ActivityStatus` (`Id`) ON DELETE CASCADE,
+    CONSTRAINT `FK_Activity_Project_ProjectId` FOREIGN KEY (`ProjectId`) REFERENCES `Project` (`Id`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:40:31.1296599Z [Information] Executed DbCommand (54ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `ProjectRole` (
+    `Id` bigint NOT NULL AUTO_INCREMENT,
+    `RoleTypeId` bigint NOT NULL,
+    `projectId` bigint NOT NULL,
+    `UserId` bigint NOT NULL,
+    CONSTRAINT `PK_ProjectRole` PRIMARY KEY (`Id`),
+    CONSTRAINT `FK_ProjectRole_ProjectRoleType_RoleTypeId` FOREIGN KEY (`RoleTypeId`) REFERENCES `ProjectRoleType` (`Id`) ON DELETE CASCADE,
+    CONSTRAINT `FK_ProjectRole_Project_projectId` FOREIGN KEY (`projectId`) REFERENCES `Project` (`Id`) ON DELETE CASCADE,
+    CONSTRAINT `FK_ProjectRole_User_UserId` FOREIGN KEY (`UserId`) REFERENCES `User` (`UserId`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:40:31.1782887Z [Information] Executed DbCommand (48ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `BlockedActivities` (
+    `FromActivityId` bigint NOT NULL,
+    `ToActivityId` bigint NOT NULL,
+    CONSTRAINT `PK_BlockedActivities` PRIMARY KEY (`FromActivityId`, `ToActivityId`),
+    CONSTRAINT `FK_BlockedActivities_Activity_FromActivityId` FOREIGN KEY (`FromActivityId`) REFERENCES `Activity` (`ActivityId`) ON DELETE CASCADE,
+    CONSTRAINT `FK_BlockedActivities_Activity_ToActivityId` FOREIGN KEY (`ToActivityId`) REFERENCES `Activity` (`ActivityId`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:40:31.2278904Z [Information] Executed DbCommand (49ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `Comment` (
+    `CommentId` int NOT NULL AUTO_INCREMENT,
+    `Description` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `StartTime` datetime(6) NOT NULL,
+    `UserId` bigint NOT NULL,
+    `ActivityId` bigint NOT NULL,
+    CONSTRAINT `PK_Comment` PRIMARY KEY (`CommentId`),
+    CONSTRAINT `FK_Comment_Activity_ActivityId` FOREIGN KEY (`ActivityId`) REFERENCES `Activity` (`ActivityId`) ON DELETE CASCADE,
+    CONSTRAINT `FK_Comment_User_UserId` FOREIGN KEY (`UserId`) REFERENCES `User` (`UserId`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:40:31.2770758Z [Information] Executed DbCommand (48ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `LinkedActivites` (
+    `FirstActivityId` bigint NOT NULL,
+    `SecondActivityId` bigint NOT NULL,
+    CONSTRAINT `PK_LinkedActivites` PRIMARY KEY (`FirstActivityId`, `SecondActivityId`),
+    CONSTRAINT `FK_LinkedActivites_Activity_FirstActivityId` FOREIGN KEY (`FirstActivityId`) REFERENCES `Activity` (`ActivityId`) ON DELETE CASCADE,
+    CONSTRAINT `FK_LinkedActivites_Activity_SecondActivityId` FOREIGN KEY (`SecondActivityId`) REFERENCES `Activity` (`ActivityId`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:40:31.3142759Z [Information] Executed DbCommand (36ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `UserActivities` (
+    `UserId` bigint NOT NULL,
+    `ActivityId` bigint NOT NULL,
+    CONSTRAINT `PK_UserActivities` PRIMARY KEY (`UserId`, `ActivityId`),
+    CONSTRAINT `FK_UserActivities_Activity_ActivityId` FOREIGN KEY (`ActivityId`) REFERENCES `Activity` (`ActivityId`) ON DELETE CASCADE,
+    CONSTRAINT `FK_UserActivities_User_UserId` FOREIGN KEY (`UserId`) REFERENCES `User` (`UserId`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:40:31.3524506Z [Information] Executed DbCommand (37ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Activity_ProjectId` ON `Activity` (`ProjectId`);
+2024-03-19T09:40:31.3894284Z [Information] Executed DbCommand (36ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Activity_StatusId` ON `Activity` (`StatusId`);
+2024-03-19T09:40:31.4087623Z [Information] Executed DbCommand (19ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_BlockedActivities_ToActivityId` ON `BlockedActivities` (`ToActivityId`);
+2024-03-19T09:40:31.4326639Z [Information] Executed DbCommand (23ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Comment_ActivityId` ON `Comment` (`ActivityId`);
+2024-03-19T09:40:31.4523708Z [Information] Executed DbCommand (19ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Comment_UserId` ON `Comment` (`UserId`);
+2024-03-19T09:40:31.4750849Z [Information] Executed DbCommand (22ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_LinkedActivites_SecondActivityId` ON `LinkedActivites` (`SecondActivityId`);
+2024-03-19T09:40:31.5017473Z [Information] Executed DbCommand (26ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Notifications_ReceiverUserId` ON `Notifications` (`ReceiverUserId`);
+2024-03-19T09:40:31.5204373Z [Information] Executed DbCommand (18ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Notifications_SenderUserId` ON `Notifications` (`SenderUserId`);
+2024-03-19T09:40:31.5490676Z [Information] Executed DbCommand (28ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Project_parentId` ON `Project` (`parentId`);
+2024-03-19T09:40:31.5796463Z [Information] Executed DbCommand (30ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Project_StatusId` ON `Project` (`StatusId`);
+2024-03-19T09:40:31.5998662Z [Information] Executed DbCommand (19ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_ProjectRole_projectId` ON `ProjectRole` (`projectId`);
+2024-03-19T09:40:31.6215856Z [Information] Executed DbCommand (21ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_ProjectRole_RoleTypeId` ON `ProjectRole` (`RoleTypeId`);
+2024-03-19T09:40:31.6394984Z [Information] Executed DbCommand (17ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_ProjectRole_UserId` ON `ProjectRole` (`UserId`);
+2024-03-19T09:40:31.6758219Z [Information] Executed DbCommand (35ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_User_GlobalRoleId` ON `User` (`GlobalRoleId`);
+2024-03-19T09:40:31.6948256Z [Information] Executed DbCommand (18ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_UserActivities_ActivityId` ON `UserActivities` (`ActivityId`);
+2024-03-19T09:40:31.6982457Z [Information] Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+INSERT INTO `__EFMigrationsHistory` (`MigrationId`, `ProductVersion`)
+VALUES ('20240319094019_initiak', '8.0.2');
+2024-03-19T09:51:44.8547110Z [Information] Executed DbCommand (7ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE DATABASE `projectDB`;
+2024-03-19T09:51:44.9262099Z [Information] Executed DbCommand (12ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `__EFMigrationsHistory` (
+    `MigrationId` varchar(150) CHARACTER SET utf8mb4 NOT NULL,
+    `ProductVersion` varchar(32) CHARACTER SET utf8mb4 NOT NULL,
+    CONSTRAINT `PK___EFMigrationsHistory` PRIMARY KEY (`MigrationId`)
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:51:44.9404994Z [Information] Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='projectDB' AND TABLE_NAME='__EFMigrationsHistory';
+2024-03-19T09:51:44.9437035Z [Information] Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `MigrationId`, `ProductVersion`
+FROM `__EFMigrationsHistory`
+ORDER BY `MigrationId`;
+2024-03-19T09:51:44.9513134Z [Information] Applying migration '20240319095137_i'.
+2024-03-19T09:51:44.9909973Z [Information] Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+ALTER DATABASE CHARACTER SET utf8mb4;
+2024-03-19T09:51:45.0025713Z [Information] Executed DbCommand (11ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `ActivityStatus` (
+    `Id` bigint NOT NULL AUTO_INCREMENT,
+    `Name` longtext CHARACTER SET utf8mb4 NOT NULL,
+    CONSTRAINT `PK_ActivityStatus` PRIMARY KEY (`Id`)
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:51:45.0132930Z [Information] Executed DbCommand (10ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `Attachments` (
+    `AttachmentId` bigint NOT NULL AUTO_INCREMENT,
+    `EntityId` bigint NOT NULL,
+    `EntityType` int NOT NULL,
+    `Url` longtext CHARACTER SET utf8mb4 NOT NULL,
+    CONSTRAINT `PK_Attachments` PRIMARY KEY (`AttachmentId`)
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:51:45.0231920Z [Information] Executed DbCommand (10ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `GlobalRole` (
+    `Id` bigint NOT NULL AUTO_INCREMENT,
+    `Name` longtext CHARACTER SET utf8mb4 NOT NULL,
+    CONSTRAINT `PK_GlobalRole` PRIMARY KEY (`Id`)
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:51:45.0339809Z [Information] Executed DbCommand (10ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `ProjectRoleType` (
+    `Id` bigint NOT NULL AUTO_INCREMENT,
+    `Name` longtext CHARACTER SET utf8mb4 NOT NULL,
+    CONSTRAINT `PK_ProjectRoleType` PRIMARY KEY (`Id`)
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:51:45.0441164Z [Information] Executed DbCommand (10ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `ProjectStatus` (
+    `Id` int NOT NULL AUTO_INCREMENT,
+    `Name` longtext CHARACTER SET utf8mb4 NOT NULL,
+    CONSTRAINT `PK_ProjectStatus` PRIMARY KEY (`Id`)
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:51:45.0651972Z [Information] Executed DbCommand (21ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `User` (
+    `UserId` bigint NOT NULL AUTO_INCREMENT,
+    `FirstName` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `LastName` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `Username` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `Password` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `Email` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `ProfilePhotoPath` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `GlobalRoleId` bigint NOT NULL,
+    CONSTRAINT `PK_User` PRIMARY KEY (`UserId`),
+    CONSTRAINT `FK_User_GlobalRole_GlobalRoleId` FOREIGN KEY (`GlobalRoleId`) REFERENCES `GlobalRole` (`Id`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:51:45.0889452Z [Information] Executed DbCommand (23ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `Project` (
+    `Id` bigint NOT NULL AUTO_INCREMENT,
+    `parentId` bigint NULL,
+    `StatusId` int NOT NULL,
+    `name` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `description` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `deadline` datetime(6) NOT NULL,
+    `startline` datetime(6) NOT NULL,
+    CONSTRAINT `PK_Project` PRIMARY KEY (`Id`),
+    CONSTRAINT `FK_Project_ProjectStatus_StatusId` FOREIGN KEY (`StatusId`) REFERENCES `ProjectStatus` (`Id`) ON DELETE CASCADE,
+    CONSTRAINT `FK_Project_Project_parentId` FOREIGN KEY (`parentId`) REFERENCES `Project` (`Id`)
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:51:45.1130123Z [Information] Executed DbCommand (24ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `Notifications` (
+    `NotificationId` bigint NOT NULL AUTO_INCREMENT,
+    `Title` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `Content` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `Status` tinyint(1) NOT NULL,
+    `StartTime` datetime(6) NOT NULL,
+    `SenderUserId` bigint NOT NULL,
+    `ReceiverUserId` bigint NOT NULL,
+    CONSTRAINT `PK_Notifications` PRIMARY KEY (`NotificationId`),
+    CONSTRAINT `FK_Notifications_User_ReceiverUserId` FOREIGN KEY (`ReceiverUserId`) REFERENCES `User` (`UserId`) ON DELETE CASCADE,
+    CONSTRAINT `FK_Notifications_User_SenderUserId` FOREIGN KEY (`SenderUserId`) REFERENCES `User` (`UserId`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:51:45.1396649Z [Information] Executed DbCommand (26ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `Activity` (
+    `ActivityId` bigint NOT NULL AUTO_INCREMENT,
+    `StartTime` datetime(6) NOT NULL,
+    `EndTime` datetime(6) NOT NULL,
+    `Priority` int NOT NULL,
+    `Points` int NOT NULL,
+    `Description` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `Name` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `ProjectId` bigint NOT NULL,
+    `StatusId` bigint NOT NULL,
+    CONSTRAINT `PK_Activity` PRIMARY KEY (`ActivityId`),
+    CONSTRAINT `FK_Activity_ActivityStatus_StatusId` FOREIGN KEY (`StatusId`) REFERENCES `ActivityStatus` (`Id`) ON DELETE CASCADE,
+    CONSTRAINT `FK_Activity_Project_ProjectId` FOREIGN KEY (`ProjectId`) REFERENCES `Project` (`Id`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:51:45.1665948Z [Information] Executed DbCommand (26ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `ProjectRole` (
+    `Id` bigint NOT NULL AUTO_INCREMENT,
+    `RoleTypeId` bigint NOT NULL,
+    `projectId` bigint NOT NULL,
+    `UserId` bigint NOT NULL,
+    CONSTRAINT `PK_ProjectRole` PRIMARY KEY (`Id`),
+    CONSTRAINT `FK_ProjectRole_ProjectRoleType_RoleTypeId` FOREIGN KEY (`RoleTypeId`) REFERENCES `ProjectRoleType` (`Id`) ON DELETE CASCADE,
+    CONSTRAINT `FK_ProjectRole_Project_projectId` FOREIGN KEY (`projectId`) REFERENCES `Project` (`Id`) ON DELETE CASCADE,
+    CONSTRAINT `FK_ProjectRole_User_UserId` FOREIGN KEY (`UserId`) REFERENCES `User` (`UserId`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:51:45.1894730Z [Information] Executed DbCommand (22ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `BlockedActivities` (
+    `FromActivityId` bigint NOT NULL,
+    `ToActivityId` bigint NOT NULL,
+    CONSTRAINT `PK_BlockedActivities` PRIMARY KEY (`FromActivityId`, `ToActivityId`),
+    CONSTRAINT `FK_BlockedActivities_Activity_FromActivityId` FOREIGN KEY (`FromActivityId`) REFERENCES `Activity` (`ActivityId`) ON DELETE CASCADE,
+    CONSTRAINT `FK_BlockedActivities_Activity_ToActivityId` FOREIGN KEY (`ToActivityId`) REFERENCES `Activity` (`ActivityId`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:51:45.2178433Z [Information] Executed DbCommand (28ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `Comment` (
+    `CommentId` int NOT NULL AUTO_INCREMENT,
+    `Description` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `StartTime` datetime(6) NOT NULL,
+    `UserId` bigint NOT NULL,
+    `ActivityId` bigint NOT NULL,
+    CONSTRAINT `PK_Comment` PRIMARY KEY (`CommentId`),
+    CONSTRAINT `FK_Comment_Activity_ActivityId` FOREIGN KEY (`ActivityId`) REFERENCES `Activity` (`ActivityId`) ON DELETE CASCADE,
+    CONSTRAINT `FK_Comment_User_UserId` FOREIGN KEY (`UserId`) REFERENCES `User` (`UserId`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:51:45.2425318Z [Information] Executed DbCommand (24ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `LinkedActivites` (
+    `FirstActivityId` bigint NOT NULL,
+    `SecondActivityId` bigint NOT NULL,
+    CONSTRAINT `PK_LinkedActivites` PRIMARY KEY (`FirstActivityId`, `SecondActivityId`),
+    CONSTRAINT `FK_LinkedActivites_Activity_FirstActivityId` FOREIGN KEY (`FirstActivityId`) REFERENCES `Activity` (`ActivityId`) ON DELETE CASCADE,
+    CONSTRAINT `FK_LinkedActivites_Activity_SecondActivityId` FOREIGN KEY (`SecondActivityId`) REFERENCES `Activity` (`ActivityId`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:51:45.2680095Z [Information] Executed DbCommand (25ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `Todos` (
+    `Id` bigint NOT NULL AUTO_INCREMENT,
+    `Description` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `Checked` tinyint(1) NOT NULL,
+    `ActivityId` bigint NULL,
+    CONSTRAINT `PK_Todos` PRIMARY KEY (`Id`),
+    CONSTRAINT `FK_Todos_Activity_ActivityId` FOREIGN KEY (`ActivityId`) REFERENCES `Activity` (`ActivityId`)
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:51:45.2944463Z [Information] Executed DbCommand (26ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `UserActivities` (
+    `UserId` bigint NOT NULL,
+    `ActivityId` bigint NOT NULL,
+    CONSTRAINT `PK_UserActivities` PRIMARY KEY (`UserId`, `ActivityId`),
+    CONSTRAINT `FK_UserActivities_Activity_ActivityId` FOREIGN KEY (`ActivityId`) REFERENCES `Activity` (`ActivityId`) ON DELETE CASCADE,
+    CONSTRAINT `FK_UserActivities_User_UserId` FOREIGN KEY (`UserId`) REFERENCES `User` (`UserId`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-19T09:51:45.3162772Z [Information] Executed DbCommand (21ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Activity_ProjectId` ON `Activity` (`ProjectId`);
+2024-03-19T09:51:45.3394247Z [Information] Executed DbCommand (23ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Activity_StatusId` ON `Activity` (`StatusId`);
+2024-03-19T09:51:45.3582926Z [Information] Executed DbCommand (18ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_BlockedActivities_ToActivityId` ON `BlockedActivities` (`ToActivityId`);
+2024-03-19T09:51:45.3749217Z [Information] Executed DbCommand (16ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Comment_ActivityId` ON `Comment` (`ActivityId`);
+2024-03-19T09:51:45.3869083Z [Information] Executed DbCommand (11ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Comment_UserId` ON `Comment` (`UserId`);
+2024-03-19T09:51:45.3968860Z [Information] Executed DbCommand (10ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_LinkedActivites_SecondActivityId` ON `LinkedActivites` (`SecondActivityId`);
+2024-03-19T09:51:45.4075517Z [Information] Executed DbCommand (10ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Notifications_ReceiverUserId` ON `Notifications` (`ReceiverUserId`);
+2024-03-19T09:51:45.4169071Z [Information] Executed DbCommand (9ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Notifications_SenderUserId` ON `Notifications` (`SenderUserId`);
+2024-03-19T09:51:45.4318215Z [Information] Executed DbCommand (15ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Project_parentId` ON `Project` (`parentId`);
+2024-03-19T09:51:45.4476996Z [Information] Executed DbCommand (15ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Project_StatusId` ON `Project` (`StatusId`);
+2024-03-19T09:51:45.4610666Z [Information] Executed DbCommand (13ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_ProjectRole_projectId` ON `ProjectRole` (`projectId`);
+2024-03-19T09:51:45.4717321Z [Information] Executed DbCommand (10ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_ProjectRole_RoleTypeId` ON `ProjectRole` (`RoleTypeId`);
+2024-03-19T09:51:45.4823705Z [Information] Executed DbCommand (10ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_ProjectRole_UserId` ON `ProjectRole` (`UserId`);
+2024-03-19T09:51:45.4930142Z [Information] Executed DbCommand (10ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Todos_ActivityId` ON `Todos` (`ActivityId`);
+2024-03-19T09:51:45.5105658Z [Information] Executed DbCommand (17ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_User_GlobalRoleId` ON `User` (`GlobalRoleId`);
+2024-03-19T09:51:45.5210514Z [Information] Executed DbCommand (10ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_UserActivities_ActivityId` ON `UserActivities` (`ActivityId`);
+2024-03-19T09:51:45.5228088Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+INSERT INTO `__EFMigrationsHistory` (`MigrationId`, `ProductVersion`)
+VALUES ('20240319095137_i', '8.0.2');

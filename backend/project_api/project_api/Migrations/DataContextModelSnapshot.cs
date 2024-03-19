@@ -41,6 +41,9 @@ namespace project_api.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<int>("Points")
+                        .HasColumnType("int");
+
                     b.Property<int>("Priority")
                         .HasColumnType("int");
 
@@ -79,6 +82,29 @@ namespace project_api.Migrations
                     b.ToTable("ActivityStatus");
                 });
 
+            modelBuilder.Entity("project_api.Models.Attachment", b =>
+                {
+                    b.Property<long>("AttachmentId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("AttachmentId"));
+
+                    b.Property<long>("EntityId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("EntityType")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("AttachmentId");
+
+                    b.ToTable("Attachments");
+                });
+
             modelBuilder.Entity("project_api.Models.BlockedActivities", b =>
                 {
                     b.Property<long>("FromActivityId")
@@ -108,6 +134,9 @@ namespace project_api.Migrations
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasColumnType("longtext");
+
+                    b.Property<DateTime>("StartTime")
+                        .HasColumnType("datetime(6)");
 
                     b.Property<long>("UserId")
                         .HasColumnType("bigint");
@@ -289,6 +318,31 @@ namespace project_api.Migrations
                     b.ToTable("ProjectStatus");
                 });
 
+            modelBuilder.Entity("project_api.Models.Todos", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<long?>("ActivityId")
+                        .HasColumnType("bigint");
+
+                    b.Property<bool>("Checked")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ActivityId");
+
+                    b.ToTable("Todos");
+                });
+
             modelBuilder.Entity("project_api.Models.User", b =>
                 {
                     b.Property<long>("UserId")
@@ -313,6 +367,10 @@ namespace project_api.Migrations
                         .HasColumnType("longtext");
 
                     b.Property<string>("Password")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("ProfilePhotoPath")
                         .IsRequired()
                         .HasColumnType("longtext");
 
@@ -481,6 +539,13 @@ namespace project_api.Migrations
                     b.Navigation("user");
                 });
 
+            modelBuilder.Entity("project_api.Models.Todos", b =>
+                {
+                    b.HasOne("project_api.Models.Activity", null)
+                        .WithMany("Todos")
+                        .HasForeignKey("ActivityId");
+                });
+
             modelBuilder.Entity("project_api.Models.User", b =>
                 {
                     b.HasOne("project_api.Models.GlobalRole", "GlobalRole")
@@ -518,6 +583,8 @@ namespace project_api.Migrations
                     b.Navigation("Comments");
 
                     b.Navigation("LinkedActivities");
+
+                    b.Navigation("Todos");
 
                     b.Navigation("UserActivities");
                 });

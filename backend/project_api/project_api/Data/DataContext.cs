@@ -24,13 +24,14 @@ namespace project_api.Data
         public DbSet<BlockedActivities> BlockedActivities { get; set; }
         public DbSet<ActivityStatus> ActivityStatus { get; set; }
         public DbSet<Notification> Notifications { get; set; }
+        public DbSet<Attachment> Attachments { get; set; }
+        public DbSet<Todos> Todos { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfiguration(new UserActivityConfiguration());
             modelBuilder.ApplyConfiguration(new LinkedActivitiesConfiguration());
             modelBuilder.ApplyConfiguration(new BlockedActivitiesConfiguration());
-
         }
     }
 }

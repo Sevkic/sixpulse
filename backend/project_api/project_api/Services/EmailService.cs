@@ -26,7 +26,7 @@ namespace project_api.Services
             }
 
             var email = new MimeMessage();
-            email.From.Add(MailboxAddress.Parse(configuration.GetSection("EmailUserName").Value));
+            email.From.Add(MailboxAddress.Parse(configuration.GetSection("EmailConfiguration:UserName").Value));
             email.To.Add(MailboxAddress.Parse(request.To));
             email.Subject = request.Subject;
             email.Body = new TextPart(TextFormat.Html)
@@ -37,8 +37,8 @@ namespace project_api.Services
             using var smtp = new SmtpClient();
             try
             {
-                smtp.Connect(configuration.GetSection("EmailHost").Value, 587, SecureSocketOptions.StartTls);
-                smtp.Authenticate(configuration.GetSection("EmailUserName").Value, configuration.GetSection("EmailPassword").Value);
+                smtp.Connect(configuration.GetSection("EmailConfiguration:Host").Value, 587, SecureSocketOptions.StartTls);
+                smtp.Authenticate(configuration.GetSection("EmailConfiguration:UserName").Value, configuration.GetSection("EmailConfiguration:Password").Value);
                 smtp.Send(email);
             }
             catch (Exception ex)
