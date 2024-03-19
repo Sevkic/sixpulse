@@ -8,7 +8,7 @@
         public string Username { get; set; }
         public string Password { get; set; }
         public string Email { get; set; }
-        public string ProfilePhotoPath { get; set; }
+        public string? ProfilePhotoPath { get; set; }
         public GlobalRole GlobalRole { get; set; }
         public ICollection<Comment> Comments { get; set; }
         public ICollection<UserActivity> UserActivities { get; set; }

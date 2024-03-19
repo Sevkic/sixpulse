@@ -32,7 +32,7 @@ namespace project_api.Data
                     new GlobalRole
                     {
                         Id = 3,
-                        Name = "DEVELOPER"
+                        Name = "BASIC USER"
                     },
                 };
 
@@ -84,7 +84,7 @@ namespace project_api.Data
                     new ActivityStatus
                     {
                         Id = 3,
-                        Name = "CODE REVIEW"
+                        Name = "REVIEW"
                     },
                     new ActivityStatus
                     {
@@ -105,17 +105,17 @@ namespace project_api.Data
                     new ProjectRoleType
                     {
                         Id = 1,
-                        Name = "TEAM LEADER"
+                        Name = "OWNER"
                     },
                     new ProjectRoleType
                     {
                         Id = 2,
-                        Name = "DEVELOPER"
+                        Name = "TEAM LEADER"
                     },
                     new ProjectRoleType
                     {
                         Id = 3,
-                        Name = "BASIC"
+                        Name = "BASIC USER"
                     },
                 };
 
@@ -135,6 +135,7 @@ namespace project_api.Data
                         Username = "johndoe",
                         Password = BCrypt.Net.BCrypt.HashPassword("password1"),
                         Email = "john@gmail.com",
+                        ProfilePhotoPath = "",
                         GlobalRole = _dataContext.GlobalRole.FirstOrDefault(gr => gr.Name == "ADMIN"),
 
                     },
@@ -144,6 +145,7 @@ namespace project_api.Data
                         FirstName = "Jane",
                         LastName = "Smith",
                         Username = "janesmith",
+                        ProfilePhotoPath = "",
                         Password = BCrypt.Net.BCrypt.HashPassword("password2"),
                         Email = "jane@gmail.com",
                         GlobalRole = _dataContext.GlobalRole.FirstOrDefault(gr => gr.Name == "PROJECT MANAGER")
@@ -154,9 +156,10 @@ namespace project_api.Data
                         FirstName = "Mike",
                         LastName = "Johnson",
                         Username = "mikejohnson",
+                        ProfilePhotoPath = "",
                         Password = BCrypt.Net.BCrypt.HashPassword("password3"),
                         Email = "mike@gmail.com",
-                        GlobalRole = _dataContext.GlobalRole.FirstOrDefault(gr => gr.Name == "DEVELOPER")
+                        GlobalRole = _dataContext.GlobalRole.FirstOrDefault(gr => gr.Name == "BASIC USER")
                     },
                      new User
                     {
@@ -164,9 +167,10 @@ namespace project_api.Data
                         FirstName = "Derick",
                         LastName = "Rose",
                         Username = "derickrose",
+                        ProfilePhotoPath = "",
                         Password = BCrypt.Net.BCrypt.HashPassword("password4"),
                         Email = "derick@gmail.com",
-                        GlobalRole = _dataContext.GlobalRole.FirstOrDefault(gr => gr.Name == "DEVELOPER")
+                        GlobalRole = _dataContext.GlobalRole.FirstOrDefault(gr => gr.Name == "BASIC USER")
                     },
                 };
 
@@ -223,6 +227,7 @@ namespace project_api.Data
                         EndTime = DateTime.Now.AddHours(8),
                         Priority = 1,
                         Description = "Task 1 description",
+                        Points = 5,
                         Status = _dataContext.ActivityStatus.FirstOrDefault(ac => ac.Id == 1),
                         Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1)
                     },
@@ -234,6 +239,7 @@ namespace project_api.Data
                         Description = "Task 2 description",
                         EndTime = DateTime.Now.AddHours(8),
                         Priority = 2,
+                        Points = 5,
                         Status = _dataContext.ActivityStatus.FirstOrDefault(ac => ac.Id == 1),
                         Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1)
                     },
@@ -245,6 +251,7 @@ namespace project_api.Data
                         Description = "Task 3 description",
                         EndTime = DateTime.Now.AddHours(8),
                         Priority = 3,
+                        Points = 5,
                         Status = _dataContext.ActivityStatus.FirstOrDefault(ac => ac.Id == 2),
                         Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1)
                     },
@@ -256,6 +263,7 @@ namespace project_api.Data
                         StartTime = DateTime.Now,
                         EndTime = DateTime.Now.AddHours(8),
                         Priority = 1,
+                        Points = 5,
                         Status = _dataContext.ActivityStatus.FirstOrDefault(ac => ac.Id == 1),
                         Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1)
                     },
@@ -300,7 +308,7 @@ namespace project_api.Data
             if (!_dataContext.UserActivities.Any())
             {
 
-                var userActivities = new List<UserActivity>
+                var userActivities = new List<UserActivity>`
                 {
                     new UserActivity
                     {
