@@ -1,4 +1,77 @@
-body
-{
-    background-color: red;
+body {
+    position: relative;
+}
+
+.image-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-image: url("../../../assets/images/home-background.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 440px;
+}
+
+.main-container {
+    margin: 0 auto;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: flex-start;
+    width: 80%;
+    flex-direction: column;
+}
+
+.hello-name {
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 25px;
+}
+
+.your-tasks {
+    font-size: 18px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #86BBD8 ;
+}
+
+.boxes {
+    margin: 25px 0px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-direction: row;
+    text-align: center;
+}
+
+.task-boxes {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    border-radius: 14px;
+    color: #1F2D36;
+    width: 140px;
+    height: 135px;
+    background-color: #D6E0E6;
+    justify-content: space-around;
+}
+
+.text-box {
+    font-size: 15px;
+    border-bottom: 1px solid #1F2D36;
+    padding-bottom: 15px;
+}
+
+.box-number {
+    font-size: 30px;
+    margin-bottom: 16px;
+    font-weight: 500;
+}
+
+.selected-box {
+    background-color: #F6AE2D;
+}
+
+.task-bar {
+    display: flex;
+    flex-direction: row;
 }
