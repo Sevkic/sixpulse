@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using project_api.Data.Configurations;
 using project_api.Models;
 using project_api.Models.userEntity;
 
@@ -15,6 +16,7 @@ namespace project_api.Data
         public DbSet<ProjectRole> ProjectRole { get; set; }
         public DbSet<Activity> Activity { get; set; }
         public DbSet<ProjectRoleType> ProjectRoleType { get; set; }
+        public DbSet<ProjectStatus> ProjectStatus { get; set; }
         public DbSet<Comment> Comment { get; set; }
         public DbSet<GlobalRole> GlobalRole { get; set; }
         public DbSet<User> User { get; set; }
@@ -25,6 +27,8 @@ namespace project_api.Data
         public DbSet<Notification> Notifications { get; set; }
         public DbSet<NotificationType> NotificationsType { get; set; }
         public DbSet<Models.userEntity.UserActivity> UsersActivity { get; set; }
+        public DbSet<Attachment> Attachments { get; set; }
+        public DbSet<Todos> Todos { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -64,6 +68,9 @@ namespace project_api.Data
                 .HasOne(ba => ba.ToActivity)
                 .WithMany()
                 .HasForeignKey(ba => ba.ToActivityId);
+            modelBuilder.ApplyConfiguration(new UserActivityConfiguration());
+            modelBuilder.ApplyConfiguration(new LinkedActivitiesConfiguration());
+            modelBuilder.ApplyConfiguration(new BlockedActivitiesConfiguration());
         }
     }
 }

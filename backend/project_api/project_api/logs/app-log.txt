@@ -327,8 +327,3 @@ LIMIT 1
 2024-03-15T19:30:27.5274943Z [Information] Application started. Press Ctrl+C to shut down.
 2024-03-15T19:30:27.5278822Z [Information] Hosting environment: Development
 2024-03-15T19:30:27.5280361Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
-2024-03-19T13:14:42.7026555Z [Information] Now listening on: https://localhost:7276
-2024-03-19T13:14:42.7063048Z [Information] Now listening on: http://localhost:5002
-2024-03-19T13:14:42.7568190Z [Information] Application started. Press Ctrl+C to shut down.
-2024-03-19T13:14:42.7572639Z [Information] Hosting environment: Development
-2024-03-19T13:14:42.7574273Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api

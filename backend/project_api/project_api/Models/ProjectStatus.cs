@@ -1,8 +1,8 @@
 ﻿namespace project_api.Models
 {
-    public class NotificationType
+    public class ProjectStatus
     {
-        public long Id { get; set; }
+        public int Id { get; set; }
         public string Name { get; set; }
     }
 }
