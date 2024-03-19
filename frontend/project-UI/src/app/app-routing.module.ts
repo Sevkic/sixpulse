@@ -13,6 +13,7 @@ import { ProjectDetailsComponent } from './pages/project-details/project-details
 import { ListViewComponent } from './components/list-view/list-view.component';
 import { BoardViewComponent } from './components/board-view/board-view.component';
 import { TimelineViewComponent } from './components/timeline-view/timeline-view.component';
+import { NewTaskComponent } from './pages/new-task/new-task.component';
 
 const routes: Routes = [
   {
@@ -34,6 +35,10 @@ const routes: Routes = [
       {
         path: "projects/project/:id/details",
         component: ProjectDetailsComponent
+      },
+      {
+        path: "projects/project/:id/newTask",
+        component: NewTaskComponent
       },
       {
         path: "projects/project/:id",

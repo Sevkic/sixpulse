@@ -26,6 +26,7 @@ import { NewTaskDialogComponent } from './components/new-task-dialog/new-task-di
 import { DEFAULT_DIALOG_CONFIG } from '@angular/cdk/dialog';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { DetectFilterExpandableBarComponent } from './components/detect-filter-expandable-bar/detect-filter-expandable-bar.component';
+import { NewTaskComponent } from './pages/new-task/new-task.component';
 
 
 
@@ -45,7 +46,8 @@ import { DetectFilterExpandableBarComponent } from './components/detect-filter-e
     ListViewComponent,
     BoardViewComponent,
     TimelineViewComponent,
-    DetectFilterExpandableBarComponent
+    DetectFilterExpandableBarComponent,
+    NewTaskComponent
   ],
   imports: [
     BrowserModule,
