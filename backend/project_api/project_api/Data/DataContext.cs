@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using project_api.Models;
+using project_api.Models.userEntity;
 
 namespace project_api.Data
 {
@@ -17,23 +18,24 @@ namespace project_api.Data
         public DbSet<Comment> Comment { get; set; }
         public DbSet<GlobalRole> GlobalRole { get; set; }
         public DbSet<User> User { get; set; }
-        public DbSet<UserActivity> UserActivities { get; set; }
+        public DbSet<Models.UserActivity> UserActivities { get; set; }
         public DbSet<LinkedActivities> LinkedActivites { get; set; }
         public DbSet<BlockedActivities> BlockedActivities { get; set; }
         public DbSet<ActivityStatus> ActivityStatus { get; set; }
         public DbSet<Notification> Notifications { get; set; }
         public DbSet<NotificationType> NotificationsType { get; set; }
+        public DbSet<Models.userEntity.UserActivity> UsersActivity { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.Entity<UserActivity>()
+            modelBuilder.Entity<Models.UserActivity>()
                 .HasKey(ua => new { ua.UserId, ua.ActivityId });
-            modelBuilder.Entity<UserActivity>()
+            modelBuilder.Entity<Models.UserActivity>()
                 .HasOne(ua => ua.User)
                 .WithMany(u => u.UserActivities)
                 .HasForeignKey(ua => ua.UserId);
 
-            modelBuilder.Entity<UserActivity>()
+            modelBuilder.Entity<Models.UserActivity>()
                 .HasOne(ua => ua.Activity)
                 .WithMany(a => a.UserActivities)
                 .HasForeignKey(ua => ua.ActivityId);
@@ -62,8 +64,6 @@ namespace project_api.Data
                 .HasOne(ba => ba.ToActivity)
                 .WithMany()
                 .HasForeignKey(ba => ba.ToActivityId);
-
-
         }
     }
 }

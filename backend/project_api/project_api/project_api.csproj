@@ -22,8 +22,6 @@
     <PackageReference Include="Portable.BouncyCastle" Version="1.9.0" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
     <PackageReference Include="Swashbuckle.AspNetCore.Swagger" Version="6.5.0" />
-    <Folder Include="Repository\" />
-    <Folder Include="Repository\" />
   </ItemGroup>
 
 </Project>

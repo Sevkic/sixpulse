@@ -331,6 +331,22 @@ namespace project_api.Data
                 _dataContext.SaveChanges();
             }
 
+            if(_dataContext.UsersActivity.Any())
+            {
+                var userActivities = new List<Models.userEntity.UserActivity>
+                {
+                    new Models.userEntity.UserActivity
+                    {
+                        Id = 1,
+                        Text = "Activity 1",
+                        CreatedDate = DateTime.Now,
+                        user = _dataContext.User.FirstOrDefault(u => u.UserId == 1)
+                    }
+                };
+
+                _dataContext.UsersActivity.AddRange(userActivities);
+                _dataContext.SaveChanges();
+            }
         }
     }
 }
