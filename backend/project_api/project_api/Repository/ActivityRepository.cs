@@ -40,5 +40,14 @@ namespace project_api.Repository
                 .Include(a => a.Project)
                 .FirstOrDefaultAsync(a => a.ActivityId == Id);
         }
+
+        public async Task<List<Todos>> GetTodosForActivity(long activityId)
+        {
+            var todos = await _dataContext.Todos
+                .Where(t => t.Activity.ActivityId == activityId)
+                .ToListAsync();
+
+            return todos;
+        }
     }
 }
