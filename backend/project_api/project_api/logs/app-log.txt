@@ -1397,3 +1397,33 @@ SET AUTOCOMMIT = 1;
 DELETE FROM `Notifications`
 WHERE `NotificationId` = @p0;
 SELECT ROW_COUNT();
+2024-03-18T23:30:16.1778555Z [Information] Now listening on: https://localhost:7276
+2024-03-18T23:30:16.1810814Z [Information] Now listening on: http://localhost:5002
+2024-03-18T23:30:16.2292087Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-18T23:30:16.2299304Z [Information] Hosting environment: Development
+2024-03-18T23:30:16.2302398Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-03-18T23:32:08.5462700Z [Information] Now listening on: https://localhost:7276
+2024-03-18T23:32:08.5485614Z [Information] Now listening on: http://localhost:5002
+2024-03-18T23:32:08.5884779Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-18T23:32:08.5890107Z [Information] Hosting environment: Development
+2024-03-18T23:32:08.5892616Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-03-18T23:33:26.7975484Z [Information] Now listening on: https://localhost:7276
+2024-03-18T23:33:26.8011659Z [Information] Now listening on: http://localhost:5002
+2024-03-18T23:33:26.8418674Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-18T23:33:26.8423835Z [Information] Hosting environment: Development
+2024-03-18T23:33:26.8426140Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-03-18T23:35:34.7639805Z [Information] Now listening on: https://localhost:7276
+2024-03-18T23:35:34.7664179Z [Information] Now listening on: http://localhost:5002
+2024-03-18T23:35:34.8123551Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-18T23:35:34.8130901Z [Information] Hosting environment: Development
+2024-03-18T23:35:34.8133740Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-03-18T23:36:03.9993536Z [Information] Now listening on: https://localhost:7276
+2024-03-18T23:36:04.0031123Z [Information] Now listening on: http://localhost:5002
+2024-03-18T23:36:04.0515146Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-18T23:36:04.0522177Z [Information] Hosting environment: Development
+2024-03-18T23:36:04.0525322Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-03-18T23:37:09.4998419Z [Information] Now listening on: https://localhost:7276
+2024-03-18T23:37:09.5023614Z [Information] Now listening on: http://localhost:5002
+2024-03-18T23:37:09.5402179Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-18T23:37:09.5407772Z [Information] Hosting environment: Development
+2024-03-18T23:37:09.5410255Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
