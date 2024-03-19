@@ -1,23 +1,28 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using project_api.Interfaces.RepositoryInterface;
+using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
+using project_api.Models.DTOs;
 
 namespace project_api.Controllers
 {
     public class TodosController : ControllerBase
     {
         private readonly IActivityRepository _activityRepository;
+        private readonly IActivityService _activityService;
 
-        public TodosController(IActivityRepository activityRepository)
+        public TodosController(
+            IActivityRepository activityRepository,
+            IActivityService activityService
+            )
         {
             _activityRepository = activityRepository;
         }
 
-        // GET: api/todos/{activityId}
         [HttpGet("{activityId}")]
-        public async Task<IActionResult> GetTodosForActivity(long activityId)
+        public async Task<IActionResult> GetTodosForActivity([FromRoute]long activityId)
         {
-            var todos = await _activityRepository.GetTodosForActivity(activityId);
+            var todos = await _activityService.GetTodosForActivity(activityId);
 
             if (todos == null)
             {
@@ -28,21 +33,26 @@ namespace project_api.Controllers
         }
 
         [HttpPost("{activityId}/todos")]
-        public async Task<IActionResult> AddTodosToActivity(long activityId, List<Todos> todos)
+        public async Task<IActionResult> AddTodoToActivity(long activityId, [FromBody] TodoDto todoDto)
         {
-            try
+            if (todoDto == null || string.IsNullOrEmpty(todoDto.Description))
             {
-                await _activityRepository.AddTodosToActivity(activityId, todos);
-                return Ok("Todo items added successfully.");
+                return BadRequest("Todo description is required.");
             }
-            catch (ArgumentException ex)
+
+            var isAdded = await _activityService.AddTodoToActivity(activityId,todoDto.Description);
+
+            if (isAdded)
             {
-                return NotFound(ex.Message);
+                return Ok("Todo successfully added to activity.");
             }
-            catch (Exception ex)
+            else
             {
-                return StatusCode(500, $"Internal server error: {ex.Message}");
+                return NotFound("Activity not found.");
             }
         }
+
+
+
     }
 }

@@ -22,5 +22,17 @@ namespace project_api.Services
         {
             return await _activityRepository.GetByIdAsync(Id);
         }
+
+
+        public async Task<List<Todos>> GetTodosForActivity(long activityId)
+        {
+            return await _activityRepository.GetTodosForActivity(activityId);
+        }
+
+        public async Task<bool> AddTodoToActivity(long activityId, string todoDescription)
+        {
+            return await _activityRepository.AddTodoToActivity(activityId,todoDescription);
+        }
+
     }
 }

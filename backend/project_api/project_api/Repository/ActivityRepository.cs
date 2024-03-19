@@ -43,35 +43,99 @@ namespace project_api.Repository
 
         public async Task<List<Todos>> GetTodosForActivity(long activityId)
         {
-            var todos = await _dataContext.Todos
-                .Where(t => t.Activity.ActivityId == activityId)
-                .ToListAsync();
+            var activity = await _dataContext.Activity
+                .Include(a => a.Todos)
+                .FirstOrDefaultAsync(a => a.ActivityId == activityId);
 
-            return todos;
+            if (activity != null)
+            {
+                var todos = activity.Todos.ToList();
+                return todos;
+            }
+
+            return new List<Todos>();
+        }
+        public async Task SaveChangesAsync()
+        {
+            await _dataContext.SaveChangesAsync();
         }
 
-        public async Task AddTodosToActivity(long activityId, List<Todos> todos)
+        public async Task<bool> AddTodoToActivity(long activityId, string todoDescription)
         {
             try
             {
-                var activity = await _dataContext.Activity.Include(a => a.Todos).FirstOrDefaultAsync(a => a.ActivityId == activityId);
+                var activity = await _dataContext.Activity
+                    .Include(a => a.Todos)
+                    .FirstOrDefaultAsync(a => a.ActivityId == activityId);
 
                 if (activity == null)
                 {
                     throw new ArgumentException($"Activity with ID {activityId} not found.");
                 }
 
-                foreach (var todo in todos)
-                {
-                    activity.Todos.Add(todo);
-                }
+                var todo = new Todos { Description = todoDescription , Checked = false };
+                activity.Todos.Add(todo);
 
                 await _dataContext.SaveChangesAsync();
+
+                return true;
             }
             catch (Exception ex)
             {
-                throw new Exception($"Error adding Todo items to activity: {ex.Message}");
+                throw new Exception($"Error adding Todo item to activity: {ex.Message}");
             }
         }
+
+    public async Task<bool> RemoveTodoFromActivity(long activityId, long todoId)
+    {
+        var activity = await _dataContext.Activity
+            .Include(a => a.Todos)
+            .FirstOrDefaultAsync(a => a.ActivityId == activityId);
+
+        if (activity == null)
+        {
+            return false;
+        }
+
+        var todoToRemove = activity.Todos.FirstOrDefault(t => t.Id == todoId);
+
+        if (todoToRemove == null)
+        {
+            return false;
+        }
+
+        activity.Todos.Remove(todoToRemove);
+        await _dataContext.SaveChangesAsync();
+
+        return true;
+}
+
+    public async Task<bool> UpdateTodoStatus(long activityId, long todoId, bool isChecked)
+    {
+        var activity = await _dataContext.Activity
+            .Include(a => a.Todos)
+            .FirstOrDefaultAsync(a => a.ActivityId == activityId);
+
+        if (activity == null)
+        {
+            return false;
+        }
+
+        var todo = activity.Todos.FirstOrDefault(t => t.Id == todoId);
+
+        if (todo == null)
+        {
+            return false;
+        }
+
+        todo.Checked = isChecked;
+
+        await _dataContext.SaveChangesAsync();
+
+        return true;
+    }
+
+
+
     }
 }
