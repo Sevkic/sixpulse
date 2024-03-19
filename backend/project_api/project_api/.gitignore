@@ -42,7 +42,6 @@ yarn-error.log
 testem.log
 /typings
 appsettings.json
-
 # System files
 .DS_Store
 Thumbs.db
