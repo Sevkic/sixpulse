@@ -103,5 +103,24 @@ namespace project_api.Services
             user = mapper.Map<UserDetailsDTO, User>(userDetailsDTO, user);
             _userRepository.UpdateUser(user);
         }
+        public async Task<bool> ChangeUserPassword(string username, string newPassword)
+        {
+            _logger.LogInformation($"Changing password for user: {username}");
+
+            var user = await _userRepository.GetByUsername(username);
+
+            if (user == null)
+            {
+                _logger.LogWarning($"Password change failed. User {username} not found.");
+                return false;
+            }
+
+            user.Password = newPassword;
+            _userRepository.UpdateUser(user);
+
+            _logger.LogInformation($"Password changed successfully for user: {username}");
+            return true;
+        }
+
     }
 }
