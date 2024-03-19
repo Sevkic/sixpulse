@@ -308,7 +308,7 @@ namespace project_api.Data
             if (!_dataContext.UserActivities.Any())
             {
 
-                var userActivities = new List<UserActivity>`
+                var userActivities = new List<UserActivity>
                 {
                     new UserActivity
                     {
