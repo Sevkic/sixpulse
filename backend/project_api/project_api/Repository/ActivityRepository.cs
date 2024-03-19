@@ -49,5 +49,29 @@ namespace project_api.Repository
 
             return todos;
         }
+
+        public async Task AddTodosToActivity(long activityId, List<Todos> todos)
+        {
+            try
+            {
+                var activity = await _dataContext.Activity.Include(a => a.Todos).FirstOrDefaultAsync(a => a.ActivityId == activityId);
+
+                if (activity == null)
+                {
+                    throw new ArgumentException($"Activity with ID {activityId} not found.");
+                }
+
+                foreach (var todo in todos)
+                {
+                    activity.Todos.Add(todo);
+                }
+
+                await _dataContext.SaveChangesAsync();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error adding Todo items to activity: {ex.Message}");
+            }
+        }
     }
 }

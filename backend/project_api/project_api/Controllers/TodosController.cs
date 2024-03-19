@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using project_api.Interfaces.RepositoryInterface;
+using project_api.Models;
 
 namespace project_api.Controllers
 {
@@ -24,6 +25,24 @@ namespace project_api.Controllers
             }
 
             return Ok(todos);
+        }
+
+        [HttpPost("{activityId}/todos")]
+        public async Task<IActionResult> AddTodosToActivity(long activityId, List<Todos> todos)
+        {
+            try
+            {
+                await _activityRepository.AddTodosToActivity(activityId, todos);
+                return Ok("Todo items added successfully.");
+            }
+            catch (ArgumentException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
         }
     }
 }
