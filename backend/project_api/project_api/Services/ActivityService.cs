@@ -36,5 +36,9 @@ namespace project_api.Services
             return await _activityRepository.AddTodoToActivity(activityId,todoDescription);
         }
 
+        public async Task<bool> RemoveTodoFromActivity(long activityId, long todoId)
+        {
+            return await _activityRepository.RemoveTodoFromActivity(activityId,todoId);
+        }
     }
 }

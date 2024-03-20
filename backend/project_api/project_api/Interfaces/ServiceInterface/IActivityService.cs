@@ -8,5 +8,6 @@ namespace project_api.Interfaces.ServiceInterface
         public Task<Activity> GetByIdAsync(long Id);
         public Task<List<Todos>> GetTodosForActivity(long activityId);
         public Task<bool> AddTodoToActivity(long activityId, string todoDescription);
+        public Task<bool> RemoveTodoFromActivity(long activityId, long todoId);
     }
 }

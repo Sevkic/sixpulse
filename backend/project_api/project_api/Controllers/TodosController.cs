@@ -55,6 +55,20 @@ namespace project_api.Controllers
             }
         }
 
+        [HttpDelete("{activityId}/todos/{todoId}")]
+        public async Task<IActionResult> DeleteTodoFromActivity(long activityId, long todoId)
+        {
+            var isDeleted = await _activityService.RemoveTodoFromActivity(activityId, todoId);
+
+            if (isDeleted)
+            {
+                return Ok("Todo successfully removed from activity.");
+            }
+            else
+            {
+                return NotFound("Todo or activity not found.");
+            }
+        }
 
 
     }
