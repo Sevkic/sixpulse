@@ -15,8 +15,14 @@ namespace project_api.Mappings
             .ForMember(dest => dest.deadline, opt => opt.MapFrom(src => src.project.deadline))
             .ForMember(dest => dest.description, opt => opt.MapFrom(src => src.project.description))
             .ForMember(dest => dest.startline, opt => opt.MapFrom(src => src.project.startline))
-            .ForMember(dest => dest.CreatorId, opt => opt.MapFrom(src => src.user.UserId))
-            .ForMember(dest => dest.profilePicture, opt => opt.MapFrom(src => src.user.ProfilePhotoPath))
+            .ForMember(dest => dest.Leaders, opt => opt.MapFrom(src => new List<UserProfile>
+            {
+                new UserProfile
+                {
+                    CreatorId = src.user.UserId,
+                    profilePicture = src.user.ProfilePhotoPath
+                }
+            }))
             .ReverseMap();
 
             CreateMap<AddProjectRequestDto, Project>().ReverseMap();

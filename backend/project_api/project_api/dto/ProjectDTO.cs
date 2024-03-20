@@ -10,7 +10,14 @@ namespace project_api.dto
         public DateTime deadline { get; set; }
         public string description { get; set; }
         public DateTime startline { get; set; }
+        public List<UserProfile> Leaders { get; set; }
+    }
+
+    public class UserProfile
+    {
         public long CreatorId { get; set; }
         public string? profilePicture { get; set; }
+
     }
+
 }

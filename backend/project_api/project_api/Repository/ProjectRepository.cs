@@ -51,7 +51,6 @@ namespace project_api.Repository
                 return null;
             }
 
-            project.startline = DateTime.Now;
             project.Status = await dataContext.ProjectStatus.FirstOrDefaultAsync(a => a.Id == 1);
 
             await dataContext.Project.AddAsync(project);
@@ -75,20 +74,22 @@ namespace project_api.Repository
 
         }
 
-        public async Task<List<ProjectRole>?> GetAllProjectForUser(long Id, string filterName)
+        public async Task<List<ProjectDTO>?> GetAllProjectForUser(long Id, string filterName)
         {
-            if(!await dataContext.User.AnyAsync(u => u.UserId == Id))
+            if (!await dataContext.User.AnyAsync(u => u.UserId == Id))
             {
                 return null;
             }
 
+
             var projectIds = await dataContext.ProjectRole
-            .Where(pr => pr.user.UserId == Id)
-            .Select(pr => pr.project.Id)
-            .ToListAsync();
+                .Where(pr => pr.user.UserId == Id)
+                .Select(pr => pr.project.Id)
+
+                .ToListAsync();
 
             var projects = await dataContext.ProjectRole
-                .Where(p => projectIds.Contains(p.project.Id) && p.RoleType.Id == 1)
+                .Where(p => projectIds.Contains(p.project.Id))
                 .Include(p => p.project)
                     .ThenInclude(p => p.Status)
                 .Include(p => p.user)
@@ -100,7 +101,24 @@ namespace project_api.Repository
                 projects = projects.Where(p => p.project.name.Contains(filterName)).ToList();
             }
 
-            return projects;
+            var groupedProjects = projects
+                .GroupBy(p => p.project.Id)
+                .Select(group => new ProjectDTO
+                {
+                    Id = group.Key,
+                    Status = group.First().project.Status.Name,
+                    name = group.First().project.name,
+                    deadline = group.First().project.deadline,
+                    description = group.First().project.description,
+                    startline = group.First().project.startline,
+                    Leaders = group.Select(p => new UserProfile
+                    {
+                        CreatorId = p.user.UserId,
+                        profilePicture = p.user.ProfilePhotoPath
+                    }).ToList()
+                }).ToList();
+
+            return groupedProjects;
         }
 
         public async Task<Project?> GetByIdAsync(long Id)

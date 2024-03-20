@@ -5,7 +5,7 @@ namespace project_api.Interfaces.ServiceInterface
 {
     public interface IProjectService
     {
-        Task<List<ProjectRole>> GetAllProjectForUser(long Id,string filterName);
+        Task<List<ProjectDTO>> GetAllProjectForUser(long Id,string filterName);
         Task<Project> GetByIdAsync(long Id);
         Task<List<ProjectMembersInfoDto>> GetProjectMembers(long Id);
         Task<Project> CreateAsync(Project project);

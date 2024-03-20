@@ -29,7 +29,7 @@ namespace project_api.Services
             return await projectRepository.DeleteProjectAsync(Id);
         }
 
-        public async Task<List<ProjectRole>> GetAllProjectForUser(long Id, string filterName)
+        public async Task<List<ProjectDTO>> GetAllProjectForUser(long Id, string filterName)
         {
             return await projectRepository.GetAllProjectForUser(Id,filterName);
         }
