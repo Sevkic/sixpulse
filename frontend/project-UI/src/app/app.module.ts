@@ -5,6 +5,7 @@ import { HttpClientModule, provideHttpClient, withFetch } from '@angular/common/
 import { AppRoutingModule } from './app-routing.module';
 import { MaterialModule } from './material/material.module'; //<-- ovde importovati module iz Angular Material biblioteke
 import { ReactiveFormsModule} from '@angular/forms';
+import { NgxFileDropModule } from 'ngx-file-drop';
 
 /* COMPONENTS */
 import { AppComponent } from './app.component';
@@ -54,7 +55,8 @@ import { NewTaskComponent } from './pages/new-task/new-task.component';
     AppRoutingModule,
     MaterialModule,
     ReactiveFormsModule,
-    HttpClientModule
+    HttpClientModule,
+    NgxFileDropModule
   ],
   providers: [
     provideClientHydration(),

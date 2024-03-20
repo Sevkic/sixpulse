@@ -1,29 +1,76 @@
-<div class="container-md border my-2">
+<div class="container-md border my-2 ">
     <div class="row">
         <h2>New Task</h2>
         <hr>
     </div>
     <div class="row">
         <div class="col-md-7 border">
-            <div class="row my-2">
-                <div class="col my-2">
-                    <h6>Title:</h6>
-                    <input type="text">
-                </div>
+            <div class="row my-2 mx-2">
+                <h6>Title:</h6>
+                <input type="text">
             </div>
-            <div class="row my-2">
-                <div class="col my-2">
-                    <h6>Description:</h6>
-                    <textarea></textarea>
-                </div>
+            <div class="row my-2 mx-2">
+                <h6>Description:</h6>
+                <textarea></textarea>
             </div>
-            <div class="row my-2">
+            <div class="row my-2 mx-2">
                 <h6>To-Do:</h6>
-                <input type="text">
+                <div id="todoList">
+                    <div class="newTodo">
+                        <input type="text" #newTodo>
+                        <button type="button" (click)="addToDo(newTodo, newTodo.value);" id="addTodoBtn">
+                            <mat-icon class="checkIcon">
+                                check
+                            </mat-icon>
+                        </button>
+                    </div>
+
+                    <div class="todos" *ngFor="let item of todos">
+                        <textarea type="text" #todo value="{{item}}" disabled></textarea>
+                        <button type="button" (click)="removeToDo(todo.value)" id="removeTodoBtn">
+                            <mat-icon class="cancelIcon">close</mat-icon>
+                        </button>
+                    </div>
+                </div>
             </div>
-            <div class="row my-2">
-                <h6>Attachments:</h6>
-                <input type="text">
+            <div class="row my-2 mx-2">
+                <div class="row">
+                    <h6>Attachments:</h6>
+                </div>
+                <div class="row">
+                    <ngx-file-drop 
+                    dropZoneLabel="Drop files here" (onFileDrop)="dropped($event)" 
+                    (onFileOver)="fileOver($event)" (onFileLeave)="fileLeave($event)"
+                    dropZoneClassName="myDropZone"
+                    contentClassName="myContent">
+                        <ng-template 
+                        ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
+                        Drag and drop files or
+                        <button type="button" 
+                            (click)="openFileSelector()"
+                            class="myBrowseBtn"
+                        >
+                            Click to browse
+                        </button>
+                        </ng-template>
+                    </ngx-file-drop>
+                </div>
+                <div class="row">
+                    <div id="chips" *ngIf="files.length > 0">
+                        <mat-chip-set>
+                            <mat-chip-option 
+                                *ngFor="let item of files" 
+                                (removed)="removeFile(item)"
+                                style="font-size: 13px; height: 25px;"
+                            >
+                                {{item.relativePath}}
+                                <button type="button"  matChipRemove>
+                                    <mat-icon>cancel</mat-icon>
+                                </button>
+                            </mat-chip-option>
+                        </mat-chip-set>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="col-md-5 border">
