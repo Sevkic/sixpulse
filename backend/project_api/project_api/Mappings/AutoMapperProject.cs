@@ -14,6 +14,13 @@ namespace project_api.Mappings
             .ReverseMap();
 
             CreateMap<AddProjectRequestDto, Project>().ReverseMap();
+            CreateMap<ProjectRole,ProjectMembersInfoDto>()
+                .ForMember(dest => dest.UserId, opt => opt.MapFrom(src => src.user.UserId))
+                .ForMember(dest => dest.FirstName, opt => opt.MapFrom(src => src.user.FirstName))
+                .ForMember(dest => dest.LastName, opt => opt.MapFrom(src => src.user.LastName))
+                .ForMember(dest => dest.RoleName, opt => opt.MapFrom(src => src.RoleType.Name))
+                .ForMember(dest => dest.ProfilePicture, opt => opt.MapFrom(src => src.user.ProfilePhotoPath))
+                .ReverseMap();
         }
     }
 }

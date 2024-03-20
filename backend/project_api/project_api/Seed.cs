@@ -289,14 +289,14 @@ namespace project_api.Data
                     {
                         Id = 2,
                         user = _dataContext.User.FirstOrDefault(u => u.UserId == 3),
-                        RoleType = _dataContext.ProjectRoleType.FirstOrDefault(pr => pr.Id == 2),
+                        RoleType = _dataContext.ProjectRoleType.FirstOrDefault(pr => pr.Id == 3),
                         project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1),
                     },
                       new ProjectRole
                     {
                         Id = 3,
                         user = _dataContext.User.FirstOrDefault(u => u.UserId == 4),
-                        RoleType = _dataContext.ProjectRoleType.FirstOrDefault(pr => pr.Id == 2),
+                        RoleType = _dataContext.ProjectRoleType.FirstOrDefault(pr => pr.Id == 3),
                         project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1),
                     }
                 };

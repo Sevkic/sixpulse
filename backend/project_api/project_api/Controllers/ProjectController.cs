@@ -24,7 +24,7 @@ namespace project_api.Controllers
         [HttpGet]
         [Route("User/{Id:long}")]
         [ProducesResponseType(200, Type = typeof(List<ProjectDTO>))]
-        public async Task<IActionResult> getAllProjectForUser(long Id, [FromQuery] string? filterName, int pageNumber = 1, int pageSize = 1000)
+        public async Task<IActionResult> getAllProjectForUser(long Id, [FromQuery] string? filterName)
         {
             var projects = await projectService.GetAllProjectForUser(Id, filterName);
 
@@ -100,6 +100,20 @@ namespace project_api.Controllers
             return Ok(mapper.Map<ProjectDTO>(projectDomainModel));
         }
 
+        [HttpPost]
+        [Route("Members")]
+        [ProducesResponseType(200, Type = typeof(ProjectMembersInfoDto))]
+        public async Task<IActionResult> AddMemberToProject([FromBody] AddMemberToProjectDto requestDto)
+        {
 
+            var ProjectRole = await projectService.AddMemberToProject(requestDto.ProjectId, requestDto.UserId, requestDto.ProjectRoleId);
+
+            if(ProjectRole == null)
+            {
+                return BadRequest("Already exist / Project,User not exist");
+            }
+
+            return Ok(mapper.Map<ProjectMembersInfoDto>(ProjectRole));
+        }
     }
 }

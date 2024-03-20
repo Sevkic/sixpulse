@@ -10,6 +10,7 @@ namespace project_api.Interfaces.RepositoryInterface
         Task<List<ProjectMembersInfoDto>> GetProjectMembers(long Id);
         Task<Project> CreateAsync(Project project);
         Task<Project?> DeleteProjectAsync(long Id);
+        Task<ProjectRole> AddMemberToProject(long ProjectId,long UserId,long ProjectRoleId);
 
     }
 }

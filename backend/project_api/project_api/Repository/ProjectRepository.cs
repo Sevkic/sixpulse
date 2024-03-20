@@ -16,6 +16,32 @@ namespace project_api.Repository
             this.dataContext = dataContext;
         }
 
+        public async Task<ProjectRole> AddMemberToProject(long ProjectId, long UserId, long ProjectRoleId)
+        {
+            var Project = await dataContext.Project.FirstOrDefaultAsync(p => p.Id == ProjectId);
+            var User = await dataContext.User.FirstOrDefaultAsync(p => p.UserId == UserId);
+            var RoleType = await dataContext.ProjectRoleType.FirstOrDefaultAsync(p => p.Id == ProjectRoleId);
+
+            if (Project == null || User == null || RoleType == null)
+            {
+                return null;
+            }
+
+            var alreadyExist = await dataContext.ProjectRole.FirstOrDefaultAsync(pr => pr.user == User && pr.project == Project);
+
+            if (alreadyExist != null)
+            {
+                return null;
+            }
+
+            var ProjectRole = new ProjectRole { project = Project, user = User, RoleType = RoleType };
+
+            await dataContext.ProjectRole.AddAsync(ProjectRole);
+            await dataContext.SaveChangesAsync();
+
+            return ProjectRole;
+        }
+
         public async Task<Project> CreateAsync(Project project)
         {
             var existingProject = await dataContext.Project.FirstOrDefaultAsync(p => p.name == project.name);

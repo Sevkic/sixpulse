@@ -14,6 +14,11 @@ namespace project_api.Services
             this.projectRepository = projectRepository;
         }
 
+        public async Task<ProjectRole> AddMemberToProject(long ProjectId, long UserId, long ProjectRoleId)
+        {
+            return await projectRepository.AddMemberToProject(ProjectId, UserId, ProjectRoleId);
+        }
+
         public async Task<Project> CreateAsync(Project project)
         {
             return await projectRepository.CreateAsync(project);
