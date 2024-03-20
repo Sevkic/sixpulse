@@ -110,9 +110,9 @@ namespace project_api.Repository
         await _dataContext.SaveChangesAsync();
 
         return true;
-}
+    }
 
-    public async Task<bool> UpdateTodoStatus(long activityId, long todoId, bool isChecked)
+    public async Task<bool> UpdateTodoStatus(long activityId, long todoId)
     {
         var activity = await _dataContext.Activity
             .Include(a => a.Todos)
@@ -130,13 +130,12 @@ namespace project_api.Repository
             return false;
         }
 
-        todo.Checked = isChecked;
+        todo.Checked = !todo.Checked;
 
         await _dataContext.SaveChangesAsync();
 
         return true;
     }
-
-     
+      
     }
 }

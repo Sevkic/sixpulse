@@ -70,6 +70,27 @@ namespace project_api.Controllers
             }
         }
 
+        [HttpPut("{activityId}/todos/{todoId}/toggle-status")]
+        public async Task<IActionResult> ToggleTodoStatus(long activityId, long todoId)
+        {
+            try
+            {
+                var isToggled = await _activityService.UpdateTodoStatus(activityId, todoId);
+
+                if (isToggled)
+                {
+                    return Ok("Todo status successfully toggled.");
+                }
+                else
+                {
+                    return NotFound("Activity or Todo not found.");
+                }
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"An error occurred: {ex.Message}");
+            }
+        }
 
     }
 }
