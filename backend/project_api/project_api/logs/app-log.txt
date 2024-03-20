@@ -3387,3 +3387,92 @@ INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
 INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
 INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
 WHERE `p0`.`Id` IN (1, 4)
+2024-03-20T21:25:49.3018225Z [Information] Now listening on: https://localhost:7276
+2024-03-20T21:25:49.3048141Z [Information] Now listening on: http://localhost:5002
+2024-03-20T21:25:49.3493903Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-20T21:25:49.3499098Z [Information] Hosting environment: Development
+2024-03-20T21:25:49.3501589Z [Information] Content root path: C:\Users\vujan\OneDrive\Desktop\sixpulse\backend\project_api\project_api
+2024-03-20T21:26:31.3830337Z [Information] Executed DbCommand (27ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__Id_0)
+2024-03-20T21:26:31.4550481Z [Information] Executed DbCommand (5ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__Id_0
+2024-03-20T21:26:31.5191184Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` IN (1, 4)
+2024-03-20T21:28:28.9595006Z [Information] Now listening on: https://localhost:7276
+2024-03-20T21:28:28.9637559Z [Information] Now listening on: http://localhost:5002
+2024-03-20T21:28:29.0204508Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-20T21:28:29.0209646Z [Information] Hosting environment: Development
+2024-03-20T21:28:29.0212171Z [Information] Content root path: C:\Users\vujan\OneDrive\Desktop\sixpulse\backend\project_api\project_api
+2024-03-20T21:28:43.8724445Z [Information] Executed DbCommand (31ms) [Parameters=[@__projectId_0='?' (DbType = Int64), @__UserId_1='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+WHERE (`p0`.`Id` = @__projectId_0) AND (`u`.`UserId` = @__UserId_1)
+LIMIT 1
+2024-03-20T21:28:43.9844852Z [Information] Executed DbCommand (6ms) [Parameters=[@p0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+DELETE FROM `ProjectRole`
+WHERE `Id` = @p0;
+SELECT ROW_COUNT();
+2024-03-20T21:29:45.8454964Z [Information] Now listening on: https://localhost:7276
+2024-03-20T21:29:45.8482707Z [Information] Now listening on: http://localhost:5002
+2024-03-20T21:29:45.9079400Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-20T21:29:45.9089092Z [Information] Hosting environment: Development
+2024-03-20T21:29:45.9093603Z [Information] Content root path: C:\Users\vujan\OneDrive\Desktop\sixpulse\backend\project_api\project_api
+2024-03-20T21:29:57.5448621Z [Information] Executed DbCommand (31ms) [Parameters=[@__projectId_0='?' (DbType = Int64), @__UserId_1='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+WHERE (`p0`.`Id` = @__projectId_0) AND (`u`.`UserId` = @__UserId_1)
+LIMIT 1
+2024-03-20T21:29:57.6569339Z [Information] Executed DbCommand (6ms) [Parameters=[@p0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+DELETE FROM `ProjectRole`
+WHERE `Id` = @p0;
+SELECT ROW_COUNT();
+2024-03-20T21:32:28.1705790Z [Information] Now listening on: https://localhost:7276
+2024-03-20T21:32:28.1741370Z [Information] Now listening on: http://localhost:5002
+2024-03-20T21:32:28.2373715Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-20T21:32:28.2380966Z [Information] Hosting environment: Development
+2024-03-20T21:32:28.2383862Z [Information] Content root path: C:\Users\vujan\OneDrive\Desktop\sixpulse\backend\project_api\project_api
+2024-03-20T21:32:48.1556906Z [Information] Executed DbCommand (27ms) [Parameters=[@__projectId_0='?' (DbType = Int64), @__UserId_1='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p1`.`Id`, `p1`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p1` ON `p`.`RoleTypeId` = `p1`.`Id`
+WHERE (`p0`.`Id` = @__projectId_0) AND (`u`.`UserId` = @__UserId_1)
+LIMIT 1
+2024-03-20T21:33:42.7869993Z [Information] Now listening on: https://localhost:7276
+2024-03-20T21:33:42.7901143Z [Information] Now listening on: http://localhost:5002
+2024-03-20T21:33:42.8343560Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-20T21:33:42.8349942Z [Information] Hosting environment: Development
+2024-03-20T21:33:42.8353451Z [Information] Content root path: C:\Users\vujan\OneDrive\Desktop\sixpulse\backend\project_api\project_api
+2024-03-20T21:34:04.7878419Z [Information] Executed DbCommand (32ms) [Parameters=[@__projectId_0='?' (DbType = Int64), @__UserId_1='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p1`.`Id`, `p1`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p1` ON `p`.`RoleTypeId` = `p1`.`Id`
+WHERE (`p0`.`Id` = @__projectId_0) AND (`u`.`UserId` = @__UserId_1)
+LIMIT 1
+2024-03-20T21:34:04.9303671Z [Information] Executed DbCommand (4ms) [Parameters=[@p0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+DELETE FROM `ProjectRole`
+WHERE `Id` = @p0;
+SELECT ROW_COUNT();

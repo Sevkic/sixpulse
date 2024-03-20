@@ -58,6 +58,24 @@ namespace project_api.Repository
             return project;
         }
 
+        public async Task<ProjectRole> DeleteMemberAsync(long projectId, long UserId)
+        {
+            var existingRole = await dataContext.ProjectRole
+                .Include(pr => pr.user)
+                .Include(pr => pr.RoleType)
+                .FirstOrDefaultAsync(pr => pr.project.Id == projectId && pr.user.UserId == UserId);
+        
+            if(existingRole == null)
+            {
+                return null;
+            }
+
+            dataContext.ProjectRole.Remove(existingRole);
+            await dataContext.SaveChangesAsync();
+
+            return existingRole;
+        }
+
         public async Task<Project?> DeleteProjectAsync(long Id)
         {
             var existingProject = await dataContext.Project.Include(p => p.Status).FirstOrDefaultAsync(p => p.Id == Id);
@@ -71,7 +89,6 @@ namespace project_api.Repository
             await dataContext.SaveChangesAsync();
 
             return existingProject;
-
         }
 
         public async Task<List<ProjectDTO>?> GetAllProjectForUser(long Id, string filterName)
@@ -89,10 +106,11 @@ namespace project_api.Repository
                 .ToListAsync();
 
             var projects = await dataContext.ProjectRole
-                .Where(p => projectIds.Contains(p.project.Id) && p.RoleType.Id == 2)
+                .Where(p => projectIds.Contains(p.project.Id))
                 .Include(p => p.project)
                     .ThenInclude(p => p.Status)
                 .Include(p => p.user)
+                .Include(p => p.RoleType)
                 .ToListAsync();
 
 
@@ -111,11 +129,13 @@ namespace project_api.Repository
                     deadline = group.First().project.deadline,
                     description = group.First().project.description,
                     startline = group.First().project.startline,
-                    Leaders = group.Select(p => new UserProfile
-                    {
-                        CreatorId = p.user.UserId,
-                        profilePicture = p.user.ProfilePhotoPath
-                    }).ToList()
+                    Leaders = group.Where(p => p.RoleType.Id == 2)
+                      .Select(p => new UserProfile
+                      {
+                          CreatorId = p.user.UserId,
+                          profilePicture = p.user.ProfilePhotoPath
+                      })
+                      .ToList()
                 }).ToList();
 
             return groupedProjects;
