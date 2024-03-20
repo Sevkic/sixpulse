@@ -9,11 +9,22 @@ namespace project_api.Mappings
     {
         public AutoMapperProject()
         {
-            CreateMap<Project, ProjectDTO>()
-            .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.Name))
+            CreateMap<ProjectRole, ProjectDTO>()
+            .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.project.Status.Name))
+            .ForMember(dest => dest.name, opt => opt.MapFrom(src => src.project.name))
+            .ForMember(dest => dest.deadline, opt => opt.MapFrom(src => src.project.deadline))
+            .ForMember(dest => dest.description, opt => opt.MapFrom(src => src.project.description))
+            .ForMember(dest => dest.startline, opt => opt.MapFrom(src => src.project.startline))
+            .ForMember(dest => dest.CreatorId, opt => opt.MapFrom(src => src.user.UserId))
+            .ForMember(dest => dest.profilePicture, opt => opt.MapFrom(src => src.user.ProfilePhotoPath))
             .ReverseMap();
 
             CreateMap<AddProjectRequestDto, Project>().ReverseMap();
+            CreateMap<Project, ReturnSingleProjectDto>()
+                .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.Name))
+                .ReverseMap();
+
+
             CreateMap<ProjectRole,ProjectMembersInfoDto>()
                 .ForMember(dest => dest.UserId, opt => opt.MapFrom(src => src.user.UserId))
                 .ForMember(dest => dest.FirstName, opt => opt.MapFrom(src => src.user.FirstName))

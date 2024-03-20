@@ -38,12 +38,12 @@ namespace project_api.Controllers
 
         [HttpGet]
         [Route("{Id:long}")]
-        [ProducesResponseType(200, Type = typeof(ProjectDTO))]
+        [ProducesResponseType(200, Type = typeof(ReturnSingleProjectDto))]
         public async Task<IActionResult> getProjectById([FromRoute] long Id)
         {
             var project = await projectService.GetByIdAsync(Id);
 
-            return Ok(mapper.Map<ProjectDTO>(project));
+            return Ok(mapper.Map<ReturnSingleProjectDto>(project));
         }
 
         [HttpGet]
@@ -81,7 +81,7 @@ namespace project_api.Controllers
             }
 
             //mapping to dto model
-            var ProjectDto = mapper.Map<ProjectDTO>(ProjectDomainModel);
+            var ProjectDto = mapper.Map<ReturnSingleProjectDto>(ProjectDomainModel);
 
             return CreatedAtAction(nameof(getProjectById), new { Id = ProjectDomainModel.Id }, ProjectDto);
         }
@@ -97,7 +97,7 @@ namespace project_api.Controllers
                 return NotFound();
             }
 
-            return Ok(mapper.Map<ProjectDTO>(projectDomainModel));
+            return Ok(mapper.Map<ReturnSingleProjectDto>(projectDomainModel));
         }
 
         [HttpPost]
