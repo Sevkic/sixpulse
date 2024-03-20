@@ -7,10 +7,12 @@ namespace project_api.Services
     public class ActivityService : IActivityService
     {
         private readonly IActivityRepository _activityRepository;
+        private readonly ITodoRepository _todoRepository;
 
-        public ActivityService(IActivityRepository activityRepository)
+        public ActivityService(IActivityRepository activityRepository, ITodoRepository todoRepository)
         {
             this._activityRepository = activityRepository;
+            this._todoRepository = todoRepository;
         }
 
         public async Task<List<Activity>> GetAllActivityForUserAsync(long UserId, string? filterName, int pageNumber = 1, int pageSize = 1000)

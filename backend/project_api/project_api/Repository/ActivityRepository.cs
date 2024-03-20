@@ -8,6 +8,7 @@ namespace project_api.Repository
     public class ActivityRepository : IActivityRepository
     {
         private readonly DataContext _dataContext;
+        
 
         public ActivityRepository(DataContext dataContext)
         {
@@ -72,6 +73,7 @@ namespace project_api.Repository
                 {
                     throw new ArgumentException($"Activity with ID {activityId} not found.");
                 }
+
 
                 var todo = new Todos { Description = todoDescription , Checked = false };
                 activity.Todos.Add(todo);

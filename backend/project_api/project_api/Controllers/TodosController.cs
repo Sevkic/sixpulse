@@ -17,6 +17,7 @@ namespace project_api.Controllers
             )
         {
             _activityRepository = activityRepository;
+            _activityService = activityService;
         }
 
         [HttpGet("{activityId}")]
@@ -35,12 +36,14 @@ namespace project_api.Controllers
         [HttpPost("{activityId}/todos")]
         public async Task<IActionResult> AddTodoToActivity(long activityId, [FromBody] TodoDto todoDto)
         {
+          
+
             if (todoDto == null || string.IsNullOrEmpty(todoDto.Description))
             {
                 return BadRequest("Todo description is required.");
             }
 
-            var isAdded = await _activityService.AddTodoToActivity(activityId,todoDto.Description);
+            var isAdded = await _activityService.AddTodoToActivity(activityId, todoDto.Description);
 
             if (isAdded)
             {

@@ -49,6 +49,7 @@ namespace project_api
             builder.Services.AddScoped<INotificationService, NotificationService>();
             builder.Services.AddScoped<IEmailService,EmailService>();
             builder.Services.AddScoped<FileService>();
+            builder.Services.AddScoped<ITodoRepository, TodoRepository>();
 
             //AutoMapper
             builder.Services.AddAutoMapper(typeof(AutoMapperActivity));
