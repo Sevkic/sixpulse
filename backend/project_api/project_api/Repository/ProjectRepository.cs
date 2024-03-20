@@ -89,7 +89,7 @@ namespace project_api.Repository
                 .ToListAsync();
 
             var projects = await dataContext.ProjectRole
-                .Where(p => projectIds.Contains(p.project.Id))
+                .Where(p => projectIds.Contains(p.project.Id) && p.RoleType.Id == 2)
                 .Include(p => p.project)
                     .ThenInclude(p => p.Status)
                 .Include(p => p.user)
