@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using project_api.dto;
 using project_api.dto.User;
 using project_api.Interfaces.ServiceInterface;
+using project_api.Models;
 using System.Net.WebSockets;
 
 namespace project_api.Controllers
@@ -24,9 +25,21 @@ namespace project_api.Controllers
         }
 
         [HttpGet]
-        public List<UserActivityDTO> GetUserActivities()
+        public async Task<IActionResult> GetUserActivities()
         {
-            return null;
+            UserDetailsDTO userDetailsDTO = _userService.GetUserDetails();
+            User user = _userService.getUserByUsername(userDetailsDTO.Username);
+
+            var activities = await _userActivityService.GetUserActivityAsync(user.UserId);
+
+            if(activities == null)
+            {
+               return NotFound();
+            }
+
+            var activitiesDTO = mapper.Map<UserActivityDTO>(activities);
+
+            return Ok(activitiesDTO);
         }
     }
 }
