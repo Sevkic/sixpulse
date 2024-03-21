@@ -1,39 +1,47 @@
-<div class="container-md border my-2 ">
+<div class="container-md border my-4 ">
     <div class="row">
         <h2>New Task</h2>
         <hr>
     </div>
     <div class="row">
         <div class="col-md-7 border">
-            <div class="row my-2 mx-2">
+            <div class="row">
                 <h6>Title:</h6>
                 <input type="text">
             </div>
-            <div class="row my-2 mx-2">
+            <div class="row">
                 <h6>Description:</h6>
                 <textarea></textarea>
             </div>
-            <div class="row my-2 mx-2">
+            <div class="row">
                 <h6>To-Do:</h6>
-                <div id="todoList">
-                    <div class="newTodo">
-                        <input type="text" #newTodo>
+                
+                <div class="row p-0">
+                    <div class="col-11">
+                        <input type="text" style="width: 100%; " #newTodo>
+                    </div>
+                    <div class="col-1">
                         <button type="button" (click)="addToDo(newTodo, newTodo.value);" id="addTodoBtn">
                             <mat-icon class="checkIcon">
                                 check
                             </mat-icon>
                         </button>
                     </div>
+                </div>
 
-                    <div class="todos" *ngFor="let item of todos">
-                        <textarea type="text" #todo value="{{item}}" disabled></textarea>
+                <div class="row p-0" *ngFor="let item of todos">
+                    <div class="col-11">
+                        <textarea type="text" id="addedTodoTextarea" #todo value="{{item}}" disabled></textarea>
+                    </div>
+                    <div class="col-1">
                         <button type="button" (click)="removeToDo(todo.value)" id="removeTodoBtn">
                             <mat-icon class="cancelIcon">close</mat-icon>
                         </button>
                     </div>
                 </div>
+                
             </div>
-            <div class="row my-2 mx-2">
+            <div class="row">
                 <div class="row">
                     <h6>Attachments:</h6>
                 </div>
@@ -55,7 +63,7 @@
                         </ng-template>
                     </ngx-file-drop>
                 </div>
-                <div class="row">
+                <div class="h-10">
                     <div id="chips" *ngIf="files.length > 0">
                         <mat-chip-set>
                             <mat-chip-option 

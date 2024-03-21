@@ -1,0 +1,37 @@
+
+.checkIcon
+{
+    transform: scale(0.65);
+    color: green;
+}
+
+.cancelIcon
+{
+    transform: scale(0.75);
+    color: rgb(128, 0, 0); 
+    /*position: relative;
+    top: 2px;*/
+}
+
+#addTodoBtn, #removeTodoBtn{
+    background-color: transparent;
+    border: none;
+    /*
+    position: relative;
+    top: 5px;
+    border-radius: 5px;
+    margin-left: 3px;*/
+}
+
+#addTodoBtn:hover, #removeTodoBtn:hover{
+    background-color: rgb(184, 184, 184);
+}
+
+#addedTodoTextarea{
+    border: 1px solid gray;
+    border-radius: 4px;
+    background-color: transparent;
+    resize: none;
+    width: 100%;
+    height: fit-content;
+}
