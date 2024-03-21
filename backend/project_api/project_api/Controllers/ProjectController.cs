@@ -1,5 +1,7 @@
 ﻿using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using project_api.dto;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
@@ -128,6 +130,25 @@ namespace project_api.Controllers
             }
 
             return Ok(mapper.Map<ProjectMembersInfoDto>(RoleDomainModel));
+        }
+
+        [HttpPut]
+        [Route("{Id:long}")]
+        public async Task<IActionResult> Update([FromRoute] long Id, [FromBody] UpdateProjectDto updateRequest)
+        {
+            var ProjectDomainModel = mapper.Map<Project>(updateRequest);
+
+            ProjectDomainModel = await projectService.UpdateAsync(Id, ProjectDomainModel);
+
+            if (ProjectDomainModel == null)
+            {
+                return NotFound();
+            }
+
+            //convert Domain Model to DTO
+            var projectDto = mapper.Map<ReturnSingleProjectDto>(ProjectDomainModel);
+
+            return Ok(projectDto);
         }
 
     }

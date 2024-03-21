@@ -165,5 +165,21 @@ namespace project_api.Repository
 
             return membersInfo;
         }
+
+        public async Task<Project>? UpdateAsync(long Id, Project project)
+        {
+            var existingProject = await dataContext.Project.FirstOrDefaultAsync(p => p.Id == Id);
+            if (existingProject == null)
+            {
+                return null;
+            }
+            existingProject.name = project.name;
+            existingProject.startline = project.startline;
+            existingProject.deadline = project.deadline;
+            existingProject.description = project.description;
+            dataContext.SaveChangesAsync();
+
+            return existingProject;
+        }
     }
 }

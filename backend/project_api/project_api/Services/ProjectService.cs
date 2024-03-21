@@ -48,5 +48,10 @@ namespace project_api.Services
         {
             return await projectRepository.GetProjectMembers(Id);
         }
+
+        public async Task<Project>? UpdateAsync(long Id, Project project)
+        {
+            return await projectRepository.UpdateAsync(Id, project);
+        }
     }
 }

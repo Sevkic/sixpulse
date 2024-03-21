@@ -11,7 +11,7 @@ namespace project_api.Interfaces.ServiceInterface
         Task<Project> CreateAsync(Project project);
         Task<Project?> DeleteProjectAsync(long Id);
         Task<ProjectRole> DeleteMemberAsync(long projectId, long UserId);
-
+        Task<Project>? UpdateAsync(long Id, Project project);
         Task<ProjectRole> AddMemberToProject(long ProjectId, long UserId, long ProjectRoleId);
 
 

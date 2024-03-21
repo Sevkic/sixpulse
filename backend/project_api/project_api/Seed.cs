@@ -282,7 +282,7 @@ namespace project_api.Data
                     {
                         Id = 1,
                         user = _dataContext.User.FirstOrDefault(u => u.UserId == 2),
-                        RoleType = _dataContext.ProjectRoleType.FirstOrDefault(pr => pr.Id == 1),
+                        RoleType = _dataContext.ProjectRoleType.FirstOrDefault(pr => pr.Id == 2),
                         project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1),
                     },
                      new ProjectRole
