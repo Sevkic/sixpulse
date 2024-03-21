@@ -58,7 +58,7 @@ import { NewTaskComponent } from './pages/new-task/new-task.component';
     MaterialModule,
     ReactiveFormsModule,
     HttpClientModule,
-    FontAwesomeModule
+    FontAwesomeModule,
     HttpClientModule,
     NgxFileDropModule
   ],
