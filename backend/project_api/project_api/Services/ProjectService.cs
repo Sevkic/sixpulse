@@ -1,0 +1,42 @@
+﻿using project_api.dto;
+using project_api.Interfaces.RepositoryInterface;
+using project_api.Interfaces.ServiceInterface;
+using project_api.Models;
+
+namespace project_api.Services
+{
+    public class ProjectService : IProjectService
+    {
+        private readonly IProjectRepository projectRepository;
+
+        public ProjectService(IProjectRepository projectRepository)
+        {
+            this.projectRepository = projectRepository;
+        }
+
+        public async Task<Project> CreateAsync(Project project)
+        {
+            return await projectRepository.CreateAsync(project);
+        }
+
+        public async Task<Project?> DeleteProjectAsync(long Id)
+        {
+            return await projectRepository.DeleteProjectAsync(Id);
+        }
+
+        public async Task<List<Project>> GetAllProjectForUser(long Id, string filterName)
+        {
+            return await projectRepository.GetAllProjectForUser(Id,filterName);
+        }
+
+        public async Task<Project> GetByIdAsync(long Id)
+        {
+            return await projectRepository.GetByIdAsync(Id);
+        }
+
+        public async Task<List<ProjectMembersInfoDto>> GetProjectMembers(long Id)
+        {
+            return await projectRepository.GetProjectMembers(Id);
+        }
+    }
+}

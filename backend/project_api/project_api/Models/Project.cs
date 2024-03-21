@@ -4,8 +4,10 @@
     {
         public long Id { get; set; }
         public Project? parent { get; set; }
+        public ProjectStatus Status { get; set; }
         public string name { get; set; }
+        public string description { get; set; }
         public DateTime deadline { get; set; }
-
+        public DateTime startline { get; set; }
     }
 }

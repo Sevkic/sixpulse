@@ -1,0 +1,253 @@
+:host {
+    display: block;
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 8px 16px 16px;
+    width: 800px;
+}
+/*
+button + button {
+    margin-left: 8px;
+}
+*/
+#wrapper{
+    width: 100%;
+}
+
+#dialogButtons{
+    position: relative;
+    width: 100%;
+    margin-top: 20px;
+}
+
+#createBtn{
+    position: absolute;
+    right: 0px;
+}
+
+.panel{
+    border: 1px solid rgb(155, 155, 155);
+    border-radius: 4px;
+}
+
+h4{
+    color: rgb(155, 155, 155);
+    margin: 0px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.inner{
+    height: 100%;
+    width: 100%;
+    margin: 10px;   
+}
+
+label{
+    color: rgb(79, 79, 79);
+    font-size: 13px;
+}
+
+input[type='text']{
+    height: 20px;
+    padding: 5px;
+    border: 1px solid rgb(72, 72, 72);
+    border-radius: 4px;
+}
+
+.mat-mdc-option{
+    min-height: 35px;
+    font-size: 15px;
+}
+
+.double{
+    display: flex;
+
+    div{
+        margin-right: 10px;
+    }
+    margin-bottom: 10px;
+}
+
+#doubleInner{
+    select{
+        width: 178px;
+        margin-right: 0px;
+    }
+}
+
+#doubleInner2{
+    padding-left: 0px;
+    margin-right: 0px;
+}
+
+.doubleLinks{
+    display: flex;
+
+    .doubleLinksInner{
+        margin-right: 10px;
+    }
+    margin-bottom: 0px;
+}
+
+.mat-mdc-form-field-infix.ng-tns-c2608167813-4{
+    min-height: 20px;
+}
+
+.mat-mdc-form-field-infix{
+    height: 20px;
+}
+.mat-mdc-icon-button{
+    padding: 0px;
+}
+
+textarea{
+    width: 360px;
+    max-width: 360px;
+    border: 1px solid rgb(74, 74, 74);
+    border-radius: 4px;
+    height: 100px;
+    max-height: 100px;
+}
+
+select{
+    width: 165px; 
+    height: 30px; 
+    border: 1px solid rgb(73, 73, 73); 
+    padding: 5px; 
+    border-radius: 4px;
+}
+
+#drop{
+    width: 45%;
+    height: 115px;
+}
+
+#chips{
+    width: 50%;
+    overflow-y: scroll;
+    height: 115px;
+}
+
+.newTodo{
+    input[type='text']{
+        height: 15px;
+        width: 250px;
+        max-width: 300px;
+        overflow-wrap: break-word;
+    }
+}
+
+.todos{
+    textarea{
+        border: none;
+        width: fit-content;
+        height: fit-content;
+        min-width: 257px;
+        position: relative;
+        top: 20px;
+        font-family: 'Roboto';
+        resize: none;
+        overflow-y: initial;
+    }
+    textarea[disabled]{
+        color: black;
+        background-color: #ffffff;
+    }
+}
+
+#todoList{
+    overflow-y: scroll;
+    min-height: 115px;
+    height: 140px;
+    max-height: 140px;
+}
+
+.checkIcon
+{
+    transform: scale(0.65);
+    color: green;
+}
+
+.cancelIcon
+{
+    transform: scale(0.75);
+    color: rgb(128, 0, 0); 
+    position: relative;
+    top: 2px;
+}
+
+#addTodoBtn, #removeTodoBtn{
+    background-color: transparent;
+    border: none;
+    position: relative;
+    top: 5px;
+    border-radius: 5px;
+    margin-left: 3px;
+}
+
+#addTodoBtn:hover, #removeTodoBtn:hover{
+    background-color: rgb(184, 184, 184);
+}
+
+#customMultiselect{
+    border: 1px solid rgb(72, 72, 72);
+    border-radius: 4px;
+    width: 165px;
+    padding: 6px 6px;
+    padding-bottom: 6px;
+    position: relative;
+    font-size: 13px;
+}
+
+#customMultiselectOptions{
+    border: 1px solid rgb(72, 72, 72);
+    border-radius: 4px;
+    width: 165px;
+    padding: 4px 3px;
+    display: none;
+    position: absolute; /*???*/
+    z-index: 1;
+    background-color: #ffffff;
+}
+
+.expandIcon{
+    transform: scale(0.75);
+    position: absolute;
+    right: 0px;
+    top: 3px;
+}
+
+.option{
+    padding: 3px 5px;
+    font-size: 13px;
+    position: relative;
+
+    input[type='checkbox']{
+        position: absolute;
+        right: 0px;
+        bottom: 0.5px;
+        width: 30px;
+    }
+}
+
+#selectedAssignees{
+    height: 70px;
+    overflow-y: scroll;
+}
+
+.todoIcon{
+    transform: scale(0.65);
+    position: relative;
+    top: 6px;
+}
+
+small{
+    color: red;
+    font-size: 10px;
+    font-style: italic;
+}
+
+.validationMessage{
+    color: red;
+}

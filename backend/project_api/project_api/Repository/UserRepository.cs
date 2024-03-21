@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using project_api.Data;
-using project_api.Interfaces;
+using project_api.Interfaces.RepositoryInterface;
 using project_api.Models;
 
 namespace project_api.Repository
@@ -31,9 +31,33 @@ namespace project_api.Repository
             return await _context.User.FirstOrDefaultAsync(u => u.Username == username);
         }
 
+        public async Task<User> GetByUsername(string username)
+        {
+            return await _context.User.FirstOrDefaultAsync(u => u.Username == username);
+        }
+
         public async Task<IEnumerable<User>> GetAllUsersAsync()
         {
             return await _context.User.ToListAsync();
+        }
+
+        public async Task<User> UpdatePassword(string username, string newPassword)
+        {
+            var user = await _context.User.FirstOrDefaultAsync(u => u.Username == username);
+
+            if (user != null)
+            {
+                user.Password = newPassword; 
+                await _context.SaveChangesAsync();
+            }
+
+            return user;
+        }
+
+        public void UpdateUser(User user)
+        {
+            _context.Update(user);
+            _context.SaveChanges();
         }
     }
 }

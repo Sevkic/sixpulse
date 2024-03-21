@@ -5,9 +5,15 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using project_api.Data;
 using project_api.Interfaces;
+using project_api.Interfaces.RepositoryInterface;
+using project_api.Interfaces.ServiceInterface;
+using project_api.Logger;
+using project_api.Mappings;
+using project_api.Models;
 using project_api.Repository;
 using project_api.Services;
 using System.Text;
+using System.Text.Json.Serialization;
 
 namespace project_api
 {
@@ -17,15 +23,42 @@ namespace project_api
         {
             var builder = WebApplication.CreateBuilder(args);
 
+            // Konfiguracija Logger
+
+            builder.Logging.ClearProviders();
+            builder.Logging.AddProvider(new FileLoggerProvider(builder.Configuration));
+
             // Add services to the container.
 
             builder.Services.AddControllers();
-            builder.Services.AddScoped<IUserService, UserService>();
             builder.Services.AddTransient<Seed>();
+
+            //Repository
             builder.Services.AddScoped<IUserRepository, UserRepository>();
             builder.Services.AddScoped<IGlobalRoleRepository, GlobalRoleRepository>();
-            builder.Services.AddScoped<ITokenService, TokenService>();
             builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+            builder.Services.AddScoped<IActivityRepository, ActivityRepository>();
+            builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+            builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
+
+            //Services
+            builder.Services.AddScoped<IUserService, UserService>();
+            builder.Services.AddScoped<ITokenService, TokenService>();
+            builder.Services.AddScoped<IActivityService, ActivityService>();
+            builder.Services.AddScoped<IProjectService, ProjectService>();
+            builder.Services.AddScoped<INotificationService, NotificationService>();
+            builder.Services.AddScoped<IEmailService,EmailService>();
+            builder.Services.AddScoped<FileService>();
+            builder.Services.AddScoped<ITodoRepository, TodoRepository>();
+
+            //AutoMapper
+            builder.Services.AddAutoMapper(typeof(AutoMapperActivity));
+            builder.Services.AddAutoMapper(typeof(AutoMapperUser));
+            builder.Services.AddAutoMapper(typeof(AutoMapperProject));
+            builder.Services.AddAutoMapper(typeof(AutoMapperNotification));
+            builder.Services.AddAutoMapper(typeof(AutoMapperUserRegistration));
+
+            builder.Services.AddHttpContextAccessor();
 
 
             // Konfiguracija JWT autentifikacije
@@ -50,7 +83,7 @@ namespace project_api
 
             builder.Services.AddSwaggerGen(c =>
             {
-                c.SwaggerDoc("v1", new OpenApiInfo { Title = "My API", Version = "v1" });
+                c.SwaggerDoc("v1", new OpenApiInfo { Title = "Project API", Version = "v1" });
 
                 c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
                 {
@@ -87,6 +120,7 @@ namespace project_api
                 string connString = builder.Configuration.GetConnectionString("projectDB");
                 options.UseMySql(connString, ServerVersion.AutoDetect(connString));
             });
+
 
             var app = builder.Build();
 

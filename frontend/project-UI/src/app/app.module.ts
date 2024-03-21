@@ -4,8 +4,8 @@ import { BrowserModule, provideClientHydration } from '@angular/platform-browser
 import { HttpClientModule, provideHttpClient, withFetch } from '@angular/common/http';
 import { AppRoutingModule } from './app-routing.module';
 import { MaterialModule } from './material/material.module'; //<-- ovde importovati module iz Angular Material biblioteke
-import { FormsModule } from '@angular/forms';
 import { ReactiveFormsModule} from '@angular/forms';
+import { faClock } from '@fortawesome/free-solid-svg-icons';
 
 /* COMPONENTS */
 import { AppComponent } from './app.component';
@@ -22,7 +22,13 @@ import { ProjectComponent } from './pages/project/project.component';
 import { ProjectDetailsComponent } from './pages/project-details/project-details.component';
 import { ListViewComponent } from './components/list-view/list-view.component';
 import { BoardViewComponent } from './components/board-view/board-view.component';
-import { TimelineViewComponent } from './components/timeline-view/timeline-view.component'
+import { TimelineViewComponent } from './components/timeline-view/timeline-view.component';
+import { NewTaskDialogComponent } from './components/new-task-dialog/new-task-dialog.component'
+import { DEFAULT_DIALOG_CONFIG } from '@angular/cdk/dialog';
+import { provideNativeDateAdapter } from '@angular/material/core';
+import { DetectFilterExpandableBarComponent } from './components/detect-filter-expandable-bar/detect-filter-expandable-bar.component';
+import { FaIconLibrary, FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+
 
 @NgModule({
   declarations: [
@@ -39,21 +45,25 @@ import { TimelineViewComponent } from './components/timeline-view/timeline-view.
     ProjectDetailsComponent,
     ListViewComponent,
     BoardViewComponent,
-    TimelineViewComponent
+    TimelineViewComponent,
+    DetectFilterExpandableBarComponent
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     MaterialModule,
-    FormsModule,
     ReactiveFormsModule,
-    HttpClientModule
+    HttpClientModule,
+    FontAwesomeModule
   ],
   providers: [
     provideClientHydration(),
     provideAnimationsAsync(),
-    provideHttpClient(withFetch())
+    provideHttpClient(withFetch()),
+    {provide: DEFAULT_DIALOG_CONFIG, useValue: {hasBackdrop: true}}
   ],
   bootstrap: [AppComponent]
 })
-export class AppModule { }
+export class AppModule {constructor(library: FaIconLibrary) {
+  library.addIcons(faClock);
+} }

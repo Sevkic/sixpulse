@@ -1,0 +1,140 @@
+.expandable-bar {
+    box-sizing: border-box;
+    border: 1px solid #AAAAAA;
+    padding: 15px;
+    border-radius: 4px;
+   
+}
+.expandable-bar-bottom{
+    margin-bottom: 20px;
+}
+
+.bar-header {
+    display: flex;
+    justify-content: space-between;
+}
+
+.arrow-icon {
+    margin-left: 8px;
+}
+
+.arrow-up::before {
+    content: "\25B2";
+}
+
+.arrow-down::before {
+    content: "\25BC"; 
+}
+
+.bar-content {
+    display: grid;
+    justify-items: center;
+    align-items: center;
+    justify-content: space-around;
+}
+
+
+.input-group {
+    display: flex;
+    flex-direction: row;
+    text-align: start;
+    margin: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.input-group input{
+    padding: 10px;
+    width: 200px;
+}
+
+.input-group label {
+    margin-right: 10px;
+    width: 100px;
+}
+
+.input-group select{
+    padding: 10px;
+    width: 200px;
+}
+
+
+.item-0 {
+    grid-column-start: 1;
+    grid-row-start: 1;
+}
+
+.item-1 {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.item-2 {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.item-3 {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+.item-4 {
+    grid-column: 4;
+    grid-row: 1;
+}
+
+.item-5 {
+    grid-column: 4;
+    grid-row: 2;
+}
+
+.item-6 {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    grid-column: 5 / span 2;
+    grid-row: 1 / span 2;
+    align-items: end;
+    text-align: end;
+    
+}
+
+.button-group a {
+    font-weight: 500;
+    text-decoration: none;
+    color: #3F51B5;
+    font-size: 14px;
+    letter-spacing: 1.25px;
+}
+.button-group a:hover{
+    color: #5164cf;
+}
+
+
+.a-item-1 {
+    margin-top: 30px;
+}
+
+
+
+
+@media screen and (max-width: 1080px) {
+    .bar-content {
+        display: flex;
+        flex-wrap: wrap; /* Allow items to wrap */
+        justify-content: flex-start; /* Center items horizontally */
+    }
+
+    .input-group {
+        width: calc(50% - 20px); /* Set width for each input group */
+        margin-right: 20px; /* Add margin between input groups */
+        margin-bottom: 20px; /* Add margin at the bottom of input groups */
+    }
+}
+
+

@@ -1,5 +1,7 @@
-﻿using project_api.Data;
-using project_api.Interfaces;
+﻿using Microsoft.EntityFrameworkCore;
+using project_api.Data;
+using project_api.dto;
+using project_api.Interfaces.RepositoryInterface;
 using project_api.Models;
 
 namespace project_api.Repository
@@ -7,26 +9,91 @@ namespace project_api.Repository
     public class ProjectRepository : IProjectRepository
     {
 
-        private readonly DataContext context;
+        private readonly DataContext dataContext;
 
-        public ProjectRepository(DataContext context)
+        public ProjectRepository(DataContext dataContext)
         {
-            this.context = context;
+            this.dataContext = dataContext;
         }
 
-        public void Add(Project project)
+        public async Task<Project> CreateAsync(Project project)
         {
-            throw new NotImplementedException();
+            var existingProject = await dataContext.Project.FirstOrDefaultAsync(p => p.name == project.name);
+
+            if(existingProject != null)
+            {
+                return null;
+            }
+
+            project.startline = DateTime.Now;
+            project.Status = await dataContext.ProjectStatus.FirstOrDefaultAsync(a => a.Id == 1);
+
+            await dataContext.Project.AddAsync(project);
+            await dataContext.SaveChangesAsync();
+            return project;
         }
 
-        public void Delete(int Id)
+        public async Task<Project?> DeleteProjectAsync(long Id)
         {
-            throw new NotImplementedException();
+            var existingProject = await dataContext.Project.Include(p => p.Status).FirstOrDefaultAsync(p => p.Id == Id);
+
+            if(existingProject == null)
+            {
+                return null;
+            }
+
+            dataContext.Remove(existingProject);
+            await dataContext.SaveChangesAsync();
+
+            return existingProject;
+
         }
 
-        public ICollection<Project> GetItems()
+        public async Task<List<Project>?> GetAllProjectForUser(long Id, string filterName)
         {
-            return context.Project.ToList();
+            if(!await dataContext.User.AnyAsync(u => u.UserId == Id))
+            {
+                return null;
+            }
+
+            var projects = dataContext.ProjectRole
+                .Where(x => x.user.UserId == Id)
+                .Include(x => x.project)
+                    .ThenInclude(x => x.Status)
+                .Select(x => x.project);
+
+            if (!string.IsNullOrWhiteSpace(filterName))
+            {
+                projects = projects.Where(p => p.name.Contains(filterName));
+            }
+
+            return await projects.ToListAsync();
         }
+
+        public async Task<Project?> GetByIdAsync(long Id)
+        {
+            return await dataContext.Project
+                .Include(p => p.Status)
+                .FirstOrDefaultAsync(p => p.Id == Id);
+        }
+
+        public async Task<List<ProjectMembersInfoDto>> GetProjectMembers(long Id)
+        {
+            var membersInfo = await dataContext.ProjectRole
+             .Where(pr => pr.project.Id == Id)
+             .Include(pr => pr.RoleType)
+             .Include(pr => pr.user)
+             .Select(pr => new ProjectMembersInfoDto
+             {
+                 UserId = pr.user.UserId,
+                 FirstName = pr.user.FirstName,
+                 LastName = pr.user.LastName,
+                 RoleName = pr.RoleType.Name
+             })
+             .ToListAsync();
+
+            return membersInfo;
+        }
+
     }
 }
