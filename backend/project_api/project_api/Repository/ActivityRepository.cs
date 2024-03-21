@@ -8,6 +8,7 @@ namespace project_api.Repository
     public class ActivityRepository : IActivityRepository
     {
         private readonly DataContext _dataContext;
+        
 
         public ActivityRepository(DataContext dataContext)
         {
@@ -35,14 +36,106 @@ namespace project_api.Repository
 
         public async Task<Activity> GetByIdAsync(long Id)
         {
-            if(await _dataContext.Activity.FirstOrDefaultAsync(a => a.ActivityId == Id) == null)
-            {
-                return null; 
-            }
             return await _dataContext.Activity
-            .Include(a => a.Status)
-            .Include(a => a.Project)
-            .FirstOrDefaultAsync(a => a.ActivityId == Id);
+                .Include(a => a.Status)
+                .Include(a => a.Project)
+                .FirstOrDefaultAsync(a => a.ActivityId == Id);
         }
+
+        public async Task<List<Todos>> GetTodosForActivity(long activityId)
+        {
+            var activity = await _dataContext.Activity
+                .Include(a => a.Todos)
+                .FirstOrDefaultAsync(a => a.ActivityId == activityId);
+
+            if (activity != null)
+            {
+                var todos = activity.Todos.ToList();
+                return todos;
+            }
+
+            return new List<Todos>();
+        }
+        public async Task SaveChangesAsync()
+        {
+            await _dataContext.SaveChangesAsync();
+        }
+
+        public async Task<bool> AddTodoToActivity(long activityId, string todoDescription)
+        {
+            try
+            {
+                var activity = await _dataContext.Activity
+                    .Include(a => a.Todos)
+                    .FirstOrDefaultAsync(a => a.ActivityId == activityId);
+
+                if (activity == null)
+                {
+                    throw new ArgumentException($"Activity with ID {activityId} not found.");
+                }
+
+
+                var todo = new Todos { Description = todoDescription , Checked = false };
+                activity.Todos.Add(todo);
+
+                await _dataContext.SaveChangesAsync();
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error adding Todo item to activity: {ex.Message}");
+            }
+        }
+
+    public async Task<bool> RemoveTodoFromActivity(long activityId, long todoId)
+    {
+        var activity = await _dataContext.Activity
+            .Include(a => a.Todos)
+            .FirstOrDefaultAsync(a => a.ActivityId == activityId);
+
+        if (activity == null)
+        {
+            return false;
+        }
+
+        var todoToRemove = activity.Todos.FirstOrDefault(t => t.Id == todoId);
+
+        if (todoToRemove == null)
+        {
+            return false;
+        }
+
+        activity.Todos.Remove(todoToRemove);
+        await _dataContext.SaveChangesAsync();
+
+        return true;
+    }
+
+    public async Task<bool> UpdateTodoStatus(long activityId, long todoId)
+    {
+        var activity = await _dataContext.Activity
+            .Include(a => a.Todos)
+            .FirstOrDefaultAsync(a => a.ActivityId == activityId);
+
+        if (activity == null)
+        {
+            return false;
+        }
+
+        var todo = activity.Todos.FirstOrDefault(t => t.Id == todoId);
+
+        if (todo == null)
+        {
+            return false;
+        }
+
+        todo.Checked = !todo.Checked;
+
+        await _dataContext.SaveChangesAsync();
+
+        return true;
+    }
+      
     }
 }

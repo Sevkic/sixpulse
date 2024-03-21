@@ -12,8 +12,8 @@ using project_api.Data;
 namespace project_api.Migrations
 {
     [DbContext(typeof(DataContext))]
-    [Migration("20240316124518_Initial migration")]
-    partial class Initialmigration
+    [Migration("20240319095137_i")]
+    partial class i
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -33,12 +33,19 @@ namespace project_api.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("ActivityId"));
 
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
                     b.Property<DateTime>("EndTime")
                         .HasColumnType("datetime(6)");
 
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("longtext");
+
+                    b.Property<int>("Points")
+                        .HasColumnType("int");
 
                     b.Property<int>("Priority")
                         .HasColumnType("int");
@@ -78,6 +85,29 @@ namespace project_api.Migrations
                     b.ToTable("ActivityStatus");
                 });
 
+            modelBuilder.Entity("project_api.Models.Attachment", b =>
+                {
+                    b.Property<long>("AttachmentId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("AttachmentId"));
+
+                    b.Property<long>("EntityId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("EntityType")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("AttachmentId");
+
+                    b.ToTable("Attachments");
+                });
+
             modelBuilder.Entity("project_api.Models.BlockedActivities", b =>
                 {
                     b.Property<long>("FromActivityId")
@@ -107,6 +137,9 @@ namespace project_api.Migrations
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasColumnType("longtext");
+
+                    b.Property<DateTime>("StartTime")
+                        .HasColumnType("datetime(6)");
 
                     b.Property<long>("UserId")
                         .HasColumnType("bigint");
@@ -180,35 +213,13 @@ namespace project_api.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
-                    b.Property<long>("notificationTypeId")
-                        .HasColumnType("bigint");
-
                     b.HasKey("NotificationId");
 
                     b.HasIndex("ReceiverUserId");
 
                     b.HasIndex("SenderUserId");
 
-                    b.HasIndex("notificationTypeId");
-
                     b.ToTable("Notifications");
-                });
-
-            modelBuilder.Entity("project_api.Models.NotificationType", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("longtext");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("NotificationsType");
                 });
 
             modelBuilder.Entity("project_api.Models.Project", b =>
@@ -219,8 +230,15 @@ namespace project_api.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
 
+                    b.Property<int>("StatusId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("deadline")
                         .HasColumnType("datetime(6)");
+
+                    b.Property<string>("description")
+                        .IsRequired()
+                        .HasColumnType("longtext");
 
                     b.Property<string>("name")
                         .IsRequired()
@@ -229,7 +247,12 @@ namespace project_api.Migrations
                     b.Property<long?>("parentId")
                         .HasColumnType("bigint");
 
+                    b.Property<DateTime>("startline")
+                        .HasColumnType("datetime(6)");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("StatusId");
 
                     b.HasIndex("parentId");
 
@@ -281,6 +304,48 @@ namespace project_api.Migrations
                     b.ToTable("ProjectRoleType");
                 });
 
+            modelBuilder.Entity("project_api.Models.ProjectStatus", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ProjectStatus");
+                });
+
+            modelBuilder.Entity("project_api.Models.Todos", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<long?>("ActivityId")
+                        .HasColumnType("bigint");
+
+                    b.Property<bool>("Checked")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ActivityId");
+
+                    b.ToTable("Todos");
+                });
+
             modelBuilder.Entity("project_api.Models.User", b =>
                 {
                     b.Property<long>("UserId")
@@ -305,6 +370,10 @@ namespace project_api.Migrations
                         .HasColumnType("longtext");
 
                     b.Property<string>("Password")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("ProfilePhotoPath")
                         .IsRequired()
                         .HasColumnType("longtext");
 
@@ -424,24 +493,24 @@ namespace project_api.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("project_api.Models.NotificationType", "notificationType")
-                        .WithMany()
-                        .HasForeignKey("notificationTypeId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.Navigation("Receiver");
 
                     b.Navigation("Sender");
-
-                    b.Navigation("notificationType");
                 });
 
             modelBuilder.Entity("project_api.Models.Project", b =>
                 {
+                    b.HasOne("project_api.Models.ProjectStatus", "Status")
+                        .WithMany()
+                        .HasForeignKey("StatusId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("project_api.Models.Project", "parent")
                         .WithMany()
                         .HasForeignKey("parentId");
+
+                    b.Navigation("Status");
 
                     b.Navigation("parent");
                 });
@@ -471,6 +540,13 @@ namespace project_api.Migrations
                     b.Navigation("project");
 
                     b.Navigation("user");
+                });
+
+            modelBuilder.Entity("project_api.Models.Todos", b =>
+                {
+                    b.HasOne("project_api.Models.Activity", null)
+                        .WithMany("Todos")
+                        .HasForeignKey("ActivityId");
                 });
 
             modelBuilder.Entity("project_api.Models.User", b =>
@@ -510,6 +586,8 @@ namespace project_api.Migrations
                     b.Navigation("Comments");
 
                     b.Navigation("LinkedActivities");
+
+                    b.Navigation("Todos");
 
                     b.Navigation("UserActivities");
                 });
