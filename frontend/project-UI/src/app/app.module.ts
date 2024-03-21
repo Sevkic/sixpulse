@@ -5,6 +5,7 @@ import { HttpClientModule, provideHttpClient, withFetch } from '@angular/common/
 import { AppRoutingModule } from './app-routing.module';
 import { MaterialModule } from './material/material.module'; //<-- ovde importovati module iz Angular Material biblioteke
 import { ReactiveFormsModule} from '@angular/forms';
+import { faClock } from '@fortawesome/free-solid-svg-icons';
 import { NgxFileDropModule } from 'ngx-file-drop';
 
 /* COMPONENTS */
@@ -27,6 +28,7 @@ import { NewTaskDialogComponent } from './components/new-task-dialog/new-task-di
 import { DEFAULT_DIALOG_CONFIG } from '@angular/cdk/dialog';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { DetectFilterExpandableBarComponent } from './components/detect-filter-expandable-bar/detect-filter-expandable-bar.component';
+import { FaIconLibrary, FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { NewTaskComponent } from './pages/new-task/new-task.component';
 
 
@@ -56,6 +58,8 @@ import { NewTaskComponent } from './pages/new-task/new-task.component';
     MaterialModule,
     ReactiveFormsModule,
     HttpClientModule,
+    FontAwesomeModule
+    HttpClientModule,
     NgxFileDropModule
   ],
   providers: [
@@ -66,4 +70,6 @@ import { NewTaskComponent } from './pages/new-task/new-task.component';
   ],
   bootstrap: [AppComponent]
 })
-export class AppModule { }
+export class AppModule {constructor(library: FaIconLibrary) {
+  library.addIcons(faClock);
+} }

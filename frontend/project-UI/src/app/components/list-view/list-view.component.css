@@ -1,0 +1,79 @@
+
+div{
+    vertical-align: top;
+}
+
+.container{
+    margin-top: 15px;
+}
+
+.row{
+    border: 1px solid black;
+    justify-content: space-between;
+    text-align: center;
+    height: auto;
+}
+
+.col{
+    text-align: center;
+    height: 2rem;
+    line-height: 2rem;
+    height: auto;
+    margin: 15px auto;
+}
+
+.row-subproject{
+    border: 1px solid black;
+    display: inline-block;
+    width: 100%;
+    padding: 15px 0px;
+    margin: none;
+    height: 2rem;
+    line-height: 2rem;
+}
+
+.subproject-left{
+    float: left;
+    margin-left: 15px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    width: fit-content;
+    height: 2rem;
+    line-height: 2rem;
+}
+
+.subproject-right{
+    float: right;
+    margin-right: 15px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    width: fit-content;
+    height: 2rem;
+    line-height: 2rem;
+}
+
+.priority{
+    position: relative;
+    vertical-align: middle;
+    width: 35px;
+    height: 35px;
+}
+
+.status-wrap{
+    background-color: rgb(104, 236, 0);
+    width: fit-content;
+    padding: 0 3px;
+    margin: auto;
+    border-radius: 5px;
+}
+
+.btn{
+    background-color: rgb(189, 189, 189);
+    color: black;
+    border: none;
+}
+
+.assignee{
+    width: 35px;
+    height: 35px;
+}
