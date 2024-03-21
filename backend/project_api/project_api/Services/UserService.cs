@@ -122,5 +122,10 @@ namespace project_api.Services
             return true;
         }
 
+        public User getUserByUsername(string username)
+        {
+            User user = _userRepository.GetByUsername(username).Result;
+            return user;
+        }
     }
 }
