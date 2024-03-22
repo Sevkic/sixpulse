@@ -7,12 +7,12 @@ namespace project_api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class ProjectMember : ControllerBase
+    public class ProjectMemberController : ControllerBase
     {
         private readonly IProjectService projectService;
         private readonly IMapper mapper;
 
-        public ProjectMember(IProjectService projectService, IMapper mapper)
+        public ProjectMemberController(IProjectService projectService, IMapper mapper)
         {
             this.projectService = projectService;
             this.mapper = mapper;

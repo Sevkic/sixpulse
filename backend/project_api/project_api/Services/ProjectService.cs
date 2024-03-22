@@ -14,21 +14,11 @@ namespace project_api.Services
             this.projectRepository = projectRepository;
         }
 
-        public async Task<ProjectRole> AddMemberToProject(long ProjectId, long UserId, long ProjectRoleId)
-        {
-            return await projectRepository.AddMemberToProject(ProjectId, UserId, ProjectRoleId);
-        }
-
+        // PROJECT FUNCTIONS
         public async Task<Project> CreateAsync(Project project)
         {
             return await projectRepository.CreateAsync(project);
         }
-
-        public async Task<ProjectRole> DeleteMemberAsync(long projectId, long UserId)
-        {
-            return await projectRepository.DeleteMemberAsync(projectId, UserId);
-        }
-
         public async Task<Project?> DeleteProjectAsync(long Id)
         {
             return await projectRepository.DeleteProjectAsync(Id);
@@ -44,14 +34,33 @@ namespace project_api.Services
             return await projectRepository.GetByIdAsync(Id);
         }
 
+        public async Task<Project>? UpdateAsync(long Id, Project project)
+        {
+            return await projectRepository.UpdateAsync(Id, project);
+        }
+
+        // PROJECT MEMBERS FUNCTIONS
+
+        public async Task<ProjectRole> AddMemberToProject(long ProjectId, long UserId, long ProjectRoleId)
+        {
+            return await projectRepository.AddMemberToProject(ProjectId, UserId, ProjectRoleId);
+        }
+
+        public async Task<ProjectRole> DeleteMemberAsync(long projectId, long UserId)
+        {
+            return await projectRepository.DeleteMemberAsync(projectId, UserId);
+        }
+
         public async Task<List<ProjectMembersInfoDto>> GetProjectMembers(long Id)
         {
             return await projectRepository.GetProjectMembers(Id);
         }
 
-        public async Task<Project>? UpdateAsync(long Id, Project project)
+        // PROJECT STATUS FUNCTIONS
+
+        public async Task<List<ProjectStatus>> GetProjectStatuses()
         {
-            return await projectRepository.UpdateAsync(Id, project);
+            return await projectRepository.GetProjectStatuses();
         }
     }
 }

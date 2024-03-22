@@ -5,14 +5,22 @@ namespace project_api.Interfaces.ServiceInterface
 {
     public interface IProjectService
     {
+        // PROJECT FUNCTIONS
         Task<List<ProjectDTO>> GetAllProjectForUser(long Id,string filterName);
         Task<Project> GetByIdAsync(long Id);
-        Task<List<ProjectMembersInfoDto>> GetProjectMembers(long Id);
         Task<Project> CreateAsync(Project project);
         Task<Project?> DeleteProjectAsync(long Id);
-        Task<ProjectRole> DeleteMemberAsync(long projectId, long UserId);
         Task<Project>? UpdateAsync(long Id, Project project);
+
+        // PROJECT MEMBERS FUNCTIONS
+
+        Task<ProjectRole> DeleteMemberAsync(long projectId, long UserId);
+        Task<List<ProjectMembersInfoDto>> GetProjectMembers(long Id);
         Task<ProjectRole> AddMemberToProject(long ProjectId, long UserId, long ProjectRoleId);
+
+        // PROJECT STATUS FUNCTIONS
+
+        Task<List<ProjectStatus>> GetProjectStatuses();
 
 
     }

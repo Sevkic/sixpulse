@@ -3476,3 +3476,55 @@ SET AUTOCOMMIT = 1;
 DELETE FROM `ProjectRole`
 WHERE `Id` = @p0;
 SELECT ROW_COUNT();
+2024-03-22T15:44:36.1974435Z [Information] Now listening on: https://localhost:7276
+2024-03-22T15:44:36.2015627Z [Information] Now listening on: http://localhost:5002
+2024-03-22T15:44:36.2485741Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-22T15:44:36.2523832Z [Information] Hosting environment: Development
+2024-03-22T15:44:36.2528566Z [Information] Content root path: C:\Users\vujan\OneDrive\Desktop\sixpulse\backend\project_api\project_api
+2024-03-22T16:00:02.3117309Z [Information] Now listening on: https://localhost:7276
+2024-03-22T16:00:02.3152450Z [Information] Now listening on: http://localhost:5002
+2024-03-22T16:00:02.3673839Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-22T16:00:02.3679698Z [Information] Hosting environment: Development
+2024-03-22T16:00:02.3682228Z [Information] Content root path: C:\Users\vujan\OneDrive\Desktop\sixpulse\backend\project_api\project_api
+2024-03-22T16:01:29.0685852Z [Information] Now listening on: https://localhost:7276
+2024-03-22T16:01:29.0727222Z [Information] Now listening on: http://localhost:5002
+2024-03-22T16:01:29.1280251Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-22T16:01:29.1291973Z [Information] Hosting environment: Development
+2024-03-22T16:01:29.1295720Z [Information] Content root path: C:\Users\vujan\OneDrive\Desktop\sixpulse\backend\project_api\project_api
+2024-03-22T16:02:29.1693655Z [Information] Now listening on: https://localhost:7276
+2024-03-22T16:02:29.1741844Z [Information] Now listening on: http://localhost:5002
+2024-03-22T16:02:29.2573382Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-22T16:02:29.2584042Z [Information] Hosting environment: Development
+2024-03-22T16:02:29.2589385Z [Information] Content root path: C:\Users\vujan\OneDrive\Desktop\sixpulse\backend\project_api\project_api
+2024-03-22T17:11:03.2374233Z [Information] Now listening on: https://localhost:7276
+2024-03-22T17:11:03.2396576Z [Information] Now listening on: http://localhost:5002
+2024-03-22T17:11:03.2737906Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-22T17:11:03.2744114Z [Information] Hosting environment: Development
+2024-03-22T17:11:03.2748520Z [Information] Content root path: C:\Users\vujan\OneDrive\Desktop\sixpulse\backend\project_api\project_api
+2024-03-22T17:11:11.1467494Z [Error] An unhandled exception has occurred while executing the request.
+2024-03-22T17:11:43.1615237Z [Information] Now listening on: https://localhost:7276
+2024-03-22T17:11:43.1641407Z [Information] Now listening on: http://localhost:5002
+2024-03-22T17:11:43.2037347Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-22T17:11:43.2042441Z [Information] Hosting environment: Development
+2024-03-22T17:11:43.2044785Z [Information] Content root path: C:\Users\vujan\OneDrive\Desktop\sixpulse\backend\project_api\project_api
+2024-03-22T17:11:53.7569693Z [Error] An unhandled exception has occurred while executing the request.
+2024-03-22T17:13:10.3599243Z [Information] Now listening on: https://localhost:7276
+2024-03-22T17:13:10.3629159Z [Information] Now listening on: http://localhost:5002
+2024-03-22T17:13:10.4034161Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-22T17:13:10.4040559Z [Information] Hosting environment: Development
+2024-03-22T17:13:10.4043311Z [Information] Content root path: C:\Users\vujan\OneDrive\Desktop\sixpulse\backend\project_api\project_api
+2024-03-22T17:13:17.8633937Z [Error] An unhandled exception has occurred while executing the request.
+2024-03-22T17:13:36.9158455Z [Information] Now listening on: https://localhost:7276
+2024-03-22T17:13:36.9181482Z [Information] Now listening on: http://localhost:5002
+2024-03-22T17:13:36.9612431Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-22T17:13:36.9616935Z [Information] Hosting environment: Development
+2024-03-22T17:13:36.9619074Z [Information] Content root path: C:\Users\vujan\OneDrive\Desktop\sixpulse\backend\project_api\project_api
+2024-03-22T17:13:43.9719620Z [Error] An unhandled exception has occurred while executing the request.
+2024-03-22T17:14:34.3370887Z [Information] Now listening on: https://localhost:7276
+2024-03-22T17:14:34.3402087Z [Information] Now listening on: http://localhost:5002
+2024-03-22T17:14:34.4029231Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-22T17:14:34.4042099Z [Information] Hosting environment: Development
+2024-03-22T17:14:34.4046805Z [Information] Content root path: C:\Users\vujan\OneDrive\Desktop\sixpulse\backend\project_api\project_api
+2024-03-22T17:14:41.7105787Z [Information] Executed DbCommand (13ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`Name`
+FROM `ProjectStatus` AS `p`
