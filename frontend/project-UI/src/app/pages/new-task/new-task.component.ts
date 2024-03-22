@@ -1,12 +1,70 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from 'ngx-file-drop';
+import { ITask, Task } from '../../models/task.model';
+import { TaskService } from '../../services/task.service';
+import { FormControl, FormGroup } from '@angular/forms';
 
 @Component({
   selector: 'app-new-task',
   templateUrl: './new-task.component.html',
   styleUrl: './new-task.component.css'
 })
-export class NewTaskComponent {
+export class NewTaskComponent implements OnInit{
+
+  addTaskRequest: ITask = {
+    title: "",
+    description: "",
+    todos: [],
+    attachments: [],
+    assignees: [],
+    responsible: "",
+    startDate: "",
+    endDate: "",
+    points: 0,
+    priority: 0,
+    subproject: 0,
+    dependsOn: [],
+    dependentTasks: [],
+    linkedTasks: []
+  }
+
+  newTaskForm = new FormGroup({
+    title: new FormControl(''),
+    description: new FormControl(''),
+    responsible: new FormControl(''),
+    startDate: new FormControl(''),
+    endDate: new FormControl(''),
+    priority: new FormControl(0),
+    subproject: new FormControl(0),
+  });
+
+  constructor(private taskService: TaskService){
+  }
+
+  ngOnInit(): void {
+  }
+
+  addTask(){
+    this.addTaskRequest.title = this.newTaskForm.value.title ?? "";
+    this.addTaskRequest.description = this.newTaskForm.value.description ?? "";
+    this.addTaskRequest.todos = this.todos;
+    this.addTaskRequest.attachments = this.relativePaths();
+    this.addTaskRequest.assignees = this.assignees;
+    this.addTaskRequest.responsible = this.newTaskForm.value.responsible ?? "";
+    this.addTaskRequest.startDate = this.newTaskForm.value.startDate ?? "";
+    this.addTaskRequest.endDate = this.newTaskForm.value.endDate ?? "";
+    this.addTaskRequest.priority = this.newTaskForm.value.priority ?? 0;
+    this.addTaskRequest.subproject = this.newTaskForm.value.subproject ?? 0;
+    this.addTaskRequest.dependsOn = this.blockedBy;
+    this.addTaskRequest.dependentTasks = this.blocking;
+    this.addTaskRequest.linkedTasks = this.linked;
+
+    this.taskService.addTask(this.addTaskRequest);
+  }
+
+  setPoints(point: number){
+    this.addTaskRequest.points = point;
+  }
 
   //todos
   public todos: string[] = [];
@@ -56,6 +114,15 @@ export class NewTaskComponent {
     this.files.splice(index, 1);
   }
 
+  relativePaths() : string[]{
+    let fileArray = [];
+
+    for(let file of this.files){
+      fileArray.push(file.relativePath);
+    }
+
+    return fileArray;
+  }
 
 //multiselect
   public assignees: string[] = [];
