@@ -27,7 +27,7 @@
 }
 
 .outer > .board {
-    width: 30%;
+    width: 40%;
     float: none;
     height: 400px;
     margin: 0 20px;
@@ -39,7 +39,7 @@
 }
 
 .board > .row{
-    width: 100%;
+    width: 90%;
     margin: 5px auto;
 }
 
@@ -60,3 +60,23 @@
 .closed{
     background-color: rgb(0, 142, 255,0.4);
 }
+
+.img{
+    width: 57%;
+    height: 100%;
+}
+
+p{
+    margin-bottom: 0px;
+}
+
+.taskname{
+    margin-bottom: 0px;
+}
+
+.info{
+    font-size: 1vw;
+}
+
+
+
