@@ -58,25 +58,17 @@
 }
 
 .option{
-    /*
     padding: 3px 5px;
     font-size: 13px;
     position: relative;
+    margin: 3px 0px;
 
     input[type='checkbox']{
         position: absolute;
         right: 0px;
-        bottom: 0.5px;
+        bottom: 5px;
         width: 30px;
     }
-    */
-}
-
-#selectedAssignees{
-    /*
-    height: 70px;
-    overflow-y: scroll;
-    */
 }
 
 .dateDivs{
@@ -110,3 +102,11 @@
     }
 }
 
+.border-left{
+    border-left: 1px solid gray;
+}
+
+#createTaskBtn{
+    float: right;
+    border: 1px solid gray;
+}

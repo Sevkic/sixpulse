@@ -1,24 +1,31 @@
-<div class="container-md border my-4 ">
+<div class="container-md my-4">
+    <div class="row row-cols-2">
+        <div class="col">
+            <h2 class="fw-light">New Task</h2>
+        </div>
+        <div class="col">
+            <button mat-flat-button id="createTaskBtn">Create Task</button>
+        </div>
+    </div>
     <div class="row">
-        <h2>New Task</h2>
         <hr>
     </div>
     <div class="row">
-        <div class="col-md-7 border">
+        <div class="col-md-8">
             <div class="row">
-                <h6>Title:</h6>
+                <h6 class="fw-normal">Title:</h6>
                 <div class="row mx-auto">
                     <input type="text" class="round-border">
                 </div>
             </div>
             <div class="row my-3">
-                <h6>Description:</h6>
+                <h6 class="fw-normal">Description:</h6>
                 <div class="row mx-auto">
                     <textarea class="round-border"></textarea>
                 </div>
             </div>
             <div class="row my-3">
-                <h6>To-Do:</h6>
+                <h6 class="fw-normal">To-Do:</h6>
                 
                 <div class="row p-0  mx-auto">
                     <div class="col-11">
@@ -47,7 +54,7 @@
             </div>
             <div class="row my-3">
                 <div class="row">
-                    <h6>Attachments:</h6>
+                    <h6 class="fw-normal">Attachments:</h6>
                 </div>
                 <div class="row mx-auto">
                     <ngx-file-drop 
@@ -89,7 +96,7 @@
             <div class="row my-3">
                 <div class="col">
                     <div>
-                        <h6>Assignees:</h6>
+                        <h6 class="fw-normal">Assignees:</h6>
                     </div>
                     <div class="customMultiselect round-border" (click)="showMultiselect(customMultiselectOptions)">                            
                             &nbsp;
@@ -118,7 +125,7 @@
                 </div>
                 <div class="col">
                     <div>
-                        <h6>Responsible:</h6>
+                        <h6 class="fw-normal">Responsible:</h6>
                     </div>
                     <div>
                         <select class="full-width round-border" style="height: 27.6px;">
@@ -131,33 +138,31 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-5 border">
-            <h6>&nbsp;</h6>
-            <div class="row round-border">
-                <div class="dateDivs">
+        <div class="col-md-4">
+            <div class="row row-cols-2 my-3 round-border">
+                <div class="col py-2">
                     <div id="div1">
-                        <h6>Start Date:</h6>
+                        <h6 class="fw-normal">Start Date:</h6>
                     </div>
                     <div id="div2">
-                        <input class="round-border" type="date">
+                        <input class="round-border" type="date" style="width: 100%;">
                     </div>
                 </div>
-                <hr style="margin: 0px;">
-                <div class="dateDivs">
+                <div class="col border-left py-2">
                     <div id="div1">
-                        <h6>End Date:</h6>
+                        <h6 class="fw-normal">End Date:</h6>
                     </div>
                     <div id="div2">
-                        <input class="round-border" type="date">
+                        <input class="round-border" type="date" style="width: 100%;">
                     </div>
                 </div>
             </div>
-            <div class="row round-border mt-3">
-                <div class="dateDivs">
+            <div class="row row-cols-2 my-3 round-border">
+                <div class="col py-2">
                     <div id="div1">
-                        <h6>Points:</h6>
+                        <h6 class="fw-normal">Points:</h6>
                     </div>
-                    <div id="div2">
+                    <div id="div2" style="display: flex; justify-content: center;">
                         <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
                             <input type="radio" class="btn-check" name="btnradio" id="btnradio1" autocomplete="off" checked>
                             <label class="btn btn-outline-primary" for="btnradio1">1</label>
@@ -176,12 +181,9 @@
                         </div>
                     </div>
                 </div>
-            </div>
-
-            <div class="row round-border mt-3">
-                <div class="dateDivs">
+                <div class="col border-left py-2">
                     <div id="div1">
-                        <h6>Priority:</h6>
+                        <h6 class="fw-normal">Priority:</h6>
                     </div>
                     <div id="div2">
                         <select class="full-width round-border" style="height: 27.6px;">
@@ -195,9 +197,9 @@
             </div>
 
             <div class="row round-border mt-3">
-                <div class="dateDivs">
+                <div class="col my-2">
                     <div id="div1">
-                        <h6>Subproject:</h6>
+                        <h6 class="fw-normal">Subproject:</h6>
                     </div>
                     <div id="div2">
                         <select class="full-width round-border" style="height: 27.6px;">
@@ -211,8 +213,8 @@
             </div>
 
             <div class="row round-border mt-3 row-cols-1 g-4">
-                <div class="col">
-                    <h6>Depends on:</h6>
+                <div class="col my-2">
+                    <h6 class="fw-normal">Depends on:</h6>
                     <div class="customMultiselect round-border" (click)="showMultiselect(dependsOn)">                            
                         &nbsp;
                         <mat-icon class="expandIcon">expand_more</mat-icon>
@@ -240,7 +242,7 @@
                 </div>
 
                 <div class="col">
-                    <h6>Dependent Tasks:</h6>
+                    <h6 class="fw-normal">Dependent Tasks:</h6>
                     <div class="customMultiselect round-border" (click)="showMultiselect(dependent)">                            
                         &nbsp;
                         <mat-icon class="expandIcon">expand_more</mat-icon>
@@ -267,8 +269,8 @@
                     </div>
                 </div>
 
-                <div class="col">
-                    <h6>Linked tasks:</h6>
+                <div class="col mb-4">
+                    <h6 class="fw-normal">Linked tasks:</h6>
                     <div class="customMultiselect round-border" (click)="showMultiselect(linkedTasks)">                            
                         &nbsp;
                         <mat-icon class="expandIcon">expand_more</mat-icon>
@@ -296,5 +298,10 @@
                 </div>
             </div>
         </div>
+    </div>
+    <div class="row mb-10">
+        &nbsp;<br>
+        &nbsp;<br>
+        &nbsp;<br>
     </div>
 </div>
