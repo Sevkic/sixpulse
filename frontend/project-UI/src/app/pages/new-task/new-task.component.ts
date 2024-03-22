@@ -3,6 +3,8 @@ import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from 
 import { ITask, Task } from '../../models/task.model';
 import { TaskService } from '../../services/task.service';
 import { FormControl, FormGroup } from '@angular/forms';
+import { ProjectService } from '../../services/project.service';
+import { Member } from '../../models/member.model';
 
 @Component({
   selector: 'app-new-task',
@@ -17,7 +19,7 @@ export class NewTaskComponent implements OnInit{
     todos: [],
     attachments: [],
     assignees: [],
-    responsible: "",
+    responsible: 0,
     startDate: "",
     endDate: "",
     points: 0,
@@ -31,17 +33,30 @@ export class NewTaskComponent implements OnInit{
   newTaskForm = new FormGroup({
     title: new FormControl(''),
     description: new FormControl(''),
-    responsible: new FormControl(''),
+    responsible: new FormControl(0),
     startDate: new FormControl(''),
     endDate: new FormControl(''),
     priority: new FormControl(0),
     subproject: new FormControl(0),
   });
 
-  constructor(private taskService: TaskService){
+  public assignees: string[] = [];
+  public options = [{name: "Option 1", checked: false}, {name: "Option 2", checked: false}, {name: "Option 3", checked: false}];
+
+  public assigneesSelected: Member[] = [];
+  public assigneesOptions: MultiselectOptions<Member>[] = [];
+
+  constructor(private taskService: TaskService, private projectService: ProjectService){
   }
 
-  ngOnInit(): void {
+  ngOnInit(): void 
+  {
+    let allProjectMemebers = this.projectService.getAllProjectMembers();
+
+    for(let member of allProjectMemebers)
+    {
+      this.assigneesOptions.push({element: member, checked: false});
+    }
   }
 
   addTask(){
@@ -49,8 +64,13 @@ export class NewTaskComponent implements OnInit{
     this.addTaskRequest.description = this.newTaskForm.value.description ?? "";
     this.addTaskRequest.todos = this.todos;
     this.addTaskRequest.attachments = this.relativePaths();
-    this.addTaskRequest.assignees = this.assignees;
-    this.addTaskRequest.responsible = this.newTaskForm.value.responsible ?? "";
+
+    for(let assignee of this.assigneesSelected)
+    {
+      this.addTaskRequest.assignees.push(assignee.id);
+    }
+
+    this.addTaskRequest.responsible = this.newTaskForm.value.responsible ?? 0;
     this.addTaskRequest.startDate = this.newTaskForm.value.startDate ?? "";
     this.addTaskRequest.endDate = this.newTaskForm.value.endDate ?? "";
     this.addTaskRequest.priority = this.newTaskForm.value.priority ?? 0;
@@ -66,7 +86,7 @@ export class NewTaskComponent implements OnInit{
     this.addTaskRequest.points = point;
   }
 
-  //todos
+  /* TODOS */
   public todos: string[] = [];
 
   public addToDo(input:HTMLInputElement, todo: string)
@@ -82,7 +102,7 @@ export class NewTaskComponent implements OnInit{
     this.todos.splice(index, 1);
   }
 
-  //DRAG AND DROP
+  /* DRAG AND DROP */
   public files: NgxFileDropEntry[] = [];
 
   public dropped(files: NgxFileDropEntry[]) {
@@ -124,9 +144,7 @@ export class NewTaskComponent implements OnInit{
     return fileArray;
   }
 
-//multiselect
-  public assignees: string[] = [];
-  public options = [{name: "Option 1", checked: false}, {name: "Option 2", checked: false}, {name: "Option 3", checked: false}];
+  /* multiselect */
 
   public showMultiselect(multiselect: HTMLDivElement){
     if(multiselect.style.display == 'block')
@@ -135,30 +153,41 @@ export class NewTaskComponent implements OnInit{
       multiselect.style.display = 'block';
   }
 
-  public addAssignee(span: string){
-    for(let option of this.options){
-      if(option.name == span)
+  public addAssignee(element: Member)
+  {
+    for(let option of this.assigneesOptions)
+    {
+      if(option.element.id == element.id)
       {
         option.checked = !option.checked
 
         if(option.checked == true)
         {
-          this.assignees.push(span ?? "");
+          this.assigneesSelected.push(element);
         }
         else
         {
-          this.removeAssignee(span);
+          this.removeAssignee(element);
         }
+
+        break;
       }
     }
   }
 
-  public removeAssignee(assignee: string){
-    let index = this.assignees.indexOf(assignee);
-    this.assignees.splice(index, 1);
+  public removeAssignee(assignee: Member)
+  {
+    for(let i = 0; i < this.assigneesSelected.length; i++)
+    {
+      if(assignee.id == this.assigneesSelected[i].id)
+      {
+        this.assigneesSelected.splice(i, 1);
+        break;
+      }
+    }
 
-    for(let option of this.options){
-      if(option.name == assignee)
+    for(let option of this.assigneesOptions){
+      if(option.element.id == assignee.id)
         option.checked = false;
     }
   }
@@ -255,4 +284,11 @@ export class NewTaskComponent implements OnInit{
         option.checked = false;
     }
   }
+}
+
+
+export interface MultiselectOptions<T>
+{
+  element: T,
+  checked: boolean
 }

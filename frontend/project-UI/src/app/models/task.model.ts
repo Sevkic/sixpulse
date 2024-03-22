@@ -43,8 +43,8 @@ export interface ITask{
     description: string;
     todos: string[];
     attachments: string[];
-    assignees: string[];
-    responsible: string;
+    assignees: number[];
+    responsible: number;
     startDate: string;
     endDate: string;
     points: number;

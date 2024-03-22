@@ -104,19 +104,19 @@
                             <mat-icon class="expandIcon">expand_more</mat-icon>
                     </div>
                     <div class="round-border" style="display: none;" #customMultiselectOptions>
-                        <div class="option" *ngFor="let option of options" (click)="addAssignee(option.name)">
-                            <span>{{option.name}}</span>
-                            <input type="checkbox" (mouseup)="addAssignee(option.name)" [checked]="option.checked" style="z-index: -1;">
+                        <div class="option" *ngFor="let option of assigneesOptions" (click)="addAssignee(option.element)">
+                            <span>{{option.element.firstName}} {{option.element.lastName}}</span>
+                            <input type="checkbox" (mouseup)="addAssignee(option.element)" [checked]="option.checked" style="z-index: -1;">
                         </div>
                     </div>
-                    <div *ngIf="assignees.length > 0">
+                    <div *ngIf="assigneesSelected.length > 0">
                         <mat-chip-set>
                             <mat-chip-option 
-                                *ngFor="let assignee of assignees" 
+                                *ngFor="let assignee of assigneesSelected" 
                                 (removed)="removeAssignee(assignee)"
                                 style="font-size: 13px; height: 25px;"
                             >
-                                {{assignee}}
+                                {{assignee.firstName}} {{assignee.lastName}}
                                 <button type="button" matChipRemove>
                                     <mat-icon>cancel</mat-icon>
                                 </button>
@@ -130,10 +130,10 @@
                     </div>
                     <div>
                         <select class="full-width round-border" style="height: 27.6px;" formControlName="responsible">
-                            <option value="0"></option>
-                            <option value="1">Jedan</option>
-                            <option value="2">Dva</option>
-                            <option value="3">Tri</option>
+                            
+                            <option 
+                            *ngFor="let option of assigneesOptions"
+                            value="{{option.element.id}}">{{option.element.firstName}} {{option.element.lastName}}</option>
                         </select>
                     </div>
                 </div>
@@ -286,7 +286,7 @@
                         <mat-chip-set>
                             <mat-chip-option 
                                 *ngFor="let link of linked" 
-                                (removed)="removeAssignee(link)"
+                                (removed)="removeLinked(link)"
                                 style="font-size: 13px; height: 25px;"
                             >
                                 {{link}}
