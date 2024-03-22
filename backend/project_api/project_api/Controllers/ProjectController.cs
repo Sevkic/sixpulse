@@ -48,21 +48,6 @@ namespace project_api.Controllers
             return Ok(mapper.Map<ReturnSingleProjectDto>(project));
         }
 
-        [HttpGet]
-        [Route("Members/{Id:long}")]
-        [ProducesResponseType(200, Type = typeof(List<ProjectMembersInfoDto>))]
-        public async Task<IActionResult> GetProjectMembersById([FromRoute] long Id)
-        {
-            var projectMembers = await projectService.GetProjectMembers(Id);
-
-            if (projectMembers == null)
-            {
-                return NotFound();
-            }
-
-            return Ok(projectMembers);
-        }
-
         [HttpPost]
         public async Task<IActionResult> CreateProject([FromBody] AddProjectRequestDto requestDto)
         {
@@ -100,36 +85,6 @@ namespace project_api.Controllers
             }
 
             return Ok(mapper.Map<ReturnSingleProjectDto>(projectDomainModel));
-        }
-
-        [HttpPost]
-        [Route("Members")]
-        [ProducesResponseType(200, Type = typeof(ProjectMembersInfoDto))]
-        public async Task<IActionResult> AddMemberToProject([FromBody] AddMemberToProjectDto requestDto)
-        {
-
-            var ProjectRole = await projectService.AddMemberToProject(requestDto.ProjectId, requestDto.UserId, requestDto.ProjectRoleId);
-
-            if(ProjectRole == null)
-            {
-                return BadRequest("Already exist / Project,User not exist");
-            }
-
-            return Ok(mapper.Map<ProjectMembersInfoDto>(ProjectRole));
-        }
-
-        [HttpDelete]
-        [Route("Members")]
-        public async Task<IActionResult> RemoveMemberFromProject([FromBody] RemoveMemberRequestDto requestDto)
-        {
-            var RoleDomainModel = await projectService.DeleteMemberAsync(requestDto.ProjectId, requestDto.UserId);
-
-            if (RoleDomainModel == null)
-            {
-                return NotFound();
-            }
-
-            return Ok(mapper.Map<ProjectMembersInfoDto>(RoleDomainModel));
         }
 
         [HttpPut]
