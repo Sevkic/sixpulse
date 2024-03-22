@@ -132,13 +132,13 @@
                                     &nbsp;
                                     <mat-icon class="expandIcon">expand_more</mat-icon>
                                 </div>
-                                <div id="customMultiselectOptions" #customMultiselectOptions>
+                                <div class="row" id="customMultiselectOptions" #customMultiselectOptions>
                                     <div class="option" *ngFor="let option of options" (click)="addAssignee(option.name)">
                                         <span>{{option.name}}</span>
                                         <input type="checkbox" (mouseup)="addAssignee(option.name)" [checked]="option.checked" style="z-index: -1;">
                                     </div>
                                 </div>
-                                <div id="selectedAssignees" *ngIf="assignees.length > 0">
+                                <div class="row" id="selectedAssignees" *ngIf="assignees.length > 0">
                                     <mat-chip-set>
                                         <mat-chip-option 
                                             *ngFor="let assignee of assignees" 

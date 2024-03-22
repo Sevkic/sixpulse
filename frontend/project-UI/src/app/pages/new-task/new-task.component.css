@@ -9,18 +9,12 @@
 {
     transform: scale(0.75);
     color: rgb(128, 0, 0); 
-    /*position: relative;
-    top: 2px;*/
 }
 
 #addTodoBtn, #removeTodoBtn{
     background-color: transparent;
     border: none;
-    /*
-    position: relative;
-    top: 5px;
-    border-radius: 5px;
-    margin-left: 3px;*/
+    height: 27px;
 }
 
 #addTodoBtn:hover, #removeTodoBtn:hover{
@@ -34,4 +28,62 @@
     resize: none;
     width: 100%;
     height: fit-content;
+}
+
+.round-border{
+    border: 1px solid gray;
+    border-radius: 5px;
+}
+
+/*   MULTISELECT   */
+
+.customMultiselect{
+    border: 1px solid rgb(72, 72, 72);
+    height: 27.6px;
+    display: flex;
+    justify-content: right;
+    align-content: right;
+}
+
+#customMultiselectOptions{
+    border: 1px solid rgb(72, 72, 72);
+    display: none;
+    position: absolute; /*???*/
+    z-index: 1;
+    background-color: #ffffff;
+}
+
+.expandIcon{
+    transform: scale(0.75);
+    /*
+    position: absolute;
+    right: 0px;
+    top: 3px;
+    */
+}
+
+.option{
+    /*
+    padding: 3px 5px;
+    font-size: 13px;
+    position: relative;
+
+    input[type='checkbox']{
+        position: absolute;
+        right: 0px;
+        bottom: 0.5px;
+        width: 30px;
+    }
+    */
+}
+
+#selectedAssignees{
+    /*
+    height: 70px;
+    overflow-y: scroll;
+    */
+}
+
+.full-width{
+    width: 100%;
 }

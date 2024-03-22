@@ -55,4 +55,106 @@ export class NewTaskComponent {
     let index = this.files.indexOf(file);
     this.files.splice(index, 1);
   }
+
+
+//multiselect
+  public assignees: string[] = [];
+  public options = [{name: "Option 1", checked: false}, {name: "Option 2", checked: false}, {name: "Option 3", checked: false}];
+
+  public showMultiselect(multiselect: HTMLDivElement){
+    if(multiselect.style.display == 'block')
+      multiselect.style.display = 'none';
+    else
+      multiselect.style.display = 'block';
+  }
+
+  public addAssignee(span: string){
+    for(let option of this.options){
+      if(option.name == span)
+      {
+        option.checked = !option.checked
+
+        if(option.checked == true)
+        {
+          this.assignees.push(span ?? "");
+        }
+        else
+        {
+          this.removeAssignee(span);
+        }
+      }
+    }
+  }
+
+  public removeAssignee(assignee: string){
+    let index = this.assignees.indexOf(assignee);
+    this.assignees.splice(index, 1);
+
+    for(let option of this.options){
+      if(option.name == assignee)
+        option.checked = false;
+    }
+  }
+
+  public blockedBy: string[] = [];
+  public optionsBlockedBy = [{title: "Option 1", checked: false}, {title: "Option 2", checked: false}, {title: "Option 3", checked: false}];
+
+  public addBlockedBy(span: string){
+    for(let option of this.optionsBlockedBy){
+      if(option.title == span)
+      {
+        option.checked = !option.checked
+
+        if(option.checked == true)
+        {
+          this.blockedBy.push(span ?? "");
+        }
+        else
+        {
+          this.removeBlockedBy(span);
+        }
+      }
+    }
+  }
+
+  public removeBlockedBy(blocked: string){
+    let index = this.blockedBy.indexOf(blocked);
+    this.blockedBy.splice(index, 1);
+
+    for(let option of this.optionsBlockedBy){
+      if(option.title == blocked)
+        option.checked = false;
+    }
+  }
+
+  public blocking: string[] = [];
+  public optionsBlocking = [{title: "Option 1", checked: false}, {title: "Option 2", checked: false}, {title: "Option 3", checked: false}];
+
+  public addBlocking(span: string){
+    for(let option of this.optionsBlocking){
+      if(option.title == span)
+      {
+        option.checked = !option.checked
+
+        if(option.checked == true)
+        {
+          this.blocking.push(span ?? "");
+        }
+        else
+        {
+          this.removeBlocking(span);
+        }
+      }
+    }
+  }
+
+  public removeBlocking(blocked: string){
+    let index = this.blocking.indexOf(blocked);
+    this.blocking.splice(index, 1);
+
+    for(let option of this.optionsBlocking){
+      if(option.title == blocked)
+        option.checked = false;
+    }
+  }
 }

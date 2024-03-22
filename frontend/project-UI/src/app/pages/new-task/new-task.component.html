@@ -7,21 +7,25 @@
         <div class="col-md-7 border">
             <div class="row">
                 <h6>Title:</h6>
-                <input type="text">
+                <div class="row mx-auto">
+                    <input type="text" class="round-border">
+                </div>
             </div>
-            <div class="row">
+            <div class="row my-3">
                 <h6>Description:</h6>
-                <textarea></textarea>
+                <div class="row mx-auto">
+                    <textarea class="round-border"></textarea>
+                </div>
             </div>
-            <div class="row">
+            <div class="row my-3">
                 <h6>To-Do:</h6>
                 
-                <div class="row p-0">
+                <div class="row p-0  mx-auto">
                     <div class="col-11">
-                        <input type="text" style="width: 100%; " #newTodo>
+                        <input type="text" class="round-border" style="width: 100%; " #newTodo>
                     </div>
                     <div class="col-1">
-                        <button type="button" (click)="addToDo(newTodo, newTodo.value);" id="addTodoBtn">
+                        <button type="button" class="round-border" (click)="addToDo(newTodo, newTodo.value);" id="addTodoBtn">
                             <mat-icon class="checkIcon">
                                 check
                             </mat-icon>
@@ -29,28 +33,30 @@
                     </div>
                 </div>
 
-                <div class="row p-0" *ngFor="let item of todos">
+                <div class="row p-0  mx-auto" *ngFor="let item of todos">
                     <div class="col-11">
-                        <textarea type="text" id="addedTodoTextarea" #todo value="{{item}}" disabled></textarea>
+                        <textarea type="text" class="round-border" id="addedTodoTextarea" #todo value="{{item}}" disabled></textarea>
                     </div>
                     <div class="col-1">
-                        <button type="button" (click)="removeToDo(todo.value)" id="removeTodoBtn">
+                        <button type="button" class="round-border" (click)="removeToDo(todo.value)" id="removeTodoBtn">
                             <mat-icon class="cancelIcon">close</mat-icon>
                         </button>
                     </div>
                 </div>
                 
             </div>
-            <div class="row">
+            <div class="row my-3">
                 <div class="row">
                     <h6>Attachments:</h6>
                 </div>
-                <div class="row">
+                <div class="row mx-auto">
                     <ngx-file-drop 
                     dropZoneLabel="Drop files here" (onFileDrop)="dropped($event)" 
                     (onFileOver)="fileOver($event)" (onFileLeave)="fileLeave($event)"
                     dropZoneClassName="myDropZone"
-                    contentClassName="myContent">
+                    contentClassName="myContent"
+                    style="padding-right: 0px;
+                    padding-left: 0px;">
                         <ng-template 
                         ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
                         Drag and drop files or
@@ -63,7 +69,7 @@
                         </ng-template>
                     </ngx-file-drop>
                 </div>
-                <div class="h-10">
+                <div class="h-10  mx-auto">
                     <div id="chips" *ngIf="files.length > 0">
                         <mat-chip-set>
                             <mat-chip-option 
@@ -77,6 +83,50 @@
                                 </button>
                             </mat-chip-option>
                         </mat-chip-set>
+                    </div>
+                </div>
+            </div>
+            <div class="row my-3">
+                <div class="col">
+                    <div>
+                        <h6>Assignees:</h6>
+                    </div>
+                    <div class="customMultiselect round-border" (click)="showMultiselect(customMultiselectOptions)">                            
+                            &nbsp;
+                            <mat-icon class="expandIcon">expand_more</mat-icon>
+                    </div>
+                    <div class="round-border" style="display: none;" #customMultiselectOptions>
+                        <div class="option" *ngFor="let option of options" (click)="addAssignee(option.name)">
+                            <span>{{option.name}}</span>
+                            <input type="checkbox" (mouseup)="addAssignee(option.name)" [checked]="option.checked" style="z-index: -1;">
+                        </div>
+                    </div>
+                    <div *ngIf="assignees.length > 0">
+                        <mat-chip-set>
+                            <mat-chip-option 
+                                *ngFor="let assignee of assignees" 
+                                (removed)="removeAssignee(assignee)"
+                                style="font-size: 13px; height: 25px;"
+                            >
+                                {{assignee}}
+                                <button type="button" matChipRemove>
+                                    <mat-icon>cancel</mat-icon>
+                                </button>
+                            </mat-chip-option>
+                        </mat-chip-set>
+                    </div>
+                </div>
+                <div class="col">
+                    <div>
+                        <h6>Responsible:</h6>
+                    </div>
+                    <div>
+                        <select class="full-width round-border" style="height: 27.6px;">
+                            <option></option>
+                            <option>Jedan</option>
+                            <option>Dva</option>
+                            <option>Tri</option>
+                        </select>
                     </div>
                 </div>
             </div>
