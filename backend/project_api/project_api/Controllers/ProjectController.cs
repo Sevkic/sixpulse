@@ -1,5 +1,7 @@
 ﻿using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using project_api.dto;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
@@ -24,7 +26,7 @@ namespace project_api.Controllers
         [HttpGet]
         [Route("User/{Id:long}")]
         [ProducesResponseType(200, Type = typeof(List<ProjectDTO>))]
-        public async Task<IActionResult> getAllProjectForUser(long Id, [FromQuery] string? filterName, int pageNumber = 1, int pageSize = 1000)
+        public async Task<IActionResult> getAllProjectForUser(long Id, [FromQuery] string? filterName)
         {
             var projects = await projectService.GetAllProjectForUser(Id, filterName);
 
@@ -38,27 +40,12 @@ namespace project_api.Controllers
 
         [HttpGet]
         [Route("{Id:long}")]
-        [ProducesResponseType(200, Type = typeof(ProjectDTO))]
+        [ProducesResponseType(200, Type = typeof(ReturnSingleProjectDto))]
         public async Task<IActionResult> getProjectById([FromRoute] long Id)
         {
             var project = await projectService.GetByIdAsync(Id);
 
-            return Ok(mapper.Map<ProjectDTO>(project));
-        }
-
-        [HttpGet]
-        [Route("Members/{Id:long}")]
-        [ProducesResponseType(200, Type = typeof(List<ProjectMembersInfoDto>))]
-        public async Task<IActionResult> GetProjectMembersById([FromRoute] long Id)
-        {
-            var projectMembers = await projectService.GetProjectMembers(Id);
-
-            if (projectMembers == null)
-            {
-                return NotFound();
-            }
-
-            return Ok(projectMembers);
+            return Ok(mapper.Map<ReturnSingleProjectDto>(project));
         }
 
         [HttpPost]
@@ -81,7 +68,7 @@ namespace project_api.Controllers
             }
 
             //mapping to dto model
-            var ProjectDto = mapper.Map<ProjectDTO>(ProjectDomainModel);
+            var ProjectDto = mapper.Map<ReturnSingleProjectDto>(ProjectDomainModel);
 
             return CreatedAtAction(nameof(getProjectById), new { Id = ProjectDomainModel.Id }, ProjectDto);
         }
@@ -97,9 +84,27 @@ namespace project_api.Controllers
                 return NotFound();
             }
 
-            return Ok(mapper.Map<ProjectDTO>(projectDomainModel));
+            return Ok(mapper.Map<ReturnSingleProjectDto>(projectDomainModel));
         }
 
+        [HttpPut]
+        [Route("{Id:long}")]
+        public async Task<IActionResult> Update([FromRoute] long Id, [FromBody] UpdateProjectDto updateRequest)
+        {
+            var ProjectDomainModel = mapper.Map<Project>(updateRequest);
+
+            ProjectDomainModel = await projectService.UpdateAsync(Id, ProjectDomainModel);
+
+            if (ProjectDomainModel == null)
+            {
+                return NotFound();
+            }
+
+            //convert Domain Model to DTO
+            var projectDto = mapper.Map<ReturnSingleProjectDto>(ProjectDomainModel);
+
+            return Ok(projectDto);
+        }
 
     }
 }
