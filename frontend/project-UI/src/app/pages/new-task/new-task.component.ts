@@ -157,4 +157,35 @@ export class NewTaskComponent {
         option.checked = false;
     }
   }
+
+  public linked: string[] = [];
+  public optionsLinked = [{title: "Option 1", checked: false}, {title: "Option 2", checked: false}, {title: "Option 3", checked: false}];
+
+  public addLinked(span: string){
+    for(let option of this.optionsLinked){
+      if(option.title == span)
+      {
+        option.checked = !option.checked
+
+        if(option.checked == true)
+        {
+          this.linked.push(span ?? "");
+        }
+        else
+        {
+          this.removeLinked(span);
+        }
+      }
+    }
+  }
+
+  public removeLinked(blocked: string){
+    let index = this.linked.indexOf(blocked);
+    this.linked.splice(index, 1);
+
+    for(let option of this.optionsLinked){
+      if(option.title == blocked)
+        option.checked = false;
+    }
+  }
 }

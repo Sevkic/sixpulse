@@ -30,11 +30,6 @@
     height: fit-content;
 }
 
-.round-border{
-    border: 1px solid gray;
-    border-radius: 5px;
-}
-
 /*   MULTISELECT   */
 
 .customMultiselect{
@@ -84,6 +79,34 @@
     */
 }
 
-.full-width{
-    width: 100%;
+.dateDivs{
+    margin: 10px;
+    display: flex;
+    justify-content: center;
+    align-content: center;
+
+    div{
+        display: inline;
+        
+    }
+
+    #div1{
+        width: 20%;
+    }
+
+    #div2{
+        width: 80%;
+        margin-right: 10px;
+        display: inline-flex;
+        justify-content: center;
+        align-content: center;
+        input{
+            width: 100%;
+        }
+    }
+
+    h6{
+        margin: 0px;
+    }
 }
+

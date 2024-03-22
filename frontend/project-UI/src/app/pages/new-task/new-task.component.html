@@ -132,7 +132,169 @@
             </div>
         </div>
         <div class="col-md-5 border">
-            <span>Sadrzaj</span>
+            <h6>&nbsp;</h6>
+            <div class="row round-border">
+                <div class="dateDivs">
+                    <div id="div1">
+                        <h6>Start Date:</h6>
+                    </div>
+                    <div id="div2">
+                        <input class="round-border" type="date">
+                    </div>
+                </div>
+                <hr style="margin: 0px;">
+                <div class="dateDivs">
+                    <div id="div1">
+                        <h6>End Date:</h6>
+                    </div>
+                    <div id="div2">
+                        <input class="round-border" type="date">
+                    </div>
+                </div>
+            </div>
+            <div class="row round-border mt-3">
+                <div class="dateDivs">
+                    <div id="div1">
+                        <h6>Points:</h6>
+                    </div>
+                    <div id="div2">
+                        <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
+                            <input type="radio" class="btn-check" name="btnradio" id="btnradio1" autocomplete="off" checked>
+                            <label class="btn btn-outline-primary" for="btnradio1">1</label>
+                        
+                            <input type="radio" class="btn-check" name="btnradio" id="btnradio2" autocomplete="off">
+                            <label class="btn btn-outline-primary" for="btnradio2">2</label>
+                        
+                            <input type="radio" class="btn-check" name="btnradio" id="btnradio3" autocomplete="off">
+                            <label class="btn btn-outline-primary" for="btnradio3">3</label>
+
+                            <input type="radio" class="btn-check" name="btnradio" id="btnradio4" autocomplete="off">
+                            <label class="btn btn-outline-primary" for="btnradio4">4</label>
+
+                            <input type="radio" class="btn-check" name="btnradio" id="btnradio5" autocomplete="off">
+                            <label class="btn btn-outline-primary" for="btnradio5">5</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row round-border mt-3">
+                <div class="dateDivs">
+                    <div id="div1">
+                        <h6>Priority:</h6>
+                    </div>
+                    <div id="div2">
+                        <select class="full-width round-border" style="height: 27.6px;">
+                            <option></option>
+                            <option>Jedan</option>
+                            <option>Dva</option>
+                            <option>Tri</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row round-border mt-3">
+                <div class="dateDivs">
+                    <div id="div1">
+                        <h6>Subproject:</h6>
+                    </div>
+                    <div id="div2">
+                        <select class="full-width round-border" style="height: 27.6px;">
+                            <option></option>
+                            <option>Jedan</option>
+                            <option>Dva</option>
+                            <option>Tri</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row round-border mt-3 row-cols-1 g-4">
+                <div class="col">
+                    <h6>Depends on:</h6>
+                    <div class="customMultiselect round-border" (click)="showMultiselect(dependsOn)">                            
+                        &nbsp;
+                        <mat-icon class="expandIcon">expand_more</mat-icon>
+                    </div>
+                    <div class="round-border" style="display: none;" #dependsOn>
+                        <div class="option" *ngFor="let option of optionsBlockedBy" (click)="addBlockedBy(option.title)">
+                            <span>{{option.title}}</span>
+                            <input type="checkbox" (mouseup)="addBlockedBy(option.title)" [checked]="option.checked" style="z-index: -1;">
+                        </div>
+                    </div>
+                    <div *ngIf="blockedBy.length > 0">
+                        <mat-chip-set>
+                            <mat-chip-option 
+                                *ngFor="let blocked of blockedBy" 
+                                (removed)="removeBlockedBy(blocked)"
+                                style="font-size: 13px; height: 25px;"
+                            >
+                                {{blocked}}
+                                <button type="button" matChipRemove>
+                                    <mat-icon>cancel</mat-icon>
+                                </button>
+                            </mat-chip-option>
+                        </mat-chip-set>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <h6>Dependent Tasks:</h6>
+                    <div class="customMultiselect round-border" (click)="showMultiselect(dependent)">                            
+                        &nbsp;
+                        <mat-icon class="expandIcon">expand_more</mat-icon>
+                    </div>
+                    <div class="round-border" style="display: none;" #dependent>
+                        <div class="option" *ngFor="let option of optionsBlocking" (click)="addBlocking(option.title)">
+                            <span>{{option.title}}</span>
+                            <input type="checkbox" (mouseup)="addBlocking(option.title)" [checked]="option.checked" style="z-index: -1;">
+                        </div>
+                    </div>
+                    <div *ngIf="blocking.length > 0">
+                        <mat-chip-set>
+                            <mat-chip-option 
+                                *ngFor="let blocks of blocking" 
+                                (removed)="removeBlocking(blocks)"
+                                style="font-size: 13px; height: 25px;"
+                            >
+                                {{blocks}}
+                                <button type="button" matChipRemove>
+                                    <mat-icon>cancel</mat-icon>
+                                </button>
+                            </mat-chip-option>
+                        </mat-chip-set>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <h6>Linked tasks:</h6>
+                    <div class="customMultiselect round-border" (click)="showMultiselect(linkedTasks)">                            
+                        &nbsp;
+                        <mat-icon class="expandIcon">expand_more</mat-icon>
+                    </div>
+                    <div class="round-border" style="display: none;" #linkedTasks>
+                        <div class="option" *ngFor="let option of optionsLinked" (click)="addLinked(option.title)">
+                            <span>{{option.title}}</span>
+                            <input type="checkbox" (mouseup)="addLinked(option.title)" [checked]="option.checked" style="z-index: -1;">
+                        </div>
+                    </div>
+                    <div *ngIf="linked.length > 0">
+                        <mat-chip-set>
+                            <mat-chip-option 
+                                *ngFor="let link of linked" 
+                                (removed)="removeAssignee(link)"
+                                style="font-size: 13px; height: 25px;"
+                            >
+                                {{link}}
+                                <button type="button" matChipRemove>
+                                    <mat-icon>cancel</mat-icon>
+                                </button>
+                            </mat-chip-option>
+                        </mat-chip-set>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>
