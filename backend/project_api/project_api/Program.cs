@@ -40,6 +40,7 @@ namespace project_api
             builder.Services.AddScoped<IActivityRepository, ActivityRepository>();
             builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
             builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
+            builder.Services.AddScoped<IUserActivityRepository, UserActivityRepository>();
 
             //Services
             builder.Services.AddScoped<IUserService, UserService>();
@@ -49,12 +50,15 @@ namespace project_api
             builder.Services.AddScoped<INotificationService, NotificationService>();
             builder.Services.AddScoped<IEmailService,EmailService>();
             builder.Services.AddScoped<FileService>();
+            builder.Services.AddScoped<ITodoRepository, TodoRepository>();
+            builder.Services.AddScoped<IUserActivityService, UserActivityService>();
 
             //AutoMapper
             builder.Services.AddAutoMapper(typeof(AutoMapperActivity));
             builder.Services.AddAutoMapper(typeof(AutoMapperUser));
             builder.Services.AddAutoMapper(typeof(AutoMapperProject));
             builder.Services.AddAutoMapper(typeof(AutoMapperNotification));
+            builder.Services.AddAutoMapper(typeof(AutoMapperUserRegistration));
 
             builder.Services.AddHttpContextAccessor();
 
