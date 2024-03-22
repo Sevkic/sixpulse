@@ -206,5 +206,24 @@ namespace project_api.Repository
 
             return status;
         }
+
+        public async Task<Project?> UpdateProjectStatusById(long Id, long statusId)
+        {
+            var project = await dataContext.Project.FirstOrDefaultAsync(p => p.Id == Id);
+            var status = await dataContext.ProjectStatus.FirstOrDefaultAsync(ps => ps.Id == statusId);
+
+            if (project == null || status == null)
+            {
+                return null;
+            }
+
+            await Console.Out.WriteLineAsync(status.Name);
+
+            project.Status = status;
+            await dataContext.SaveChangesAsync();
+
+            return project;
+
+        }
     }
 }

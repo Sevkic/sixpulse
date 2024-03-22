@@ -11,10 +11,12 @@ namespace project_api.Controllers
     public class ProjectStatusController : ControllerBase
     {
         private readonly IProjectService projectService;
+        private readonly IMapper mapper;
 
-        public ProjectStatusController(IProjectService projectService)
+        public ProjectStatusController(IProjectService projectService,IMapper mapper)
         {
             this.projectService = projectService;
+            this.mapper = mapper;
         }
 
         [HttpGet]
@@ -46,5 +48,21 @@ namespace project_api.Controllers
             return Ok(projectStatus);
         }
 
+        [HttpPut]
+        [Route("{Id:long}")]
+        public async Task<IActionResult> Update([FromRoute] long Id, [FromBody] updateProjectStatusDto updateRequest)
+        {
+            var ProjectDomainModel = await projectService.UpdateProjectStatusById(Id, updateRequest.statusId);
+
+            if (ProjectDomainModel == null)
+            {
+                return NotFound();
+            }
+
+            //convert Domain Model to DTO
+            var projectDto = mapper.Map<ReturnSingleProjectDto>(ProjectDomainModel);
+
+            return Ok(projectDto);
+        }
     }
 }
