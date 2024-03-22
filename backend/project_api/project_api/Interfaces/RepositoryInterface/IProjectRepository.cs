@@ -20,5 +20,7 @@ namespace project_api.Interfaces.RepositoryInterface
 
         // PROJECT STATUS FUNCTIONS
         Task<List<ProjectStatus>> GetProjectStatuses();
+        Task<ProjectStatus?> GetStatusForProjectById(long Id);
+
     }
 }

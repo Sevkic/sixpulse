@@ -62,5 +62,10 @@ namespace project_api.Services
         {
             return await projectRepository.GetProjectStatuses();
         }
+
+        public async Task<ProjectStatus?> GetStatusForProjectById(long Id)
+        {
+            return await projectRepository.GetStatusForProjectById(Id);
+        }
     }
 }

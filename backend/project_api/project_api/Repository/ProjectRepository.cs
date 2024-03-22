@@ -194,5 +194,17 @@ namespace project_api.Repository
 
             return statuses;
         }
+
+        public async Task<ProjectStatus?> GetStatusForProjectById(long Id)
+        {
+            var status = await dataContext.ProjectStatus.FirstOrDefaultAsync(s => s.Id == Id);
+            
+            if(status == null)
+            {
+                return null;
+            }
+
+            return status;
+        }
     }
 }

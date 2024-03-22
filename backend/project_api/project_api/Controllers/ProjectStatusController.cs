@@ -31,5 +31,20 @@ namespace project_api.Controllers
             return Ok(projectStatuses);
         }
 
+        [HttpGet]
+        [Route("{Id:long}")]
+        [ProducesResponseType(200, Type = typeof(List<ProjectStatus>))]
+        public async Task<IActionResult> getStatusForProjectById([FromRoute] long Id)
+        {
+            var projectStatus = await projectService.GetStatusForProjectById(Id);
+
+            if (projectStatus == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(projectStatus);
+        }
+
     }
 }
