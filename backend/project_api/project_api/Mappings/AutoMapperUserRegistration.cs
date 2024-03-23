@@ -13,8 +13,8 @@ namespace project_api.Mappings
                 .ForMember(dest => dest.UserId, opt => opt.Ignore())
                 .ForMember(dest => dest.GlobalRole, opt => opt.Ignore())
                 .ForMember(dest => dest.Comments, opt => opt.Ignore())
-                .ForMember(dest => dest.UserActivities, opt => opt.Ignore())
-                .ForMember(dest => dest.projectRoles, opt => opt.Ignore());
+                .ForMember(dest => dest.UserTasks, opt => opt.Ignore())
+                .ForMember(dest => dest.ProjectRoles, opt => opt.Ignore());
         }
     }
 }

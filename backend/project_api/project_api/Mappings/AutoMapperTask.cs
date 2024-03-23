@@ -4,11 +4,11 @@ using project_api.Models.DTOs;
 
 namespace project_api.Mappings
 {
-    public class AutoMapperActivity : Profile
+    public class AutoMapperTask : Profile
     {
-        public AutoMapperActivity()
+        public AutoMapperTask()
         {
-            CreateMap<Activity, ActivityDto>()
+            CreateMap<Models.Task, TaskDto>()
                 .ForMember(dest => dest.Project, opt => opt.MapFrom(src => src.Project.name))
                 .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.Name))
                 .ReverseMap()

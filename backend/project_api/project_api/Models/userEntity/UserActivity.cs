@@ -6,6 +6,6 @@
         public string Text { get; set; }
         public DateTime CreatedDate { get; set; }
 
-        public User user { get; set; }
+        public User User { get; set; }
     }
 }

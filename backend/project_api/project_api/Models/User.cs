@@ -11,7 +11,7 @@
         public string? ProfilePhotoPath { get; set; }
         public GlobalRole GlobalRole { get; set; }
         public ICollection<Comment> Comments { get; set; }
-        public ICollection<UserActivity> UserActivities { get; set; }
-        public ICollection<ProjectRole> projectRoles { get; set; }
+        public ICollection<UserTask> UserTasks { get; set; }
+        public ICollection<ProjectRole> ProjectRoles { get; set; }
     }
 }

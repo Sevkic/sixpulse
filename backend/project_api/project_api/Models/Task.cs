@@ -1,8 +1,8 @@
 ﻿namespace project_api.Models
 {
-    public class Activity
+    public class Task
     {
-        public long ActivityId { get; set; }
+        public long TaskId { get; set; }
         public DateTime StartTime { get; set; }
         public DateTime EndTime { get; set; }
         public int Priority { get; set; }
@@ -11,11 +11,11 @@
         public string Name { get; set; }
 
         public Project Project { get; set; }
-        public ActivityStatus Status { get; set; }
-        public ICollection<UserActivity> UserActivities { get; set; }
+        public TaskStatus Status { get; set; }
+        public ICollection<UserTask> UserTasks { get; set; }
         public ICollection<Comment> Comments { get; set; }
-        public ICollection<LinkedActivities> LinkedActivities { get; set; }
-        public ICollection<BlockedActivities> BlockedActivities { get; set; }
+        public ICollection<LinkedTasks> LinkedTasks { get; set; }
+        public ICollection<BlockedTasks> BlockedTasks { get; set; }
         public ICollection<Todos> Todos { get; set; }
     }
 }

@@ -14,16 +14,16 @@ namespace project_api.Data
 
         public DbSet<Project> Project { get; set; }
         public DbSet<ProjectRole> ProjectRole { get; set; }
-        public DbSet<Activity> Activity { get; set; }
+        public DbSet<Models.Task> Tasks { get; set; }
         public DbSet<ProjectRoleType> ProjectRoleType { get; set; }
         public DbSet<ProjectStatus> ProjectStatus { get; set; }
         public DbSet<Comment> Comment { get; set; }
         public DbSet<GlobalRole> GlobalRole { get; set; }
         public DbSet<User> User { get; set; }
-        public DbSet<Models.UserActivity> UserActivities { get; set; }
-        public DbSet<LinkedActivities> LinkedActivites { get; set; }
-        public DbSet<BlockedActivities> BlockedActivities { get; set; }
-        public DbSet<ActivityStatus> ActivityStatus { get; set; }
+        public DbSet<Models.UserTask> UserTasks { get; set; }
+        public DbSet<LinkedTasks> LinkedTasks { get; set; }
+        public DbSet<BlockedTasks> BlockedTasks { get; set; }
+        public DbSet<Models.TaskStatus> TaskStatus { get; set; }
         public DbSet<Notification> Notifications { get; set; }
         public DbSet<Models.userEntity.UserActivity> UsersActivity { get; set; }
         public DbSet<Attachment> Attachments { get; set; }
@@ -31,9 +31,9 @@ namespace project_api.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.ApplyConfiguration(new UserActivityConfiguration());
-            modelBuilder.ApplyConfiguration(new LinkedActivitiesConfiguration());
-            modelBuilder.ApplyConfiguration(new BlockedActivitiesConfiguration());
+            modelBuilder.ApplyConfiguration(new UserTasksConfiguration());
+            modelBuilder.ApplyConfiguration(new LinkedTasksConfiguration());
+            modelBuilder.ApplyConfiguration(new BlockedTasksConfiguration());
         }
     }
 }
