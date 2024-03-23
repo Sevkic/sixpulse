@@ -35,9 +35,9 @@
               "src/assets"
             ],
             "styles": [
+              "src/css/main.min.css",
               "src/custom-theme.scss",
-              "src/styles.css",
-              "node_modules/bootstrap/dist/css/bootstrap.css"
+              "src/styles.css"
             ],
             "scripts": [
               "node_modules/bootstrap/dist/js/bootstrap.bundle.js"

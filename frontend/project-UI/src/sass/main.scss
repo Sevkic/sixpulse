@@ -1,0 +1,21 @@
+// custom variables
+$primary: #2F4858;
+
+// import the functions & variables
+@import "../../node_modules/bootstrap/scss/_functions";
+@import "../../node_modules/bootstrap/scss/_variables";
+
+$custom-theme-colors: (
+    "dark-slate-gray": #1F2D36,
+    "slate-gray": #2F4858,
+    "blue": #33658A,
+    "light-blue": #86BBD8,
+    "light-gray": #D6E0E6,
+    "yellow": #F6AE2D,
+    "orange": #F26419
+);
+
+$theme-colors: map-merge($custom-theme-colors, $theme-colors);
+
+// import bootstrap
+@import "../../node_modules/bootstrap/scss/bootstrap.scss";
