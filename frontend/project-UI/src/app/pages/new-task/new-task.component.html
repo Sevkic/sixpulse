@@ -2,10 +2,11 @@
 <div class="container-md my-4">
     <div class="row row-cols-2">
         <div class="col">
-            <h2 class="fw-light">New Task</h2>
+            <h3 class="fw-light">New Task</h3>
         </div>
         <div class="col">
-            <button mat-flat-button id="createTaskBtn" type="submit">Create Task</button>
+            <button mat-flat-button id="createTaskBtn" type="submit" *ngIf="newTaskForm.valid">Create Task</button>
+            <button mat-flat-button id="createTaskBtn" type="submit" *ngIf="!newTaskForm.valid" disabled="true">Create Task</button>
         </div>
     </div>
     <div class="row">

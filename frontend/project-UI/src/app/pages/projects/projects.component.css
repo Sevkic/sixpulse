@@ -1,3 +1,4 @@
+/*
 .wrapper{
     width: 80%;
     margin: 15px auto;
@@ -78,3 +79,14 @@
     border-radius: 15px;
 }
 
+*/
+
+#add-projects{
+    border-radius: 28px;
+    float: right;
+}
+
+.row img{
+    height: 35px;
+    width: 35px;
+}

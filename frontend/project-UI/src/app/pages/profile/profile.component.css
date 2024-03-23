@@ -1,4 +1,4 @@
-
+/*
 .wrapper{
     margin-top: 10px;
     height: 100%;
@@ -9,12 +9,18 @@
     margin: auto;
 }
 
-
-
 .linija{
     border: 1px solid black;
 }
 
+span{
+    width: 100px;
+    margin-right: 220px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+*/
 input, label{
     display: block;
 }
@@ -31,12 +37,6 @@ input, label{
     margin-bottom: 10px;
 }
 
-span{
-    width: 100px;
-    margin-right: 220px;
-    margin-top: 5px;
-    margin-bottom: 5px;
-}
 
 .item{
     display: flex;

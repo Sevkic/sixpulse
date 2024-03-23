@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from 'ngx-file-drop';
 import { ITask, Task } from '../../models/task.model';
 import { TaskService } from '../../services/task.service';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ProjectService } from '../../services/project.service';
 import { Member } from '../../models/member.model';
 import { Project } from '../../models/project.model';
@@ -33,7 +33,7 @@ export class NewTaskComponent implements OnInit{
   }
 
   newTaskForm = new FormGroup({
-    title: new FormControl(''),
+    title: new FormControl('', [Validators.required]),
     description: new FormControl(''),
     responsible: new FormControl(0),
     startDate: new FormControl(''),
