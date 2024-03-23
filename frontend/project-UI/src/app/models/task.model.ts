@@ -39,6 +39,7 @@ export enum Type{
 }
 
 export interface ITask{
+    id: number;
     title: string;
     description: string;
     todos: string[];
@@ -50,7 +51,7 @@ export interface ITask{
     points: number;
     priority: number;
     subproject: number;
-    dependsOn: string[];
-    dependentTasks: string[];
-    linkedTasks: string[];
+    dependsOn: number[];
+    dependentTasks: number[];
+    linkedTasks: number[];
 }

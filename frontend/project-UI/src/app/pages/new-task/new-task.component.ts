@@ -5,6 +5,7 @@ import { TaskService } from '../../services/task.service';
 import { FormControl, FormGroup } from '@angular/forms';
 import { ProjectService } from '../../services/project.service';
 import { Member } from '../../models/member.model';
+import { Project } from '../../models/project.model';
 
 @Component({
   selector: 'app-new-task',
@@ -14,6 +15,7 @@ import { Member } from '../../models/member.model';
 export class NewTaskComponent implements OnInit{
 
   addTaskRequest: ITask = {
+    id: 0,
     title: "",
     description: "",
     todos: [],
@@ -40,26 +42,48 @@ export class NewTaskComponent implements OnInit{
     subproject: new FormControl(0),
   });
 
-  public assignees: string[] = [];
-  public options = [{name: "Option 1", checked: false}, {name: "Option 2", checked: false}, {name: "Option 3", checked: false}];
-
   public assigneesSelected: Member[] = [];
   public assigneesOptions: MultiselectOptions<Member>[] = [];
+
+  public dependsOnSelected: ITask[] = [];
+  public dependsOnOptions: MultiselectOptions<ITask>[] = [];
+
+  public dependentTasksSelected: ITask[] = [];
+  public dependentTasksOptions: MultiselectOptions<ITask>[] = [];
+
+  public linkedTasksSelected: ITask[] = [];
+  public linkedTasksOptions: MultiselectOptions<ITask>[] = [];
+
+  public subprojects: Project[] = [];
 
   constructor(private taskService: TaskService, private projectService: ProjectService){
   }
 
   ngOnInit(): void 
   {
+    /* Inicijalizacija Assignees multiselect polja */
     let allProjectMemebers = this.projectService.getAllProjectMembers();
 
     for(let member of allProjectMemebers)
     {
       this.assigneesOptions.push({element: member, checked: false});
     }
+
+    /* Inicijalizacija Depends On, Dependent Tasks i Linked Tasks multiselect polja */
+    let allProjectTasks = this.projectService.getAllProjectTasks(1);
+
+    for(let task of allProjectTasks)
+    {
+      this.dependsOnOptions.push({element: task, checked: false});
+      this.dependentTasksOptions.push({element: task, checked: false});
+      this.linkedTasksOptions.push({element: task, checked: false});
+    }
+
+    this.subprojects = this.projectService.getAllSubprojects(1);
   }
 
-  addTask(){
+  addTask()
+  {
     this.addTaskRequest.title = this.newTaskForm.value.title ?? "";
     this.addTaskRequest.description = this.newTaskForm.value.description ?? "";
     this.addTaskRequest.todos = this.todos;
@@ -75,14 +99,27 @@ export class NewTaskComponent implements OnInit{
     this.addTaskRequest.endDate = this.newTaskForm.value.endDate ?? "";
     this.addTaskRequest.priority = this.newTaskForm.value.priority ?? 0;
     this.addTaskRequest.subproject = this.newTaskForm.value.subproject ?? 0;
-    this.addTaskRequest.dependsOn = this.blockedBy;
-    this.addTaskRequest.dependentTasks = this.blocking;
-    this.addTaskRequest.linkedTasks = this.linked;
+
+    for(let task of this.dependsOnSelected)
+    {
+      this.addTaskRequest.dependsOn.push(task.id);
+    }
+
+    for(let task of this.dependentTasksSelected)
+    {
+      this.addTaskRequest.dependentTasks.push(task.id);
+    }
+
+    for(let task of this.linkedTasksSelected)
+    {
+      this.addTaskRequest.linkedTasks.push(task.id);
+    }
 
     this.taskService.addTask(this.addTaskRequest);
   }
 
-  setPoints(point: number){
+  setPoints(point: number)
+  {
     this.addTaskRequest.points = point;
   }
 
@@ -105,48 +142,59 @@ export class NewTaskComponent implements OnInit{
   /* DRAG AND DROP */
   public files: NgxFileDropEntry[] = [];
 
-  public dropped(files: NgxFileDropEntry[]) {
-    for (const droppedFile of files) {
-
-      if (droppedFile.fileEntry.isFile) {
+  public dropped(files: NgxFileDropEntry[]) 
+  {
+    for (const droppedFile of files) 
+    {
+      if (droppedFile.fileEntry.isFile) 
+      {
         const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
-        fileEntry.file((file: File) => {
+        fileEntry.file((file: File) => 
+        {
           console.log(droppedFile.relativePath, file);
           this.files.push(droppedFile);
         });
-      } else {
+      } 
+      else 
+      {
         const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
         console.log(droppedFile.relativePath, fileEntry);
       }
     }
   }
 
-  public fileOver(event: Event){
+  public fileOver(event: Event)
+  {
     console.log(event);
   }
 
-  public fileLeave(event: Event){
+  public fileLeave(event: Event)
+  {
     console.log(event);
   }
 
-  public removeFile(file: NgxFileDropEntry){
+  public removeFile(file: NgxFileDropEntry)
+  {
     let index = this.files.indexOf(file);
     this.files.splice(index, 1);
   }
 
-  relativePaths() : string[]{
+  relativePaths() : string[]
+  {
     let fileArray = [];
 
-    for(let file of this.files){
+    for(let file of this.files)
+    {
       fileArray.push(file.relativePath);
     }
 
     return fileArray;
   }
 
-  /* multiselect */
+  /* MULTISELECT */
 
-  public showMultiselect(multiselect: HTMLDivElement){
+  public showMultiselect(multiselect: HTMLDivElement)
+  {
     if(multiselect.style.display == 'block')
       multiselect.style.display = 'none';
     else
@@ -186,101 +234,117 @@ export class NewTaskComponent implements OnInit{
       }
     }
 
-    for(let option of this.assigneesOptions){
+    for(let option of this.assigneesOptions)
+    {
       if(option.element.id == assignee.id)
         option.checked = false;
     }
   }
 
-  public blockedBy: string[] = [];
-  public optionsBlockedBy = [{title: "Option 1", checked: false}, {title: "Option 2", checked: false}, {title: "Option 3", checked: false}];
-
-  public addBlockedBy(span: string){
-    for(let option of this.optionsBlockedBy){
-      if(option.title == span)
+  public addDependsOn(task: ITask){
+    for(let option of this.dependsOnOptions){
+      if(option.element.id == task.id)
       {
         option.checked = !option.checked
 
         if(option.checked == true)
         {
-          this.blockedBy.push(span ?? "");
+          this.dependsOnSelected.push(task);
         }
         else
         {
-          this.removeBlockedBy(span);
+          this.removeDependsOn(task);
         }
       }
     }
   }
 
-  public removeBlockedBy(blocked: string){
-    let index = this.blockedBy.indexOf(blocked);
-    this.blockedBy.splice(index, 1);
+  public removeDependsOn(task: ITask)
+  {
+    for(let i = 0; i < this.dependsOnSelected.length; i++)
+    {
+      if(task.id == this.dependsOnSelected[i].id)
+      {
+        this.dependsOnSelected.splice(i, 1);
+        break;
+      }
+    }
 
-    for(let option of this.optionsBlockedBy){
-      if(option.title == blocked)
+    for(let option of this.dependsOnOptions)
+    {
+      if(option.element.id == task.id)
         option.checked = false;
     }
   }
 
-  public blocking: string[] = [];
-  public optionsBlocking = [{title: "Option 1", checked: false}, {title: "Option 2", checked: false}, {title: "Option 3", checked: false}];
-
-  public addBlocking(span: string){
-    for(let option of this.optionsBlocking){
-      if(option.title == span)
+  public addDependentTasks(task: ITask){
+    for(let option of this.dependentTasksOptions){
+      if(option.element.id == task.id)
       {
         option.checked = !option.checked
 
         if(option.checked == true)
         {
-          this.blocking.push(span ?? "");
+          this.dependentTasksSelected.push(task);
         }
         else
         {
-          this.removeBlocking(span);
+          this.removeDependentTasks(task);
         }
       }
     }
   }
 
-  public removeBlocking(blocked: string){
-    let index = this.blocking.indexOf(blocked);
-    this.blocking.splice(index, 1);
+  public removeDependentTasks(task: ITask)
+  {
+    for(let i = 0; i < this.dependentTasksSelected.length; i++)
+    {
+      if(task.id == this.dependentTasksSelected[i].id)
+      {
+        this.dependentTasksSelected.splice(i, 1);
+        break;
+      }
+    }
 
-    for(let option of this.optionsBlocking){
-      if(option.title == blocked)
+    for(let option of this.dependentTasksOptions)
+    {
+      if(option.element.id == task.id)
         option.checked = false;
     }
   }
 
-  public linked: string[] = [];
-  public optionsLinked = [{title: "Option 1", checked: false}, {title: "Option 2", checked: false}, {title: "Option 3", checked: false}];
-
-  public addLinked(span: string){
-    for(let option of this.optionsLinked){
-      if(option.title == span)
+  public addLinkedTasks(task: ITask){
+    for(let option of this.linkedTasksOptions){
+      if(option.element.id == task.id)
       {
         option.checked = !option.checked
 
         if(option.checked == true)
         {
-          this.linked.push(span ?? "");
+          this.linkedTasksSelected.push(task);
         }
         else
         {
-          this.removeLinked(span);
+          this.removeLinkedTasks(task);
         }
       }
     }
   }
 
-  public removeLinked(blocked: string){
-    let index = this.linked.indexOf(blocked);
-    this.linked.splice(index, 1);
+  public removeLinkedTasks(task: ITask)
+  {
+    for(let i = 0; i < this.linkedTasksSelected.length; i++)
+    {
+      if(task.id == this.linkedTasksSelected[i].id)
+      {
+        this.linkedTasksSelected.splice(i, 1);
+        break;
+      }
+    }
 
-    for(let option of this.optionsLinked){
-      if(option.title == blocked)
+    for(let option of this.linkedTasksOptions)
+    {
+      if(option.element.id == task.id)
         option.checked = false;
     }
   }

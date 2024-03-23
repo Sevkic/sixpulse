@@ -130,7 +130,7 @@
                     </div>
                     <div>
                         <select class="full-width round-border" style="height: 27.6px;" formControlName="responsible">
-                            
+                            <option value="0"></option>
                             <option 
                             *ngFor="let option of assigneesOptions"
                             value="{{option.element.id}}">{{option.element.firstName}} {{option.element.lastName}}</option>
@@ -205,9 +205,9 @@
                     <div id="div2">
                         <select class="full-width round-border" style="height: 27.6px;" formControlName="subproject">
                             <option value="0"></option>
-                            <option value="1">Jedan</option>
-                            <option value="2">Dva</option>
-                            <option value="3">Tri</option>
+                            <option 
+                            *ngFor="let sub of subprojects"
+                            value="{{sub.projectId}}">{{sub.name}}</option>
                         </select>
                     </div>
                 </div>
@@ -221,19 +221,19 @@
                         <mat-icon class="expandIcon">expand_more</mat-icon>
                     </div>
                     <div class="round-border" style="display: none;" #dependsOn>
-                        <div class="option" *ngFor="let option of optionsBlockedBy" (click)="addBlockedBy(option.title)">
-                            <span>{{option.title}}</span>
-                            <input type="checkbox" (mouseup)="addBlockedBy(option.title)" [checked]="option.checked" style="z-index: -1;">
+                        <div class="option" *ngFor="let option of dependsOnOptions" (click)="addDependsOn(option.element)">
+                            <span>{{option.element.title}}</span>
+                            <input type="checkbox" (mouseup)="addDependsOn(option.element)" [checked]="option.checked" style="z-index: -1;">
                         </div>
                     </div>
-                    <div *ngIf="blockedBy.length > 0">
+                    <div *ngIf="dependsOnSelected.length > 0">
                         <mat-chip-set>
                             <mat-chip-option 
-                                *ngFor="let blocked of blockedBy" 
-                                (removed)="removeBlockedBy(blocked)"
+                                *ngFor="let task of dependsOnSelected" 
+                                (removed)="removeDependsOn(task)"
                                 style="font-size: 13px; height: 25px;"
                             >
-                                {{blocked}}
+                                {{task.title}}
                                 <button type="button" matChipRemove>
                                     <mat-icon>cancel</mat-icon>
                                 </button>
@@ -249,19 +249,19 @@
                         <mat-icon class="expandIcon">expand_more</mat-icon>
                     </div>
                     <div class="round-border" style="display: none;" #dependent>
-                        <div class="option" *ngFor="let option of optionsBlocking" (click)="addBlocking(option.title)">
-                            <span>{{option.title}}</span>
-                            <input type="checkbox" (mouseup)="addBlocking(option.title)" [checked]="option.checked" style="z-index: -1;">
+                        <div class="option" *ngFor="let option of dependentTasksOptions" (click)="addDependentTasks(option.element)">
+                            <span>{{option.element.title}}</span>
+                            <input type="checkbox" (mouseup)="addDependentTasks(option.element)" [checked]="option.checked" style="z-index: -1;">
                         </div>
                     </div>
-                    <div *ngIf="blocking.length > 0">
+                    <div *ngIf="dependentTasksSelected.length > 0">
                         <mat-chip-set>
                             <mat-chip-option 
-                                *ngFor="let blocks of blocking" 
-                                (removed)="removeBlocking(blocks)"
+                                *ngFor="let task of dependentTasksSelected" 
+                                (removed)="removeDependentTasks(task)"
                                 style="font-size: 13px; height: 25px;"
                             >
-                                {{blocks}}
+                                {{task.title}}
                                 <button type="button" matChipRemove>
                                     <mat-icon>cancel</mat-icon>
                                 </button>
@@ -277,19 +277,19 @@
                         <mat-icon class="expandIcon">expand_more</mat-icon>
                     </div>
                     <div class="round-border" style="display: none;" #linkedTasks>
-                        <div class="option" *ngFor="let option of optionsLinked" (click)="addLinked(option.title)">
-                            <span>{{option.title}}</span>
-                            <input type="checkbox" (mouseup)="addLinked(option.title)" [checked]="option.checked" style="z-index: -1;">
+                        <div class="option" *ngFor="let option of linkedTasksOptions" (click)="addLinkedTasks(option.element)">
+                            <span>{{option.element.title}}</span>
+                            <input type="checkbox" (mouseup)="addLinkedTasks(option.element)" [checked]="option.checked" style="z-index: -1;">
                         </div>
                     </div>
-                    <div *ngIf="linked.length > 0">
+                    <div *ngIf="linkedTasksSelected.length > 0">
                         <mat-chip-set>
                             <mat-chip-option 
-                                *ngFor="let link of linked" 
-                                (removed)="removeLinked(link)"
+                                *ngFor="let task of linkedTasksSelected" 
+                                (removed)="removeLinkedTasks(task)"
                                 style="font-size: 13px; height: 25px;"
                             >
-                                {{link}}
+                                {{task.title}}
                                 <button type="button" matChipRemove>
                                     <mat-icon>cancel</mat-icon>
                                 </button>
