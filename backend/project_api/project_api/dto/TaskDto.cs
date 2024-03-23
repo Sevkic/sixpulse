@@ -2,9 +2,9 @@
 
 namespace project_api.Models.DTOs
 {
-    public class ActivityDto
+    public class TaskDto
     {
-        public long ActivityId { get; set; }
+        public long TaskId { get; set; }
         public DateTime StartTime { get; set; }
         public DateTime EndTime { get; set; }
         public int Priority { get; set; }

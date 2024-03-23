@@ -54,7 +54,7 @@ namespace project_api.Controllers
         {
             var globalRole = await _userService.GetGlobal(registerDto.RoleId);
             var user = _mapper.Map<UserRegistrationRequest, User>(registerDto);
-            //var user = new User
+            //var User = new User
             //{
             //    Username = registerDto.Username,
             //    Password = registerDto.Password,
