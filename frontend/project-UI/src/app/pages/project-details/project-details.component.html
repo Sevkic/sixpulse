@@ -15,7 +15,7 @@
             <div class="row my-3">
                 <h6 class="fw-normal">Description:</h6>
                 <div class="row mx-auto">
-                    <span class="round-border py-3">{{project.description}}</span>
+                    <span class="round-border pt-1 pb-3">{{project.description}}</span>
                 </div>
             </div>
             <div class="row my-3">
@@ -48,6 +48,30 @@
                 <div class="row">
                     <h6 class="fw-normal">Attachments:</h6>
                 </div>
+                <div class="h-10  mx-auto">
+                    <div id="chips" *ngIf="files.length > 0">
+                        <mat-chip-set>
+                            <mat-chip-option 
+                                *ngFor="let item of files" 
+                                (removed)="removeFile(item)"
+                                style="font-size: 13px; height: 25px;"
+                            >
+                                {{item.relativePath}}
+                                <button type="button"  matChipRemove>
+                                    <mat-icon>cancel</mat-icon>
+                                </button>
+                            </mat-chip-option>
+                        </mat-chip-set>
+                    </div>
+                    <div *ngIf="files.length == 0">
+                        <p style="color: rgb(179, 179, 179);">No attached files yet :(</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row my-3">
+                <div class="row">
+                    <h6 class="fw-normal">Attach file:</h6>
+                </div>
                 <div class="row mx-auto">
                     <ngx-file-drop 
                     dropZoneLabel="Drop files here" (onFileDrop)="dropped($event)" 
@@ -68,22 +92,6 @@
                         </ng-template>
                     </ngx-file-drop>
                 </div>
-                <div class="h-10  mx-auto">
-                    <div id="chips" *ngIf="files.length > 0">
-                        <mat-chip-set>
-                            <mat-chip-option 
-                                *ngFor="let item of files" 
-                                (removed)="removeFile(item)"
-                                style="font-size: 13px; height: 25px;"
-                            >
-                                {{item.relativePath}}
-                                <button type="button"  matChipRemove>
-                                    <mat-icon>cancel</mat-icon>
-                                </button>
-                            </mat-chip-option>
-                        </mat-chip-set>
-                    </div>
-                </div>
             </div>
         </div>
         <div class="col-md-4">
@@ -93,7 +101,7 @@
                         <h6 class="fw-normal">Start Date:</h6>
                     </div>
                     <div id="div2">
-                        <p class="round-border my-0" style="width: 100%;">{{project.startDate.toLocaleDateString()}}</p>
+                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">{{project.startDate.toLocaleDateString()}}</p>
                     </div>
                 </div>
                 <div class="col py-2" style="border-left: 1px solid gray;">
@@ -101,22 +109,18 @@
                         <h6 class="fw-normal">End Date:</h6>
                     </div>
                     <div id="div2">
-                        <p class="round-border my-0" style="width: 100%;">{{project.endDate.toLocaleDateString()}}</p>
+                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">{{project.endDate.toLocaleDateString()}}</p>
                     </div>
                 </div>
             </div>
-            <div class="row row-cols-2 my-3">
+            <div class="row row-cols-2">
                 <div class="col py-2 round-border">
                     <div id="div1">
-                        <h6 class="fw-normal">Status:</h6>
-                    </div>
-                    <div id="div2">
-                        <select class="full-width round-border" style="height: 27.6px;">
-                            <option value="0"></option>
-                            <option value="1">Jedan</option>
-                            <option value="2">Dva</option>
-                            <option value="3">Tri</option>
-                        </select>
+                        <h6 class="fw-normal d-inline" style="margin-right: 20%;">Status:</h6>
+                        <button *ngIf="project.status == 1" class="rounded-pill border-0" style="background-color: lightgreen;">Active</button>
+                        <button *ngIf="project.status == 2" class="rounded-pill border-0" style="background-color: lightyellow;">On hold</button>
+                        <button *ngIf="project.status == 3" class="rounded-pill border-0" style="background-color: lightcyan;">Rejected</button>
+                        <button *ngIf="project.status == 4" class="rounded-pill border-0" style="background-color: lightgray;">Closed</button>
                     </div>
                 </div>
                 <div class="col py-2">
@@ -125,8 +129,21 @@
                 </div>
             </div>
 
-            <div class="row round-border mt-3 row-cols-1 g-4">
-                filler
+            <div class="row round-border mt-3 row-cols-1 py-2">
+                <div class="col">
+                    <div class="row">
+                        <h6 class="fw-normal">Project task status:</h6>
+                    </div>
+                    <div class="row">
+                        <div class="row" *ngFor="let status of taskStatus">
+                            <div class="align-content-center w-100" id="taskStatus">
+                                <button class="rounded-pill border-0" style="background-color: transparent;"><mat-icon [ngStyle]="{'color': status.color}">lens</mat-icon></button> 
+                                <span>{{status.name}}</span>
+                                <button class="rounded-pill border-0" style="background-color: transparent; float: right;"><mat-icon style="font-size: 15px; height: 20px;" class="text-slate-gray">close</mat-icon></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

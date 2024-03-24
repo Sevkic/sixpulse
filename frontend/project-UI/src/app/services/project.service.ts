@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Project } from '../models/project.model';
 import { Member } from '../models/member.model';
-import { ITask } from '../models/task.model';
+import { ITask, ITaskStatus } from '../models/task.model';
 
 @Injectable({
   providedIn: 'root'
@@ -18,7 +18,8 @@ export class ProjectService {
       name: "Project 1",
       startDate: new Date(),
       endDate: new Date(),
-      description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam."
+      description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
+      status: 1
     };
   }
 
@@ -35,7 +36,8 @@ export class ProjectService {
         name: "Subproject 1",
         startDate: new Date(),
         endDate: new Date(),
-        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam."
+        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
+        status: 1
       },
       {
         projectId: 2,
@@ -43,7 +45,8 @@ export class ProjectService {
         name: "Subproject 2",
         startDate: new Date(),
         endDate: new Date(),
-        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam."
+        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
+        status: 1
       },
       {
         projectId: 3,
@@ -51,7 +54,8 @@ export class ProjectService {
         name: "Subproject 3",
         startDate: new Date(),
         endDate: new Date(),
-        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam."
+        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
+        status: 1
       },
       {
         projectId: 4,
@@ -59,7 +63,8 @@ export class ProjectService {
         name: "Subproject 4",
         startDate: new Date(),
         endDate: new Date(),
-        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam."
+        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
+        status: 1
       },
     ];
   }
@@ -156,6 +161,31 @@ export class ProjectService {
         dependsOn: [],
         dependentTasks: [],
         linkedTasks: []
+      }
+    ];
+  }
+
+  getProjectTaskStatus(projectId: number) : ITaskStatus[]{
+    return [
+      {
+        id: 1,
+        name: "In progress",
+        color: "#58D25D"
+      },
+      {
+        id: 2,
+        name: "On hold",
+        color: "#ECD400"
+      },
+      {
+        id: 3,
+        name: "Blocked",
+        color: "#FF3434"
+      },
+      {
+        id: 4,
+        name: "Closed",
+        color: "#1E1E1E"
       }
     ];
   }

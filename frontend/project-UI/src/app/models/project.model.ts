@@ -5,4 +5,5 @@ export class Project {
     startDate: Date = new Date();
     endDate: Date = new Date();
     description: string = "";
-} //status
+    status: number = 1;
+}

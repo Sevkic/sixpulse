@@ -4,6 +4,7 @@ import { ProjectService } from '../../services/project.service';
 import { Project } from '../../models/project.model';
 import { ActivatedRoute } from '@angular/router';
 import { Member } from '../../models/member.model';
+import { ITaskStatus } from '../../models/task.model';
 
 @Component({
   selector: 'app-project-details',
@@ -14,15 +15,15 @@ export class ProjectDetailsComponent {
 
   public project: Project;
   public members: Member[];
+  public taskStatus: ITaskStatus[];
 
   constructor(private projectService: ProjectService, private route: ActivatedRoute)
   {
     let projectId = Number(this.route.snapshot.paramMap.get('id'));
     console.log("Projekat: ", this.route.snapshot.paramMap.get('id'));
-    //dovuci projekat iz baze
     this.project = this.projectService.getProjectById(projectId);
-    //dovuci clanove iz baze
     this.members = this.projectService.getAllProjectMembers(projectId);
+    this.taskStatus = this.projectService.getProjectTaskStatus(projectId);
   }
 
   /* DRAG AND DROP */

@@ -55,3 +55,9 @@ export interface ITask{
     dependentTasks: number[];
     linkedTasks: number[];
 }
+
+export interface ITaskStatus{
+    id: number,
+    name: string,
+    color: string
+}
