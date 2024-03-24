@@ -4,12 +4,23 @@ namespace project_api.Interfaces.RepositoryInterface
 {
     public interface ITaskRepository
     {
+
+        // TASK FUNCTIONS
+
         Task<List<Models.Task>> GetAllTasksForUserAsync(long UserId, string? filterName, int pageNumber = 1, int pageSize = 1000);
         public Task<Models.Task> GetByIdAsync(long Id);
+
+        // TODOS FUNCTIONS
+
         public Task<List<Todos>> GetTodosForTask(long TaskId);
         public Task<bool> AddTodoToTask(long TaskId, string todoDescription);
         public Task<bool> RemoveTodoFromTask(long TaskId, long todoId);
         public Task<bool> UpdateTodoStatus(long TaskId, long todoId);
+
+        // TASK MEMBERS FUNCTIONS
+
+        public Task<List<User>> GiveAllMembersOfTask(long Id)
+
         public System.Threading.Tasks.Task SaveChangesAsync();
 
     }

@@ -15,6 +15,7 @@ namespace project_api.Services
             this._todoRepository = todoRepository;
         }
 
+        //TASK FUNCTIONS
         public async Task<List<Models.Task>> GetAllTasksForUserAsync(long UserId, string? filterName, int pageNumber = 1, int pageSize = 1000)
         {
             return await _taskRepository.GetAllTasksForUserAsync(UserId,filterName,pageNumber,pageSize);
@@ -25,7 +26,7 @@ namespace project_api.Services
             return await _taskRepository.GetByIdAsync(Id);
         }
 
-
+        // TASK TODOS FUNCTIONS
         public async Task<List<Todos>> GetTodosForTask(long taskId)
         {
             return await _taskRepository.GetTodosForTask(taskId);
@@ -46,6 +47,10 @@ namespace project_api.Services
            return await _taskRepository.UpdateTodoStatus(taskId,todoId);
         }
 
-       
+        //TASK MEMBERS FUNCTIONS
+        public async Task<List<User>> GiveAllMembersOfTask(long Id)
+        {
+            return await _taskRepository.GiveAllMembersOfTask(Id);
+        }
     }
 }
