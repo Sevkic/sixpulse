@@ -154,10 +154,43 @@ namespace project_api.Repository
             }
 
             var Users = await _dataContext.UserTasks
-                              .Where(t => t.TaskId == Id)
+                              .Where(t => t.Task.TaskId == Id)
                               .Select(u => u.User)
                               .ToListAsync();
             return Users;
+        }
+
+        public async Task<User> AddMemberToTask(long UserId, long TaskId)
+        {
+            var User = await _dataContext.User.FirstOrDefaultAsync(u => u.UserId == UserId);
+            var Task = await _dataContext.Tasks.FirstOrDefaultAsync(t => t.TaskId == TaskId);
+
+            if (User == null || Task == null)
+            {
+                return null;
+            }
+
+            var alreadyExist = await _dataContext.UserTasks.FirstOrDefaultAsync(ut => ut.User == User && ut.Task == Task);
+
+            if (alreadyExist != null)
+            {
+                return null;
+            }
+
+            var projectCheck = await _dataContext.ProjectRole
+                                    .AnyAsync(pr => pr.user.UserId == User.UserId && pr.project.Id == Task.Project.Id);
+
+            if(!projectCheck)
+            {
+                return null;
+            }
+
+            var UserTask = new UserTask { User = User, Task = Task };
+
+            await _dataContext.UserTasks.AddAsync(UserTask);
+            await _dataContext.SaveChangesAsync();
+
+            return User;
         }
     }
 }

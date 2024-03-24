@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using project_api.dto;
 using project_api.Models;
 using project_api.Models.DTOs;
 
@@ -13,6 +14,10 @@ namespace project_api.Mappings
                 .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.Name))
                 .ReverseMap()
                 ;
+
+            CreateMap<User, TaskMembersInfoDto>()
+                .ReverseMap();
+
         }
     }
 }

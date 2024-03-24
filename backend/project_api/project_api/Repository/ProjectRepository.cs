@@ -106,9 +106,6 @@ namespace project_api.Repository
             return existingProject;
         }
 
-
-
-
         public async Task<Project>? UpdateAsync(long Id, Project project)
         {
             var existingProject = await dataContext.Project.FirstOrDefaultAsync(p => p.Id == Id);

@@ -52,5 +52,10 @@ namespace project_api.Services
         {
             return await _taskRepository.GiveAllMembersOfTask(Id);
         }
+
+        public async Task<User> AddMemberToTask(long UserId, long TaskId)
+        {
+            return await _taskRepository.AddMemberToTask(UserId, TaskId);
+        }
     }
 }

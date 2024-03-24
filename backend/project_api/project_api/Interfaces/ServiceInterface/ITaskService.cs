@@ -15,7 +15,9 @@ namespace project_api.Interfaces.ServiceInterface
         public Task<bool> UpdateTodoStatus(long TaskId, long todoId);
 
         // TASK MEMBERS FUNCTIONS
-        public Task<List<User>> GiveAllMembersOfTask(long Id)
+        public Task<List<User>> GiveAllMembersOfTask(long Id);
+        public Task<User> AddMemberToTask(long UserId, long TaskId);
+
 
 
     }

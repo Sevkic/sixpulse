@@ -19,7 +19,8 @@ namespace project_api.Interfaces.RepositoryInterface
 
         // TASK MEMBERS FUNCTIONS
 
-        public Task<List<User>> GiveAllMembersOfTask(long Id)
+        public Task<List<User>> GiveAllMembersOfTask(long Id);
+        public Task<User> AddMemberToTask(long UserId,long TaskId);
 
         public System.Threading.Tasks.Task SaveChangesAsync();
 
