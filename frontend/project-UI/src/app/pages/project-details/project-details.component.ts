@@ -1,4 +1,8 @@
 import { Component } from '@angular/core';
+import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from 'ngx-file-drop';
+import { ProjectService } from '../../services/project.service';
+import { Project } from '../../models/project.model';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-project-details',
@@ -6,5 +10,67 @@ import { Component } from '@angular/core';
   styleUrl: './project-details.component.css'
 })
 export class ProjectDetailsComponent {
+
+  public project: Project;
+
+  constructor(private projectService: ProjectService, private route: ActivatedRoute)
+  {
+    let projectId = Number(this.route.snapshot.paramMap.get('id'));
+    console.log("Projekat: ", this.route.snapshot.paramMap.get('id'));
+    //dovuci projekat iz baze
+    this.project = this.projectService.getProjectById(projectId);
+  }
+
+  /* DRAG AND DROP */
+  public files: NgxFileDropEntry[] = [];
+
+  public dropped(files: NgxFileDropEntry[]) 
+  {
+    for (const droppedFile of files) 
+    {
+      if (droppedFile.fileEntry.isFile) 
+      {
+        const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
+        fileEntry.file((file: File) => 
+        {
+          console.log(droppedFile.relativePath, file);
+          this.files.push(droppedFile);
+        });
+      } 
+      else 
+      {
+        const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
+        console.log(droppedFile.relativePath, fileEntry);
+      }
+    }
+  }
+
+  public fileOver(event: Event)
+  {
+    console.log(event);
+  }
+
+  public fileLeave(event: Event)
+  {
+    console.log(event);
+  }
+
+  public removeFile(file: NgxFileDropEntry)
+  {
+    let index = this.files.indexOf(file);
+    this.files.splice(index, 1);
+  }
+
+  relativePaths() : string[]
+  {
+    let fileArray = [];
+
+    for(let file of this.files)
+    {
+      fileArray.push(file.relativePath);
+    }
+
+    return fileArray;
+  }
 
 }
