@@ -117,10 +117,34 @@
                 <div class="col py-2 round-border">
                     <div id="div1">
                         <h6 class="fw-normal d-inline" style="margin-right: 20%;">Status:</h6>
-                        <button *ngIf="project.status == 1" class="rounded-pill border-0" style="background-color: lightgreen;">Active</button>
-                        <button *ngIf="project.status == 2" class="rounded-pill border-0" style="background-color: lightyellow;">On hold</button>
-                        <button *ngIf="project.status == 3" class="rounded-pill border-0" style="background-color: lightcyan;">Rejected</button>
-                        <button *ngIf="project.status == 4" class="rounded-pill border-0" style="background-color: lightgray;">Closed</button>
+                    
+                        <div class="btn-group dropdown">
+                            <button type="button" 
+                                class="btn btn-secondary dropdown-toggle rounded-pill border-0 text-dark-slate-gray" 
+                                data-bs-toggle="dropdown" 
+                                [ngStyle]="{'background-color': projectStatusColor}">
+
+                                <span *ngIf="project.status == 1">
+                                    Active
+                                </span>
+                                <span *ngIf="project.status == 2">
+                                    On hold
+                                </span>
+                                <span *ngIf="project.status == 3">
+                                    Rejected
+                                </span>
+                                <span *ngIf="project.status == 4">
+                                    Closed
+                                </span>
+                            </button>
+                            
+                            <ul class="dropdown-menu" #drop>
+                                <li><a class="dropdown-item" *ngIf="project.status != 1" (click)="changeProjectStatus(1)">Active</a></li>
+                                <li><a class="dropdown-item" *ngIf="project.status != 2" (click)="changeProjectStatus(2)">On hold</a></li>
+                                <li><a class="dropdown-item" *ngIf="project.status != 3" (click)="changeProjectStatus(3)">Rejected</a></li>
+                                <li><a class="dropdown-item" *ngIf="project.status != 4" (click)="changeProjectStatus(4)">Closed</a></li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
                 <div class="col py-2">

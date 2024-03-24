@@ -78,4 +78,26 @@ export class ProjectDetailsComponent {
     return fileArray;
   }
 
+  /* Project status change*/
+  public projectStatusColor: string = "lightgreen";
+  public changeProjectStatus(status: number)
+  {
+    this.project = this.projectService.changeProjectStatus(this.project.projectId, status);
+
+    switch(status)
+    {
+      case 1:
+        this.projectStatusColor = "lightgreen";
+        break;
+      case 2:
+        this.projectStatusColor = "yellow";
+        break;
+      case 3:
+        this.projectStatusColor = "lightblue";
+        break;
+      case 4:
+        this.projectStatusColor = "lightgray";
+        break;
+    }
+  }
 }

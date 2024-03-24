@@ -189,4 +189,16 @@ export class ProjectService {
       }
     ];
   }
+
+  changeProjectStatus(projectId: number, status: number){
+    return {
+      projectId: 1,
+      parentId: 0,
+      name: "Project 1",
+      startDate: new Date(),
+      endDate: new Date(),
+      description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
+      status: status
+    };
+  }
 }
