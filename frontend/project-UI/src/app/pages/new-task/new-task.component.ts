@@ -62,7 +62,7 @@ export class NewTaskComponent implements OnInit{
   ngOnInit(): void 
   {
     /* Inicijalizacija Assignees multiselect polja */
-    let allProjectMemebers = this.projectService.getAllProjectMembers();
+    let allProjectMemebers = this.projectService.getAllProjectMembers(1);
 
     for(let member of allProjectMemebers)
     {

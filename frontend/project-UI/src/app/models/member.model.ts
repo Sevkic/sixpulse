@@ -3,5 +3,6 @@ export interface Member {
     firstName: string,
     lastName: string,
     username: string,
-    profilePicture: string
+    profilePicture: string,
+    projectRole: string
 }

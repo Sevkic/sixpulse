@@ -65,7 +65,7 @@ export class ProjectService {
   }
 
   /* Proslediti id projekta */
-  getAllProjectMembers() : Member[]
+  getAllProjectMembers(id: number) : Member[]
   {
     return [
       {
@@ -73,28 +73,32 @@ export class ProjectService {
         firstName: "Mark",
         lastName: "Thompson",
         username: "mark.thompson",
-        profilePicture: "picture1"
+        profilePicture: "picture1",
+        projectRole: "Project Manager"
       },
       {
         id: 2,
         firstName: "Julia",
         lastName: "Stevens",
         username: "julia.stevens",
-        profilePicture: "picture2"
+        profilePicture: "picture2",
+        projectRole: "Project Manager"
       },
       {
         id: 3,
         firstName: "James",
         lastName: "Marten",
         username: "james.marten",
-        profilePicture: "picture3"
+        profilePicture: "picture3",
+        projectRole: "Developer"
       },
       {
         id: 4,
         firstName: "Samantha",
         lastName: "Daves",
         username: "samantha.daves",
-        profilePicture: "picture4"
+        profilePicture: "picture4",
+        projectRole: "Developer"
       }
     ];
   }

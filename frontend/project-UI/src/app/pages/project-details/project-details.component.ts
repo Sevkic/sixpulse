@@ -3,6 +3,7 @@ import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from 
 import { ProjectService } from '../../services/project.service';
 import { Project } from '../../models/project.model';
 import { ActivatedRoute } from '@angular/router';
+import { Member } from '../../models/member.model';
 
 @Component({
   selector: 'app-project-details',
@@ -12,6 +13,7 @@ import { ActivatedRoute } from '@angular/router';
 export class ProjectDetailsComponent {
 
   public project: Project;
+  public members: Member[];
 
   constructor(private projectService: ProjectService, private route: ActivatedRoute)
   {
@@ -19,6 +21,8 @@ export class ProjectDetailsComponent {
     console.log("Projekat: ", this.route.snapshot.paramMap.get('id'));
     //dovuci projekat iz baze
     this.project = this.projectService.getProjectById(projectId);
+    //dovuci clanove iz baze
+    this.members = this.projectService.getAllProjectMembers(projectId);
   }
 
   /* DRAG AND DROP */

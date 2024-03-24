@@ -4,7 +4,7 @@
             <h3 class="fw-light">{{project.name}}</h3>
         </div>
         <div class="col">
-            <button mat-flat-button class="border float-end" id="editProjectBtn" type="button">Edit</button>
+            <button mat-flat-button class="border float-end rounded-pill" type="button">Edit</button>
         </div>
     </div>
     <div class="row">
@@ -16,6 +16,32 @@
                 <h6 class="fw-normal">Description:</h6>
                 <div class="row mx-auto">
                     <span class="round-border py-3">{{project.description}}</span>
+                </div>
+            </div>
+            <div class="row my-3">
+                <div class="row row-cols-2 my-2">
+                    <div class="col">
+                        <h6 class="fw-normal">Members:</h6>
+                    </div>
+                    <div class="col p-0">
+                        <button mat-flat-button class="float-end rounded-pill bg-light-blue" type="button">+ Invite</button>
+                    </div>
+                </div>
+                <div class="row mx-auto">
+                    <table class="table table-striped table-hover table-sm table-bordered ">
+                        <thead>
+                            <tr>
+                                <td>Name</td>
+                                <td>Permission level</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let member of members">
+                                <td>{{member.firstName}} {{member.lastName}}</td>
+                                <td>{{member.projectRole}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
             <div class="row my-3">
@@ -67,22 +93,22 @@
                         <h6 class="fw-normal">Start Date:</h6>
                     </div>
                     <div id="div2">
-                        <input class="round-border" type="date" style="width: 100%;">
+                        <p class="round-border my-0" style="width: 100%;">{{project.startDate.toLocaleDateString()}}</p>
                     </div>
                 </div>
-                <div class="col border-left py-2">
+                <div class="col py-2" style="border-left: 1px solid gray;">
                     <div id="div1">
                         <h6 class="fw-normal">End Date:</h6>
                     </div>
                     <div id="div2">
-                        <input class="round-border" type="date" style="width: 100%;">
+                        <p class="round-border my-0" style="width: 100%;">{{project.endDate.toLocaleDateString()}}</p>
                     </div>
                 </div>
             </div>
-            <div class="row row-cols-2 my-3 round-border">
-                <div class="col py-2">
+            <div class="row row-cols-2 my-3">
+                <div class="col py-2 round-border">
                     <div id="div1">
-                        <h6 class="fw-normal">Priority:</h6>
+                        <h6 class="fw-normal">Status:</h6>
                     </div>
                     <div id="div2">
                         <select class="full-width round-border" style="height: 27.6px;">
@@ -93,10 +119,14 @@
                         </select>
                     </div>
                 </div>
+                <div class="col py-2">
+                    <div id="div1">
+                    </div>
+                </div>
             </div>
 
             <div class="row round-border mt-3 row-cols-1 g-4">
-                
+                filler
             </div>
         </div>
     </div>
