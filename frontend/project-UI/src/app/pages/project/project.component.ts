@@ -22,7 +22,16 @@ export class ProjectComponent {
     this.projectId = Number(this.route.snapshot.paramMap.get('id'));
     console.log("Projekat: ", this.route.snapshot.paramMap.get('id'));
     //dovuci projekat iz baze
-    this.project = this.projectService.getProjectById(this.projectId);
+    this.projectService.getProjectById(this.projectId).subscribe(
+      {
+        next: (project) => {
+          this.project = project;
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
 
     console.log(this.route.toString());
   }

@@ -3,15 +3,19 @@ import { Injectable } from '@angular/core';
 import { Project } from '../models/project.model';
 import { Member } from '../models/member.model';
 import { ITask, ITaskStatus } from '../models/task.model';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProjectService {
+  private getProjectByIdUrl = "https://localhost:7276/api/Project/1";
 
   constructor(protected http: HttpClient) { }
 
-  getProjectById(id: number) : Project{
+  getProjectById(id: number) : Observable<Project>
+  {
+    /*
     return {
       projectId: 1,
       parentId: 0,
@@ -21,6 +25,9 @@ export class ProjectService {
       description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
       status: 1
     };
+    */
+    
+    return this.http.get<Project>(this.getProjectByIdUrl)
   }
 
   getAllProjects(){
@@ -31,40 +38,36 @@ export class ProjectService {
   getAllSubprojects(parentProjectId: number){
     return [
       {
-        projectId: 1,
-        parentId: 1,
+        id: 1,
         name: "Subproject 1",
-        startDate: new Date(),
-        endDate: new Date(),
+        startline: new Date(),
+        deadline: new Date(),
         description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
-        status: 1
+        status: "ACTIVE"
       },
       {
-        projectId: 2,
-        parentId: 1,
+        id: 2,
         name: "Subproject 2",
-        startDate: new Date(),
-        endDate: new Date(),
+        startline: new Date(),
+        deadline: new Date(),
         description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
-        status: 1
+        status: "ACTIVE"
       },
       {
-        projectId: 3,
-        parentId: 1,
+        id: 3,
         name: "Subproject 3",
-        startDate: new Date(),
-        endDate: new Date(),
+        startline: new Date(),
+        deadline: new Date(),
         description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
-        status: 1
+        status: "ACTIVE"
       },
       {
-        projectId: 4,
-        parentId: 1,
+        id: 4,
         name: "Subproject 4",
-        startDate: new Date(),
-        endDate: new Date(),
+        startline: new Date(),
+        deadline: new Date(),
         description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
-        status: 1
+        status: "ACTIVE"
       },
     ];
   }

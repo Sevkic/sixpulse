@@ -1,4 +1,5 @@
 export class Project {
+    /*
     projectId: number = 0;
     parentId: number = 0;
     name: string = "Test project";
@@ -6,4 +7,11 @@ export class Project {
     endDate: Date = new Date();
     description: string = "";
     status: number = 1;
+    */
+   id: number = 0;
+   status: string = "";
+   name: string = "";
+   deadline: Date = new Date();
+   description: string = "";
+   startline: Date = new Date();
 }

@@ -13,7 +13,7 @@ import { ITaskStatus } from '../../models/task.model';
 })
 export class ProjectDetailsComponent {
 
-  public project: Project;
+  public project: Project = new Project();
   public members: Member[];
   public taskStatus: ITaskStatus[];
 
@@ -21,7 +21,16 @@ export class ProjectDetailsComponent {
   {
     let projectId = Number(this.route.snapshot.paramMap.get('id'));
     console.log("Projekat: ", this.route.snapshot.paramMap.get('id'));
-    this.project = this.projectService.getProjectById(projectId);
+    this.projectService.getProjectById(projectId).subscribe(
+      {
+        next: (project) => {
+          this.project = project;
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
     this.members = this.projectService.getAllProjectMembers(projectId);
     this.taskStatus = this.projectService.getProjectTaskStatus(projectId);
   }
@@ -82,7 +91,7 @@ export class ProjectDetailsComponent {
   public projectStatusColor: string = "lightgreen";
   public changeProjectStatus(status: number)
   {
-    this.project = this.projectService.changeProjectStatus(this.project.projectId, status);
+    //this.project = this.projectService.changeProjectStatus(this.project.id, status);
 
     switch(status)
     {
