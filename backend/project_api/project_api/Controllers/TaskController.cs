@@ -64,12 +64,31 @@ namespace project_api.Controllers
             return Ok(taskDto);
         }
 
+        [HttpGet]
+        [Route("Project/{Id:long}")]
+        [ProducesResponseType(200, Type = typeof(List<TaskDto>))]
+        public async Task<IActionResult> getAllTasksForProject([FromRoute] long Id)
+        {
+            var tasks = _taskService.getTasksForProject(Id);
+
+            if (tasks == null)
+            {
+                return NotFound();
+            }
+
+            var tasksDto = mapper.Map<List<TaskDto>>(tasks);
+
+            return Ok(tasksDto);
+        }
+
         [HttpPost]
         [Route("File/{Id:long}")]
-        public void uploadTaskFile([FromRoute] long Id, IFormFile file) 
+        public void uploadTaskFile([FromRoute] long Id, IFormFile file)
         {
             String path = "..\\..\\..\\..\\Files\\Task\\" + Id;
 
+            fileService.SaveFile(file, path);
+        }
 
     }
 }
