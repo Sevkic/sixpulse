@@ -1,0 +1,64 @@
+2024-03-25T14:43:50.9873305Z [Information] Now listening on: https://localhost:7276
+2024-03-25T14:43:50.9899651Z [Information] Now listening on: http://localhost:5002
+2024-03-25T14:43:51.0365427Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-25T14:43:51.0370814Z [Information] Hosting environment: Development
+2024-03-25T14:43:51.0372662Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-25T14:43:51.9802447Z [Error] An unhandled exception has occurred while executing the request.
+2024-03-25T14:43:58.5322350Z [Error] An unhandled exception has occurred while executing the request.
+2024-03-25T14:44:32.8257622Z [Information] Now listening on: https://localhost:7276
+2024-03-25T14:44:32.8365107Z [Information] Now listening on: http://localhost:5002
+2024-03-25T14:44:32.9374942Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-25T14:44:32.9383417Z [Information] Hosting environment: Development
+2024-03-25T14:44:32.9427645Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-25T14:44:33.8105690Z [Error] An unhandled exception has occurred while executing the request.
+2024-03-25T14:45:13.5116969Z [Information] Now listening on: https://localhost:7276
+2024-03-25T14:45:13.5148299Z [Information] Now listening on: http://localhost:5002
+2024-03-25T14:45:13.5577964Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-25T14:45:13.5583886Z [Information] Hosting environment: Development
+2024-03-25T14:45:13.5585460Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-25T14:45:14.2582839Z [Error] An unhandled exception has occurred while executing the request.
+2024-03-25T14:46:58.0148227Z [Information] Now listening on: https://localhost:7276
+2024-03-25T14:46:58.0181684Z [Information] Now listening on: http://localhost:5002
+2024-03-25T14:46:58.0700371Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-25T14:46:58.0706374Z [Information] Hosting environment: Development
+2024-03-25T14:46:58.0707965Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-25T14:55:03.7582756Z [Information] Now listening on: https://localhost:7276
+2024-03-25T14:55:03.7617499Z [Information] Now listening on: http://localhost:5002
+2024-03-25T14:55:03.8143984Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-25T14:55:03.8149200Z [Information] Hosting environment: Development
+2024-03-25T14:55:03.8151682Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-25T14:56:41.0381974Z [Information] Now listening on: https://localhost:7276
+2024-03-25T14:56:41.0416816Z [Information] Now listening on: http://localhost:5002
+2024-03-25T14:56:41.0844567Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-25T14:56:41.0849313Z [Information] Hosting environment: Development
+2024-03-25T14:56:41.0850728Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-25T15:00:17.6883982Z [Information] Now listening on: https://localhost:7276
+2024-03-25T15:00:17.6913790Z [Information] Now listening on: http://localhost:5002
+2024-03-25T15:00:17.7423559Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-25T15:00:17.7430934Z [Information] Hosting environment: Development
+2024-03-25T15:00:17.7431988Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-25T15:00:43.6075559Z [Information] Now listening on: https://localhost:7276
+2024-03-25T15:00:43.6101882Z [Information] Now listening on: http://localhost:5002
+2024-03-25T15:00:43.6508501Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-25T15:00:43.6513923Z [Information] Hosting environment: Development
+2024-03-25T15:00:43.6515590Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-25T15:03:44.5540405Z [Information] Now listening on: https://localhost:7276
+2024-03-25T15:03:44.5582076Z [Information] Now listening on: http://localhost:5002
+2024-03-25T15:03:44.6151169Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-25T15:03:44.6188203Z [Information] Hosting environment: Development
+2024-03-25T15:03:44.6190326Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-25T15:04:56.7537845Z [Information] Now listening on: https://localhost:7276
+2024-03-25T15:04:56.7569064Z [Information] Now listening on: http://localhost:5002
+2024-03-25T15:04:56.8118351Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-25T15:04:56.8145684Z [Information] Hosting environment: Development
+2024-03-25T15:04:56.8193176Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-25T15:06:19.9119965Z [Information] Now listening on: https://localhost:7276
+2024-03-25T15:06:19.9150600Z [Information] Now listening on: http://localhost:5002
+2024-03-25T15:06:19.9625197Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-25T15:06:19.9630172Z [Information] Hosting environment: Development
+2024-03-25T15:06:19.9631852Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-25T15:09:50.1276358Z [Information] Now listening on: https://localhost:7276
+2024-03-25T15:09:50.1312454Z [Information] Now listening on: http://localhost:5002
+2024-03-25T15:09:50.1855233Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-25T15:09:50.1860108Z [Information] Hosting environment: Development
+2024-03-25T15:09:50.1861699Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api

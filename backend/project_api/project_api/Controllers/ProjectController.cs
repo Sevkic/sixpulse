@@ -6,6 +6,7 @@ using project_api.dto;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
 using project_api.Models.DTOs;
+using project_api.Services;
 using System.Reflection.Metadata.Ecma335;
 
 namespace project_api.Controllers
@@ -15,11 +16,13 @@ namespace project_api.Controllers
     public class ProjectController : ControllerBase
     {
         private readonly IProjectService projectService;
+        private readonly FileService fileService;
         private readonly IMapper mapper;
 
-        public ProjectController(IProjectService projectService, IMapper mapper)
+        public ProjectController(IProjectService projectService, FileService fileService, IMapper mapper)
         {
             this.projectService = projectService;
+            this.fileService = fileService;
             this.mapper = mapper;
         }
 
@@ -106,5 +109,13 @@ namespace project_api.Controllers
             return Ok(projectDto);
         }
 
+        [HttpPost]
+        [Route("File/{Id:long}")]
+        public void uploadProjectFile([FromRoute] long Id, IFormFile file)
+        {
+            String path = "..\\..\\..\\..\\Files\\Project\\" + Id;
+
+            fileService.SaveFile(file, path);
+        } 
     }
 }

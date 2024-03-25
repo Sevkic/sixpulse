@@ -20,7 +20,8 @@ namespace project_api.Controllers
         [HttpPost("profile-image")]
         public void UploadUserImage(IFormFile file)
         {
-            fileService.SaveFile(file);
+            String path = "..\\..\\..\\..\\Files\\UserImages";
+            fileService.SaveFile(file, path);
         }
     }
 }
