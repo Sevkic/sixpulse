@@ -10,5 +10,6 @@ namespace project_api.Interfaces.ServiceInterface
         public Task<bool> AddTodoToTask(long TaskId, string todoDescription);
         public Task<bool> RemoveTodoFromTask(long TaskId, long todoId);
         public Task<bool> UpdateTodoStatus(long TaskId, long todoId);
+        List<Models.Task> getTasksForProject(long Id);
     }
 }

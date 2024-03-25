@@ -136,6 +136,18 @@ namespace project_api.Repository
 
         return true;
     }
-      
+
+    public List<Models.Task> getTasksForProject(long Id)
+    {
+        var tasks = _dataContext.Tasks.Where(t => t.Project.Id == Id).ToList();
+
+        if (tasks == null)
+        {
+            return null;
+        }
+
+        return tasks;
+    }
+
     }
 }

@@ -1,6 +1,7 @@
 ﻿using project_api.Interfaces.RepositoryInterface;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
+using project_api.Repository;
 
 namespace project_api.Services
 {
@@ -46,6 +47,9 @@ namespace project_api.Services
            return await _taskRepository.UpdateTodoStatus(taskId,todoId);
         }
 
-       
+        public List<Models.Task> getTasksForProject(long Id)
+        {
+            return _taskRepository.getTasksForProject(Id);
+        }
     }
 }
