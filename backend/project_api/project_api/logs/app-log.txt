@@ -62,3 +62,13 @@
 2024-03-25T15:09:50.1855233Z [Information] Application started. Press Ctrl+C to shut down.
 2024-03-25T15:09:50.1860108Z [Information] Hosting environment: Development
 2024-03-25T15:09:50.1861699Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-25T15:22:37.5544481Z [Information] Now listening on: https://localhost:7276
+2024-03-25T15:22:37.5585181Z [Information] Now listening on: http://localhost:5002
+2024-03-25T15:22:37.6009842Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-25T15:22:37.6013717Z [Information] Hosting environment: Development
+2024-03-25T15:22:37.6015067Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-25T15:23:27.0616272Z [Information] Now listening on: https://localhost:7276
+2024-03-25T15:23:27.0643942Z [Information] Now listening on: http://localhost:5002
+2024-03-25T15:23:27.1096516Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-25T15:23:27.1103046Z [Information] Hosting environment: Development
+2024-03-25T15:23:27.1104645Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
