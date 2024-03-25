@@ -194,9 +194,12 @@ namespace project_api.Repository
 
         public async Task<ProjectStatus?> GetStatusForProjectById(long Id)
         {
-            var status = await dataContext.ProjectStatus.FirstOrDefaultAsync(s => s.Id == Id);
-            
-            if(status == null)
+            var status = await dataContext.Project
+                .Where(p => p.Id == Id)
+                .Select(p => p.Status)
+                .FirstOrDefaultAsync();
+
+            if (status == null)
             {
                 return null;
             }

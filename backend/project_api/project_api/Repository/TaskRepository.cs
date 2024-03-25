@@ -208,20 +208,18 @@ namespace project_api.Repository
 
             return await _dataContext.User.FirstOrDefaultAsync(u => u.UserId == UserId);
         }
-        return true;
-    }
 
-    public List<Models.Task> getTasksForProject(long Id)
-    {
-        var tasks = _dataContext.Tasks.Where(t => t.Project.Id == Id).ToList();
-
-        if (tasks == null)
+        public List<Models.Task> getTasksForProject(long Id)
         {
-            return null;
-        }
+            var tasks = _dataContext.Tasks.Where(t => t.Project.Id == Id).ToList();
 
-        return tasks;
-    }
+            if (tasks == null)
+            {
+                return null;
+            }
+
+            return tasks;
+        }
 
     }
 }

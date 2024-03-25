@@ -16,7 +16,6 @@ namespace project_api.Mappings
                 ;
 
             CreateMap<User, TaskMembersInfoDto>()
-                .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.Name));
                 .ReverseMap();
 
         }
