@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from 'ngx-file-drop';
 import { ProjectService } from '../../services/project.service';
-import { Project } from '../../models/project.model';
+import { Project, ProjectStatus } from '../../models/project.model';
 import { ActivatedRoute } from '@angular/router';
 import { Member } from '../../models/member.model';
 import { ITaskStatus } from '../../models/task.model';
@@ -14,7 +14,8 @@ import { ITaskStatus } from '../../models/task.model';
 export class ProjectDetailsComponent {
 
   public project: Project = new Project();
-  public members: Member[];
+  public status: ProjectStatus = {id: 0, name: ""};
+  public members: Member[] = [];
   public taskStatus: ITaskStatus[];
 
   constructor(private projectService: ProjectService, private route: ActivatedRoute)
@@ -31,7 +32,29 @@ export class ProjectDetailsComponent {
         }
       }
     );
-    this.members = this.projectService.getAllProjectMembers(projectId);
+
+    projectService.getProjectStatus(projectId).subscribe(
+      {
+        next: (status) => {
+          this.status = status;
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
+
+    this.projectService.getAllProjectMembers(projectId).subscribe(
+      {
+        next: (members) => {
+          this.members = members;
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
+
     this.taskStatus = this.projectService.getProjectTaskStatus(projectId);
   }
 

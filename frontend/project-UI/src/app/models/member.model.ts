@@ -1,8 +1,8 @@
 export interface Member {
-    id: number,
+    userId: number,
     firstName: string,
     lastName: string,
-    username: string,
+    //username: string,
     profilePicture: string,
-    projectRole: string
+    roleName: string
 }

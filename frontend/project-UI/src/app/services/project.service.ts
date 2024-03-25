@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Project } from '../models/project.model';
+import { Project, ProjectStatus } from '../models/project.model';
 import { Member } from '../models/member.model';
 import { ITask, ITaskStatus } from '../models/task.model';
 import { Observable } from 'rxjs';
@@ -9,7 +9,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class ProjectService {
-  private getProjectByIdUrl = "https://localhost:7276/api/Project/1";
+  private baseUrl = "https://localhost:7276/api";
 
   constructor(protected http: HttpClient) { }
 
@@ -27,9 +27,14 @@ export class ProjectService {
     };
     */
     
-    return this.http.get<Project>(this.getProjectByIdUrl)
+    return this.http.get<Project>(this.baseUrl + "/Project/" + id)
   }
 
+  getProjectStatus(id: number) : Observable<ProjectStatus>
+  {
+    return this.http.get<ProjectStatus>(this.baseUrl + "/ProjectStatus/" + id)
+  }
+  
   getAllProjects(){
 
   }
@@ -73,8 +78,9 @@ export class ProjectService {
   }
 
   /* Proslediti id projekta */
-  getAllProjectMembers(id: number) : Member[]
+  getAllProjectMembers(id: number) : Observable<Member[]>
   {
+    /*
     return [
       {
         id: 1,
@@ -109,6 +115,8 @@ export class ProjectService {
         projectRole: "Developer"
       }
     ];
+    */
+    return this.http.get<Member[]>(this.baseUrl + "/ProjectMember/" + id)
   }
 
   /* Ovo je za odabir povezanih taskova pri kreiranju taska, mozda treba novi interfejs ili tako nesto? */

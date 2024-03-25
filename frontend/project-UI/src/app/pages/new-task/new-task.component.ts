@@ -6,6 +6,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ProjectService } from '../../services/project.service';
 import { Member } from '../../models/member.model';
 import { Project } from '../../models/project.model';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-new-task',
@@ -56,13 +57,27 @@ export class NewTaskComponent implements OnInit{
 
   public subprojects: Project[] = [];
 
-  constructor(private taskService: TaskService, private projectService: ProjectService){
+  constructor(private taskService: TaskService, private projectService: ProjectService, private route: ActivatedRoute){
   }
 
   ngOnInit(): void 
   {
+    let projectId = Number(this.route.snapshot.paramMap.get('id'));
+    
     /* Inicijalizacija Assignees multiselect polja */
-    let allProjectMemebers = this.projectService.getAllProjectMembers(1);
+    this.projectService.getAllProjectMembers(projectId);
+
+    let allProjectMemebers: Member[] = [];
+    this.projectService.getAllProjectMembers(projectId).subscribe(
+      {
+        next: (members) => {
+          allProjectMemebers = members;
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
 
     for(let member of allProjectMemebers)
     {
@@ -91,7 +106,7 @@ export class NewTaskComponent implements OnInit{
 
     for(let assignee of this.assigneesSelected)
     {
-      this.addTaskRequest.assignees.push(assignee.id);
+      this.addTaskRequest.assignees.push(assignee.userId);
     }
 
     this.addTaskRequest.responsible = this.newTaskForm.value.responsible ?? 0;
@@ -205,7 +220,7 @@ export class NewTaskComponent implements OnInit{
   {
     for(let option of this.assigneesOptions)
     {
-      if(option.element.id == element.id)
+      if(option.element.userId == element.userId)
       {
         option.checked = !option.checked
 
@@ -227,7 +242,7 @@ export class NewTaskComponent implements OnInit{
   {
     for(let i = 0; i < this.assigneesSelected.length; i++)
     {
-      if(assignee.id == this.assigneesSelected[i].id)
+      if(assignee.userId == this.assigneesSelected[i].userId)
       {
         this.assigneesSelected.splice(i, 1);
         break;
@@ -236,7 +251,7 @@ export class NewTaskComponent implements OnInit{
 
     for(let option of this.assigneesOptions)
     {
-      if(option.element.id == assignee.id)
+      if(option.element.userId == assignee.userId)
         option.checked = false;
     }
   }
