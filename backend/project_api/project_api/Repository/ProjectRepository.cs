@@ -108,7 +108,9 @@ namespace project_api.Repository
 
         public async Task<Project>? UpdateAsync(long Id, Project project)
         {
-            var existingProject = await dataContext.Project.FirstOrDefaultAsync(p => p.Id == Id);
+            var existingProject = await dataContext.Project
+                .Include(p => p.Status)
+                .FirstOrDefaultAsync(p => p.Id == Id);
             if (existingProject == null)
             {
                 return null;
