@@ -9,3 +9,7 @@ tr{
 a{
     text-decoration: none;
 }
+
+.header{
+    margin: 25px 0;
+}
