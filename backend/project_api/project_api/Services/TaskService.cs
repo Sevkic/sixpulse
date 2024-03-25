@@ -1,6 +1,7 @@
 ﻿using project_api.Interfaces.RepositoryInterface;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
+using project_api.Repository;
 
 namespace project_api.Services
 {
@@ -61,6 +62,10 @@ namespace project_api.Services
         public async Task<User> DeleteMemberAsync(long UserId, long TaskId)
         {
             return await _taskRepository.DeleteMemberAsync(UserId, TaskId);
+        }
+        public List<Models.Task> getTasksForProject(long Id)
+        {
+            return _taskRepository.getTasksForProject(Id);
         }
     }
 }

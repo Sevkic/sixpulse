@@ -2,9 +2,9 @@
 {
     public class FileService
     {
-        public void SaveFile(IFormFile file)
+        public void SaveFile(IFormFile file, String path)
         {
-            var folder = Path.Combine(Directory.GetCurrentDirectory(), "..\\..\\..\\..\\Files\\UserImages");
+            var folder = Path.Combine(Directory.GetCurrentDirectory(), path);
             if (!Directory.Exists(folder))
             {
                 Directory.CreateDirectory(folder);

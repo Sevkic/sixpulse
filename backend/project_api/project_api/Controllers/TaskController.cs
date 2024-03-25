@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
 using project_api.Models.DTOs;
+using project_api.Services;
 
 namespace project_api.Controllers
 {
@@ -14,12 +15,14 @@ namespace project_api.Controllers
     {
         private readonly ITaskService _taskService;
         private readonly IUserService _userService;
+        private readonly FileService fileService;
         private readonly IMapper mapper;
 
-        public TaskController(ITaskService taskService,IUserService userService,IMapper _mapper)
+        public TaskController(ITaskService taskService,IUserService userService,FileService fileService,IMapper _mapper)
         {
             this._taskService = taskService;
             this._userService = userService;
+            this.fileService = fileService;
             mapper = _mapper;
         }
 
@@ -61,7 +64,31 @@ namespace project_api.Controllers
             return Ok(taskDto);
         }
 
+        [HttpGet]
+        [Route("Project/{Id:long}")]
+        [ProducesResponseType(200, Type = typeof(List<TaskDto>))]
+        public async Task<IActionResult> getAllTasksForProject([FromRoute] long Id)
+        {
+            var tasks = _taskService.getTasksForProject(Id);
 
+            if (tasks == null)
+            {
+                return NotFound();
+            }
+
+            var tasksDto = mapper.Map<List<TaskDto>>(tasks);
+
+            return Ok(tasksDto);
+        }
+
+        [HttpPost]
+        [Route("File/{Id:long}")]
+        public void uploadTaskFile([FromRoute] long Id, IFormFile file)
+        {
+            String path = "..\\..\\..\\..\\Files\\Task\\" + Id;
+
+            fileService.SaveFile(file, path);
+        }
 
     }
 }

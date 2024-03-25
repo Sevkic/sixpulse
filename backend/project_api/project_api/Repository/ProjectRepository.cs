@@ -222,5 +222,17 @@ namespace project_api.Repository
             return project;
 
         }
+
+        public List<Project> getSubprojectsForProject(long ProjectId)
+        {
+            var subprojects = dataContext.Project.Where(p => p.parent.Id == ProjectId).ToList();
+
+            if(subprojects == null)
+            {
+                return null;
+            }
+
+            return subprojects;
+        }
     }
 }
