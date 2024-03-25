@@ -5,10 +5,11 @@
         <app-detect-filter-expandable-bar></app-detect-filter-expandable-bar>
     </div>
     
-    <div (click)="show(0)" style="border: 1px solid black;">
-        <p>Active</p>
-    </div>
-        <div *ngIf="prikaz[0]" class="table-responsive">
+    <div *ngFor="let status of statusi; let i= index">
+        <div class="red" (click)="show(i)" style="border: 1px solid black;">
+            <p>{{status+ " ("+active.length+")"}}</p>
+        </div>
+        <div *ngIf="prikaz[i] && status=='Active'" class="table-responsive">
             <table class="table">
             <thead>
               <tr>
@@ -16,6 +17,7 @@
                 <th scope="col">Started</th>
                 <th scope="col">Deadline</th>
                 <th scope="col">Owner</th>
+                <th scope="col"></th>
               </tr>
               </thead>
               <tbody>
@@ -28,12 +30,9 @@
                 </tr>
               </tbody>
             </table>
-          </div>
+        </div>
 
-    <div class="align-middle" (click)="show(1)" style="border: 1px solid black;">
-        <p>On hold</p>
-    </div>
-        <div *ngIf="prikaz[1]" class="table-responsive">
+        <div *ngIf="prikaz[i] && status=='On hold'" class="table-responsive">
             <table class="table">
             <thead>
               <tr>
@@ -41,10 +40,11 @@
                 <th scope="col">Started</th>
                 <th scope="col">Deadline</th>
                 <th scope="col">Owner</th>
+                <th scope="col"></th>
               </tr>
               </thead>
               <tbody>
-                <tr *ngFor="let a of active">
+                <tr *ngFor="let a of onHold">
                   <td>{{a.name}}</td>
                   <td>Cell</td>
                   <td>{{a.deadline}}</td>
@@ -53,12 +53,9 @@
                 </tr>
               </tbody>
             </table>
-          </div>
+        </div>
 
-    <div (click)="show(2)" style="border: 1px solid black;">
-        <p>Closed</p>
-    </div>
-        <div *ngIf="prikaz[2]" class="table-responsive">
+        <div *ngIf="prikaz[i] && status=='Closed'" class="table-responsive">
             <table class="table">
             <thead>
               <tr>
@@ -66,10 +63,11 @@
                 <th scope="col">Started</th>
                 <th scope="col">Deadline</th>
                 <th scope="col">Owner</th>
+                <th scope="col"></th>
               </tr>
               </thead>
               <tbody>
-                <tr *ngFor="let a of active">
+                <tr *ngFor="let a of closed">
                   <td>{{a.name}}</td>
                   <td>Cell</td>
                   <td>{{a.deadline}}</td>
@@ -78,7 +76,11 @@
                 </tr>
               </tbody>
             </table>
-          </div>
+        </div>
+
+    </div>
+
+    
 
 
 </div>

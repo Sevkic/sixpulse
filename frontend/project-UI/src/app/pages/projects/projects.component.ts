@@ -8,7 +8,9 @@ import { Project } from '../../models/project.model';
 })
 export class ProjectsComponent {
 
+  statusi = ["Active","On hold","Closed"];
   prikaz =[false,false,false];
+
 
   p1 = new Project();
   p2 = new Project();
