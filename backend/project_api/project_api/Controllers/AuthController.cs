@@ -46,7 +46,7 @@ namespace project_api.Controllers
             var token = _tokenService.GenerateToken(user);
 
 
-            return Ok(new { token = token });
+            return Ok(new { token = token, user.UserId });
         }
 
         [HttpPost("register")]
