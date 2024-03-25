@@ -63,7 +63,7 @@ namespace project_api.Services
 
         public async Task<bool> SetTaskStatus(long activityId, long statusId)
         {
-            return await _taskRepository.SetTaskStatus(activityId, status);
+            return await _taskRepository.SetTaskStatus(activityId, statusId);
         }
 
         public async Task<bool> DeleteTaskStatus(long statusId)

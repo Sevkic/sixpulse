@@ -132,7 +132,7 @@ namespace project_api.Controllers
             }
         }
 
-        [HttpGet("{activityId}")]
+        [HttpGet]
         public async Task<IActionResult> GetAllTaskStatuses()
         {
             var activity = await _taskService.GetAllTaskStatuses();
