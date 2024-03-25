@@ -8,7 +8,7 @@ namespace project_api.Repository
     public class TaskRepository : ITaskRepository
     {
         private readonly DataContext _dataContext;
-        
+
 
         public TaskRepository(DataContext dataContext)
         {
@@ -75,7 +75,7 @@ namespace project_api.Repository
                 }
 
 
-                var todo = new Todos { Description = todoDescription , Checked = false };
+                var todo = new Todos { Description = todoDescription, Checked = false };
                 task.Todos.Add(todo);
 
                 await _dataContext.SaveChangesAsync();
@@ -88,66 +88,112 @@ namespace project_api.Repository
             }
         }
 
-    public async Task<bool> RemoveTodoFromTask(long taskId, long todoId)
-    {
-        var task = await _dataContext.Tasks
-            .Include(a => a.Todos)
-            .FirstOrDefaultAsync(a => a.TaskId == taskId);
-
-        if (task == null)
+        public async Task<bool> RemoveTodoFromTask(long taskId, long todoId)
         {
-            return false;
+            var task = await _dataContext.Tasks
+                .Include(a => a.Todos)
+                .FirstOrDefaultAsync(a => a.TaskId == taskId);
+
+            if (task == null)
+            {
+                return false;
+            }
+
+            var todoToRemove = task.Todos.FirstOrDefault(t => t.Id == todoId);
+
+            if (todoToRemove == null)
+            {
+                return false;
+            }
+
+            task.Todos.Remove(todoToRemove);
+            await _dataContext.SaveChangesAsync();
+
+            return true;
         }
 
-        var todoToRemove = task.Todos.FirstOrDefault(t => t.Id == todoId);
-
-        if (todoToRemove == null)
+        public async Task<bool> UpdateTodoStatus(long taskId, long todoId)
         {
-            return false;
+            var task = await _dataContext.Tasks
+                .Include(a => a.Todos)
+                .FirstOrDefaultAsync(a => a.TaskId == taskId);
+
+            if (task == null)
+            {
+                return false;
+            }
+
+            var todo = task.Todos.FirstOrDefault(t => t.Id == todoId);
+
+            if (todo == null)
+            {
+                return false;
+            }
+
+            todo.Checked = !todo.Checked;
+
+            await _dataContext.SaveChangesAsync();
+
+            return true;
         }
 
-        task.Todos.Remove(todoToRemove);
-        await _dataContext.SaveChangesAsync();
-
-        return true;
-    }
-
-    public async Task<bool> UpdateTodoStatus(long taskId, long todoId)
-    {
-        var task = await _dataContext.Tasks
-            .Include(a => a.Todos)
-            .FirstOrDefaultAsync(a => a.TaskId == taskId);
-
-        if (task == null)
+        public List<Models.Task> getTasksForProject(long Id)
         {
-            return false;
+            var tasks = _dataContext.Tasks.Where(t => t.Project.Id == Id).ToList();
+
+            if (tasks == null)
+            {
+                return null;
+            }
+
+            return tasks;
         }
 
-        var todo = task.Todos.FirstOrDefault(t => t.Id == todoId);
 
-        if (todo == null)
+        public async Task<List<Models.TaskStatus>> GetAllTaskStatuses()
         {
-            return false;
+            return await _dataContext.TaskStatus.ToListAsync();
         }
 
-        todo.Checked = !todo.Checked;
-
-        await _dataContext.SaveChangesAsync();
-
-        return true;
-    }
-
-    public List<Models.Task> getTasksForProject(long Id)
-    {
-        var tasks = _dataContext.Tasks.Where(t => t.Project.Id == Id).ToList();
-
-        if (tasks == null)
+        public async Task<bool> AddTaskStatus(string status)
         {
-            return null;
+            try
+            {
+                var newStatus = new Models.TaskStatus { Name = status }; 
+                _dataContext.TaskStatus.Add(newStatus); 
+                await _dataContext.SaveChangesAsync(); 
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
         }
 
-        return tasks;
-    }
+        public async Task<bool> SetTaskStatus(long activityId, long statusId)
+        {
+            var activity = await _dataContext.Tasks.FindAsync(activityId);
+            if (activity == null)
+                return false;
 
+            var status = await _dataContext.TaskStatus.FindAsync(statusId);
+            if (status == null)
+                return false;
+
+            activity.Status = status;
+            await _dataContext.SaveChangesAsync();
+            return true;
+        }
+
+        public async Task<bool> DeleteTaskStatus(long statusId)
+        {
+            var status = await _dataContext.TaskStatus.FindAsync(statusId);
+            if (status == null)
+                return false;
+
+            _dataContext.TaskStatus.Remove(status);
+            await _dataContext.SaveChangesAsync();
+            return true;
+        }
     }
 }
