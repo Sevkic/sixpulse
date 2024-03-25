@@ -15,12 +15,14 @@ namespace project_api.Controllers
     {
         private readonly ITaskService _taskService;
         private readonly IUserService _userService;
+        private readonly FileService fileService;
         private readonly IMapper mapper;
 
-        public TaskController(ITaskService taskService,IUserService userService,IMapper _mapper)
+        public TaskController(ITaskService taskService,IUserService userService,FileService fileService,IMapper _mapper)
         {
             this._taskService = taskService;
             this._userService = userService;
+            this.fileService = fileService;
             mapper = _mapper;
         }
 
@@ -77,6 +79,15 @@ namespace project_api.Controllers
             var tasksDto = mapper.Map<List<TaskDto>>(tasks);
 
             return Ok(tasksDto);
+        }
+
+        [HttpPost]
+        [Route("File/{Id:long}")]
+        public void uploadTaskFile([FromRoute] long Id, IFormFile file)
+        {
+            String path = "..\\..\\..\\..\\Files\\Task\\" + Id;
+
+            fileService.SaveFile(file, path);
         }
 
     }
