@@ -149,5 +149,11 @@ namespace project_api.Repository
         return tasks;
     }
 
+
+    public async Task<List<int>> GetAllPriorities()
+    {
+        return await _dataContext.Tasks.Select(t => t.Priority).Distinct().ToListAsync();
+    }
+
     }
 }

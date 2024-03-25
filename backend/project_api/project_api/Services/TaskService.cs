@@ -51,5 +51,10 @@ namespace project_api.Services
         {
             return _taskRepository.getTasksForProject(Id);
         }
+
+        public async Task<List<int>> GetAllPriorities()
+        {
+            return await _taskRepository.GetAllPriorities();
+        }
     }
 }

@@ -90,5 +90,17 @@ namespace project_api.Controllers
             fileService.SaveFile(file, path);
         }
 
+        [HttpGet]
+        [Route("Priorities")]
+        [ProducesResponseType(200, Type = typeof(List<int>))]
+        public async Task<IActionResult> GetAllPriorities()
+        {
+            var priorities = await _taskService.GetAllPriorities();
+            return Ok(priorities);
+        }
+
+
+
+
     }
 }
