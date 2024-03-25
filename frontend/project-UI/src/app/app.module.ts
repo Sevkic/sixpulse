@@ -1,7 +1,7 @@
 /* MODULES */
 import { NgModule } from '@angular/core';
 import { BrowserModule, provideClientHydration } from '@angular/platform-browser';
-import { HttpClientModule, provideHttpClient, withFetch } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, HttpClientModule, HttpClientXsrfModule, provideHttpClient, withFetch } from '@angular/common/http';
 import { AppRoutingModule } from './app-routing.module';
 import { MaterialModule } from './material/material.module'; //<-- ovde importovati module iz Angular Material biblioteke
 import { ReactiveFormsModule} from '@angular/forms';
@@ -28,6 +28,7 @@ import { DEFAULT_DIALOG_CONFIG } from '@angular/cdk/dialog';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { DetectFilterExpandableBarComponent } from './components/detect-filter-expandable-bar/detect-filter-expandable-bar.component';
 import { FaIconLibrary, FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { HttpClientInterceptor } from './http-client.interceptor';
 
 
 @NgModule({
@@ -54,13 +55,21 @@ import { FaIconLibrary, FontAwesomeModule } from '@fortawesome/angular-fontaweso
     MaterialModule,
     ReactiveFormsModule,
     HttpClientModule,
+    HttpClientXsrfModule.withOptions({
+      cookieName: 'My-Xsrf-Cookie',
+      headerName: 'My-Xsrf-Header',
+    }),
     FontAwesomeModule
   ],
   providers: [
-    provideClientHydration(),
-    provideAnimationsAsync(),
-    provideHttpClient(withFetch()),
-    {provide: DEFAULT_DIALOG_CONFIG, useValue: {hasBackdrop: true}}
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: HttpClientInterceptor, 
+      // Implement HttpClientInterceptor to handle SSL errors
+      multi: true
+    },
+    provideHttpClient(withFetch()), 
+    // Enable fetch for HttpClient
   ],
   bootstrap: [AppComponent]
 })
