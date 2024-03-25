@@ -57,5 +57,10 @@ namespace project_api.Services
         {
             return await _taskRepository.AddMemberToTask(UserId, TaskId);
         }
+
+        public async Task<User> DeleteMemberAsync(long UserId, long TaskId)
+        {
+            return await _taskRepository.DeleteMemberAsync(UserId, TaskId);
+        }
     }
 }

@@ -36,7 +36,7 @@ namespace project_api.Repository
             return await tasks.Skip(skipResults).Take(pageSize).ToListAsync();
         }
 
-        public async Task<Models.Task> GetByIdAsync(long Id)
+        public async Task<Models.Task?> GetByIdAsync(long Id)
         {
             return await _dataContext.Tasks
                 .Include(a => a.Status)
@@ -191,6 +191,22 @@ namespace project_api.Repository
             await _dataContext.SaveChangesAsync();
 
             return User;
+        }
+
+        public async Task<User> DeleteMemberAsync(long UserId, long TaskId)
+        {
+            var existingUserTask = await _dataContext.UserTasks
+                .FirstOrDefaultAsync(ut => ut.UserId == UserId && ut.TaskId == TaskId);
+
+            if (existingUserTask == null)
+            {
+                return null;
+            }
+
+            _dataContext.UserTasks.Remove(existingUserTask);
+            await _dataContext.SaveChangesAsync();
+
+            return await _dataContext.User.FirstOrDefaultAsync(u => u.UserId == UserId);
         }
     }
 }

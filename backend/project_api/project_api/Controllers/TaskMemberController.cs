@@ -37,7 +37,7 @@ namespace project_api.Controllers
 
         [HttpPost]
         [ProducesResponseType(200, Type = typeof(TaskMembersInfoDto))]
-        public async Task<IActionResult> AddMemberToTask([FromBody] AddMemberToTaskDto addMember)
+        public async Task<IActionResult> AddMemberToTask([FromBody] MemberTask addMember)
         {
 
             var User = await taskService.AddMemberToTask(addMember.UserId, addMember.TaskId);
@@ -48,6 +48,20 @@ namespace project_api.Controllers
             }
 
             return Ok(mapper.Map<TaskMembersInfoDto>(User));
+        }
+
+        [HttpDelete]
+        [ProducesResponseType(200, Type = typeof(TaskMembersInfoDto))]
+        public async Task<IActionResult> RemoveMemberFromTask([FromBody] MemberTask requestDto)
+        {
+            var UserDomainModel = await taskService.DeleteMemberAsync(requestDto.UserId, requestDto.TaskId);
+
+            if (UserDomainModel == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(mapper.Map<TaskMembersInfoDto>(UserDomainModel));
         }
 
     }
