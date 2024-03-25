@@ -37,22 +37,24 @@ namespace project_api
             builder.Services.AddScoped<IUserRepository, UserRepository>();
             builder.Services.AddScoped<IGlobalRoleRepository, GlobalRoleRepository>();
             builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
-            builder.Services.AddScoped<IActivityRepository, ActivityRepository>();
+            builder.Services.AddScoped<ITaskRepository, TaskRepository>();
             builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
             builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
+            builder.Services.AddScoped<IUserActivityRepository, UserActivityRepository>();
 
             //Services
             builder.Services.AddScoped<IUserService, UserService>();
             builder.Services.AddScoped<ITokenService, TokenService>();
-            builder.Services.AddScoped<IActivityService, ActivityService>();
+            builder.Services.AddScoped<ITaskService, TaskService>();
             builder.Services.AddScoped<IProjectService, ProjectService>();
             builder.Services.AddScoped<INotificationService, NotificationService>();
             builder.Services.AddScoped<IEmailService,EmailService>();
             builder.Services.AddScoped<FileService>();
             builder.Services.AddScoped<ITodoRepository, TodoRepository>();
+            builder.Services.AddScoped<IUserActivityService, UserActivityService>();
 
             //AutoMapper
-            builder.Services.AddAutoMapper(typeof(AutoMapperActivity));
+            builder.Services.AddAutoMapper(typeof(AutoMapperTask));
             builder.Services.AddAutoMapper(typeof(AutoMapperUser));
             builder.Services.AddAutoMapper(typeof(AutoMapperProject));
             builder.Services.AddAutoMapper(typeof(AutoMapperNotification));

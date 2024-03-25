@@ -16,6 +16,8 @@ namespace project_api.Repository
             this.dataContext = dataContext;
         }
 
+        //PROJECT FUNCTIONS
+
         public async Task<Project> CreateAsync(Project project)
         {
             var existingProject = await dataContext.Project.FirstOrDefaultAsync(p => p.name == project.name);
@@ -25,12 +27,68 @@ namespace project_api.Repository
                 return null;
             }
 
-            project.startline = DateTime.Now;
             project.Status = await dataContext.ProjectStatus.FirstOrDefaultAsync(a => a.Id == 1);
 
             await dataContext.Project.AddAsync(project);
             await dataContext.SaveChangesAsync();
             return project;
+        }
+
+
+        public async Task<List<ProjectDTO>?> GetAllProjectForUser(long Id, string filterName)
+        {
+            if (!await dataContext.User.AnyAsync(u => u.UserId == Id))
+            {
+                return null;
+            }
+
+
+            var projectIds = await dataContext.ProjectRole
+                .Where(pr => pr.user.UserId == Id)
+                .Select(pr => pr.project.Id)
+
+                .ToListAsync();
+
+            var projects = await dataContext.ProjectRole
+                .Where(p => projectIds.Contains(p.project.Id))
+                .Include(p => p.project)
+                    .ThenInclude(p => p.Status)
+                .Include(p => p.user)
+                .Include(p => p.RoleType)
+                .ToListAsync();
+
+
+            if (!string.IsNullOrWhiteSpace(filterName))
+            {
+                projects = projects.Where(p => p.project.name.Contains(filterName)).ToList();
+            }
+
+            var groupedProjects = projects
+                .GroupBy(p => p.project.Id)
+                .Select(group => new ProjectDTO
+                {
+                    Id = group.Key,
+                    Status = group.First().project.Status.Name,
+                    name = group.First().project.name,
+                    deadline = group.First().project.deadline,
+                    description = group.First().project.description,
+                    startline = group.First().project.startline,
+                    Leaders = group.Where(p => p.RoleType.Id == 2)
+                      .Select(p => new UserProfile
+                      {
+                          CreatorId = p.user.UserId,
+                          profilePicture = p.user.ProfilePhotoPath
+                      })
+                      .ToList()
+                }).ToList();
+
+            return groupedProjects;
+        }
+        public async Task<Project?> GetByIdAsync(long Id)
+        {
+            return await dataContext.Project
+                .Include(p => p.Status)
+                .FirstOrDefaultAsync(p => p.Id == Id);
         }
 
         public async Task<Project?> DeleteProjectAsync(long Id)
@@ -46,37 +104,28 @@ namespace project_api.Repository
             await dataContext.SaveChangesAsync();
 
             return existingProject;
-
         }
 
-        public async Task<List<Project>?> GetAllProjectForUser(long Id, string filterName)
+
+
+
+        public async Task<Project>? UpdateAsync(long Id, Project project)
         {
-            if(!await dataContext.User.AnyAsync(u => u.UserId == Id))
+            var existingProject = await dataContext.Project.FirstOrDefaultAsync(p => p.Id == Id);
+            if (existingProject == null)
             {
                 return null;
             }
+            existingProject.name = project.name;
+            existingProject.startline = project.startline;
+            existingProject.deadline = project.deadline;
+            existingProject.description = project.description;
+            dataContext.SaveChangesAsync();
 
-            var projects = dataContext.ProjectRole
-                .Where(x => x.user.UserId == Id)
-                .Include(x => x.project)
-                    .ThenInclude(x => x.Status)
-                .Select(x => x.project);
-
-            if (!string.IsNullOrWhiteSpace(filterName))
-            {
-                projects = projects.Where(p => p.name.Contains(filterName));
-            }
-
-            return await projects.ToListAsync();
+            return existingProject;
         }
 
-        public async Task<Project?> GetByIdAsync(long Id)
-        {
-            return await dataContext.Project
-                .Include(p => p.Status)
-                .FirstOrDefaultAsync(p => p.Id == Id);
-        }
-
+        // PROJECT MEMBERS FUNCTION
         public async Task<List<ProjectMembersInfoDto>> GetProjectMembers(long Id)
         {
             var membersInfo = await dataContext.ProjectRole
@@ -94,6 +143,87 @@ namespace project_api.Repository
 
             return membersInfo;
         }
+        public async Task<ProjectRole> DeleteMemberAsync(long projectId, long UserId)
+        {
+            var existingRole = await dataContext.ProjectRole
+                .Include(pr => pr.user)
+                .Include(pr => pr.RoleType)
+                .FirstOrDefaultAsync(pr => pr.project.Id == projectId && pr.user.UserId == UserId);
+        
+            if(existingRole == null)
+            {
+                return null;
+            }
 
+            dataContext.ProjectRole.Remove(existingRole);
+            await dataContext.SaveChangesAsync();
+
+            return existingRole;
+        }
+
+        public async Task<ProjectRole> AddMemberToProject(long ProjectId, long UserId, long ProjectRoleId)
+        {
+            var Project = await dataContext.Project.FirstOrDefaultAsync(p => p.Id == ProjectId);
+            var User = await dataContext.User.FirstOrDefaultAsync(p => p.UserId == UserId);
+            var RoleType = await dataContext.ProjectRoleType.FirstOrDefaultAsync(p => p.Id == ProjectRoleId);
+
+            if (Project == null || User == null || RoleType == null)
+            {
+                return null;
+            }
+
+            var alreadyExist = await dataContext.ProjectRole.FirstOrDefaultAsync(pr => pr.user == User && pr.project == Project);
+
+            if (alreadyExist != null)
+            {
+                return null;
+            }
+
+            var ProjectRole = new ProjectRole { project = Project, user = User, RoleType = RoleType };
+
+            await dataContext.ProjectRole.AddAsync(ProjectRole);
+            await dataContext.SaveChangesAsync();
+
+            return ProjectRole;
+        }
+
+        //PROJEC STATUS FUNCTIONS
+        public async Task<List<ProjectStatus>> GetProjectStatuses()
+        {
+            var statuses = await dataContext.ProjectStatus.ToListAsync();
+
+            return statuses;
+        }
+
+        public async Task<ProjectStatus?> GetStatusForProjectById(long Id)
+        {
+            var status = await dataContext.ProjectStatus.FirstOrDefaultAsync(s => s.Id == Id);
+            
+            if(status == null)
+            {
+                return null;
+            }
+
+            return status;
+        }
+
+        public async Task<Project?> UpdateProjectStatusById(long Id, long statusId)
+        {
+            var project = await dataContext.Project.FirstOrDefaultAsync(p => p.Id == Id);
+            var status = await dataContext.ProjectStatus.FirstOrDefaultAsync(ps => ps.Id == statusId);
+
+            if (project == null || status == null)
+            {
+                return null;
+            }
+
+            await Console.Out.WriteLineAsync(status.Name);
+
+            project.Status = status;
+            await dataContext.SaveChangesAsync();
+
+            return project;
+
+        }
     }
 }

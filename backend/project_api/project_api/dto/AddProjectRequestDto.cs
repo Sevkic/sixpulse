@@ -13,5 +13,7 @@ namespace project_api.dto
         public string description { get; set; }
         [Required]
         public DateTime deadline { get; set; }
+        [Required]
+        public DateTime startline { get; set; }
     }
 }

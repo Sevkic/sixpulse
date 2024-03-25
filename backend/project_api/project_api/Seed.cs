@@ -66,34 +66,34 @@ namespace project_api.Data
                 _dataContext.SaveChanges();
             }
 
-            if (!_dataContext.ActivityStatus.Any())
+            if (!_dataContext.TaskStatus.Any())
             {
 
-                var statuses = new List<ActivityStatus>
+                var statuses = new List<Models.TaskStatus>
                 {
-                    new ActivityStatus
+                    new Models.TaskStatus
                     {
                         Id = 1,
                         Name = "TO DO"
                     },
-                    new ActivityStatus
+                    new Models.TaskStatus
                     {
                         Id = 2,
                         Name = "IN PROGRESS"
                     },
-                    new ActivityStatus
+                    new Models.TaskStatus
                     {
                         Id = 3,
                         Name = "REVIEW"
                     },
-                    new ActivityStatus
+                    new Models.TaskStatus
                     {
                         Id = 4,
                         Name = "DONE"
                     },
                 };
 
-                _dataContext.ActivityStatus.AddRange(statuses);
+                _dataContext.TaskStatus.AddRange(statuses);
                 _dataContext.SaveChanges();
             }
 
@@ -215,61 +215,61 @@ namespace project_api.Data
             }
 
 
-            if (!_dataContext.Activity.Any())
+            if (!_dataContext.Tasks.Any())
             {
-                var activities = new List<Activity>
+                var tasks = new List<Models.Task>
                 {
-                    new Activity
+                    new Models.Task
                     {
-                        ActivityId = 1,
+                        TaskId = 1,
                         Name = "Task 1",
                         StartTime = DateTime.Now,
                         EndTime = DateTime.Now.AddHours(8),
                         Priority = 1,
                         Description = "Task 1 description",
                         Points = 5,
-                        Status = _dataContext.ActivityStatus.FirstOrDefault(ac => ac.Id == 1),
+                        Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 1),
                         Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1)
                     },
-                    new Activity
+                    new Models.Task
                     {
-                        ActivityId = 2,
+                        TaskId = 2,
                         Name = "Task 2",
                         StartTime = DateTime.Now,
                         Description = "Task 2 description",
                         EndTime = DateTime.Now.AddHours(8),
                         Priority = 2,
                         Points = 5,
-                        Status = _dataContext.ActivityStatus.FirstOrDefault(ac => ac.Id == 1),
+                        Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 1),
                         Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1)
                     },
-                    new Activity
+                    new Models.Task
                     {
-                        ActivityId = 3,
+                        TaskId = 3,
                         Name = "Task 3",
                         StartTime = DateTime.Now,
                         Description = "Task 3 description",
                         EndTime = DateTime.Now.AddHours(8),
                         Priority = 3,
                         Points = 5,
-                        Status = _dataContext.ActivityStatus.FirstOrDefault(ac => ac.Id == 2),
+                        Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 2),
                         Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1)
                     },
-                     new Activity
+                     new Models.Task
                     {
-                        ActivityId = 4,
+                        TaskId = 4,
                         Name = "Task 4",
                         Description = "Task 4 description",
                         StartTime = DateTime.Now,
                         EndTime = DateTime.Now.AddHours(8),
                         Priority = 1,
                         Points = 5,
-                        Status = _dataContext.ActivityStatus.FirstOrDefault(ac => ac.Id == 1),
+                        Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 1),
                         Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1)
                     },
 
                 };
-                _dataContext.Activity.AddRange(activities);
+                _dataContext.Tasks.AddRange(tasks);
                 _dataContext.SaveChanges();
             }
 
@@ -282,21 +282,21 @@ namespace project_api.Data
                     {
                         Id = 1,
                         user = _dataContext.User.FirstOrDefault(u => u.UserId == 2),
-                        RoleType = _dataContext.ProjectRoleType.FirstOrDefault(pr => pr.Id == 1),
+                        RoleType = _dataContext.ProjectRoleType.FirstOrDefault(pr => pr.Id == 2),
                         project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1),
                     },
                      new ProjectRole
                     {
                         Id = 2,
                         user = _dataContext.User.FirstOrDefault(u => u.UserId == 3),
-                        RoleType = _dataContext.ProjectRoleType.FirstOrDefault(pr => pr.Id == 2),
+                        RoleType = _dataContext.ProjectRoleType.FirstOrDefault(pr => pr.Id == 3),
                         project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1),
                     },
                       new ProjectRole
                     {
                         Id = 3,
                         user = _dataContext.User.FirstOrDefault(u => u.UserId == 4),
-                        RoleType = _dataContext.ProjectRoleType.FirstOrDefault(pr => pr.Id == 2),
+                        RoleType = _dataContext.ProjectRoleType.FirstOrDefault(pr => pr.Id == 3),
                         project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1),
                     }
                 };
@@ -305,37 +305,53 @@ namespace project_api.Data
                 _dataContext.SaveChanges();
             }
 
-            if (!_dataContext.UserActivities.Any())
+            if (!_dataContext.UserTasks.Any())
             {
 
-                var userActivities = new List<UserActivity>
+                var userTasks = new List<UserTask>
                 {
-                    new UserActivity
+                    new UserTask
                     {
                         User = _dataContext.User.FirstOrDefault(u => u.UserId == 3),
-                        Activity = _dataContext.Activity.FirstOrDefault(pr => pr.ActivityId == 1),
+                        Task = _dataContext.Tasks.FirstOrDefault(pr => pr.TaskId == 1),
                     },
-                    new UserActivity
+                    new UserTask
                     {
                         User = _dataContext.User.FirstOrDefault(u => u.UserId == 3),
-                        Activity = _dataContext.Activity.FirstOrDefault(pr => pr.ActivityId == 2),
+                        Task = _dataContext.Tasks.FirstOrDefault(pr => pr.TaskId == 2),
                     },
-                    new UserActivity
+                    new UserTask
                     {
                         User = _dataContext.User.FirstOrDefault(u => u.UserId == 4),
-                        Activity = _dataContext.Activity.FirstOrDefault(pr => pr.ActivityId == 3),
+                        Task = _dataContext.Tasks.FirstOrDefault(pr => pr.TaskId == 3),
                     },
-                    new UserActivity
+                    new UserTask
                     {
                         User = _dataContext.User.FirstOrDefault(u => u.UserId == 4),
-                        Activity = _dataContext.Activity.FirstOrDefault(pr => pr.ActivityId == 4),
+                        Task = _dataContext.Tasks.FirstOrDefault(pr => pr.TaskId == 4),
                     }
                 };
 
-                _dataContext.UserActivities.AddRange(userActivities);
+                _dataContext.UserTasks.AddRange(userTasks);
                 _dataContext.SaveChanges();
             }
 
+            if(_dataContext.UsersActivity.Any())
+            {
+                var userActivities = new List<Models.userEntity.UserActivity>
+                {
+                    new Models.userEntity.UserActivity
+                    {
+                        Id = 1,
+                        Text = "Task 1",
+                        CreatedDate = DateTime.Now,
+                        User = _dataContext.User.FirstOrDefault(u => u.UserId == 1)
+                    }
+                };
+
+                _dataContext.UsersActivity.AddRange(userActivities);
+                _dataContext.SaveChanges();
+            }
         }
     }
 }

@@ -5,11 +5,23 @@ namespace project_api.Interfaces.RepositoryInterface
 {
     public interface IProjectRepository
     {
-        Task<List<Project>?> GetAllProjectForUser(long Id, string filterName);
+        //PROJECT FUNCTIONS
+        Task<List<ProjectDTO>?> GetAllProjectForUser(long Id, string filterName);
         Task<Project?> GetByIdAsync(long Id);
-        Task<List<ProjectMembersInfoDto>> GetProjectMembers(long Id);
         Task<Project> CreateAsync(Project project);
         Task<Project?> DeleteProjectAsync(long Id);
+        Task<Project>? UpdateAsync(long Id, Project project);
+        
+        // PROJECT MEMBERS FUNCTIONS
+
+        Task<List<ProjectMembersInfoDto>> GetProjectMembers(long Id);
+        Task<ProjectRole> DeleteMemberAsync(long projectId,long UserId);
+        Task<ProjectRole> AddMemberToProject(long ProjectId,long UserId,long ProjectRoleId);
+
+        // PROJECT STATUS FUNCTIONS
+        Task<List<ProjectStatus>> GetProjectStatuses();
+        Task<ProjectStatus?> GetStatusForProjectById(long Id);
+        Task<Project?> UpdateProjectStatusById(long Id,long statusId);
 
     }
 }

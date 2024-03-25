@@ -1,0 +1,51 @@
+﻿using project_api.Interfaces.RepositoryInterface;
+using project_api.Interfaces.ServiceInterface;
+using project_api.Models;
+
+namespace project_api.Services
+{
+    public class TaskService : ITaskService
+    {
+        private readonly ITaskRepository _taskRepository;
+        private readonly ITodoRepository _todoRepository;
+
+        public TaskService(ITaskRepository taskRepository, ITodoRepository todoRepository)
+        {
+            this._taskRepository = taskRepository;
+            this._todoRepository = todoRepository;
+        }
+
+        public async Task<List<Models.Task>> GetAllTasksForUserAsync(long UserId, string? filterName, int pageNumber = 1, int pageSize = 1000)
+        {
+            return await _taskRepository.GetAllTasksForUserAsync(UserId,filterName,pageNumber,pageSize);
+        }
+
+        public async Task<Models.Task> GetByIdAsync(long Id)
+        {
+            return await _taskRepository.GetByIdAsync(Id);
+        }
+
+
+        public async Task<List<Todos>> GetTodosForTask(long taskId)
+        {
+            return await _taskRepository.GetTodosForTask(taskId);
+        }
+
+        public async Task<bool> AddTodoToTask(long taskId, string todoDescription)
+        {
+            return await _taskRepository.AddTodoToTask(taskId,todoDescription);
+        }
+
+        public async Task<bool> RemoveTodoFromTask(long taskId, long todoId)
+        {
+            return await _taskRepository.RemoveTodoFromTask(taskId,todoId);
+        }
+
+        public async Task<bool> UpdateTodoStatus(long taskId, long todoId)
+        {
+           return await _taskRepository.UpdateTodoStatus(taskId,todoId);
+        }
+
+       
+    }
+}

@@ -32,7 +32,7 @@ namespace project_api.Services
 
         public async Task<User> Authenticate(string username, string password)
         {
-            _logger.LogInformation($"Authenticating user: {username}");
+            _logger.LogInformation($"Authenticating User: {username}");
 
             var user = await _userRepository.GetByUsername(username, password);
 
@@ -43,13 +43,13 @@ namespace project_api.Services
                 return user; 
             }
 
-            _logger.LogWarning($"Authentication failed for user: {username}");
+            _logger.LogWarning($"Authentication failed for User: {username}");
             return null;
         }
 
         public async Task<User> RegisterUserAsync(User user)
         {
-            _logger.LogInformation($"Registering user: {user.Username}");
+            _logger.LogInformation($"Registering User: {user.Username}");
 
             try
             {
@@ -59,7 +59,7 @@ namespace project_api.Services
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, $"Error registering user: {user.Username}");
+                _logger.LogError(ex, $"Error registering User: {user.Username}");
                 throw;
             }
 
@@ -105,7 +105,7 @@ namespace project_api.Services
         }
         public async Task<bool> ChangeUserPassword(string username, string newPassword)
         {
-            _logger.LogInformation($"Changing password for user: {username}");
+            _logger.LogInformation($"Changing password for User: {username}");
 
             var user = await _userRepository.GetByUsername(username);
 
@@ -118,9 +118,14 @@ namespace project_api.Services
             user.Password = newPassword;
             _userRepository.UpdateUser(user);
 
-            _logger.LogInformation($"Password changed successfully for user: {username}");
+            _logger.LogInformation($"Password changed successfully for User: {username}");
             return true;
         }
 
+        public User getUserByUsername(string username)
+        {
+            User user = _userRepository.GetByUsername(username).Result;
+            return user;
+        }
     }
 }
