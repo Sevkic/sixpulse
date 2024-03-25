@@ -99,6 +99,19 @@ namespace project_api.Controllers
             return Ok(priorities);
         }
 
+        [HttpPost("{taskId}/priority")]
+        public async Task<IActionResult> SetTaskPriority(long taskId,int priority)
+        {
+            var isSet = await _taskService.SetTaskPriority(taskId, priority);
+            if (isSet)
+            {
+                return Ok("Task priority successfully updated.");
+            }
+            else
+            {
+                return NotFound("Task not found.");
+            }
+        }
 
 
 

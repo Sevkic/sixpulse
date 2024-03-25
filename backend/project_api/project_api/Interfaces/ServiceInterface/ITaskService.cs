@@ -12,5 +12,6 @@ namespace project_api.Interfaces.ServiceInterface
         public Task<bool> UpdateTodoStatus(long TaskId, long todoId);
         List<Models.Task> getTasksForProject(long Id);
         Task<List<int>> GetAllPriorities();
+        Task<bool> SetTaskPriority(long taskId, int priority);
     }
 }

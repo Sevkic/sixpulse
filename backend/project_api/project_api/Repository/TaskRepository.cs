@@ -149,6 +149,18 @@ namespace project_api.Repository
             return tasks;
         }
 
+        public async Task<bool> SetTaskPriority(long taskId, int priority)
+        {
+            var task = await _dataContext.Tasks.FirstOrDefaultAsync(t => t.TaskId == taskId);
+            if (task == null)
+                return false;
+
+            task.Priority = (PriorityEnum)priority;
+
+            await _dataContext.SaveChangesAsync();
+            return true;
+        }
+
 
         public async Task<List<int>> GetAllPriorities()
         {
@@ -157,5 +169,6 @@ namespace project_api.Repository
 
 
         }
+
     }
 }

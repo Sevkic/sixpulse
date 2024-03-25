@@ -13,5 +13,6 @@ namespace project_api.Interfaces.RepositoryInterface
         public System.Threading.Tasks.Task SaveChangesAsync();
         public List<Models.Task> getTasksForProject(long Id);
         public Task<List<int>> GetAllPriorities();
+        Task<bool> SetTaskPriority(long taskId, int priority);
     }
 }
