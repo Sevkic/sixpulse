@@ -1,81 +1,86 @@
-<div class="wrapper">
-    <a class="route" href="http://localhost:4200/projects">Projects</a>
-    <div class="header">
-        <div class="left-header">
-            <h1>Projects</h1>
-        </div>
-        <div class="right-header">
-            <button class="add-projects" mat-flat-button>+ Add projects</button>
-        </div>
-    </div>
+<div class="container">
+    
     <div class="filter">
         <!-- TODO !-->
         <app-detect-filter-expandable-bar></app-detect-filter-expandable-bar>
     </div>
     
-    <div class="table">
-        <div class="row">
-            <div class="row-el">
-                <span>Title</span>
-            </div>
-            <div class="row-el">
-                <span>Status</span>
-            </div>
-            <div class="row-el">
-                <span>Start date</span>
-            </div>
-            <div class="row-el">
-                <span>Deadline</span>
-            </div>
-            <div class="row-el">
-                <span>Owner</span>
-            </div>
-            <div class="row-el">
-                <span></span>
-            </div>
-        </div>
-        <div class="row">
-            <div class="row-el">
-                <span>Project 1</span>
-            </div>
-            
-            <div class="row-el">
-                <div class="status">Active</div>
-            </div>
-            <div class="row-el">
-                <span>September 12,2022</span>
-            </div>
-            <div class="row-el">
-                <span>March 12,2023</span>
-            </div>
-            <div class="row-el">
-                <img src="assets/images/profilepic.png" alt="">
-            </div>
-            <div class="row-el">
-                <button class="view" mat-flat-button routerLink="project/3">View</button>
-            </div>
-        </div>
-        <div class="row">
-            <div class="row-el">
-                <span>Project 2</span>
-            </div>
-            <div class="row-el">
-                <div class="status">Active</div>
-            </div>
-            <div class="row-el">
-                <span>October 10,2022</span>
-            </div>
-            <div class="row-el">
-                <span>January 10,2023</span>
-            </div>
-            <div class="row-el">
-                <img src="assets/images/profilepic.png" alt="">
-            </div>
-            <div class="row-el">
-                <button class="view" mat-flat-button routerLink="project/3">View</button>
-            </div>
-        </div>
+    <div (click)="show(0)" style="border: 1px solid black;">
+        <p>Active</p>
     </div>
+        <div *ngIf="prikaz[0]" class="table-responsive">
+            <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">Title</th>
+                <th scope="col">Started</th>
+                <th scope="col">Deadline</th>
+                <th scope="col">Owner</th>
+              </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let a of active">
+                  <td>{{a.name}}</td>
+                  <td>Cell</td>
+                  <td>{{a.deadline}}</td>
+                  <td>Cell</td>
+                  <td><button type="button" mat-flat-btn>View</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+    <div class="align-middle" (click)="show(1)" style="border: 1px solid black;">
+        <p>On hold</p>
+    </div>
+        <div *ngIf="prikaz[1]" class="table-responsive">
+            <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">Title</th>
+                <th scope="col">Started</th>
+                <th scope="col">Deadline</th>
+                <th scope="col">Owner</th>
+              </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let a of active">
+                  <td>{{a.name}}</td>
+                  <td>Cell</td>
+                  <td>{{a.deadline}}</td>
+                  <td>Cell</td>
+                  <td><button type="button" mat-flat-btn>View</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+    <div (click)="show(2)" style="border: 1px solid black;">
+        <p>Closed</p>
+    </div>
+        <div *ngIf="prikaz[2]" class="table-responsive">
+            <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">Title</th>
+                <th scope="col">Started</th>
+                <th scope="col">Deadline</th>
+                <th scope="col">Owner</th>
+              </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let a of active">
+                  <td>{{a.name}}</td>
+                  <td>Cell</td>
+                  <td>{{a.deadline}}</td>
+                  <td>Cell</td>
+                  <td><button type="button" mat-flat-btn>View</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+
 </div>
 
 <!--<button mat-button routerLink="project/3">Projekat 3</button> -->
