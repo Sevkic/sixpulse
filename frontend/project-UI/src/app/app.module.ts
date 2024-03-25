@@ -31,8 +31,6 @@ import { DetectFilterExpandableBarComponent } from './components/detect-filter-e
 import { FaIconLibrary, FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { NewTaskComponent } from './pages/new-task/new-task.component';
 
-
-
 @NgModule({
   declarations: [
     AppComponent,

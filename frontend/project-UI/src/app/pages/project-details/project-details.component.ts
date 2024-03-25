@@ -5,6 +5,8 @@ import { Project, ProjectStatus } from '../../models/project.model';
 import { ActivatedRoute } from '@angular/router';
 import { Member } from '../../models/member.model';
 import { ITaskStatus } from '../../models/task.model';
+import { Dialog } from '@angular/cdk/dialog';
+import { InviteMemberDialogComponent } from '../../components/invite-member-dialog/invite-member-dialog.component';
 
 @Component({
   selector: 'app-project-details',
@@ -18,7 +20,7 @@ export class ProjectDetailsComponent {
   public members: Member[] = [];
   public taskStatus: ITaskStatus[];
 
-  constructor(private projectService: ProjectService, private route: ActivatedRoute)
+  constructor(private projectService: ProjectService, private route: ActivatedRoute, public dialog: Dialog)
   {
     let projectId = Number(this.route.snapshot.paramMap.get('id'));
     console.log("Projekat: ", this.route.snapshot.paramMap.get('id'));
@@ -131,5 +133,13 @@ export class ProjectDetailsComponent {
         this.projectStatusColor = "lightgray";
         break;
     }
+  }
+
+  openDialog(): void {
+    const dialogRef = this.dialog.open<string>(InviteMemberDialogComponent);
+
+    dialogRef.closed.subscribe(result => {
+      console.log('The dialog was closed')
+    });
   }
 }
