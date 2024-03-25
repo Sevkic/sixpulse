@@ -72,5 +72,10 @@ namespace project_api.Services
         {
             return await projectRepository.UpdateProjectStatusById(Id, statusId);
         }
+
+        public List<Project> GetSubprojectsForProject(long ProjectId)
+        {
+            return projectRepository.getSubprojectsForProject(ProjectId);
+        }
     }
 }

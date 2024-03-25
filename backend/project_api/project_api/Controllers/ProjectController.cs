@@ -106,5 +106,21 @@ namespace project_api.Controllers
             return Ok(projectDto);
         }
 
+        [HttpGet]
+        [Route("Subproject/{Id:long}")]
+        public async Task<IActionResult> getSubprojectsForProject([FromRoute] long Id)
+        {
+            var subprojects = projectService.GetSubprojectsForProject(Id);
+
+            if(subprojects == null)
+            {
+                return NotFound();
+            }
+
+            //var subprojectDto = mapper.Map<ProjectDTO>(subprojects);
+
+            return Ok(subprojects);
+        }
+
     }
 }

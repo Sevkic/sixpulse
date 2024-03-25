@@ -966,3 +966,24 @@ SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`,
 FROM `Tasks` AS `t`
 INNER JOIN `Project` AS `p` ON `t`.`ProjectId` = `p`.`Id`
 WHERE `p`.`Id` = @__Id_0
+2024-03-25T13:45:17.5677205Z [Information] Now listening on: https://localhost:7276
+2024-03-25T13:45:17.5717162Z [Information] Now listening on: http://localhost:5002
+2024-03-25T13:45:17.6143005Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-25T13:45:17.6151195Z [Information] Hosting environment: Development
+2024-03-25T13:45:17.6153407Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-25T13:45:29.5248082Z [Information] Executed DbCommand (33ms) [Parameters=[@__ProjectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Project` AS `p`
+LEFT JOIN `Project` AS `p0` ON `p`.`parentId` = `p0`.`Id`
+WHERE `p0`.`Id` = @__ProjectId_0
+2024-03-25T13:45:29.6146704Z [Error] An unhandled exception has occurred while executing the request.
+2024-03-25T13:45:58.2780785Z [Information] Now listening on: https://localhost:7276
+2024-03-25T13:45:58.2808341Z [Information] Now listening on: http://localhost:5002
+2024-03-25T13:45:58.3243984Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-25T13:45:58.3250963Z [Information] Hosting environment: Development
+2024-03-25T13:45:58.3252806Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-25T13:46:07.6552188Z [Information] Executed DbCommand (33ms) [Parameters=[@__ProjectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Project` AS `p`
+LEFT JOIN `Project` AS `p0` ON `p`.`parentId` = `p0`.`Id`
+WHERE `p0`.`Id` = @__ProjectId_0
