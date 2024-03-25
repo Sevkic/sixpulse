@@ -70,8 +70,6 @@ namespace project_api.Controllers
         {
             String path = "..\\..\\..\\..\\Files\\Task\\" + Id;
 
-            fileService.SaveFile(file, path);
-        }
 
     }
 }

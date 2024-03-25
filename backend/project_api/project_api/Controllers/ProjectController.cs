@@ -109,6 +109,23 @@ namespace project_api.Controllers
             return Ok(projectDto);
         }
 
+        [HttpGet]
+        [Route("Subproject/{Id:long}")]
+        [ProducesResponseType(200, Type = typeof(List<ProjectDTO>))]
+        public async Task<IActionResult> getSubprojectsForProject([FromRoute] long Id)
+        {
+            var subprojects = projectService.GetSubprojectsForProject(Id);
+
+            if(subprojects == null)
+            {
+                return NotFound();
+            }
+
+            var subprojectDto = mapper.Map<List<ProjectDTO>>(subprojects);
+
+            return Ok(subprojectDto);
+        }
+
         [HttpPost]
         [Route("File/{Id:long}")]
         public void uploadProjectFile([FromRoute] long Id, IFormFile file)

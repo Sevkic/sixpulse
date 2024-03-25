@@ -11,6 +11,6 @@ namespace project_api.Interfaces.RepositoryInterface
         public Task<bool> RemoveTodoFromTask(long TaskId, long todoId);
         public Task<bool> UpdateTodoStatus(long TaskId, long todoId);
         public System.Threading.Tasks.Task SaveChangesAsync();
-
+        public List<Models.Task> getTasksForProject(long Id);
     }
 }
