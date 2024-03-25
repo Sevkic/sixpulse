@@ -987,3 +987,53 @@ SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, 
 FROM `Project` AS `p`
 LEFT JOIN `Project` AS `p0` ON `p`.`parentId` = `p0`.`Id`
 WHERE `p0`.`Id` = @__ProjectId_0
+2024-03-25T13:48:52.3016345Z [Information] Now listening on: https://localhost:7276
+2024-03-25T13:48:52.3043545Z [Information] Now listening on: http://localhost:5002
+2024-03-25T13:48:52.3470194Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-25T13:48:52.3474260Z [Information] Hosting environment: Development
+2024-03-25T13:48:52.3475989Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-25T13:49:02.4434496Z [Information] Executed DbCommand (30ms) [Parameters=[@__ProjectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Project` AS `p`
+LEFT JOIN `Project` AS `p0` ON `p`.`parentId` = `p0`.`Id`
+WHERE `p0`.`Id` = @__ProjectId_0
+2024-03-25T13:49:13.9692023Z [Information] Executed DbCommand (2ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `Tasks` AS `t`
+INNER JOIN `Project` AS `p` ON `t`.`ProjectId` = `p`.`Id`
+WHERE `p`.`Id` = @__Id_0
+2024-03-25T13:49:53.6676430Z [Information] Now listening on: https://localhost:7276
+2024-03-25T13:49:53.6710150Z [Information] Now listening on: http://localhost:5002
+2024-03-25T13:49:53.7313190Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-25T13:49:53.7317598Z [Information] Hosting environment: Development
+2024-03-25T13:49:53.7319184Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-25T13:50:03.5054722Z [Information] Executed DbCommand (33ms) [Parameters=[@__ProjectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Project` AS `p`
+LEFT JOIN `Project` AS `p0` ON `p`.`parentId` = `p0`.`Id`
+WHERE `p0`.`Id` = @__ProjectId_0
+2024-03-25T13:50:16.8695713Z [Information] Executed DbCommand (1ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `Tasks` AS `t`
+INNER JOIN `Project` AS `p` ON `t`.`ProjectId` = `p`.`Id`
+WHERE `p`.`Id` = @__Id_0
+2024-03-25T13:50:45.5649356Z [Information] Now listening on: https://localhost:7276
+2024-03-25T13:50:45.5675004Z [Information] Now listening on: http://localhost:5002
+2024-03-25T13:50:45.6097256Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-25T13:50:45.6101942Z [Information] Hosting environment: Development
+2024-03-25T13:50:45.6103577Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-25T13:50:55.8870041Z [Information] Executed DbCommand (34ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `Tasks` AS `t`
+INNER JOIN `Project` AS `p` ON `t`.`ProjectId` = `p`.`Id`
+WHERE `p`.`Id` = @__Id_0
+2024-03-25T13:51:58.2391667Z [Information] Now listening on: https://localhost:7276
+2024-03-25T13:51:58.2423098Z [Information] Now listening on: http://localhost:5002
+2024-03-25T13:51:58.2949547Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-25T13:51:58.2954447Z [Information] Hosting environment: Development
+2024-03-25T13:51:58.2955954Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-25T13:52:08.4208343Z [Information] Executed DbCommand (30ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `Tasks` AS `t`
+INNER JOIN `Project` AS `p` ON `t`.`ProjectId` = `p`.`Id`
+WHERE `p`.`Id` = @__Id_0

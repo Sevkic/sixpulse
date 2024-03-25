@@ -108,6 +108,7 @@ namespace project_api.Controllers
 
         [HttpGet]
         [Route("Subproject/{Id:long}")]
+        [ProducesResponseType(200, Type = typeof(List<ProjectDTO>))]
         public async Task<IActionResult> getSubprojectsForProject([FromRoute] long Id)
         {
             var subprojects = projectService.GetSubprojectsForProject(Id);
@@ -117,9 +118,9 @@ namespace project_api.Controllers
                 return NotFound();
             }
 
-            //var subprojectDto = mapper.Map<ProjectDTO>(subprojects);
+            var subprojectDto = mapper.Map<List<ProjectDTO>>(subprojects);
 
-            return Ok(subprojects);
+            return Ok(subprojectDto);
         }
 
     }

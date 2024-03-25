@@ -64,7 +64,7 @@ namespace project_api.Controllers
 
         [HttpGet]
         [Route("Project/{Id:long}")]
-        //[ProducesResponseType(200, Type = typeof(List<TaskDto>))]
+        [ProducesResponseType(200, Type = typeof(List<TaskDto>))]
         public async Task<IActionResult> getAllTasksForProject([FromRoute] long Id)
         {
             var tasks = _taskService.getTasksForProject(Id);
@@ -74,9 +74,9 @@ namespace project_api.Controllers
                 return NotFound();
             }
 
-            //var tasksDto = mapper.Map<List<TaskDto>>(tasks);
+            var tasksDto = mapper.Map<List<TaskDto>>(tasks);
 
-            return Ok(tasks);
+            return Ok(tasksDto);
         }
 
     }
