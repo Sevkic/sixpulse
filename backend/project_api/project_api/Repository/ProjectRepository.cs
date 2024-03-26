@@ -106,12 +106,11 @@ namespace project_api.Repository
             return existingProject;
         }
 
-
-
-
         public async Task<Project>? UpdateAsync(long Id, Project project)
         {
-            var existingProject = await dataContext.Project.FirstOrDefaultAsync(p => p.Id == Id);
+            var existingProject = await dataContext.Project
+                .Include(p => p.Status)
+                .FirstOrDefaultAsync(p => p.Id == Id);
             if (existingProject == null)
             {
                 return null;
@@ -197,9 +196,12 @@ namespace project_api.Repository
 
         public async Task<ProjectStatus?> GetStatusForProjectById(long Id)
         {
-            var status = await dataContext.ProjectStatus.FirstOrDefaultAsync(s => s.Id == Id);
-            
-            if(status == null)
+            var status = await dataContext.Project
+                .Where(p => p.Id == Id)
+                .Select(p => p.Status)
+                .FirstOrDefaultAsync();
+
+            if (status == null)
             {
                 return null;
             }
