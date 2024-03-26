@@ -10,7 +10,7 @@
                 <div class="box-number">{{ countPastDueTasks() }}</div>
             </div>
             <div class="in-progress task-boxes" [class.selected-box]="isBoxSelected('in-progress')"
-                [class.selected-box]="isBoxSelected('in-progress')" (click)="selectTask('in-progress')">
+                (click)="selectTask('in-progress')">
                 <div class="text-box">In progress</div>
                 <div class="box-number">0</div>
             </div>

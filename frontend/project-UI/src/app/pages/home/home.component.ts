@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-home',
@@ -16,21 +17,25 @@ export class HomeComponent implements OnInit {
 
   ngOnInit(): void {
     this.fetchTasks(); 
-    // Call the method to fetch tasks 
-    //when the component initializes
     this.selectTask(this.selectedBox);
   }
 
+  subscribe(
+    next?: ((value: any[]) => void) | null | undefined,
+    error?: ((error: any) => void) | null | undefined,
+    complete?: (() => void) | null | undefined
+  ): Subscription
+  
   fetchTasks(): void {
-    this.http.get<any[]>('https://localhost:7276/api/Task/User/3')
-      .subscribe(
-        (response) => {
+    this.http.get<any[]>('https://localhost:7276/api/Task/User/4')
+      .subscribe({
+        next: (response) => {
           this.tasks = response; // Assuming your backend returns an array of tasks
         },
-        (error) => {
+        error: (error) => {
           console.error('Error fetching tasks:', error);
         }
-      );
+      });
   }
 
   calculateDaysPassed(startTime: string, endTime: string): number {
@@ -51,16 +56,6 @@ export class HomeComponent implements OnInit {
   }
 
   selectTask(boxName: string): void {
-    document.querySelectorAll('.task-boxes').forEach(box => {
-      box.classList.remove('selected-box');
-    });
-
-    document.querySelector('.' + boxName)?.classList.add('selected-box');
     this.selectedBox = boxName;
-    console.log(boxName);
   }
-
-  
-
- 
 }
