@@ -20,10 +20,6 @@ namespace project_api.Interfaces.ServiceInterface
         public Task<User> AddMemberToTask(long UserId, long TaskId);
         public Task<User> DeleteMemberAsync(long UserId, long TaskId);
 
-
-
-
-        List<Models.Task> getTasksForProject(long Id);
         Task<List<Models.TaskStatus>> GetAllTaskStatuses();
         Task<bool> AddTaskStatus(string status);
         Task<bool> SetTaskStatus(long activityId, long statusId);
