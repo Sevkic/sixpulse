@@ -1037,3 +1037,79 @@ SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`,
 FROM `Tasks` AS `t`
 INNER JOIN `Project` AS `p` ON `t`.`ProjectId` = `p`.`Id`
 WHERE `p`.`Id` = @__Id_0
+2024-03-26T23:10:38.9349305Z [Information] Now listening on: https://localhost:7276
+2024-03-26T23:10:38.9378362Z [Information] Now listening on: http://localhost:5002
+2024-03-26T23:10:38.9798336Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-26T23:10:38.9803703Z [Information] Hosting environment: Development
+2024-03-26T23:10:38.9806405Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-03-26T23:10:50.7730611Z [Information] Executed DbCommand (26ms) [Parameters=[@__projectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`ProjectTaskStatusId`, `p`.`ProjectId`, `p`.`TaskStatusId`, `t`.`Id`, `t`.`Name`
+FROM `ProjectTaskStatus` AS `p`
+INNER JOIN `TaskStatus` AS `t` ON `p`.`TaskStatusId` = `t`.`Id`
+WHERE `p`.`ProjectId` = @__projectId_0
+2024-03-26T23:10:50.8469157Z [Error] An unhandled exception has occurred while executing the request.
+2024-03-26T23:12:33.9380106Z [Information] Now listening on: https://localhost:7276
+2024-03-26T23:12:33.9414605Z [Information] Now listening on: http://localhost:5002
+2024-03-26T23:12:33.9843193Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-26T23:12:33.9848106Z [Information] Hosting environment: Development
+2024-03-26T23:12:33.9850599Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-03-26T23:12:40.1795920Z [Information] Executed DbCommand (27ms) [Parameters=[@__projectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`ProjectTaskStatusId`, `p`.`ProjectId`, `p`.`TaskStatusId`, `t`.`Id`, `t`.`Name`
+FROM `ProjectTaskStatus` AS `p`
+INNER JOIN `TaskStatus` AS `t` ON `p`.`TaskStatusId` = `t`.`Id`
+WHERE `p`.`ProjectId` = @__projectId_0
+2024-03-26T23:13:01.1597720Z [Information] Now listening on: https://localhost:7276
+2024-03-26T23:13:01.1629551Z [Information] Now listening on: http://localhost:5002
+2024-03-26T23:13:01.2102246Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-26T23:13:01.2108185Z [Information] Hosting environment: Development
+2024-03-26T23:13:01.2110804Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-03-26T23:13:07.4091477Z [Information] Executed DbCommand (27ms) [Parameters=[@__projectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`ProjectTaskStatusId`, `p`.`ProjectId`, `p`.`TaskStatusId`, `t`.`Id`, `t`.`Name`
+FROM `ProjectTaskStatus` AS `p`
+INNER JOIN `TaskStatus` AS `t` ON `p`.`TaskStatusId` = `t`.`Id`
+WHERE `p`.`ProjectId` = @__projectId_0
+2024-03-26T23:13:25.5304396Z [Information] Executed DbCommand (5ms) [Parameters=[@__projectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`ProjectTaskStatusId`, `p`.`ProjectId`, `p`.`TaskStatusId`, `t`.`Id`, `t`.`Name`
+FROM `ProjectTaskStatus` AS `p`
+INNER JOIN `TaskStatus` AS `t` ON `p`.`TaskStatusId` = `t`.`Id`
+WHERE `p`.`ProjectId` = @__projectId_0
+2024-03-26T23:13:26.2654383Z [Information] Executed DbCommand (2ms) [Parameters=[@__projectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`ProjectTaskStatusId`, `p`.`ProjectId`, `p`.`TaskStatusId`, `t`.`Id`, `t`.`Name`
+FROM `ProjectTaskStatus` AS `p`
+INNER JOIN `TaskStatus` AS `t` ON `p`.`TaskStatusId` = `t`.`Id`
+WHERE `p`.`ProjectId` = @__projectId_0
+2024-03-26T23:13:36.9127794Z [Information] Executed DbCommand (2ms) [Parameters=[@__projectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`ProjectTaskStatusId`, `p`.`ProjectId`, `p`.`TaskStatusId`, `t`.`Id`, `t`.`Name`
+FROM `ProjectTaskStatus` AS `p`
+INNER JOIN `TaskStatus` AS `t` ON `p`.`TaskStatusId` = `t`.`Id`
+WHERE `p`.`ProjectId` = @__projectId_0
+2024-03-26T23:13:59.0182641Z [Information] Executed DbCommand (2ms) [Parameters=[@__projectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`ProjectTaskStatusId`, `p`.`ProjectId`, `p`.`TaskStatusId`, `t`.`Id`, `t`.`Name`
+FROM `ProjectTaskStatus` AS `p`
+INNER JOIN `TaskStatus` AS `t` ON `p`.`TaskStatusId` = `t`.`Id`
+WHERE `p`.`ProjectId` = @__projectId_0
+2024-03-26T23:14:28.3610235Z [Information] Now listening on: https://localhost:7276
+2024-03-26T23:14:28.3645016Z [Information] Now listening on: http://localhost:5002
+2024-03-26T23:14:28.4055735Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-26T23:14:28.4060909Z [Information] Hosting environment: Development
+2024-03-26T23:14:28.4063512Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-03-26T23:14:34.8698877Z [Information] Executed DbCommand (26ms) [Parameters=[@__projectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`ProjectTaskStatusId`, `p`.`ProjectId`, `p`.`TaskStatusId`, `t`.`Id`, `t`.`Name`
+FROM `ProjectTaskStatus` AS `p`
+INNER JOIN `TaskStatus` AS `t` ON `p`.`TaskStatusId` = `t`.`Id`
+WHERE `p`.`ProjectId` = @__projectId_0
+2024-03-26T23:14:38.1119829Z [Information] Executed DbCommand (4ms) [Parameters=[@__projectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`ProjectTaskStatusId`, `p`.`ProjectId`, `p`.`TaskStatusId`, `t`.`Id`, `t`.`Name`
+FROM `ProjectTaskStatus` AS `p`
+INNER JOIN `TaskStatus` AS `t` ON `p`.`TaskStatusId` = `t`.`Id`
+WHERE `p`.`ProjectId` = @__projectId_0
+2024-03-26T23:14:41.6745485Z [Information] Executed DbCommand (2ms) [Parameters=[@__projectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`ProjectTaskStatusId`, `p`.`ProjectId`, `p`.`TaskStatusId`, `t`.`Id`, `t`.`Name`
+FROM `ProjectTaskStatus` AS `p`
+INNER JOIN `TaskStatus` AS `t` ON `p`.`TaskStatusId` = `t`.`Id`
+WHERE `p`.`ProjectId` = @__projectId_0
+2024-03-26T23:14:43.9763582Z [Information] Executed DbCommand (2ms) [Parameters=[@__projectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`ProjectTaskStatusId`, `p`.`ProjectId`, `p`.`TaskStatusId`, `t`.`Id`, `t`.`Name`
+FROM `ProjectTaskStatus` AS `p`
+INNER JOIN `TaskStatus` AS `t` ON `p`.`TaskStatusId` = `t`.`Id`
+WHERE `p`.`ProjectId` = @__projectId_0

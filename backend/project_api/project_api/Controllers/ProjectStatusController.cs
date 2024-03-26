@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using project_api.dto;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
+using project_api.Services;
 
 namespace project_api.Controllers
 {
@@ -63,6 +64,20 @@ namespace project_api.Controllers
             var projectDto = mapper.Map<ReturnSingleProjectDto>(ProjectDomainModel);
 
             return Ok(projectDto);
+        }
+
+
+        [HttpGet("{projectId}/taskstatuses")]
+        public async Task<IActionResult> GetTaskStatusesForProject(long projectId)
+        {
+            var taskStatuses = await projectService.GetTaskStatusesForProjectAsync(projectId);
+
+            if (taskStatuses == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(taskStatuses);
         }
     }
 }
