@@ -67,5 +67,24 @@ namespace project_api.Services
         {
             return _taskRepository.getTasksForProject(Id);
         }
+        public async Task<List<Models.TaskStatus>> GetAllTaskStatuses()
+        {
+            return await _taskRepository.GetAllTaskStatuses();
+        }
+
+        public async Task<bool> AddTaskStatus(string status)
+        {
+            return await _taskRepository.AddTaskStatus(status);
+        }
+
+        public async Task<bool> SetTaskStatus(long activityId, long statusId)
+        {
+            return await _taskRepository.SetTaskStatus(activityId, statusId);
+        }
+
+        public async Task<bool> DeleteTaskStatus(long statusId)
+        {
+            return await _taskRepository.DeleteTaskStatus(statusId);
+        }
     }
 }

@@ -90,5 +90,61 @@ namespace project_api.Controllers
             fileService.SaveFile(file, path);
         }
 
+        [HttpDelete]
+        public async Task<IActionResult> DeleteTaskStatus(long statusId)
+        {
+            var isDeleted = await _taskService.DeleteTaskStatus(statusId);
+            if (isDeleted)
+            {
+                return Ok("Activity successfully deleted.");
+            }
+            else
+            {
+                return NotFound("Activity not found.");
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> AddATaskStatus(string name)
+        {
+            var isAdded = await _taskService.AddTaskStatus(name);
+            if (isAdded)
+            {
+                return Ok("Activity status successfully added.");
+            }
+            else
+            {
+                return BadRequest("Failed to add activity status.");
+            }
+        }
+
+        [HttpPost("{taskId}/status")]
+        public async Task<IActionResult> SetTaskStatus(long taskId, long statusId)
+        {
+            var isUpdated = await _taskService.SetTaskStatus(taskId, statusId);
+            if (isUpdated)
+            {
+                return Ok("Activity status successfully updated.");
+            }
+            else
+            {
+                return NotFound("Activity not found.");
+            }
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetAllTaskStatuses()
+        {
+            var activity = await _taskService.GetAllTaskStatuses();
+            if (activity != null)
+            {
+                return Ok(activity);
+            }
+            else
+            {
+                return NotFound("Activity not found.");
+            }
+        }
+
     }
 }

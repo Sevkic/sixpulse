@@ -8,7 +8,7 @@ namespace project_api.Repository
     public class TaskRepository : ITaskRepository
     {
         private readonly DataContext _dataContext;
-        
+
 
         public TaskRepository(DataContext dataContext)
         {
@@ -79,7 +79,7 @@ namespace project_api.Repository
                 }
 
 
-                var todo = new Todos { Description = todoDescription , Checked = false };
+                var todo = new Todos { Description = todoDescription, Checked = false };
                 task.Todos.Add(todo);
 
                 await _dataContext.SaveChangesAsync();
@@ -221,5 +221,51 @@ namespace project_api.Repository
             return tasks;
         }
 
+
+        public async Task<List<Models.TaskStatus>> GetAllTaskStatuses()
+        {
+            return await _dataContext.TaskStatus.ToListAsync();
+        }
+
+        public async Task<bool> AddTaskStatus(string status)
+        {
+            try
+            {
+                var newStatus = new Models.TaskStatus { Name = status }; 
+                _dataContext.TaskStatus.Add(newStatus); 
+                await _dataContext.SaveChangesAsync(); 
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        public async Task<bool> SetTaskStatus(long activityId, long statusId)
+        {
+            var activity = await _dataContext.Tasks.FindAsync(activityId);
+            if (activity == null)
+                return false;
+
+            var status = await _dataContext.TaskStatus.FindAsync(statusId);
+            if (status == null)
+                return false;
+
+            activity.Status = status;
+            await _dataContext.SaveChangesAsync();
+            return true;
+        }
+
+        public async Task<bool> DeleteTaskStatus(long statusId)
+        {
+            var status = await _dataContext.TaskStatus.FindAsync(statusId);
+            if (status == null)
+                return false;
+
+            _dataContext.TaskStatus.Remove(status);
+            await _dataContext.SaveChangesAsync();
+            return true;
+        }
     }
 }
