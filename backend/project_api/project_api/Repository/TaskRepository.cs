@@ -15,6 +15,8 @@ namespace project_api.Repository
             _dataContext = dataContext;
         }
 
+        // TASK FUNCTIONS
+
         public async Task<List<Models.Task>> GetAllTasksForUserAsync(long UserId, string? filterName, int pageNumber = 1, int pageSize = 1000)
         {
             var tasks = _dataContext.UserTasks
@@ -34,13 +36,15 @@ namespace project_api.Repository
             return await tasks.Skip(skipResults).Take(pageSize).ToListAsync();
         }
 
-        public async Task<Models.Task> GetByIdAsync(long Id)
+        public async Task<Models.Task?> GetByIdAsync(long Id)
         {
             return await _dataContext.Tasks
                 .Include(a => a.Status)
                 .Include(a => a.Project)
                 .FirstOrDefaultAsync(a => a.TaskId == Id);
         }
+
+        // TODOS FUNCTIONS
 
         public async Task<List<Todos>> GetTodosForTask(long taskId)
         {
@@ -135,6 +139,74 @@ namespace project_api.Repository
             await _dataContext.SaveChangesAsync();
 
             return true;
+        }
+
+
+        //TASK MEMBERS FUNCTIONS
+        public async Task<List<User>> GiveAllMembersOfTask(long Id)
+        {
+            
+            var Task = await _dataContext.Tasks.FirstOrDefaultAsync(t => t.TaskId == Id);
+
+            if(Task == null)
+            {
+                return null;
+            }
+
+            var Users = await _dataContext.UserTasks
+                              .Where(t => t.Task.TaskId == Id)
+                              .Select(u => u.User)
+                              .ToListAsync();
+            return Users;
+        }
+
+        public async Task<User> AddMemberToTask(long UserId, long TaskId)
+        {
+            var User = await _dataContext.User.FirstOrDefaultAsync(u => u.UserId == UserId);
+            var Task = await _dataContext.Tasks.FirstOrDefaultAsync(t => t.TaskId == TaskId);
+
+            if (User == null || Task == null)
+            {
+                return null;
+            }
+
+            var alreadyExist = await _dataContext.UserTasks.FirstOrDefaultAsync(ut => ut.User == User && ut.Task == Task);
+
+            if (alreadyExist != null)
+            {
+                return null;
+            }
+
+            var projectCheck = await _dataContext.ProjectRole
+                                    .AnyAsync(pr => pr.user.UserId == User.UserId && pr.project.Id == Task.Project.Id);
+
+            if(!projectCheck)
+            {
+                return null;
+            }
+
+            var UserTask = new UserTask { User = User, Task = Task };
+
+            await _dataContext.UserTasks.AddAsync(UserTask);
+            await _dataContext.SaveChangesAsync();
+
+            return User;
+        }
+
+        public async Task<User> DeleteMemberAsync(long UserId, long TaskId)
+        {
+            var existingUserTask = await _dataContext.UserTasks
+                .FirstOrDefaultAsync(ut => ut.UserId == UserId && ut.TaskId == TaskId);
+
+            if (existingUserTask == null)
+            {
+                return null;
+            }
+
+            _dataContext.UserTasks.Remove(existingUserTask);
+            await _dataContext.SaveChangesAsync();
+
+            return await _dataContext.User.FirstOrDefaultAsync(u => u.UserId == UserId);
         }
 
         public List<Models.Task> getTasksForProject(long Id)
