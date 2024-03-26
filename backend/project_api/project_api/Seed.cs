@@ -225,7 +225,7 @@ namespace project_api.Data
                         Name = "Task 1",
                         StartTime = DateTime.Now,
                         EndTime = DateTime.Now.AddHours(8),
-                        Priority = 1,
+                        Priority = PriorityEnum.High,
                         Description = "Task 1 description",
                         Points = 5,
                         Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 1),
@@ -238,7 +238,7 @@ namespace project_api.Data
                         StartTime = DateTime.Now,
                         Description = "Task 2 description",
                         EndTime = DateTime.Now.AddHours(8),
-                        Priority = 2,
+                        Priority = PriorityEnum.Urgent,
                         Points = 5,
                         Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 1),
                         Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1)
@@ -250,7 +250,7 @@ namespace project_api.Data
                         StartTime = DateTime.Now,
                         Description = "Task 3 description",
                         EndTime = DateTime.Now.AddHours(8),
-                        Priority = 3,
+                        Priority = PriorityEnum.High,
                         Points = 5,
                         Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 2),
                         Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1)
@@ -262,7 +262,7 @@ namespace project_api.Data
                         Description = "Task 4 description",
                         StartTime = DateTime.Now,
                         EndTime = DateTime.Now.AddHours(8),
-                        Priority = 1,
+                        Priority = PriorityEnum.Low,
                         Points = 5,
                         Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 1),
                         Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1)

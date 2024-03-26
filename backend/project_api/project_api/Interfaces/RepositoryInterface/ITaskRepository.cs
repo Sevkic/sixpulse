@@ -30,5 +30,7 @@ namespace project_api.Interfaces.RepositoryInterface
         Task<bool> AddTaskStatus(string status);
         Task<bool> SetTaskStatus(long activityId, long statusId);
         Task<bool> DeleteTaskStatus(long statusId);
+        public Task<List<int>> GetAllPriorities();
+        Task<bool> SetTaskPriority(long taskId, int priority);
     }
 }

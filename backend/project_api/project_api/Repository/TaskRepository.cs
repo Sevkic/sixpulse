@@ -267,5 +267,26 @@ namespace project_api.Repository
             await _dataContext.SaveChangesAsync();
             return true;
         }
+        public async Task<bool> SetTaskPriority(long taskId, int priority)
+        {
+            var task = await _dataContext.Tasks.FirstOrDefaultAsync(t => t.TaskId == taskId);
+            if (task == null)
+                return false;
+
+            task.Priority = (PriorityEnum)priority;
+
+            await _dataContext.SaveChangesAsync();
+            return true;
+        }
+
+
+        public async Task<List<int>> GetAllPriorities()
+        {
+            var priorities = Enum.GetValues(typeof(PriorityEnum)).Cast<PriorityEnum>().Select(e => (int)e).ToList();
+            return await System.Threading.Tasks.Task.FromResult(priorities);
+
+
+        }
+
     }
 }

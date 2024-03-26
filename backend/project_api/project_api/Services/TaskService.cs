@@ -86,5 +86,15 @@ namespace project_api.Services
         {
             return await _taskRepository.DeleteTaskStatus(statusId);
         }
+
+        public async Task<List<int>> GetAllPriorities()
+        {
+            return await _taskRepository.GetAllPriorities();
+        }
+        public async Task<bool> SetTaskPriority(long taskId, int priority)
+        {
+            return await _taskRepository.SetTaskPriority(taskId, priority);
+        }
+
     }
 }
