@@ -4,13 +4,33 @@ namespace project_api.Interfaces.RepositoryInterface
 {
     public interface ITaskRepository
     {
+
+        // TASK FUNCTIONS
+
         Task<List<Models.Task>> GetAllTasksForUserAsync(long UserId, string? filterName, int pageNumber = 1, int pageSize = 1000);
         public Task<Models.Task> GetByIdAsync(long Id);
+
+        // TODOS FUNCTIONS
+
         public Task<List<Todos>> GetTodosForTask(long TaskId);
         public Task<bool> AddTodoToTask(long TaskId, string todoDescription);
         public Task<bool> RemoveTodoFromTask(long TaskId, long todoId);
         public Task<bool> UpdateTodoStatus(long TaskId, long todoId);
-        public System.Threading.Tasks.Task SaveChangesAsync();
 
+        // TASK MEMBERS FUNCTIONS
+
+        public Task<List<User>> GiveAllMembersOfTask(long Id);
+        public Task<User> AddMemberToTask(long UserId,long TaskId);
+        public Task<User> DeleteMemberAsync(long UserId,long TaskId);
+
+
+        public System.Threading.Tasks.Task SaveChangesAsync();
+        public List<Models.Task> getTasksForProject(long Id);
+        Task<List<Models.TaskStatus>> GetAllTaskStatuses();
+        Task<bool> AddTaskStatus(string status);
+        Task<bool> SetTaskStatus(long activityId, long statusId);
+        Task<bool> DeleteTaskStatus(long statusId);
+        public Task<List<int>> GetAllPriorities();
+        Task<bool> SetTaskPriority(long taskId, int priority);
     }
 }

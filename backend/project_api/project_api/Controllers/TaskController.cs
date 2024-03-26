@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
 using project_api.Models.DTOs;
+using project_api.Services;
 
 namespace project_api.Controllers
 {
@@ -14,12 +15,14 @@ namespace project_api.Controllers
     {
         private readonly ITaskService _taskService;
         private readonly IUserService _userService;
+        private readonly FileService fileService;
         private readonly IMapper mapper;
 
-        public TaskController(ITaskService taskService,IUserService userService,IMapper _mapper)
+        public TaskController(ITaskService taskService,IUserService userService,FileService fileService,IMapper _mapper)
         {
             this._taskService = taskService;
             this._userService = userService;
+            this.fileService = fileService;
             mapper = _mapper;
         }
 
@@ -59,6 +62,111 @@ namespace project_api.Controllers
             var taskDto = mapper.Map<TaskDto>(domainTask);
 
             return Ok(taskDto);
+        }
+
+        [HttpGet]
+        [Route("Project/{Id:long}")]
+        [ProducesResponseType(200, Type = typeof(List<TaskDto>))]
+        public async Task<IActionResult> getAllTasksForProject([FromRoute] long Id)
+        {
+            var tasks = _taskService.getTasksForProject(Id);
+
+            if (tasks == null)
+            {
+                return NotFound();
+            }
+
+            var tasksDto = mapper.Map<List<TaskDto>>(tasks);
+
+            return Ok(tasksDto);
+        }
+
+        [HttpPost]
+        [Route("File/{Id:long}")]
+        public void uploadTaskFile([FromRoute] long Id, IFormFile file)
+        {
+            String path = "..\\..\\..\\..\\Files\\Task\\" + Id;
+
+            fileService.SaveFile(file, path);
+        }
+
+        [HttpDelete]
+        public async Task<IActionResult> DeleteTaskStatus(long statusId)
+        {
+            var isDeleted = await _taskService.DeleteTaskStatus(statusId);
+            if (isDeleted)
+            {
+                return Ok("Activity successfully deleted.");
+            }
+            else
+            {
+                return NotFound("Activity not found.");
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> AddATaskStatus(string name)
+        {
+            var isAdded = await _taskService.AddTaskStatus(name);
+            if (isAdded)
+            {
+                return Ok("Activity status successfully added.");
+            }
+            else
+            {
+                return BadRequest("Failed to add activity status.");
+            }
+        }
+
+        [HttpPost("{taskId}/status")]
+        public async Task<IActionResult> SetTaskStatus(long taskId, long statusId)
+        {
+            var isUpdated = await _taskService.SetTaskStatus(taskId, statusId);
+            if (isUpdated)
+            {
+                return Ok("Activity status successfully updated.");
+            }
+            else
+            {
+                return NotFound("Activity not found.");
+            }
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetAllTaskStatuses()
+        {
+            var activity = await _taskService.GetAllTaskStatuses();
+            if (activity != null)
+            {
+                return Ok(activity);
+            }
+            else
+            {
+                return NotFound("Activity not found.");
+            }
+        }
+
+        [HttpGet]
+        [Route("Priorities")]
+        [ProducesResponseType(200, Type = typeof(List<int>))]
+        public async Task<IActionResult> GetAllPriorities()
+        {
+            var priorities = await _taskService.GetAllPriorities();
+            return Ok(priorities);
+        }
+
+        [HttpPost("{taskId}/priority")]
+        public async Task<IActionResult> SetTaskPriority(long taskId,int priority)
+        {
+            var isSet = await _taskService.SetTaskPriority(taskId, priority);
+            if (isSet)
+            {
+                return Ok("Task priority successfully updated.");
+            }
+            else
+            {
+                return NotFound("Task not found.");
+            }
         }
 
 

@@ -4,11 +4,31 @@ namespace project_api.Interfaces.ServiceInterface
 {
     public interface ITaskService
     {
+        // TASK FUNCTIONS
         Task<List<Models.Task>> GetAllTasksForUserAsync(long UserId,string? filterName, int pageNumber = 1, int pageSize = 1000);
         public Task<Models.Task> GetByIdAsync(long Id);
+        List<Models.Task> getTasksForProject(long Id);
+
+        // TASK TODOS FUNCTIONS
         public Task<List<Todos>> GetTodosForTask(long TaskId);
         public Task<bool> AddTodoToTask(long TaskId, string todoDescription);
         public Task<bool> RemoveTodoFromTask(long TaskId, long todoId);
         public Task<bool> UpdateTodoStatus(long TaskId, long todoId);
+
+        // TASK MEMBERS FUNCTIONS
+        public Task<List<User>> GiveAllMembersOfTask(long Id);
+        public Task<User> AddMemberToTask(long UserId, long TaskId);
+        public Task<User> DeleteMemberAsync(long UserId, long TaskId);
+
+
+
+
+        List<Models.Task> getTasksForProject(long Id);
+        Task<List<Models.TaskStatus>> GetAllTaskStatuses();
+        Task<bool> AddTaskStatus(string status);
+        Task<bool> SetTaskStatus(long activityId, long statusId);
+        Task<bool> DeleteTaskStatus(long statusId);
+        Task<List<int>> GetAllPriorities();
+        Task<bool> SetTaskPriority(long taskId, int priority);
     }
 }
