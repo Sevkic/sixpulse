@@ -135,17 +135,6 @@ namespace project_api.Controllers
             fileService.SaveFile(file, path);
         }
 
-        [HttpGet("{projectId}/taskstatuses")]
-        public async Task<IActionResult> GetTaskStatusesForProject(long projectId)
-        {
-            var taskStatuses = await _projectService.GetTaskStatusesForProjectAsync(projectId);
-
-            if (taskStatuses == null)
-            {
-                return NotFound();
-            }
-
-            return Ok(taskStatuses);
-        }
+       
     }
 }
