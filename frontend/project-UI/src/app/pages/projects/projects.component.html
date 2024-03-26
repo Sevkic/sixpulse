@@ -16,14 +16,32 @@
     </div>
     
     <div *ngFor="let status of statusi; let i= index">
-        <div *ngIf="status=='Active'" class="red" (click)="show(i)" style="border: 1px solid black;">
-            <p>{{status+ " ("+active.length+")"}}</p>
+        <!-- active-->
+        <div class="red align-items-center d-flex justify-content-between" *ngIf="status=='Active'" (click)="show(i)">
+            <div>
+              <span>{{status+ " ("+active.length+")"}}</span>
+            </div>
+            <div>
+              <span>></span>
+            </div>
         </div>
-        <div *ngIf="status=='On hold'" class="red" (click)="show(i)" style="border: 1px solid black;">
-            <p>{{status+ " ("+onHold.length+")"}}</p>
+        <!-- on hold-->
+        <div class="red align-items-center d-flex justify-content-between" *ngIf="status=='On hold'" (click)="show(i)">
+          <div>
+            <span>{{status+ " ("+onHold.length+")"}}</span>
+          </div>
+          <div>
+            <span>></span>
+          </div>
         </div>
-        <div *ngIf="status=='Closed'" class="red" (click)="show(i)" style="border: 1px solid black;">
-            <p>{{status+ " ("+closed.length+")"}}</p>
+        <!-- closed-->
+        <div class="red align-items-center d-flex justify-content-between" *ngIf="status=='Closed'" (click)="show(i)">
+          <div>
+            <span>{{status+ " ("+closed.length+")"}}</span>
+          </div>
+          <div>
+            <span>></span>
+          </div>
         </div>
 
         <div *ngIf="prikaz[i] && status=='Active'" class="table-responsive">

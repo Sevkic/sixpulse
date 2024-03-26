@@ -1,9 +1,12 @@
 .red{
     margin-top: 50px;
+    height: 70px;
+    padding: 0 20px;
+    border: 1px solid #33658A;
 }
 
 tr{
-    border: 1px solid black;
+    border: 1px solid #33658A;
 }
 
 a{
