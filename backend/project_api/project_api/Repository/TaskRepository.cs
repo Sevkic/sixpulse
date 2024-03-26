@@ -209,9 +209,9 @@ namespace project_api.Repository
             return await _dataContext.User.FirstOrDefaultAsync(u => u.UserId == UserId);
         }
 
-        public List<Models.Task> getTasksForProject(long Id)
+        public async Task<List<Models.Task>> getTasksForProject(long Id)
         {
-            var tasks = _dataContext.Tasks.Where(t => t.Project.Id == Id).ToList();
+            var tasks = await _dataContext.Tasks.Where(t => t.Project.Id == Id).ToListAsync();
 
             if (tasks == null)
             {

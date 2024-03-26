@@ -91,7 +91,7 @@ namespace project_api.Repository
                 return null;
             }
             existingNotification.Status = true;
-            dataContext.SaveChangesAsync();
+            await dataContext.SaveChangesAsync();
 
             return existingNotification;
         }

@@ -119,7 +119,7 @@ namespace project_api.Repository
             existingProject.startline = project.startline;
             existingProject.deadline = project.deadline;
             existingProject.description = project.description;
-            dataContext.SaveChangesAsync();
+            await dataContext.SaveChangesAsync();
 
             return existingProject;
         }
@@ -228,9 +228,9 @@ namespace project_api.Repository
 
         }
 
-        public List<Project> getSubprojectsForProject(long ProjectId)
+        public async Task<List<Project>> getSubprojectsForProject(long ProjectId)
         {
-            var subprojects = dataContext.Project.Where(p => p.parent.Id == ProjectId).ToList();
+            var subprojects = await dataContext.Project.Where(p => p.parent.Id == ProjectId).ToListAsync();
 
             if(subprojects == null)
             {

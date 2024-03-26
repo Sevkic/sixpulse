@@ -114,7 +114,7 @@ namespace project_api.Controllers
         [ProducesResponseType(200, Type = typeof(List<ProjectDTO>))]
         public async Task<IActionResult> getSubprojectsForProject([FromRoute] long Id)
         {
-            var subprojects = projectService.GetSubprojectsForProject(Id);
+            var subprojects = await projectService.GetSubprojectsForProject(Id);
 
             if(subprojects == null)
             {

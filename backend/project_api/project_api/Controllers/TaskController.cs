@@ -69,7 +69,7 @@ namespace project_api.Controllers
         [ProducesResponseType(200, Type = typeof(List<TaskDto>))]
         public async Task<IActionResult> getAllTasksForProject([FromRoute] long Id)
         {
-            var tasks = _taskService.getTasksForProject(Id);
+            var tasks = await _taskService.getTasksForProject(Id);
 
             if (tasks == null)
             {
