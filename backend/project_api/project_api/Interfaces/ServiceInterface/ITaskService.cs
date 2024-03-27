@@ -1,4 +1,5 @@
-﻿using project_api.Models;
+﻿using project_api.dto;
+using project_api.Models;
 using project_api.Models.DTOs;
 
 namespace project_api.Interfaces.ServiceInterface
@@ -32,5 +33,9 @@ namespace project_api.Interfaces.ServiceInterface
         Task<bool> DeleteTaskStatus(long statusId);
         Task<List<int>> GetAllPriorities();
         Task<bool> SetTaskPriority(long taskId, int priority);
+
+        List<Models.Task> getLinkedTasks(long taskId);
+        public void linkTasks(LinkedTaskDto linkedTask);
+        public void deleteTaskLink(LinkedTaskDto linkedTask);
     }
 }

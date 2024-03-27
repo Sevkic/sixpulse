@@ -331,6 +331,26 @@ namespace project_api.Data
                 _dataContext.SaveChanges();
             }
 
+            if(!_dataContext.LinkedTasks.Any())
+            {
+                var linkedTasks = new List<LinkedTasks>
+                { 
+                    new LinkedTasks
+                    {
+                        FirstTask = _dataContext.Tasks.FirstOrDefault(t1 => t1.TaskId == 1),
+                        SecondTask = _dataContext.Tasks.FirstOrDefault(t2 => t2.TaskId == 2),
+                    },
+                    new LinkedTasks
+                    {
+                        FirstTask = _dataContext.Tasks.FirstOrDefault(t1 => t1.TaskId == 1),
+                        SecondTask = _dataContext.Tasks.FirstOrDefault(t2 => t2.TaskId == 3)
+                    }
+                };
+
+                _dataContext.LinkedTasks.AddRange(linkedTasks);
+                _dataContext.SaveChanges();
+            }
+
             if(_dataContext.UsersActivity.Any())
             {
                 var userActivities = new List<Models.userEntity.UserActivity>

@@ -1,4 +1,5 @@
-﻿using project_api.Interfaces.RepositoryInterface;
+﻿using project_api.dto;
+using project_api.Interfaces.RepositoryInterface;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
 using project_api.Models.DTOs;
@@ -97,6 +98,20 @@ namespace project_api.Services
             return await _taskRepository.SetTaskPriority(taskId, priority);
         }
 
+        public List<Models.Task> getLinkedTasks(long taskId)
+        {
+            return _taskRepository.getLinkedTasks(taskId);
+        }
+
+        public void linkTasks(LinkedTaskDto linkedTask)
+        {
+            _taskRepository.linkTasks(linkedTask);
+        }
+
+        public void deleteTaskLink(LinkedTaskDto linkedTask)
+        {
+            _taskRepository.deleteTaskLink(linkedTask);
+        }
         public async Task<bool> AddTaskToProjectAsync(TaskDto taskDTO)
         {
             return await _taskRepository.AddTaskToProjectAsync(taskDTO);

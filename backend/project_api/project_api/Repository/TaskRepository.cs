@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Microsoft.EntityFrameworkCore;
 using project_api.Data;
+using project_api.dto;
 using project_api.Interfaces.RepositoryInterface;
 using project_api.Models;
 using project_api.Models.DTOs;
@@ -287,10 +288,44 @@ namespace project_api.Repository
         {
             var priorities = Enum.GetValues(typeof(PriorityEnum)).Cast<PriorityEnum>().Select(e => (int)e).ToList();
             return await System.Threading.Tasks.Task.FromResult(priorities);
-
-
         }
 
+        public List<Models.Task> getLinkedTasks(long taskId)
+        {
+            var tasks = _dataContext.LinkedTasks.Where(x => x.FirstTaskId == taskId)
+                                                .Include(lt => lt.FirstTask)
+                                                .Include(lt => lt.SecondTask)
+                                                .Select(y => y.SecondTask);
+                                                
+            if (tasks == null )
+            {
+                return null;
+            }
+
+            return tasks.ToList();
+        }
+
+        public void linkTasks(LinkedTaskDto linkedTask)
+        {
+            var t1 = _dataContext.Tasks.FirstOrDefault(t => t.TaskId == linkedTask.firstTaskId);
+            var t2 = _dataContext.Tasks.FirstOrDefault(t => t.TaskId == linkedTask.secondTaskId);
+
+            var Linked1 = new LinkedTasks
+            {
+                FirstTask = t1,
+                SecondTask = t2
+            };
+
+            var Linked2 = new LinkedTasks
+            {
+                FirstTask = t2,
+                SecondTask = t1
+            };
+
+            _dataContext.LinkedTasks.Add(Linked1);
+            _dataContext.LinkedTasks.Add(Linked2);
+            _dataContext.SaveChanges();
+        }
         public async Task<bool> AddTaskToProjectAsync(TaskDto taskDto)
         {
             try
@@ -301,6 +336,7 @@ namespace project_api.Repository
                     throw new ArgumentException($"Project with  '{taskDto.ProjectId}' project id not found.");
                 }
 
+        
                 Console.WriteLine(project);
                 
                 
@@ -329,6 +365,18 @@ namespace project_api.Repository
             catch (Exception ex)
             {
                 throw new Exception($"Error adding task to project: {ex.Message}");
+            }
+        }
+        public void deleteTaskLink(LinkedTaskDto linkedTask)
+        {
+            var linked = _dataContext.LinkedTasks.FirstOrDefault(t => t.FirstTaskId == linkedTask.firstTaskId && t.SecondTaskId == linkedTask.secondTaskId);
+            var linked2 = _dataContext.LinkedTasks.FirstOrDefault(t => t.FirstTaskId == linkedTask.secondTaskId && t.SecondTaskId == linkedTask.firstTaskId);
+
+            if (linked != null && linked2 != null)
+            {
+                _dataContext.LinkedTasks.Remove(linked);
+                _dataContext.LinkedTasks.Remove(linked2);
+                _dataContext.SaveChanges();
             }
         }
     }
