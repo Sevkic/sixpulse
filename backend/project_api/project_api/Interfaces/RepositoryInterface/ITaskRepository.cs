@@ -32,5 +32,7 @@ namespace project_api.Interfaces.RepositoryInterface
         Task<bool> DeleteTaskStatus(long statusId);
         public Task<List<int>> GetAllPriorities();
         Task<bool> SetTaskPriority(long taskId, int priority);
+
+        public List<Models.Task> getLinkedTasks(long taskId);
     }
 }

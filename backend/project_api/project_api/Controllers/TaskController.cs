@@ -169,7 +169,17 @@ namespace project_api.Controllers
             }
         }
 
+        [HttpGet("{taskId}/linked")]
+        public async Task<IActionResult> getAllLinkedTasks(long taskId)
+        {
+            var tasks = _taskService.getLinkedTasks(taskId);
 
+            if(tasks == null)
+            {
+                return NotFound();
+            }
 
+            return Ok(tasks);
+        }
     }
 }

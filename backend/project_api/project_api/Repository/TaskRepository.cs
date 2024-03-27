@@ -284,9 +284,21 @@ namespace project_api.Repository
         {
             var priorities = Enum.GetValues(typeof(PriorityEnum)).Cast<PriorityEnum>().Select(e => (int)e).ToList();
             return await System.Threading.Tasks.Task.FromResult(priorities);
-
-
         }
 
+        public List<Models.Task> getLinkedTasks(long taskId)
+        {
+            var tasks = _dataContext.LinkedTasks.Where(x => x.FirstTaskId == taskId)
+                                                .Include(lt => lt.FirstTask)
+                                                .Include(lt => lt.SecondTask)
+                                                .Select(y => y.SecondTask);
+                                                
+            if (tasks == null )
+            {
+                return null;
+            }
+
+            return tasks.ToList();
+        }
     }
 }

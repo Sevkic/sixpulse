@@ -96,5 +96,10 @@ namespace project_api.Services
             return await _taskRepository.SetTaskPriority(taskId, priority);
         }
 
+        public List<Models.Task> getLinkedTasks(long taskId)
+        {
+            return _taskRepository.getLinkedTasks(taskId);
+        }
+
     }
 }
