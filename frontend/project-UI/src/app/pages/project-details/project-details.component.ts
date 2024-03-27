@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { AfterContentChecked, AfterContentInit, AfterViewChecked, AfterViewInit, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from 'ngx-file-drop';
 import { ProjectService } from '../../services/project.service';
 import { Project, ProjectStatus } from '../../models/project.model';
@@ -13,14 +13,22 @@ import { InviteMemberDialogComponent } from '../../components/invite-member-dial
   templateUrl: './project-details.component.html',
   styleUrl: './project-details.component.css'
 })
-export class ProjectDetailsComponent {
+export class ProjectDetailsComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
   public project: Project = new Project();
   public status: ProjectStatus = {id: 0, name: ""};
+  public projectStatusColor: string = "";
+  public allProjectStatus: ProjectStatus[] = [];
   public members: Member[] = [];
-  public taskStatus: ITaskStatus[];
+  public taskStatus: ITaskStatus[] = [];
+
+  @ViewChild('statusBtn') statusBtn!: ElementRef;
+  @ViewChild('statusSpan') statusSpan!: ElementRef;
 
   constructor(private projectService: ProjectService, private route: ActivatedRoute, public dialog: Dialog)
+  {}
+
+  public ngOnInit()
   {
     let projectId = Number(this.route.snapshot.paramMap.get('id'));
     console.log("Projekat: ", this.route.snapshot.paramMap.get('id'));
@@ -35,10 +43,22 @@ export class ProjectDetailsComponent {
       }
     );
 
-    projectService.getProjectStatus(projectId).subscribe(
+    this.projectService.getProjectStatus(projectId).subscribe(
       {
         next: (status) => {
           this.status = status;
+          console.log(this.status);
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
+
+    this.projectService.getAllProjectStatus().subscribe(
+      {
+        next: (status) => {
+          this.allProjectStatus = status;
         },
         error: (response) => {
           console.log(response);
@@ -58,6 +78,16 @@ export class ProjectDetailsComponent {
     );
 
     this.taskStatus = this.projectService.getProjectTaskStatus(projectId);
+  }
+
+  ngAfterViewInit()
+  {
+    this.styleStatus();
+  }
+
+  ngAfterViewChecked()
+  {
+    this.styleStatus();
   }
 
   /* DRAG AND DROP */
@@ -113,12 +143,35 @@ export class ProjectDetailsComponent {
   }
 
   /* Project status change*/
-  public projectStatusColor: string = "lightgreen";
   public changeProjectStatus(status: number)
   {
-    //this.project = this.projectService.changeProjectStatus(this.project.id, status);
+    this.projectService.changeProjectStatus(this.project.id, status).subscribe(
+      {
+        next: () => {
+          this.projectService.getProjectStatus(this.project.id).subscribe(
+            {
+              next: (status) => {
+                this.status = status;
+                console.log(this.status);
+                this.styleStatus();
+              },
+              error: (response) => {
+                console.log(response);
+              }
+            }
+          );
+          
+        },
+        error: () => {
+          console.log("GRESKA - change project status");
+        }
+      }
+    );
+  }
 
-    switch(status)
+  public styleStatus()
+  {
+    switch(this.status.id)
     {
       case 1:
         this.projectStatusColor = "lightgreen";
@@ -127,12 +180,14 @@ export class ProjectDetailsComponent {
         this.projectStatusColor = "yellow";
         break;
       case 3:
-        this.projectStatusColor = "lightblue";
-        break;
-      case 4:
         this.projectStatusColor = "lightgray";
         break;
     }
+
+    this.statusSpan.nativeElement.innerHTML = this.status.name;
+    this.statusBtn.nativeElement.style = 'background-color: ' + this.projectStatusColor;
+
+    console.log("styleStatus izvrsen");
   }
 
   openDialog(): void {
