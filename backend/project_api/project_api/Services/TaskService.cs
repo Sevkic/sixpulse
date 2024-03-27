@@ -1,4 +1,5 @@
-﻿using project_api.Interfaces.RepositoryInterface;
+﻿using project_api.dto;
+using project_api.Interfaces.RepositoryInterface;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
 using project_api.Repository;
@@ -101,5 +102,9 @@ namespace project_api.Services
             return _taskRepository.getLinkedTasks(taskId);
         }
 
+        public void linkTasks(LinkedTaskDto linkedTask)
+        {
+            _taskRepository.linkTasks(linkedTask);
+        }
     }
 }

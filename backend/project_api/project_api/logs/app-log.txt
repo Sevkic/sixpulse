@@ -1054,3 +1054,77 @@ SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`,
 FROM `LinkedTasks` AS `l`
 INNER JOIN `Tasks` AS `t` ON `l`.`SecondTaskId` = `t`.`TaskId`
 WHERE `l`.`FirstTaskId` = @__taskId_0
+2024-03-27T16:24:57.6159844Z [Information] Now listening on: https://localhost:7276
+2024-03-27T16:24:57.6186930Z [Information] Now listening on: http://localhost:5002
+2024-03-27T16:24:57.6615770Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-27T16:24:57.6648183Z [Information] Hosting environment: Development
+2024-03-27T16:24:57.6666668Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-27T16:49:15.4038482Z [Information] Now listening on: https://localhost:7276
+2024-03-27T16:49:15.4064227Z [Information] Now listening on: http://localhost:5002
+2024-03-27T16:49:15.4481316Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-27T16:49:15.4485757Z [Information] Hosting environment: Development
+2024-03-27T16:49:15.4487594Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-27T16:49:29.4499686Z [Information] Executed DbCommand (40ms) [Parameters=[@__linkedTask_firstTaskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `Tasks` AS `t`
+WHERE `t`.`TaskId` = @__linkedTask_firstTaskId_0
+LIMIT 1
+2024-03-27T16:49:29.5226782Z [Information] Executed DbCommand (1ms) [Parameters=[@__linkedTask_secondTaskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `Tasks` AS `t`
+WHERE `t`.`TaskId` = @__linkedTask_secondTaskId_0
+LIMIT 1
+2024-03-27T16:49:29.6283305Z [Information] Executed DbCommand (9ms) [Parameters=[@p0='?' (DbType = Int64), @p1='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+INSERT INTO `LinkedTasks` (`FirstTaskId`, `SecondTaskId`)
+VALUES (@p0, @p1);
+2024-03-27T16:49:48.6375721Z [Information] Executed DbCommand (1ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `LinkedTasks` AS `l`
+INNER JOIN `Tasks` AS `t` ON `l`.`SecondTaskId` = `t`.`TaskId`
+WHERE `l`.`FirstTaskId` = @__taskId_0
+2024-03-27T16:52:39.3609102Z [Information] Now listening on: https://localhost:7276
+2024-03-27T16:52:39.3644499Z [Information] Now listening on: http://localhost:5002
+2024-03-27T16:52:39.4215264Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-27T16:52:39.4266890Z [Information] Hosting environment: Development
+2024-03-27T16:52:39.4269544Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-27T16:53:28.7293921Z [Information] Executed DbCommand (31ms) [Parameters=[@__linkedTask_firstTaskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `Tasks` AS `t`
+WHERE `t`.`TaskId` = @__linkedTask_firstTaskId_0
+LIMIT 1
+2024-03-27T16:53:28.8055072Z [Information] Executed DbCommand (1ms) [Parameters=[@__linkedTask_secondTaskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `Tasks` AS `t`
+WHERE `t`.`TaskId` = @__linkedTask_secondTaskId_0
+LIMIT 1
+2024-03-27T16:53:28.9093210Z [Information] Executed DbCommand (7ms) [Parameters=[@p0='?' (DbType = Int64), @p1='?' (DbType = Int64), @p2='?' (DbType = Int64), @p3='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+INSERT INTO `LinkedTasks` (`FirstTaskId`, `SecondTaskId`)
+VALUES (@p0, @p1),
+(@p2, @p3);
+2024-03-27T16:53:36.9351052Z [Information] Executed DbCommand (1ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `LinkedTasks` AS `l`
+INNER JOIN `Tasks` AS `t` ON `l`.`SecondTaskId` = `t`.`TaskId`
+WHERE `l`.`FirstTaskId` = @__taskId_0
+2024-03-27T16:53:45.9367722Z [Information] Executed DbCommand (1ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `LinkedTasks` AS `l`
+INNER JOIN `Tasks` AS `t` ON `l`.`SecondTaskId` = `t`.`TaskId`
+WHERE `l`.`FirstTaskId` = @__taskId_0
+2024-03-27T16:53:51.0610702Z [Information] Executed DbCommand (1ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `LinkedTasks` AS `l`
+INNER JOIN `Tasks` AS `t` ON `l`.`SecondTaskId` = `t`.`TaskId`
+WHERE `l`.`FirstTaskId` = @__taskId_0
+2024-03-27T16:54:15.7416732Z [Information] Now listening on: https://localhost:7276
+2024-03-27T16:54:15.7442886Z [Information] Now listening on: http://localhost:5002
+2024-03-27T16:54:15.7888580Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-27T16:54:15.7908333Z [Information] Hosting environment: Development
+2024-03-27T16:54:15.7912874Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-27T16:55:05.6614190Z [Information] Now listening on: https://localhost:7276
+2024-03-27T16:55:05.6646007Z [Information] Now listening on: http://localhost:5002
+2024-03-27T16:55:05.7107101Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-27T16:55:05.7114740Z [Information] Hosting environment: Development
+2024-03-27T16:55:05.7150487Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api

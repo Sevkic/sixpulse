@@ -1,4 +1,5 @@
-﻿using project_api.Models;
+﻿using project_api.dto;
+using project_api.Models;
 
 namespace project_api.Interfaces.RepositoryInterface
 {
@@ -34,5 +35,6 @@ namespace project_api.Interfaces.RepositoryInterface
         Task<bool> SetTaskPriority(long taskId, int priority);
 
         public List<Models.Task> getLinkedTasks(long taskId);
+        public void linkTasks(LinkedTaskDto linkedTask);
     }
 }

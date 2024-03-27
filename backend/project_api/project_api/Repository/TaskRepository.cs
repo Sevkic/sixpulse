@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using project_api.Data;
+using project_api.dto;
 using project_api.Interfaces.RepositoryInterface;
 using project_api.Models;
 
@@ -299,6 +300,28 @@ namespace project_api.Repository
             }
 
             return tasks.ToList();
+        }
+
+        public void linkTasks(LinkedTaskDto linkedTask)
+        {
+            var t1 = _dataContext.Tasks.FirstOrDefault(t => t.TaskId == linkedTask.firstTaskId);
+            var t2 = _dataContext.Tasks.FirstOrDefault(t => t.TaskId == linkedTask.secondTaskId);
+
+            var Linked1 = new LinkedTasks
+            {
+                FirstTask = t1,
+                SecondTask = t2
+            };
+
+            var Linked2 = new LinkedTasks
+            {
+                FirstTask = t2,
+                SecondTask = t1
+            };
+
+            _dataContext.LinkedTasks.Add(Linked1);
+            _dataContext.LinkedTasks.Add(Linked2);
+            _dataContext.SaveChanges();
         }
     }
 }
