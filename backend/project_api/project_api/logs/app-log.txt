@@ -1113,3 +1113,125 @@ SELECT `p`.`ProjectTaskStatusId`, `p`.`ProjectId`, `p`.`TaskStatusId`, `t`.`Id`,
 FROM `ProjectTaskStatus` AS `p`
 INNER JOIN `TaskStatus` AS `t` ON `p`.`TaskStatusId` = `t`.`Id`
 WHERE `p`.`ProjectId` = @__projectId_0
+2024-03-26T23:33:54.1815042Z [Information] Now listening on: https://localhost:7276
+2024-03-26T23:33:54.1838730Z [Information] Now listening on: http://localhost:5002
+2024-03-26T23:33:54.2194440Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-26T23:33:54.2199616Z [Information] Hosting environment: Development
+2024-03-26T23:33:54.2201671Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-03-26T23:35:17.7464404Z [Information] Now listening on: https://localhost:7276
+2024-03-26T23:35:17.7504659Z [Information] Now listening on: http://localhost:5002
+2024-03-26T23:35:17.8036576Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-26T23:35:17.8043930Z [Information] Hosting environment: Development
+2024-03-26T23:35:17.8046661Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-03-26T23:36:05.7066602Z [Information] Now listening on: https://localhost:7276
+2024-03-26T23:36:05.7090781Z [Information] Now listening on: http://localhost:5002
+2024-03-26T23:36:05.7530747Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-26T23:36:05.7536198Z [Information] Hosting environment: Development
+2024-03-26T23:36:05.7538869Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-03-26T23:36:20.4536698Z [Information] Executed DbCommand (27ms) [Parameters=[@p0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+INSERT INTO `TaskStatus` (`Name`)
+VALUES (@p0);
+SELECT `Id`
+FROM `TaskStatus`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+2024-03-26T23:36:28.5619847Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`Id`, `t`.`Name`
+FROM `TaskStatus` AS `t`
+2024-03-26T23:39:32.8659732Z [Information] Executed DbCommand (4ms) [Parameters=[@__projectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`ProjectTaskStatusId`, `p`.`ProjectId`, `p`.`TaskStatusId`, `t`.`Id`, `t`.`Name`
+FROM `ProjectTaskStatus` AS `p`
+INNER JOIN `TaskStatus` AS `t` ON `p`.`TaskStatusId` = `t`.`Id`
+WHERE `p`.`ProjectId` = @__projectId_0
+2024-03-26T23:39:46.1760413Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`ProjectTaskStatusId`, `p`.`ProjectId`, `p`.`TaskStatusId`, `t`.`Id`, `t`.`Name`
+FROM `ProjectTaskStatus` AS `p`
+INNER JOIN `TaskStatus` AS `t` ON `p`.`TaskStatusId` = `t`.`Id`
+WHERE `p`.`ProjectId` = @__projectId_0
+2024-03-26T23:39:47.0813444Z [Information] Executed DbCommand (2ms) [Parameters=[@__projectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`ProjectTaskStatusId`, `p`.`ProjectId`, `p`.`TaskStatusId`, `t`.`Id`, `t`.`Name`
+FROM `ProjectTaskStatus` AS `p`
+INNER JOIN `TaskStatus` AS `t` ON `p`.`TaskStatusId` = `t`.`Id`
+WHERE `p`.`ProjectId` = @__projectId_0
+2024-03-26T23:39:50.5696419Z [Information] Executed DbCommand (2ms) [Parameters=[@__projectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`ProjectTaskStatusId`, `p`.`ProjectId`, `p`.`TaskStatusId`, `t`.`Id`, `t`.`Name`
+FROM `ProjectTaskStatus` AS `p`
+INNER JOIN `TaskStatus` AS `t` ON `p`.`TaskStatusId` = `t`.`Id`
+WHERE `p`.`ProjectId` = @__projectId_0
+2024-03-26T23:40:30.5854697Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `Tasks` AS `t`
+WHERE `t`.`TaskId` = @__p_0
+LIMIT 1
+2024-03-26T23:40:30.6177356Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`Id`, `t`.`Name`
+FROM `TaskStatus` AS `t`
+WHERE `t`.`Id` = @__p_0
+LIMIT 1
+2024-03-26T23:40:30.6410959Z [Information] Executed DbCommand (4ms) [Parameters=[@p1='?' (DbType = Int64), @p0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+UPDATE `Tasks` SET `StatusId` = @p0
+WHERE `TaskId` = @p1;
+SELECT ROW_COUNT();
+2024-03-26T23:40:34.2803443Z [Information] Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`Id`, `t`.`Name`
+FROM `TaskStatus` AS `t`
+2024-03-26T23:41:01.2594830Z [Information] Executed DbCommand (2ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`StartTime`, `t`.`StatusId`, `t0`.`Id`, `t0`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Tasks` AS `t`
+INNER JOIN `TaskStatus` AS `t0` ON `t`.`StatusId` = `t0`.`Id`
+INNER JOIN `Project` AS `p` ON `t`.`ProjectId` = `p`.`Id`
+WHERE `t`.`TaskId` = @__Id_0
+LIMIT 1
+2024-03-27T14:58:28.7753622Z [Information] Now listening on: https://localhost:7276
+2024-03-27T14:58:28.7778934Z [Information] Now listening on: http://localhost:5002
+2024-03-27T14:58:28.8169056Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-27T14:58:28.8175317Z [Information] Hosting environment: Development
+2024-03-27T14:58:28.8178008Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-03-27T14:59:16.6378148Z [Information] Executed DbCommand (18ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`Id`, `t`.`Name`
+FROM `TaskStatus` AS `t`
+2024-03-27T15:01:17.8737530Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`Id`, `t`.`Name`
+FROM `TaskStatus` AS `t`
+2024-03-27T15:01:18.1147583Z [Information] Executed DbCommand (16ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Checked`, `t1`.`Description`, `t1`.`TaskId`
+FROM (
+    SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`StartTime`, `t`.`StatusId`
+    FROM `Tasks` AS `t`
+    WHERE `t`.`TaskId` = @__taskId_0
+    LIMIT 1
+) AS `t0`
+LEFT JOIN `Todos` AS `t1` ON `t0`.`TaskId` = `t1`.`TaskId`
+ORDER BY `t0`.`TaskId`
+2024-03-27T15:02:37.2843349Z [Information] Executed DbCommand (5ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`, `p0`.`Id`, `p0`.`Name`
+FROM `Project` AS `p`
+INNER JOIN `ProjectStatus` AS `p0` ON `p`.`StatusId` = `p0`.`Id`
+WHERE `p`.`Id` = @__Id_0
+LIMIT 1
+2024-03-27T15:02:37.3629147Z [Information] Executed DbCommand (2ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Checked`, `t1`.`Description`, `t1`.`TaskId`
+FROM (
+    SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`StartTime`, `t`.`StatusId`
+    FROM `Tasks` AS `t`
+    WHERE `t`.`TaskId` = @__taskId_0
+    LIMIT 1
+) AS `t0`
+LEFT JOIN `Todos` AS `t1` ON `t0`.`TaskId` = `t1`.`TaskId`
+ORDER BY `t0`.`TaskId`
+2024-03-27T15:14:15.6282117Z [Information] Executed DbCommand (1ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`, `p0`.`Id`, `p0`.`Name`
+FROM `Project` AS `p`
+INNER JOIN `ProjectStatus` AS `p0` ON `p`.`StatusId` = `p0`.`Id`
+WHERE `p`.`Id` = @__Id_0
+LIMIT 1
+2024-03-27T15:14:15.6731095Z [Information] Executed DbCommand (2ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Checked`, `t1`.`Description`, `t1`.`TaskId`
+FROM (
+    SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`StartTime`, `t`.`StatusId`
+    FROM `Tasks` AS `t`
+    WHERE `t`.`TaskId` = @__taskId_0
+    LIMIT 1
+) AS `t0`
+LEFT JOIN `Todos` AS `t1` ON `t0`.`TaskId` = `t1`.`TaskId`
+ORDER BY `t0`.`TaskId`

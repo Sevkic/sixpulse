@@ -1,4 +1,5 @@
 ﻿using project_api.Models;
+using project_api.Models.DTOs;
 
 namespace project_api.Interfaces.RepositoryInterface
 {
@@ -32,5 +33,7 @@ namespace project_api.Interfaces.RepositoryInterface
         Task<bool> DeleteTaskStatus(long statusId);
         public Task<List<int>> GetAllPriorities();
         Task<bool> SetTaskPriority(long taskId, int priority);
+        Task<bool> AddTaskToProjectAsync(TaskDto taskDto);
+
     }
 }

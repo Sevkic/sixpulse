@@ -2,6 +2,7 @@
 using project_api.Data;
 using project_api.Interfaces.RepositoryInterface;
 using project_api.Models;
+using project_api.Models.DTOs;
 
 namespace project_api.Repository
 {
@@ -288,5 +289,35 @@ namespace project_api.Repository
 
         }
 
+        public async Task<bool> AddTaskToProjectAsync(TaskDto taskDto)
+        {
+            try
+            {
+                var project = await _dataContext.Project.FirstOrDefaultAsync(p => p.name == taskDto.Project);
+                if (project == null)
+                {
+                    throw new ArgumentException($"Project with name '{taskDto.Project}' not found.");
+                }
+
+                var task = new Models.Task
+                {
+                    StartTime = taskDto.StartTime,
+                    EndTime = taskDto.EndTime,
+                    Priority = (PriorityEnum)taskDto.Priority,
+                    Name = taskDto.Name,
+                    Project = project,
+                };
+
+                _dataContext.Tasks.Add(task);
+
+                await _dataContext.SaveChangesAsync();
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error adding task to project: {ex.Message}");
+            }
+        }
     }
 }
