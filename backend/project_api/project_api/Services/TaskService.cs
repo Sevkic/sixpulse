@@ -2,6 +2,7 @@
 using project_api.Interfaces.RepositoryInterface;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
+using project_api.Models.DTOs;
 using project_api.Repository;
 
 namespace project_api.Services
@@ -110,6 +111,10 @@ namespace project_api.Services
         public void deleteTaskLink(LinkedTaskDto linkedTask)
         {
             _taskRepository.deleteTaskLink(linkedTask);
+        }
+        public async Task<bool> AddTaskToProjectAsync(TaskDto taskDTO)
+        {
+            return await _taskRepository.AddTaskToProjectAsync(taskDTO);
         }
     }
 }

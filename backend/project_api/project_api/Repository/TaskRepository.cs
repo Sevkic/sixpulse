@@ -1,19 +1,22 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using AutoMapper;
+using Microsoft.EntityFrameworkCore;
 using project_api.Data;
 using project_api.dto;
 using project_api.Interfaces.RepositoryInterface;
 using project_api.Models;
+using project_api.Models.DTOs;
 
 namespace project_api.Repository
 {
     public class TaskRepository : ITaskRepository
     {
         private readonly DataContext _dataContext;
+        private readonly IMapper _mapper;
 
-
-        public TaskRepository(DataContext dataContext)
+        public TaskRepository(DataContext dataContext, IMapper mapper)
         {
             _dataContext = dataContext;
+            _mapper = mapper;
         }
 
         // TASK FUNCTIONS
@@ -323,7 +326,47 @@ namespace project_api.Repository
             _dataContext.LinkedTasks.Add(Linked2);
             _dataContext.SaveChanges();
         }
+        public async Task<bool> AddTaskToProjectAsync(TaskDto taskDto)
+        {
+            try
+            {
+                var project = await _dataContext.Project.FirstOrDefaultAsync(p => p.Id == taskDto.ProjectId);
+                if (project == null)
+                {
+                    throw new ArgumentException($"Project with  '{taskDto.ProjectId}' project id not found.");
+                }
 
+        
+                Console.WriteLine(project);
+                
+                
+
+                var status = await _dataContext.TaskStatus.FirstOrDefaultAsync(t => t.Id == taskDto.StatusId);
+                if (project == null)
+                {
+                    throw new ArgumentException($"Project with  '{taskDto.StatusId}' status id not found.");
+                }
+
+                var task = _mapper.Map<Models.Task>(taskDto);
+
+                task.Project = project;
+                task.Status = status;
+           
+
+                _dataContext.Tasks.Add(task);
+
+                await _dataContext.SaveChangesAsync();
+
+                
+
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error adding task to project: {ex.Message}");
+            }
+        }
         public void deleteTaskLink(LinkedTaskDto linkedTask)
         {
             var linked = _dataContext.LinkedTasks.FirstOrDefault(t => t.FirstTaskId == linkedTask.firstTaskId && t.SecondTaskId == linkedTask.secondTaskId);

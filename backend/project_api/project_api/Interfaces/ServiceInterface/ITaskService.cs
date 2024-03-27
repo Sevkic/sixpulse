@@ -1,5 +1,6 @@
 ﻿using project_api.dto;
 using project_api.Models;
+using project_api.Models.DTOs;
 
 namespace project_api.Interfaces.ServiceInterface
 {
@@ -9,6 +10,8 @@ namespace project_api.Interfaces.ServiceInterface
         Task<List<Models.Task>> GetAllTasksForUserAsync(long UserId,string? filterName, int pageNumber = 1, int pageSize = 1000);
         public Task<Models.Task> GetByIdAsync(long Id);
         List<Models.Task> getTasksForProject(long Id);
+        Task<bool> AddTaskToProjectAsync(TaskDto taskDTO);
+
 
         // TASK TODOS FUNCTIONS
         public Task<List<Todos>> GetTodosForTask(long TaskId);
@@ -20,6 +23,9 @@ namespace project_api.Interfaces.ServiceInterface
         public Task<List<User>> GiveAllMembersOfTask(long Id);
         public Task<User> AddMemberToTask(long UserId, long TaskId);
         public Task<User> DeleteMemberAsync(long UserId, long TaskId);
+
+
+
 
         Task<List<Models.TaskStatus>> GetAllTaskStatuses();
         Task<bool> AddTaskStatus(string status);

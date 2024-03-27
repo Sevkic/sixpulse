@@ -218,57 +218,52 @@ namespace project_api.Data
             if (!_dataContext.Tasks.Any())
             {
                 var tasks = new List<Models.Task>
+            {
+                new Models.Task
                 {
-                    new Models.Task
-                    {
-                        TaskId = 1,
-                        Name = "Task 1",
-                        StartTime = DateTime.Now,
-                        EndTime = DateTime.Now.AddHours(8),
-                        Priority = PriorityEnum.High,
-                        Description = "Task 1 description",
-                        Points = 5,
-                        Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 1),
-                        Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1)
-                    },
-                    new Models.Task
-                    {
-                        TaskId = 2,
-                        Name = "Task 2",
-                        StartTime = DateTime.Now,
-                        Description = "Task 2 description",
-                        EndTime = DateTime.Now.AddHours(8),
-                        Priority = PriorityEnum.Urgent,
-                        Points = 5,
-                        Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 1),
-                        Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1)
-                    },
-                    new Models.Task
-                    {
-                        TaskId = 3,
-                        Name = "Task 3",
-                        StartTime = DateTime.Now,
-                        Description = "Task 3 description",
-                        EndTime = DateTime.Now.AddHours(8),
-                        Priority = PriorityEnum.High,
-                        Points = 5,
-                        Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 2),
-                        Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1)
-                    },
-                     new Models.Task
-                    {
-                        TaskId = 4,
-                        Name = "Task 4",
-                        Description = "Task 4 description",
-                        StartTime = DateTime.Now,
-                        EndTime = DateTime.Now.AddHours(8),
-                        Priority = PriorityEnum.Low,
-                        Points = 5,
-                        Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 1),
-                        Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1)
-                    },
-
-                };
+                    Name = "Task 1",
+                    StartTime = DateTime.Now,
+                    EndTime = DateTime.Now.AddHours(8),
+                    Priority = PriorityEnum.High,
+                    Description = "Task 1 description",
+                    Points = 5,
+                    Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 1),
+                    Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1)
+                },
+                new Models.Task
+                {
+                    Name = "Task 2",
+                    StartTime = DateTime.Now,
+                    Description = "Task 2 description",
+                    EndTime = DateTime.Now.AddHours(8),
+                    Priority = PriorityEnum.Urgent,
+                    Points = 5,
+                    Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 1),
+                    Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1)
+                },
+                new Models.Task
+                {
+                    Name = "Task 3",
+                    StartTime = DateTime.Now,
+                    Description = "Task 3 description",
+                    EndTime = DateTime.Now.AddHours(8),
+                    Priority = PriorityEnum.High,
+                    Points = 5,
+                    Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 2),
+                    Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1)
+                },
+                new Models.Task
+                {
+                    Name = "Task 4",
+                    Description = "Task 4 description",
+                    StartTime = DateTime.Now,
+                    EndTime = DateTime.Now.AddHours(8),
+                    Priority = PriorityEnum.Low,
+                    Points = 5,
+                    Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 1),
+                    Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1)
+                },
+            };
                 _dataContext.Tasks.AddRange(tasks);
                 _dataContext.SaveChanges();
             }
