@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using AutoMapper;
+using Microsoft.EntityFrameworkCore;
 using project_api.Data;
 using project_api.Interfaces.RepositoryInterface;
 using project_api.Models;
@@ -9,11 +10,12 @@ namespace project_api.Repository
     public class TaskRepository : ITaskRepository
     {
         private readonly DataContext _dataContext;
+        private readonly IMapper _mapper;
 
-
-        public TaskRepository(DataContext dataContext)
+        public TaskRepository(DataContext dataContext, IMapper mapper)
         {
             _dataContext = dataContext;
+            _mapper = mapper;
         }
 
         // TASK FUNCTIONS
@@ -299,14 +301,9 @@ namespace project_api.Repository
                     throw new ArgumentException($"Project with name '{taskDto.Project}' not found.");
                 }
 
-                var task = new Models.Task
-                {
-                    StartTime = taskDto.StartTime,
-                    EndTime = taskDto.EndTime,
-                    Priority = (PriorityEnum)taskDto.Priority,
-                    Name = taskDto.Name,
-                    Project = project,
-                };
+                var task = _mapper.Map<Models.Task>(taskDto);
+
+                task.Project = project;
 
                 _dataContext.Tasks.Add(task);
 
