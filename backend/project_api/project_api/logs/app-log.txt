@@ -1128,3 +1128,41 @@ WHERE `l`.`FirstTaskId` = @__taskId_0
 2024-03-27T16:55:05.7107101Z [Information] Application started. Press Ctrl+C to shut down.
 2024-03-27T16:55:05.7114740Z [Information] Hosting environment: Development
 2024-03-27T16:55:05.7150487Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-27T17:04:12.6437423Z [Information] Now listening on: https://localhost:7276
+2024-03-27T17:04:12.6463971Z [Information] Now listening on: http://localhost:5002
+2024-03-27T17:04:12.6863309Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-27T17:04:12.6906922Z [Information] Hosting environment: Development
+2024-03-27T17:04:12.6908851Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-27T17:04:31.8325928Z [Information] Executed DbCommand (31ms) [Parameters=[@__linkedTask_firstTaskId_0='?' (DbType = Int64), @__linkedTask_secondTaskId_1='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `l`.`FirstTaskId`, `l`.`SecondTaskId`
+FROM `LinkedTasks` AS `l`
+WHERE (`l`.`FirstTaskId` = @__linkedTask_firstTaskId_0) AND (`l`.`SecondTaskId` = @__linkedTask_secondTaskId_1)
+LIMIT 1
+2024-03-27T17:04:31.8850243Z [Information] Executed DbCommand (1ms) [Parameters=[@__linkedTask_secondTaskId_0='?' (DbType = Int64), @__linkedTask_firstTaskId_1='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `l`.`FirstTaskId`, `l`.`SecondTaskId`
+FROM `LinkedTasks` AS `l`
+WHERE (`l`.`FirstTaskId` = @__linkedTask_secondTaskId_0) AND (`l`.`SecondTaskId` = @__linkedTask_firstTaskId_1)
+LIMIT 1
+2024-03-27T17:04:31.9533667Z [Information] Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Int64), @p1='?' (DbType = Int64), @p2='?' (DbType = Int64), @p3='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+DELETE FROM `LinkedTasks`
+WHERE `FirstTaskId` = @p0 AND `SecondTaskId` = @p1;
+SELECT ROW_COUNT();
+
+DELETE FROM `LinkedTasks`
+WHERE `FirstTaskId` = @p2 AND `SecondTaskId` = @p3;
+SELECT ROW_COUNT();
+2024-03-27T17:04:37.8237125Z [Information] Executed DbCommand (1ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `LinkedTasks` AS `l`
+INNER JOIN `Tasks` AS `t` ON `l`.`SecondTaskId` = `t`.`TaskId`
+WHERE `l`.`FirstTaskId` = @__taskId_0
+2024-03-27T17:04:43.4318610Z [Information] Executed DbCommand (1ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `LinkedTasks` AS `l`
+INNER JOIN `Tasks` AS `t` ON `l`.`SecondTaskId` = `t`.`TaskId`
+WHERE `l`.`FirstTaskId` = @__taskId_0
+2024-03-27T17:04:46.6041099Z [Information] Executed DbCommand (1ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `LinkedTasks` AS `l`
+INNER JOIN `Tasks` AS `t` ON `l`.`SecondTaskId` = `t`.`TaskId`
+WHERE `l`.`FirstTaskId` = @__taskId_0

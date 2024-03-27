@@ -36,5 +36,6 @@ namespace project_api.Interfaces.RepositoryInterface
 
         public List<Models.Task> getLinkedTasks(long taskId);
         public void linkTasks(LinkedTaskDto linkedTask);
+        public void deleteTaskLink(LinkedTaskDto linkedTask);
     }
 }

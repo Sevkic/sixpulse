@@ -106,5 +106,10 @@ namespace project_api.Services
         {
             _taskRepository.linkTasks(linkedTask);
         }
+
+        public void deleteTaskLink(LinkedTaskDto linkedTask)
+        {
+            _taskRepository.deleteTaskLink(linkedTask);
+        }
     }
 }

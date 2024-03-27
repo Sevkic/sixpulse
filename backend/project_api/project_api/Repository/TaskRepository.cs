@@ -323,5 +323,18 @@ namespace project_api.Repository
             _dataContext.LinkedTasks.Add(Linked2);
             _dataContext.SaveChanges();
         }
+
+        public void deleteTaskLink(LinkedTaskDto linkedTask)
+        {
+            var linked = _dataContext.LinkedTasks.FirstOrDefault(t => t.FirstTaskId == linkedTask.firstTaskId && t.SecondTaskId == linkedTask.secondTaskId);
+            var linked2 = _dataContext.LinkedTasks.FirstOrDefault(t => t.FirstTaskId == linkedTask.secondTaskId && t.SecondTaskId == linkedTask.firstTaskId);
+
+            if (linked != null && linked2 != null)
+            {
+                _dataContext.LinkedTasks.Remove(linked);
+                _dataContext.LinkedTasks.Remove(linked2);
+                _dataContext.SaveChanges();
+            }
+        }
     }
 }
