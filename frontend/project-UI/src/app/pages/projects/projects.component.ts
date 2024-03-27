@@ -1,12 +1,22 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Project } from '../../models/project.model';
+import { ProjectService } from '../../services/project.service';
 
 @Component({
   selector: 'app-projects',
   templateUrl: './projects.component.html',
   styleUrl: './projects.component.css'
 })
-export class ProjectsComponent {
+export class ProjectsComponent implements OnInit {
+  
+  projekti: Project[] = [];
+
+  constructor(private projectService: ProjectService){}
+
+  ngOnInit(): void {
+    this.projectService.getAllProjects().subscribe(data => this.projekti = data);
+    
+  }
 
   statusi = ["Active","On hold","Closed"];
   prikaz =[false,false,false];
