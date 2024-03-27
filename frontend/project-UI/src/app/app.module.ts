@@ -27,8 +27,7 @@ import { DEFAULT_DIALOG_CONFIG } from '@angular/cdk/dialog';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { DetectFilterExpandableBarComponent } from './components/detect-filter-expandable-bar/detect-filter-expandable-bar.component';
 import { FaIconLibrary, FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { HTTP_INTERCEPTORS, HttpClient, HttpClientModule, provideHttpClient } from '@angular/common/http';
-import { EnvironmentProviders } from './token-interceptor';
+import { HTTP_INTERCEPTORS, HttpBackend, HttpClient, HttpClientModule, provideHttpClient, withFetch } from '@angular/common/http';
 
 
 
@@ -52,18 +51,11 @@ import { EnvironmentProviders } from './token-interceptor';
   ],
   imports: [
     BrowserModule,
-    HttpClientModule,
     AppRoutingModule,
     MaterialModule,
     ReactiveFormsModule,
     FontAwesomeModule,
     HttpClientModule
-  ],
-  providers: [
-    provideClientHydration(),
-    { provide: HTTP_INTERCEPTORS, useClass: EnvironmentProviders, multi: true },
-    { provide: DEFAULT_DIALOG_CONFIG, useValue: DEFAULT_DIALOG_CONFIG },
-    provideNativeDateAdapter()
   ],
   bootstrap: [AppComponent]
 })
