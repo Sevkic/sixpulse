@@ -2751,3 +2751,730 @@ Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving 
    at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
    at Pomelo.EntityFrameworkCore.MySql.Storage.Internal.MySqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
    at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+2024-03-27T17:23:29.5020340Z [Information] Now listening on: https://localhost:7276
+2024-03-27T17:23:29.5052194Z [Information] Now listening on: http://localhost:5002
+2024-03-27T17:23:29.5532090Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-27T17:23:29.5539034Z [Information] Hosting environment: Development
+2024-03-27T17:23:29.5542002Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-03-27T17:23:41.0134728Z [Information] Executed DbCommand (31ms) [Parameters=[@__taskDto_ProjectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Project` AS `p`
+WHERE `p`.`Id` = @__taskDto_ProjectId_0
+LIMIT 1
+2024-03-27T17:25:38.1634191Z [Information] Now listening on: https://localhost:7276
+2024-03-27T17:25:38.1670124Z [Information] Now listening on: http://localhost:5002
+2024-03-27T17:25:38.2269453Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-27T17:25:38.2278125Z [Information] Hosting environment: Development
+2024-03-27T17:25:38.2281360Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-03-27T17:25:50.9569001Z [Information] Now listening on: https://localhost:7276
+2024-03-27T17:25:50.9622538Z [Information] Now listening on: http://localhost:5002
+2024-03-27T17:25:51.0230980Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-27T17:25:51.0238935Z [Information] Hosting environment: Development
+2024-03-27T17:25:51.0241758Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-03-27T17:26:00.7476252Z [Information] Executed DbCommand (28ms) [Parameters=[@__taskDto_ProjectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Project` AS `p`
+WHERE `p`.`Id` = @__taskDto_ProjectId_0
+LIMIT 1
+2024-03-27T17:26:00.9807207Z [Error] Failed executing DbCommand (7ms) [Parameters=[@p0='?' (Size = 4000), @p1='?' (DbType = DateTime), @p2='?' (Size = 4000), @p3='?' (DbType = Int32), @p4='?' (DbType = Int32), @p5='?' (DbType = Int64), @p6='?' (DbType = DateTime), @p7='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+INSERT INTO `Tasks` (`Description`, `EndTime`, `Name`, `Points`, `Priority`, `ProjectId`, `StartTime`, `StatusId`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+SELECT `TaskId`
+FROM `Tasks`
+WHERE ROW_COUNT() = 1 AND `TaskId` = LAST_INSERT_ID();
+2024-03-27T17:26:01.0246390Z [Error] An exception occurred in the database while saving changes for context type 'project_api.Data.DataContext'.
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> MySqlConnector.MySqlException (0x80004005): Cannot add or update a child row: a foreign key constraint fails (`projectDB`.`Tasks`, CONSTRAINT `FK_Tasks_TaskStatus_StatusId` FOREIGN KEY (`StatusId`) REFERENCES `TaskStatus` (`Id`) ON DELETE CASCADE)
+   at MySqlConnector.Core.ServerSession.ReceiveReplyAsync(IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/Core/ServerSession.cs:line 894
+   at MySqlConnector.Core.ResultSet.ReadResultSetHeaderAsync(IOBehavior ioBehavior) in /_/src/MySqlConnector/Core/ResultSet.cs:line 37
+   at MySqlConnector.MySqlDataReader.ActivateResultSet(CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlDataReader.cs:line 130
+   at MySqlConnector.MySqlDataReader.InitAsync(CommandListPosition commandListPosition, ICommandPayloadCreator payloadCreator, IDictionary`2 cachedProcedures, IMySqlCommand command, CommandBehavior behavior, Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlDataReader.cs:line 483
+   at MySqlConnector.Core.CommandExecutor.ExecuteReaderAsync(CommandListPosition commandListPosition, ICommandPayloadCreator payloadCreator, CommandBehavior behavior, Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/Core/CommandExecutor.cs:line 56
+   at MySqlConnector.MySqlCommand.ExecuteReaderAsync(CommandBehavior behavior, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlCommand.cs:line 357
+   at MySqlConnector.MySqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlCommand.cs:line 350
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Pomelo.EntityFrameworkCore.MySql.Storage.Internal.MySqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+2024-03-27T17:27:05.5142917Z [Information] Now listening on: https://localhost:7276
+2024-03-27T17:27:05.5167345Z [Information] Now listening on: http://localhost:5002
+2024-03-27T17:27:05.5552100Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-27T17:27:05.5557178Z [Information] Hosting environment: Development
+2024-03-27T17:27:05.5559378Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-03-27T17:27:17.2835328Z [Information] Executed DbCommand (30ms) [Parameters=[@__taskDto_ProjectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Project` AS `p`
+WHERE `p`.`Id` = @__taskDto_ProjectId_0
+LIMIT 1
+2024-03-27T17:27:17.5042337Z [Error] Failed executing DbCommand (7ms) [Parameters=[@p0='?' (Size = 4000), @p1='?' (DbType = DateTime), @p2='?' (Size = 4000), @p3='?' (DbType = Int32), @p4='?' (DbType = Int32), @p5='?' (DbType = Int64), @p6='?' (DbType = DateTime), @p7='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+INSERT INTO `Tasks` (`Description`, `EndTime`, `Name`, `Points`, `Priority`, `ProjectId`, `StartTime`, `StatusId`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+SELECT `TaskId`
+FROM `Tasks`
+WHERE ROW_COUNT() = 1 AND `TaskId` = LAST_INSERT_ID();
+2024-03-27T17:27:17.5453721Z [Error] An exception occurred in the database while saving changes for context type 'project_api.Data.DataContext'.
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> MySqlConnector.MySqlException (0x80004005): Cannot add or update a child row: a foreign key constraint fails (`projectDB`.`Tasks`, CONSTRAINT `FK_Tasks_TaskStatus_StatusId` FOREIGN KEY (`StatusId`) REFERENCES `TaskStatus` (`Id`) ON DELETE CASCADE)
+   at MySqlConnector.Core.ServerSession.ReceiveReplyAsync(IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/Core/ServerSession.cs:line 894
+   at MySqlConnector.Core.ResultSet.ReadResultSetHeaderAsync(IOBehavior ioBehavior) in /_/src/MySqlConnector/Core/ResultSet.cs:line 37
+   at MySqlConnector.MySqlDataReader.ActivateResultSet(CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlDataReader.cs:line 130
+   at MySqlConnector.MySqlDataReader.InitAsync(CommandListPosition commandListPosition, ICommandPayloadCreator payloadCreator, IDictionary`2 cachedProcedures, IMySqlCommand command, CommandBehavior behavior, Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlDataReader.cs:line 483
+   at MySqlConnector.Core.CommandExecutor.ExecuteReaderAsync(CommandListPosition commandListPosition, ICommandPayloadCreator payloadCreator, CommandBehavior behavior, Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/Core/CommandExecutor.cs:line 56
+   at MySqlConnector.MySqlCommand.ExecuteReaderAsync(CommandBehavior behavior, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlCommand.cs:line 357
+   at MySqlConnector.MySqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlCommand.cs:line 350
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Pomelo.EntityFrameworkCore.MySql.Storage.Internal.MySqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+2024-03-27T17:28:57.9133337Z [Information] Executed DbCommand (6ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='projectDB' AND TABLE_NAME='__EFMigrationsHistory';
+2024-03-27T17:28:58.0034734Z [Information] Executed DbCommand (24ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `__EFMigrationsHistory` (
+    `MigrationId` varchar(150) CHARACTER SET utf8mb4 NOT NULL,
+    `ProductVersion` varchar(32) CHARACTER SET utf8mb4 NOT NULL,
+    CONSTRAINT `PK___EFMigrationsHistory` PRIMARY KEY (`MigrationId`)
+) CHARACTER SET=utf8mb4;
+2024-03-27T17:28:58.0169355Z [Information] Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='projectDB' AND TABLE_NAME='__EFMigrationsHistory';
+2024-03-27T17:28:58.0215944Z [Information] Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `MigrationId`, `ProductVersion`
+FROM `__EFMigrationsHistory`
+ORDER BY `MigrationId`;
+2024-03-27T17:28:58.0292942Z [Information] Applying migration '20240323101437_Initial migration'.
+2024-03-27T17:28:58.0782226Z [Information] Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+ALTER DATABASE CHARACTER SET utf8mb4;
+2024-03-27T17:28:58.0944185Z [Information] Executed DbCommand (16ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `Attachments` (
+    `AttachmentId` bigint NOT NULL AUTO_INCREMENT,
+    `EntityId` bigint NOT NULL,
+    `EntityType` int NOT NULL,
+    `Url` longtext CHARACTER SET utf8mb4 NOT NULL,
+    CONSTRAINT `PK_Attachments` PRIMARY KEY (`AttachmentId`)
+) CHARACTER SET=utf8mb4;
+2024-03-27T17:28:58.1075013Z [Information] Executed DbCommand (13ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `GlobalRole` (
+    `Id` bigint NOT NULL AUTO_INCREMENT,
+    `Name` longtext CHARACTER SET utf8mb4 NOT NULL,
+    CONSTRAINT `PK_GlobalRole` PRIMARY KEY (`Id`)
+) CHARACTER SET=utf8mb4;
+2024-03-27T17:28:58.1210766Z [Information] Executed DbCommand (13ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `ProjectRoleType` (
+    `Id` bigint NOT NULL AUTO_INCREMENT,
+    `Name` longtext CHARACTER SET utf8mb4 NOT NULL,
+    CONSTRAINT `PK_ProjectRoleType` PRIMARY KEY (`Id`)
+) CHARACTER SET=utf8mb4;
+2024-03-27T17:28:58.1362610Z [Information] Executed DbCommand (15ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `ProjectStatus` (
+    `Id` int NOT NULL AUTO_INCREMENT,
+    `Name` longtext CHARACTER SET utf8mb4 NOT NULL,
+    CONSTRAINT `PK_ProjectStatus` PRIMARY KEY (`Id`)
+) CHARACTER SET=utf8mb4;
+2024-03-27T17:28:58.1509408Z [Information] Executed DbCommand (14ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `TaskStatus` (
+    `Id` bigint NOT NULL AUTO_INCREMENT,
+    `Name` longtext CHARACTER SET utf8mb4 NOT NULL,
+    CONSTRAINT `PK_TaskStatus` PRIMARY KEY (`Id`)
+) CHARACTER SET=utf8mb4;
+2024-03-27T17:28:58.1700590Z [Information] Executed DbCommand (19ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `User` (
+    `UserId` bigint NOT NULL AUTO_INCREMENT,
+    `FirstName` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `LastName` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `Username` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `Password` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `Email` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `ProfilePhotoPath` longtext CHARACTER SET utf8mb4 NULL,
+    `GlobalRoleId` bigint NOT NULL,
+    CONSTRAINT `PK_User` PRIMARY KEY (`UserId`),
+    CONSTRAINT `FK_User_GlobalRole_GlobalRoleId` FOREIGN KEY (`GlobalRoleId`) REFERENCES `GlobalRole` (`Id`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-27T17:28:58.1933638Z [Information] Executed DbCommand (23ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `Project` (
+    `Id` bigint NOT NULL AUTO_INCREMENT,
+    `parentId` bigint NULL,
+    `StatusId` int NOT NULL,
+    `name` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `description` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `deadline` datetime(6) NOT NULL,
+    `startline` datetime(6) NOT NULL,
+    CONSTRAINT `PK_Project` PRIMARY KEY (`Id`),
+    CONSTRAINT `FK_Project_ProjectStatus_StatusId` FOREIGN KEY (`StatusId`) REFERENCES `ProjectStatus` (`Id`) ON DELETE CASCADE,
+    CONSTRAINT `FK_Project_Project_parentId` FOREIGN KEY (`parentId`) REFERENCES `Project` (`Id`)
+) CHARACTER SET=utf8mb4;
+2024-03-27T17:28:58.2176543Z [Information] Executed DbCommand (24ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `Notifications` (
+    `NotificationId` bigint NOT NULL AUTO_INCREMENT,
+    `Title` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `Content` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `Status` tinyint(1) NOT NULL,
+    `StartTime` datetime(6) NOT NULL,
+    `SenderUserId` bigint NOT NULL,
+    `ReceiverUserId` bigint NOT NULL,
+    CONSTRAINT `PK_Notifications` PRIMARY KEY (`NotificationId`),
+    CONSTRAINT `FK_Notifications_User_ReceiverUserId` FOREIGN KEY (`ReceiverUserId`) REFERENCES `User` (`UserId`) ON DELETE CASCADE,
+    CONSTRAINT `FK_Notifications_User_SenderUserId` FOREIGN KEY (`SenderUserId`) REFERENCES `User` (`UserId`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-27T17:28:58.2397528Z [Information] Executed DbCommand (22ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `UsersActivity` (
+    `Id` bigint NOT NULL AUTO_INCREMENT,
+    `Text` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `CreatedDate` datetime(6) NOT NULL,
+    `UserId` bigint NOT NULL,
+    CONSTRAINT `PK_UsersActivity` PRIMARY KEY (`Id`),
+    CONSTRAINT `FK_UsersActivity_User_UserId` FOREIGN KEY (`UserId`) REFERENCES `User` (`UserId`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-27T17:28:58.2788481Z [Information] Executed DbCommand (38ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `ProjectRole` (
+    `Id` bigint NOT NULL AUTO_INCREMENT,
+    `RoleTypeId` bigint NOT NULL,
+    `projectId` bigint NOT NULL,
+    `UserId` bigint NOT NULL,
+    CONSTRAINT `PK_ProjectRole` PRIMARY KEY (`Id`),
+    CONSTRAINT `FK_ProjectRole_ProjectRoleType_RoleTypeId` FOREIGN KEY (`RoleTypeId`) REFERENCES `ProjectRoleType` (`Id`) ON DELETE CASCADE,
+    CONSTRAINT `FK_ProjectRole_Project_projectId` FOREIGN KEY (`projectId`) REFERENCES `Project` (`Id`) ON DELETE CASCADE,
+    CONSTRAINT `FK_ProjectRole_User_UserId` FOREIGN KEY (`UserId`) REFERENCES `User` (`UserId`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-27T17:28:58.3086727Z [Information] Executed DbCommand (29ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `Tasks` (
+    `TaskId` bigint NOT NULL AUTO_INCREMENT,
+    `StartTime` datetime(6) NOT NULL,
+    `EndTime` datetime(6) NOT NULL,
+    `Priority` int NOT NULL,
+    `Points` int NOT NULL,
+    `Description` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `Name` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `ProjectId` bigint NOT NULL,
+    `StatusId` bigint NOT NULL,
+    CONSTRAINT `PK_Tasks` PRIMARY KEY (`TaskId`),
+    CONSTRAINT `FK_Tasks_Project_ProjectId` FOREIGN KEY (`ProjectId`) REFERENCES `Project` (`Id`) ON DELETE CASCADE,
+    CONSTRAINT `FK_Tasks_TaskStatus_StatusId` FOREIGN KEY (`StatusId`) REFERENCES `TaskStatus` (`Id`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-27T17:28:58.3329853Z [Information] Executed DbCommand (24ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `BlockedTasks` (
+    `FromTaskId` bigint NOT NULL,
+    `ToTaskId` bigint NOT NULL,
+    CONSTRAINT `PK_BlockedTasks` PRIMARY KEY (`FromTaskId`, `ToTaskId`),
+    CONSTRAINT `FK_BlockedTasks_Tasks_FromTaskId` FOREIGN KEY (`FromTaskId`) REFERENCES `Tasks` (`TaskId`) ON DELETE CASCADE,
+    CONSTRAINT `FK_BlockedTasks_Tasks_ToTaskId` FOREIGN KEY (`ToTaskId`) REFERENCES `Tasks` (`TaskId`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-27T17:28:58.3575340Z [Information] Executed DbCommand (24ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `Comment` (
+    `CommentId` int NOT NULL AUTO_INCREMENT,
+    `Description` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `StartTime` datetime(6) NOT NULL,
+    `UserId` bigint NOT NULL,
+    `TaskId` bigint NOT NULL,
+    CONSTRAINT `PK_Comment` PRIMARY KEY (`CommentId`),
+    CONSTRAINT `FK_Comment_Tasks_TaskId` FOREIGN KEY (`TaskId`) REFERENCES `Tasks` (`TaskId`) ON DELETE CASCADE,
+    CONSTRAINT `FK_Comment_User_UserId` FOREIGN KEY (`UserId`) REFERENCES `User` (`UserId`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-27T17:28:58.3785675Z [Information] Executed DbCommand (20ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `LinkedTasks` (
+    `FirstTaskId` bigint NOT NULL,
+    `SecondTaskId` bigint NOT NULL,
+    CONSTRAINT `PK_LinkedTasks` PRIMARY KEY (`FirstTaskId`, `SecondTaskId`),
+    CONSTRAINT `FK_LinkedTasks_Tasks_FirstTaskId` FOREIGN KEY (`FirstTaskId`) REFERENCES `Tasks` (`TaskId`) ON DELETE CASCADE,
+    CONSTRAINT `FK_LinkedTasks_Tasks_SecondTaskId` FOREIGN KEY (`SecondTaskId`) REFERENCES `Tasks` (`TaskId`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-27T17:28:58.3990058Z [Information] Executed DbCommand (20ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `Todos` (
+    `Id` bigint NOT NULL AUTO_INCREMENT,
+    `Description` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `Checked` tinyint(1) NOT NULL,
+    `TaskId` bigint NULL,
+    CONSTRAINT `PK_Todos` PRIMARY KEY (`Id`),
+    CONSTRAINT `FK_Todos_Tasks_TaskId` FOREIGN KEY (`TaskId`) REFERENCES `Tasks` (`TaskId`)
+) CHARACTER SET=utf8mb4;
+2024-03-27T17:28:58.4210139Z [Information] Executed DbCommand (21ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `UserTasks` (
+    `UserId` bigint NOT NULL,
+    `TaskId` bigint NOT NULL,
+    CONSTRAINT `PK_UserTasks` PRIMARY KEY (`UserId`, `TaskId`),
+    CONSTRAINT `FK_UserTasks_Tasks_TaskId` FOREIGN KEY (`TaskId`) REFERENCES `Tasks` (`TaskId`) ON DELETE CASCADE,
+    CONSTRAINT `FK_UserTasks_User_UserId` FOREIGN KEY (`UserId`) REFERENCES `User` (`UserId`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-27T17:28:58.4406181Z [Information] Executed DbCommand (19ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_BlockedTasks_ToTaskId` ON `BlockedTasks` (`ToTaskId`);
+2024-03-27T17:28:58.4566886Z [Information] Executed DbCommand (16ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Comment_TaskId` ON `Comment` (`TaskId`);
+2024-03-27T17:28:58.4701672Z [Information] Executed DbCommand (13ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Comment_UserId` ON `Comment` (`UserId`);
+2024-03-27T17:28:58.4873123Z [Information] Executed DbCommand (16ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_LinkedTasks_SecondTaskId` ON `LinkedTasks` (`SecondTaskId`);
+2024-03-27T17:28:58.5039254Z [Information] Executed DbCommand (16ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Notifications_ReceiverUserId` ON `Notifications` (`ReceiverUserId`);
+2024-03-27T17:28:58.5183375Z [Information] Executed DbCommand (14ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Notifications_SenderUserId` ON `Notifications` (`SenderUserId`);
+2024-03-27T17:28:58.5375211Z [Information] Executed DbCommand (19ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Project_parentId` ON `Project` (`parentId`);
+2024-03-27T17:28:58.5547720Z [Information] Executed DbCommand (17ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Project_StatusId` ON `Project` (`StatusId`);
+2024-03-27T17:28:58.5737705Z [Information] Executed DbCommand (19ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_ProjectRole_projectId` ON `ProjectRole` (`projectId`);
+2024-03-27T17:28:58.5875116Z [Information] Executed DbCommand (13ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_ProjectRole_RoleTypeId` ON `ProjectRole` (`RoleTypeId`);
+2024-03-27T17:28:58.6007631Z [Information] Executed DbCommand (13ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_ProjectRole_UserId` ON `ProjectRole` (`UserId`);
+2024-03-27T17:28:58.6265050Z [Information] Executed DbCommand (25ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Tasks_ProjectId` ON `Tasks` (`ProjectId`);
+2024-03-27T17:28:58.6454041Z [Information] Executed DbCommand (18ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Tasks_StatusId` ON `Tasks` (`StatusId`);
+2024-03-27T17:28:58.6586289Z [Information] Executed DbCommand (13ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_Todos_TaskId` ON `Todos` (`TaskId`);
+2024-03-27T17:28:58.6789716Z [Information] Executed DbCommand (20ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_User_GlobalRoleId` ON `User` (`GlobalRoleId`);
+2024-03-27T17:28:58.6943131Z [Information] Executed DbCommand (15ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_UsersActivity_UserId` ON `UsersActivity` (`UserId`);
+2024-03-27T17:28:58.7074015Z [Information] Executed DbCommand (13ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_UserTasks_TaskId` ON `UserTasks` (`TaskId`);
+2024-03-27T17:28:58.7111902Z [Information] Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+INSERT INTO `__EFMigrationsHistory` (`MigrationId`, `ProductVersion`)
+VALUES ('20240323101437_Initial migration', '8.0.2');
+2024-03-27T17:28:58.7148877Z [Information] Applying migration '20240325220932_PriorityEnum'.
+2024-03-27T17:28:58.7345418Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+INSERT INTO `__EFMigrationsHistory` (`MigrationId`, `ProductVersion`)
+VALUES ('20240325220932_PriorityEnum', '8.0.2');
+2024-03-27T17:28:58.7390825Z [Information] Applying migration '20240326223545_taskStatus'.
+2024-03-27T17:28:58.7814790Z [Information] Executed DbCommand (22ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE TABLE `ProjectTaskStatus` (
+    `ProjectTaskStatusId` bigint NOT NULL AUTO_INCREMENT,
+    `ProjectId` bigint NOT NULL,
+    `TaskStatusId` bigint NOT NULL,
+    CONSTRAINT `PK_ProjectTaskStatus` PRIMARY KEY (`ProjectTaskStatusId`),
+    CONSTRAINT `FK_ProjectTaskStatus_Project_ProjectId` FOREIGN KEY (`ProjectId`) REFERENCES `Project` (`Id`) ON DELETE CASCADE,
+    CONSTRAINT `FK_ProjectTaskStatus_TaskStatus_TaskStatusId` FOREIGN KEY (`TaskStatusId`) REFERENCES `TaskStatus` (`Id`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2024-03-27T17:28:58.7997393Z [Information] Executed DbCommand (18ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_ProjectTaskStatus_ProjectId` ON `ProjectTaskStatus` (`ProjectId`);
+2024-03-27T17:28:58.8165614Z [Information] Executed DbCommand (16ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+CREATE INDEX `IX_ProjectTaskStatus_TaskStatusId` ON `ProjectTaskStatus` (`TaskStatusId`);
+2024-03-27T17:28:58.8195313Z [Information] Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+INSERT INTO `__EFMigrationsHistory` (`MigrationId`, `ProductVersion`)
+VALUES ('20240326223545_taskStatus', '8.0.2');
+2024-03-27T17:28:58.8207344Z [Information] Applying migration '20240327163424_taskDtoChange'.
+2024-03-27T17:28:58.8409975Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+INSERT INTO `__EFMigrationsHistory` (`MigrationId`, `ProductVersion`)
+VALUES ('20240327163424_taskDtoChange', '8.0.2');
+2024-03-27T17:28:58.8442714Z [Information] Applying migration '20240327163756_taskDtoChange2'.
+2024-03-27T17:28:58.8648368Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+INSERT INTO `__EFMigrationsHistory` (`MigrationId`, `ProductVersion`)
+VALUES ('20240327163756_taskDtoChange2', '8.0.2');
+2024-03-27T17:29:16.3355115Z [Information] Executed DbCommand (10ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `GlobalRole` AS `g`)
+2024-03-27T17:29:16.4460677Z [Information] Executed DbCommand (23ms) [Parameters=[@p0='?' (DbType = Int64), @p1='?' (Size = 4000), @p2='?' (DbType = Int64), @p3='?' (Size = 4000), @p4='?' (DbType = Int64), @p5='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+INSERT INTO `GlobalRole` (`Id`, `Name`)
+VALUES (@p0, @p1),
+(@p2, @p3),
+(@p4, @p5);
+2024-03-27T17:29:16.4530099Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `ProjectStatus` AS `p`)
+2024-03-27T17:29:16.4719414Z [Information] Executed DbCommand (4ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (Size = 4000), @p2='?' (DbType = Int32), @p3='?' (Size = 4000), @p4='?' (DbType = Int32), @p5='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+INSERT INTO `ProjectStatus` (`Id`, `Name`)
+VALUES (@p0, @p1),
+(@p2, @p3),
+(@p4, @p5);
+2024-03-27T17:29:16.4761171Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `TaskStatus` AS `t`)
+2024-03-27T17:29:16.4896844Z [Information] Executed DbCommand (4ms) [Parameters=[@p0='?' (DbType = Int64), @p1='?' (Size = 4000), @p2='?' (DbType = Int64), @p3='?' (Size = 4000), @p4='?' (DbType = Int64), @p5='?' (Size = 4000), @p6='?' (DbType = Int64), @p7='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+INSERT INTO `TaskStatus` (`Id`, `Name`)
+VALUES (@p0, @p1),
+(@p2, @p3),
+(@p4, @p5),
+(@p6, @p7);
+2024-03-27T17:29:16.4934206Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `ProjectRoleType` AS `p`)
+2024-03-27T17:29:16.5041821Z [Information] Executed DbCommand (4ms) [Parameters=[@p0='?' (DbType = Int64), @p1='?' (Size = 4000), @p2='?' (DbType = Int64), @p3='?' (Size = 4000), @p4='?' (DbType = Int64), @p5='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+INSERT INTO `ProjectRoleType` (`Id`, `Name`)
+VALUES (@p0, @p1),
+(@p2, @p3),
+(@p4, @p5);
+2024-03-27T17:29:16.5075261Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`)
+2024-03-27T17:29:16.7471323Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Name` = 'ADMIN'
+LIMIT 1
+2024-03-27T17:29:16.8642923Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Name` = 'PROJECT MANAGER'
+LIMIT 1
+2024-03-27T17:29:16.9817708Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Name` = 'BASIC USER'
+LIMIT 1
+2024-03-27T17:29:17.0979624Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Name` = 'BASIC USER'
+LIMIT 1
+2024-03-27T17:29:17.1273479Z [Information] Executed DbCommand (4ms) [Parameters=[@p0='?' (DbType = Int64), @p1='?' (Size = 4000), @p2='?' (Size = 4000), @p3='?' (DbType = Int64), @p4='?' (Size = 4000), @p5='?' (Size = 4000), @p6='?' (Size = 4000), @p7='?' (Size = 4000), @p8='?' (DbType = Int64), @p9='?' (Size = 4000), @p10='?' (Size = 4000), @p11='?' (DbType = Int64), @p12='?' (Size = 4000), @p13='?' (Size = 4000), @p14='?' (Size = 4000), @p15='?' (Size = 4000), @p16='?' (DbType = Int64), @p17='?' (Size = 4000), @p18='?' (Size = 4000), @p19='?' (DbType = Int64), @p20='?' (Size = 4000), @p21='?' (Size = 4000), @p22='?' (Size = 4000), @p23='?' (Size = 4000), @p24='?' (DbType = Int64), @p25='?' (Size = 4000), @p26='?' (Size = 4000), @p27='?' (DbType = Int64), @p28='?' (Size = 4000), @p29='?' (Size = 4000), @p30='?' (Size = 4000), @p31='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+INSERT INTO `User` (`UserId`, `Email`, `FirstName`, `GlobalRoleId`, `LastName`, `Password`, `ProfilePhotoPath`, `Username`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7),
+(@p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15),
+(@p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23),
+(@p24, @p25, @p26, @p27, @p28, @p29, @p30, @p31);
+2024-03-27T17:29:17.1319245Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `Project` AS `p`)
+2024-03-27T17:29:17.1371002Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`Name`
+FROM `ProjectStatus` AS `p`
+WHERE `p`.`Id` = 1
+LIMIT 1
+2024-03-27T17:29:17.1399129Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`Name`
+FROM `ProjectStatus` AS `p`
+WHERE `p`.`Id` = 1
+LIMIT 1
+2024-03-27T17:29:17.1419975Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`Name`
+FROM `ProjectStatus` AS `p`
+WHERE `p`.`Id` = 1
+LIMIT 1
+2024-03-27T17:29:17.1765489Z [Information] Executed DbCommand (8ms) [Parameters=[@p0='?' (DbType = Int64), @p1='?' (DbType = Int32), @p2='?' (DbType = DateTime), @p3='?' (Size = 4000), @p4='?' (Size = 4000), @p5='?' (DbType = Int64), @p6='?' (DbType = DateTime), @p7='?' (DbType = Int64), @p8='?' (DbType = Int32), @p9='?' (DbType = DateTime), @p10='?' (Size = 4000), @p11='?' (Size = 4000), @p12='?' (DbType = Int64), @p13='?' (DbType = DateTime), @p14='?' (DbType = Int64), @p15='?' (DbType = Int32), @p16='?' (DbType = DateTime), @p17='?' (Size = 4000), @p18='?' (Size = 4000), @p19='?' (DbType = Int64), @p20='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+INSERT INTO `Project` (`Id`, `StatusId`, `deadline`, `description`, `name`, `parentId`, `startline`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6),
+(@p7, @p8, @p9, @p10, @p11, @p12, @p13),
+(@p14, @p15, @p16, @p17, @p18, @p19, @p20);
+2024-03-27T17:29:17.1811845Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `Tasks` AS `t`)
+2024-03-27T17:29:17.1863937Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`Id`, `t`.`Name`
+FROM `TaskStatus` AS `t`
+WHERE `t`.`Id` = 1
+LIMIT 1
+2024-03-27T17:29:17.1924369Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Project` AS `p`
+WHERE `p`.`Id` = 1
+LIMIT 1
+2024-03-27T17:29:17.1948138Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`Id`, `t`.`Name`
+FROM `TaskStatus` AS `t`
+WHERE `t`.`Id` = 1
+LIMIT 1
+2024-03-27T17:29:17.1967742Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Project` AS `p`
+WHERE `p`.`Id` = 1
+LIMIT 1
+2024-03-27T17:29:17.2011490Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`Id`, `t`.`Name`
+FROM `TaskStatus` AS `t`
+WHERE `t`.`Id` = 2
+LIMIT 1
+2024-03-27T17:29:17.2030314Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Project` AS `p`
+WHERE `p`.`Id` = 1
+LIMIT 1
+2024-03-27T17:29:17.2049433Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`Id`, `t`.`Name`
+FROM `TaskStatus` AS `t`
+WHERE `t`.`Id` = 1
+LIMIT 1
+2024-03-27T17:29:17.2069919Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Project` AS `p`
+WHERE `p`.`Id` = 1
+LIMIT 1
+2024-03-27T17:29:17.2455141Z [Information] Executed DbCommand (1ms) [Parameters=[@p0='?' (Size = 4000), @p1='?' (DbType = DateTime), @p2='?' (Size = 4000), @p3='?' (DbType = Int32), @p4='?' (DbType = Int32), @p5='?' (DbType = Int64), @p6='?' (DbType = DateTime), @p7='?' (DbType = Int64), @p8='?' (Size = 4000), @p9='?' (DbType = DateTime), @p10='?' (Size = 4000), @p11='?' (DbType = Int32), @p12='?' (DbType = Int32), @p13='?' (DbType = Int64), @p14='?' (DbType = DateTime), @p15='?' (DbType = Int64), @p16='?' (Size = 4000), @p17='?' (DbType = DateTime), @p18='?' (Size = 4000), @p19='?' (DbType = Int32), @p20='?' (DbType = Int32), @p21='?' (DbType = Int64), @p22='?' (DbType = DateTime), @p23='?' (DbType = Int64), @p24='?' (Size = 4000), @p25='?' (DbType = DateTime), @p26='?' (Size = 4000), @p27='?' (DbType = Int32), @p28='?' (DbType = Int32), @p29='?' (DbType = Int64), @p30='?' (DbType = DateTime), @p31='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+INSERT INTO `Tasks` (`Description`, `EndTime`, `Name`, `Points`, `Priority`, `ProjectId`, `StartTime`, `StatusId`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+SELECT `TaskId`
+FROM `Tasks`
+WHERE ROW_COUNT() = 1 AND `TaskId` = LAST_INSERT_ID();
+
+INSERT INTO `Tasks` (`Description`, `EndTime`, `Name`, `Points`, `Priority`, `ProjectId`, `StartTime`, `StatusId`)
+VALUES (@p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15);
+SELECT `TaskId`
+FROM `Tasks`
+WHERE ROW_COUNT() = 1 AND `TaskId` = LAST_INSERT_ID();
+
+INSERT INTO `Tasks` (`Description`, `EndTime`, `Name`, `Points`, `Priority`, `ProjectId`, `StartTime`, `StatusId`)
+VALUES (@p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23);
+SELECT `TaskId`
+FROM `Tasks`
+WHERE ROW_COUNT() = 1 AND `TaskId` = LAST_INSERT_ID();
+
+INSERT INTO `Tasks` (`Description`, `EndTime`, `Name`, `Points`, `Priority`, `ProjectId`, `StartTime`, `StatusId`)
+VALUES (@p24, @p25, @p26, @p27, @p28, @p29, @p30, @p31);
+SELECT `TaskId`
+FROM `Tasks`
+WHERE ROW_COUNT() = 1 AND `TaskId` = LAST_INSERT_ID();
+2024-03-27T17:29:17.2630465Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `ProjectRole` AS `p`)
+2024-03-27T17:29:17.2697176Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`UserId` = 2
+LIMIT 1
+2024-03-27T17:29:17.2758503Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`Name`
+FROM `ProjectRoleType` AS `p`
+WHERE `p`.`Id` = 2
+LIMIT 1
+2024-03-27T17:29:17.2782821Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Project` AS `p`
+WHERE `p`.`Id` = 1
+LIMIT 1
+2024-03-27T17:29:17.2832645Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`UserId` = 3
+LIMIT 1
+2024-03-27T17:29:17.2876179Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`Name`
+FROM `ProjectRoleType` AS `p`
+WHERE `p`.`Id` = 3
+LIMIT 1
+2024-03-27T17:29:17.2895761Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Project` AS `p`
+WHERE `p`.`Id` = 1
+LIMIT 1
+2024-03-27T17:29:17.2940183Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`UserId` = 4
+LIMIT 1
+2024-03-27T17:29:17.2959118Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`Name`
+FROM `ProjectRoleType` AS `p`
+WHERE `p`.`Id` = 3
+LIMIT 1
+2024-03-27T17:29:17.2977699Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Project` AS `p`
+WHERE `p`.`Id` = 1
+LIMIT 1
+2024-03-27T17:29:17.3114960Z [Information] Executed DbCommand (3ms) [Parameters=[@p0='?' (DbType = Int64), @p1='?' (DbType = Int64), @p2='?' (DbType = Int64), @p3='?' (DbType = Int64), @p4='?' (DbType = Int64), @p5='?' (DbType = Int64), @p6='?' (DbType = Int64), @p7='?' (DbType = Int64), @p8='?' (DbType = Int64), @p9='?' (DbType = Int64), @p10='?' (DbType = Int64), @p11='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+INSERT INTO `ProjectRole` (`Id`, `RoleTypeId`, `UserId`, `projectId`)
+VALUES (@p0, @p1, @p2, @p3),
+(@p4, @p5, @p6, @p7),
+(@p8, @p9, @p10, @p11);
+2024-03-27T17:29:17.3152476Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `UserTasks` AS `u`)
+2024-03-27T17:29:17.3171777Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`UserId` = 3
+LIMIT 1
+2024-03-27T17:29:17.3230031Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `Tasks` AS `t`
+WHERE `t`.`TaskId` = 1
+LIMIT 1
+2024-03-27T17:29:17.3255163Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`UserId` = 3
+LIMIT 1
+2024-03-27T17:29:17.3303507Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `Tasks` AS `t`
+WHERE `t`.`TaskId` = 2
+LIMIT 1
+2024-03-27T17:29:17.3323225Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`UserId` = 4
+LIMIT 1
+2024-03-27T17:29:17.3368294Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `Tasks` AS `t`
+WHERE `t`.`TaskId` = 3
+LIMIT 1
+2024-03-27T17:29:17.3388015Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`UserId` = 4
+LIMIT 1
+2024-03-27T17:29:17.3435666Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `Tasks` AS `t`
+WHERE `t`.`TaskId` = 4
+LIMIT 1
+2024-03-27T17:29:17.3604907Z [Information] Executed DbCommand (4ms) [Parameters=[@p0='?' (DbType = Int64), @p1='?' (DbType = Int64), @p2='?' (DbType = Int64), @p3='?' (DbType = Int64), @p4='?' (DbType = Int64), @p5='?' (DbType = Int64), @p6='?' (DbType = Int64), @p7='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+INSERT INTO `UserTasks` (`TaskId`, `UserId`)
+VALUES (@p0, @p1),
+(@p2, @p3),
+(@p4, @p5),
+(@p6, @p7);
+2024-03-27T17:29:17.3647730Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `UsersActivity` AS `u`)
+2024-03-27T17:29:17.4593200Z [Information] Now listening on: http://localhost:5002
+2024-03-27T17:29:17.4602035Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-27T17:29:17.4606552Z [Information] Hosting environment: Development
+2024-03-27T17:29:17.4608652Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-03-27T17:29:25.5394256Z [Information] Application is shutting down...
+2024-03-27T17:29:35.9755135Z [Information] Now listening on: https://localhost:7276
+2024-03-27T17:29:35.9816059Z [Information] Now listening on: http://localhost:5002
+2024-03-27T17:29:36.0392774Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-27T17:29:36.0400151Z [Information] Hosting environment: Development
+2024-03-27T17:29:36.0402910Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-03-27T17:29:46.0260585Z [Information] Executed DbCommand (28ms) [Parameters=[@__taskDto_ProjectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Project` AS `p`
+WHERE `p`.`Id` = @__taskDto_ProjectId_0
+LIMIT 1
+2024-03-27T17:29:46.2358411Z [Error] Failed executing DbCommand (7ms) [Parameters=[@p0='?' (Size = 4000), @p1='?' (DbType = DateTime), @p2='?' (Size = 4000), @p3='?' (DbType = Int32), @p4='?' (DbType = Int32), @p5='?' (DbType = Int64), @p6='?' (DbType = DateTime), @p7='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+INSERT INTO `Tasks` (`Description`, `EndTime`, `Name`, `Points`, `Priority`, `ProjectId`, `StartTime`, `StatusId`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+SELECT `TaskId`
+FROM `Tasks`
+WHERE ROW_COUNT() = 1 AND `TaskId` = LAST_INSERT_ID();
+2024-03-27T17:29:46.2751806Z [Error] An exception occurred in the database while saving changes for context type 'project_api.Data.DataContext'.
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> MySqlConnector.MySqlException (0x80004005): Cannot add or update a child row: a foreign key constraint fails (`projectDB`.`Tasks`, CONSTRAINT `FK_Tasks_TaskStatus_StatusId` FOREIGN KEY (`StatusId`) REFERENCES `TaskStatus` (`Id`) ON DELETE CASCADE)
+   at MySqlConnector.Core.ServerSession.ReceiveReplyAsync(IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/Core/ServerSession.cs:line 894
+   at MySqlConnector.Core.ResultSet.ReadResultSetHeaderAsync(IOBehavior ioBehavior) in /_/src/MySqlConnector/Core/ResultSet.cs:line 37
+   at MySqlConnector.MySqlDataReader.ActivateResultSet(CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlDataReader.cs:line 130
+   at MySqlConnector.MySqlDataReader.InitAsync(CommandListPosition commandListPosition, ICommandPayloadCreator payloadCreator, IDictionary`2 cachedProcedures, IMySqlCommand command, CommandBehavior behavior, Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlDataReader.cs:line 483
+   at MySqlConnector.Core.CommandExecutor.ExecuteReaderAsync(CommandListPosition commandListPosition, ICommandPayloadCreator payloadCreator, CommandBehavior behavior, Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/Core/CommandExecutor.cs:line 56
+   at MySqlConnector.MySqlCommand.ExecuteReaderAsync(CommandBehavior behavior, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlCommand.cs:line 357
+   at MySqlConnector.MySqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlCommand.cs:line 350
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Pomelo.EntityFrameworkCore.MySql.Storage.Internal.MySqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+2024-03-27T17:35:44.1673751Z [Information] Now listening on: https://localhost:7276
+2024-03-27T17:35:44.1694541Z [Information] Now listening on: http://localhost:5002
+2024-03-27T17:35:44.2057526Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-27T17:35:44.2063352Z [Information] Hosting environment: Development
+2024-03-27T17:35:44.2065802Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-03-27T17:35:53.1588606Z [Information] Executed DbCommand (28ms) [Parameters=[@__taskDto_ProjectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Project` AS `p`
+WHERE `p`.`Id` = @__taskDto_ProjectId_0
+LIMIT 1
+2024-03-27T17:35:53.2348185Z [Information] Executed DbCommand (5ms) [Parameters=[@__taskDto_StatusId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`Id`, `t`.`Name`
+FROM `TaskStatus` AS `t`
+WHERE `t`.`Id` = @__taskDto_StatusId_0
+LIMIT 1
+2024-03-27T17:35:53.3758851Z [Information] Executed DbCommand (4ms) [Parameters=[@p0='?' (Size = 4000), @p1='?' (DbType = DateTime), @p2='?' (Size = 4000), @p3='?' (DbType = Int32), @p4='?' (DbType = Int32), @p5='?' (DbType = Int64), @p6='?' (DbType = DateTime), @p7='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+INSERT INTO `Tasks` (`Description`, `EndTime`, `Name`, `Points`, `Priority`, `ProjectId`, `StartTime`, `StatusId`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+SELECT `TaskId`
+FROM `Tasks`
+WHERE ROW_COUNT() = 1 AND `TaskId` = LAST_INSERT_ID();
+2024-03-27T17:39:24.7807225Z [Information] Now listening on: https://localhost:7276
+2024-03-27T17:39:24.7831929Z [Information] Now listening on: http://localhost:5002
+2024-03-27T17:39:24.8229129Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-27T17:39:24.8237621Z [Information] Hosting environment: Development
+2024-03-27T17:39:24.8242070Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-03-27T17:39:47.5449350Z [Information] Executed DbCommand (25ms) [Parameters=[@__taskDto_ProjectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Project` AS `p`
+WHERE `p`.`Id` = @__taskDto_ProjectId_0
+LIMIT 1
+2024-03-27T17:39:47.6191400Z [Information] Executed DbCommand (4ms) [Parameters=[@__taskDto_StatusId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`Id`, `t`.`Name`
+FROM `TaskStatus` AS `t`
+WHERE `t`.`Id` = @__taskDto_StatusId_0
+LIMIT 1
+2024-03-27T17:39:47.7498708Z [Error] Failed executing DbCommand (7ms) [Parameters=[@p0='?' (Size = 4000), @p1='?' (DbType = DateTime), @p2='?' (Size = 4000), @p3='?' (DbType = Int32), @p4='?' (DbType = Int32), @p5='?' (DbType = Int64), @p6='?' (DbType = DateTime), @p7='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+INSERT INTO `Tasks` (`Description`, `EndTime`, `Name`, `Points`, `Priority`, `ProjectId`, `StartTime`, `StatusId`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+SELECT `TaskId`
+FROM `Tasks`
+WHERE ROW_COUNT() = 1 AND `TaskId` = LAST_INSERT_ID();
+2024-03-27T17:39:47.7872871Z [Error] An exception occurred in the database while saving changes for context type 'project_api.Data.DataContext'.
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> MySqlConnector.MySqlException (0x80004005): Cannot add or update a child row: a foreign key constraint fails (`projectDB`.`Tasks`, CONSTRAINT `FK_Tasks_TaskStatus_StatusId` FOREIGN KEY (`StatusId`) REFERENCES `TaskStatus` (`Id`) ON DELETE CASCADE)
+   at MySqlConnector.Core.ServerSession.ReceiveReplyAsync(IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/Core/ServerSession.cs:line 894
+   at MySqlConnector.Core.ResultSet.ReadResultSetHeaderAsync(IOBehavior ioBehavior) in /_/src/MySqlConnector/Core/ResultSet.cs:line 37
+   at MySqlConnector.MySqlDataReader.ActivateResultSet(CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlDataReader.cs:line 130
+   at MySqlConnector.MySqlDataReader.InitAsync(CommandListPosition commandListPosition, ICommandPayloadCreator payloadCreator, IDictionary`2 cachedProcedures, IMySqlCommand command, CommandBehavior behavior, Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlDataReader.cs:line 483
+   at MySqlConnector.Core.CommandExecutor.ExecuteReaderAsync(CommandListPosition commandListPosition, ICommandPayloadCreator payloadCreator, CommandBehavior behavior, Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/Core/CommandExecutor.cs:line 56
+   at MySqlConnector.MySqlCommand.ExecuteReaderAsync(CommandBehavior behavior, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlCommand.cs:line 357
+   at MySqlConnector.MySqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlCommand.cs:line 350
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Pomelo.EntityFrameworkCore.MySql.Storage.Internal.MySqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+2024-03-27T17:40:26.2202073Z [Information] Now listening on: https://localhost:7276
+2024-03-27T17:40:26.2236592Z [Information] Now listening on: http://localhost:5002
+2024-03-27T17:40:26.2835149Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-27T17:40:26.2843519Z [Information] Hosting environment: Development
+2024-03-27T17:40:26.2846693Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-03-27T17:40:39.6541513Z [Information] Executed DbCommand (27ms) [Parameters=[@__taskDto_ProjectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Project` AS `p`
+WHERE `p`.`Id` = @__taskDto_ProjectId_0
+LIMIT 1
+2024-03-27T17:40:39.7284556Z [Information] Executed DbCommand (4ms) [Parameters=[@__taskDto_StatusId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`Id`, `t`.`Name`
+FROM `TaskStatus` AS `t`
+WHERE `t`.`Id` = @__taskDto_StatusId_0
+LIMIT 1
+2024-03-27T17:40:39.8654932Z [Information] Executed DbCommand (4ms) [Parameters=[@p0='?' (Size = 4000), @p1='?' (DbType = DateTime), @p2='?' (Size = 4000), @p3='?' (DbType = Int32), @p4='?' (DbType = Int32), @p5='?' (DbType = Int64), @p6='?' (DbType = DateTime), @p7='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+INSERT INTO `Tasks` (`Description`, `EndTime`, `Name`, `Points`, `Priority`, `ProjectId`, `StartTime`, `StatusId`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+SELECT `TaskId`
+FROM `Tasks`
+WHERE ROW_COUNT() = 1 AND `TaskId` = LAST_INSERT_ID();

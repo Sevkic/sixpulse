@@ -13,6 +13,5 @@ namespace project_api.Models.DTOs
         public long StatusId { get; set; }
         public string Description { get; set; }
 
-
     }
 }

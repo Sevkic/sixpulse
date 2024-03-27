@@ -298,27 +298,24 @@ namespace project_api.Repository
                 var project = await _dataContext.Project.FirstOrDefaultAsync(p => p.Id == taskDto.ProjectId);
                 if (project == null)
                 {
-                    throw new ArgumentException($"Project with  '{taskDto.ProjectId}' id not found.");
+                    throw new ArgumentException($"Project with  '{taskDto.ProjectId}' project id not found.");
                 }
 
                 Console.WriteLine(project);
                 
+                
+
+                var status = await _dataContext.TaskStatus.FirstOrDefaultAsync(t => t.Id == taskDto.StatusId);
+                if (project == null)
+                {
+                    throw new ArgumentException($"Project with  '{taskDto.StatusId}' status id not found.");
+                }
+
                 var task = _mapper.Map<Models.Task>(taskDto);
 
-                Console.WriteLine(task);
-
-
                 task.Project = project;
-                Console.WriteLine($"New Task Attributes:");
-                Console.WriteLine($"Name: {task.Name}");
-                Console.WriteLine($"StartTime: {task.StartTime}");
-                Console.WriteLine($"EndTime: {task.EndTime}");
-                Console.WriteLine($"Priority: {task.Priority}");
-                Console.WriteLine($"Description: {task.Description}");
-                Console.WriteLine($"Project: {task.Project.Id}");
-                Console.WriteLine($"Project Attributes:");
-                Console.WriteLine($"Name: {project.name}");
-                Console.WriteLine($"Other attributes here...");
+                task.Status = status;
+           
 
                 _dataContext.Tasks.Add(task);
 
