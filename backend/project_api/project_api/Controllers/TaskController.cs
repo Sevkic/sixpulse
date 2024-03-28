@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using project_api.dto;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
 using project_api.Models.DTOs;
@@ -169,7 +170,29 @@ namespace project_api.Controllers
             }
         }
 
+        [HttpGet("{taskId}/linked")]
+        public async Task<IActionResult> getAllLinkedTasks(long taskId)
+        {
+            var tasks = _taskService.getLinkedTasks(taskId);
 
+            if(tasks == null)
+            {
+                return NotFound();
+            }
 
+            return Ok(tasks);
+        }
+
+        [HttpPost("linkTasks")]
+        public void linkTask([FromBody] LinkedTaskDto linkedTaskDto)
+        {
+            _taskService.linkTasks(linkedTaskDto);
+        }
+
+        [HttpDelete("deleteTaskLink")]
+        public void deleteTaskLink([FromBody] LinkedTaskDto linkedTaskDto)
+        {
+            _taskService.deleteTaskLink(linkedTaskDto);
+        }
     }
 }

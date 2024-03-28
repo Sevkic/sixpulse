@@ -23,5 +23,7 @@ namespace project_api.Interfaces.RepositoryInterface
         Task<ProjectStatus?> GetStatusForProjectById(long Id);
         Task<Project?> UpdateProjectStatusById(long Id,long statusId);
         Task<List<Project>> getSubprojectsForProject(long ProjectId);
+        Task<List<Models.TaskStatus>> GetTaskStatusesForProjectAsync(long projectId);
+
     }
 }

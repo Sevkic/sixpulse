@@ -2,6 +2,7 @@
 using project_api.Interfaces.RepositoryInterface;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
+using project_api.Repository;
 
 namespace project_api.Services
 {
@@ -76,6 +77,11 @@ namespace project_api.Services
         public async Task<List<Project>> GetSubprojectsForProject(long ProjectId)
         {
             return await projectRepository.getSubprojectsForProject(ProjectId);
+        }
+
+        public async Task<List<Models.TaskStatus>> GetTaskStatusesForProjectAsync(long projectId)
+        {
+            return await projectRepository.GetTaskStatusesForProjectAsync(projectId);
         }
     }
 }
