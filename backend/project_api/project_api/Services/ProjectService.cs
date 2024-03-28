@@ -93,5 +93,9 @@ namespace project_api.Services
         {
             return await projectRepository.AddTaskStatusToProjectAsync(projectTaskStatusDto);
         }
+        public async Task<bool> RemoveTaskStatusFromProjectAsync(long projectId, long taskStatusId)
+        {
+            return await projectRepository.RemoveTaskStatusFromProjectAsync(projectId, taskStatusId);
+        }
     }
 }

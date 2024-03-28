@@ -283,5 +283,18 @@ namespace project_api.Repository
 
             return true;
         }
+
+        public async Task<bool> RemoveTaskStatusFromProjectAsync(long projectId, long taskStatusId)
+        {
+            var projectTaskStatus = await dataContext.ProjectTaskStatus
+                .FirstOrDefaultAsync(pts => pts.ProjectId == projectId && pts.TaskStatusId == taskStatusId);
+
+            if (projectTaskStatus == null)
+                return false;
+
+            dataContext.ProjectTaskStatus.Remove(projectTaskStatus);
+            await dataContext.SaveChangesAsync();
+            return true;
+        }
     }
 }
