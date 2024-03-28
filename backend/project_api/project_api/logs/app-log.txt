@@ -1166,3 +1166,23 @@ SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`,
 FROM `LinkedTasks` AS `l`
 INNER JOIN `Tasks` AS `t` ON `l`.`SecondTaskId` = `t`.`TaskId`
 WHERE `l`.`FirstTaskId` = @__taskId_0
+2024-03-28T22:22:05.8692798Z [Information] Now listening on: https://localhost:7276
+2024-03-28T22:22:05.8714110Z [Information] Now listening on: http://localhost:5002
+2024-03-28T22:22:05.9101864Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-28T22:22:05.9106277Z [Information] Hosting environment: Development
+2024-03-28T22:22:05.9108349Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-03-28T22:22:21.4326176Z [Information] Executed DbCommand (36ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `Tasks` AS `t`
+WHERE `t`.`TaskId` = @__p_0
+LIMIT 1
+2024-03-28T22:22:25.1206451Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `Tasks` AS `t`
+WHERE `t`.`TaskId` = @__p_0
+LIMIT 1
+2024-03-28T22:22:27.8065291Z [Information] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `Tasks` AS `t`
+WHERE `t`.`TaskId` = @__p_0
+LIMIT 1

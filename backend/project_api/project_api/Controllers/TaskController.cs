@@ -194,5 +194,14 @@ namespace project_api.Controllers
         {
             _taskService.deleteTaskLink(linkedTaskDto);
         }
+
+        [HttpGet("taskPriority/{taskId}")]
+        public async Task<IActionResult> GetTaskPriority(long taskId)
+        {
+            var priority = await _taskService.GetTaskPriority(taskId);
+
+            return Ok(new { priority = priority });
+
+        }
     }
 }
