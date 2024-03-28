@@ -1,5 +1,6 @@
 ﻿using project_api.dto;
 using project_api.Models;
+using project_api.Models.DTOs;
 
 namespace project_api.Interfaces.RepositoryInterface
 {
@@ -25,6 +26,7 @@ namespace project_api.Interfaces.RepositoryInterface
         Task<List<Project>> getSubprojectsForProject(long ProjectId);
         Task<List<Models.TaskStatus>> GetTaskStatusesForProjectAsync(long projectId);
         Task<List<Models.TaskStatus>> getProjectTaskStatuses(long projectId);
+        Task<bool> AddTaskStatusToProjectAsync(ProjectTaskStatusDto projectTaskStatusDto);
 
     }
 }

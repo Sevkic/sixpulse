@@ -2,6 +2,7 @@
 using project_api.Interfaces.RepositoryInterface;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
+using project_api.Models.DTOs;
 using project_api.Repository;
 
 namespace project_api.Services
@@ -87,6 +88,10 @@ namespace project_api.Services
         public async Task<List<Models.TaskStatus>> getProjectTaskStatuses(long projectId)
         {
             return await projectRepository.getProjectTaskStatuses(projectId);
+        }
+        public async Task<bool> AddTaskStatusToProjectAsync(ProjectTaskStatusDto projectTaskStatusDto)
+        {
+            return await projectRepository.AddTaskStatusToProjectAsync(projectTaskStatusDto);
         }
     }
 }

@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using project_api.Interfaces.ServiceInterface;
+using project_api.Models.DTOs;
 using project_api.Services;
 
 namespace project_api.Controllers
@@ -37,6 +38,27 @@ namespace project_api.Controllers
 
             return BadRequest();
 
+        }
+
+        [HttpPost("add")]
+        public async Task<IActionResult> AddTaskStatusToProject([FromBody] ProjectTaskStatusDto projectTaskStatusDto)
+        {
+            try
+            {
+                var result = await _projectService.AddTaskStatusToProjectAsync(projectTaskStatusDto);
+                if (result)
+                {
+                    return Ok("Task status successfully added to project.");
+                }
+                else
+                {
+                    return BadRequest("Failed to add task status to project.");
+                }
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
         }
     }
 }

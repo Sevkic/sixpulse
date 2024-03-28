@@ -1254,3 +1254,40 @@ SELECT `p`.`ProjectTaskStatusId`, `p`.`ProjectId`, `p`.`TaskStatusId`, `t`.`Id`,
 FROM `ProjectTaskStatus` AS `p`
 INNER JOIN `TaskStatus` AS `t` ON `p`.`TaskStatusId` = `t`.`Id`
 WHERE `p`.`ProjectId` = @__projectId_0
+2024-03-28T23:01:12.2185895Z [Information] Now listening on: https://localhost:7276
+2024-03-28T23:01:12.2214198Z [Information] Now listening on: http://localhost:5002
+2024-03-28T23:01:12.2723888Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-28T23:01:12.2732893Z [Information] Hosting environment: Development
+2024-03-28T23:01:12.2735998Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-03-28T23:01:23.3315468Z [Information] Executed DbCommand (13ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`Id`, `t`.`Name`
+FROM `TaskStatus` AS `t`
+2024-03-28T23:01:38.5735828Z [Information] Executed DbCommand (19ms) [Parameters=[@p0='?' (DbType = Int64), @p1='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+INSERT INTO `ProjectTaskStatus` (`ProjectId`, `TaskStatusId`)
+VALUES (@p0, @p1);
+SELECT `ProjectTaskStatusId`
+FROM `ProjectTaskStatus`
+WHERE ROW_COUNT() = 1 AND `ProjectTaskStatusId` = LAST_INSERT_ID();
+2024-03-28T23:01:42.7217784Z [Information] Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Int64), @p1='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+INSERT INTO `ProjectTaskStatus` (`ProjectId`, `TaskStatusId`)
+VALUES (@p0, @p1);
+SELECT `ProjectTaskStatusId`
+FROM `ProjectTaskStatus`
+WHERE ROW_COUNT() = 1 AND `ProjectTaskStatusId` = LAST_INSERT_ID();
+2024-03-28T23:01:44.5941350Z [Information] Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Int64), @p1='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+INSERT INTO `ProjectTaskStatus` (`ProjectId`, `TaskStatusId`)
+VALUES (@p0, @p1);
+SELECT `ProjectTaskStatusId`
+FROM `ProjectTaskStatus`
+WHERE ROW_COUNT() = 1 AND `ProjectTaskStatusId` = LAST_INSERT_ID();
+2024-03-28T23:01:47.0139687Z [Information] Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Int64), @p1='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+INSERT INTO `ProjectTaskStatus` (`ProjectId`, `TaskStatusId`)
+VALUES (@p0, @p1);
+SELECT `ProjectTaskStatusId`
+FROM `ProjectTaskStatus`
+WHERE ROW_COUNT() = 1 AND `ProjectTaskStatusId` = LAST_INSERT_ID();
+2024-03-28T23:01:51.7516962Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`ProjectTaskStatusId`, `p`.`ProjectId`, `p`.`TaskStatusId`, `t`.`Id`, `t`.`Name`
+FROM `ProjectTaskStatus` AS `p`
+INNER JOIN `TaskStatus` AS `t` ON `p`.`TaskStatusId` = `t`.`Id`
+WHERE `p`.`ProjectId` = @__projectId_0

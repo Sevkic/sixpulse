@@ -3,6 +3,7 @@ using project_api.Data;
 using project_api.dto;
 using project_api.Interfaces.RepositoryInterface;
 using project_api.Models;
+using project_api.Models.DTOs;
 
 namespace project_api.Repository
 {
@@ -266,6 +267,21 @@ namespace project_api.Repository
                 .ToList();
 
             return taskStatuses;
+        }
+
+
+        public async Task<bool> AddTaskStatusToProjectAsync(ProjectTaskStatusDto projectTaskStatusDto)
+        {
+            var projectTaskStatus = new ProjectTaskStatus
+            {
+                ProjectId = projectTaskStatusDto.ProjectId,
+                TaskStatusId = projectTaskStatusDto.TaskStatusId
+            };
+
+            dataContext.ProjectTaskStatus.Add(projectTaskStatus);
+            await dataContext.SaveChangesAsync();
+
+            return true;
         }
     }
 }
