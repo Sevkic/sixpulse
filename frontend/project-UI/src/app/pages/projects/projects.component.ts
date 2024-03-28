@@ -2,6 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { Project } from '../../models/project.model';
 import { ProjectService } from '../../services/project.service';
 
+export interface SortingInterface{
+  column: string;
+  order: 'asc' | 'desc';
+}
+
 @Component({
   selector: 'app-projects',
   templateUrl: './projects.component.html',
@@ -9,16 +14,87 @@ import { ProjectService } from '../../services/project.service';
 })
 export class ProjectsComponent implements OnInit {
   
+  sorting: SortingInterface={
+    column: 'title',
+    order: 'asc'
+  }
+
   projekti: Project[] = [];
 
   constructor(private projectService: ProjectService){}
 
   ngOnInit(): void {
-    this.projectService.getAllProjects().subscribe(data => this.projekti = data);
-    this.popuniNizove();
-    console.log(this.projekti.length);
+    this.fetchData();    
+  }
+
+  fetchData(){
+    this.projectService.getAllProjects().subscribe(data => {
+      this.projekti = data
+      this.popuniNizove();
+      console.log(this.sorting.order);
+    });
+  }
+
+  sortTable(col: string){
+    switch (col) {
+      case 'title':
+        if(this.sorting.order==='asc')
+          {
+            this.projekti.sort((a,b)=>a.name < b.name ? 1 : -1);
+            this.sorting ={
+              column: col,
+              order: 'desc',
+            };
+          }
+        else
+          {
+            this.projekti.reverse();
+            this.sorting ={
+              column: col,
+              order: 'asc',
+            };
+          }
+        break;
+      case 'started':
+        if(this.sorting.order==='asc')
+          {
+            this.projekti.sort((a,b)=>a.startline < b.startline ? 1 : -1);
+            this.sorting ={
+              column: col,
+              order: 'desc',
+            };
+          }
+        else
+          {
+            this.projekti.reverse();
+            this.sorting ={
+              column: col,
+              order: 'asc',
+            };
+          }
+        break;
+      case 'deadline':
+        if(this.sorting.order==='asc')
+          {
+            this.projekti.sort((a,b)=>a.deadline < b.deadline ? 1 : -1);
+            this.sorting ={
+              column: col,
+              order: 'desc',
+            };
+          }
+        else
+          {
+            this.projekti.reverse();
+            this.sorting ={
+              column: col,
+              order: 'asc',
+            };
+          }
+        break;
     
-    
+      default:
+        break;
+    }
   }
 
   statusi = ["Active","On hold","Closed"];
@@ -31,8 +107,13 @@ export class ProjectsComponent implements OnInit {
   show(id:number)
   {
     this.prikaz[id] = !this.prikaz[id];
-    console.log(this.projekti.length);
-    this.popuniNizove();
+  }
+
+  isDesc(str: string) : boolean{
+    return this.sorting.column === str && this.sorting.order === 'desc';
+  }
+  isAsc(str: string) : boolean{
+    return this.sorting.column === str && this.sorting.order === 'asc';
   }
 
   popuniNizove(){

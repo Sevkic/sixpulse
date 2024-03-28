@@ -1,4 +1,4 @@
-<div class="container" onload="popuniNizove()">
+<div class="container">
     <a href="">Projects</a>
     <div class="header d-flex justify-content-between">
         
@@ -48,9 +48,18 @@
             <table class="table">
             <thead>
               <tr>
-                <th scope="col">Title</th>
-                <th scope="col">Started</th>
-                <th scope="col">Deadline</th>
+                <th (click)="sortTable('title')" scope="col">Title
+                  <span *ngIf="isDesc('title')" >&darr;</span>
+                  <span *ngIf="isAsc('title')">&uarr;</span>
+                </th>
+                <th (click)="sortTable('started')" scope="col">Started
+                  <span *ngIf="isDesc('started')">&darr;</span>
+                  <span *ngIf="isAsc('started')">&uarr;</span>
+                </th>
+                <th (click)="sortTable('deadline')" scope="col">Deadline
+                  <span *ngIf="isDesc('deadline')">&darr;</span>
+                  <span *ngIf="isAsc('deadline')">&uarr;</span>
+                </th>
                 <th scope="col">Owner</th>
                 <th scope="col"></th>
               </tr>
