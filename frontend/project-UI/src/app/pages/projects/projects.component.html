@@ -1,4 +1,4 @@
-<div class="container">
+<div class="container" onload="popuniNizove()">
     <a href="">Projects</a>
     <div class="header d-flex justify-content-between">
         
@@ -56,12 +56,12 @@
               </tr>
               </thead>
               <tbody>
-                <tr *ngFor="let a of active">
-                  <td>{{a.name}}</td>
-                  <td>Cell</td>
-                  <td>{{a.deadline}}</td>
-                  <td>Cell</td>
-                  <td><button mat-flat-button color="primary">View</button></td>
+                <tr *ngFor="let a of projekti">
+                  <td *ngIf="a.status=='ACTIVE'">{{a.name}}</td>
+                  <td *ngIf="a.status=='ACTIVE'">{{a.startline}}</td>
+                  <td *ngIf="a.status=='ACTIVE'">{{a.deadline}}</td>
+                  <td *ngIf="a.status=='ACTIVE'">Cell</td>
+                  <td *ngIf="a.status=='ACTIVE'"><button mat-flat-button color="primary">View</button></td>
                 </tr>
               </tbody>
             </table>
@@ -79,12 +79,12 @@
               </tr>
               </thead>
               <tbody>
-                <tr *ngFor="let a of onHold">
-                  <td>{{a.name}}</td>
-                  <td>Cell</td>
-                  <td>{{a.deadline}}</td>
-                  <td>Cell</td>
-                  <td><button mat-flat-button color="primary">View</button></td>
+                <tr *ngFor="let a of projekti">
+                  <td *ngIf="a.status=='ON HOLD'">{{a.name}}</td>
+                  <td *ngIf="a.status=='ON HOLD'">{{a.startline}}</td>
+                  <td *ngIf="a.status=='ON HOLD'">{{a.deadline}}</td>
+                  <td *ngIf="a.status=='ON HOLD'">Cell</td>
+                  <td *ngIf="a.status=='ON HOLD'"><button mat-flat-button color="primary">View</button></td>
                 </tr>
               </tbody>
             </table>
@@ -102,12 +102,12 @@
               </tr>
               </thead>
               <tbody>
-                <tr *ngFor="let a of closed">
-                  <td>{{a.name}}</td>
-                  <td>Cell</td>
-                  <td>{{a.deadline}}</td>
-                  <td>Cell</td>
-                  <td><button mat-flat-button color="primary">View</button></td>
+                <tr *ngFor="let a of projekti">
+                  <td *ngIf="a.status=='CLOSED'">{{a.name}}</td>
+                  <td *ngIf="a.status=='CLOSED'">{{a.startline}}</td>
+                  <td *ngIf="a.status=='CLOSED'">{{a.deadline}}</td>
+                  <td *ngIf="a.status=='CLOSED'">Cell</td>
+                  <td *ngIf="a.status=='CLOSED'"><button mat-flat-button color="primary">View</button></td>
                 </tr>
               </tbody>
             </table>
