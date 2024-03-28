@@ -253,5 +253,19 @@ namespace project_api.Repository
 
             return taskStatuses;
         }
+
+        public async Task<List<Models.TaskStatus>> getProjectTaskStatuses(long projectId)
+        {
+            var projectTaskStatuses = await dataContext.ProjectTaskStatus
+                .Where(pts => pts.ProjectId == projectId)
+                .Include (pts => pts.TaskStatus)
+                .ToListAsync();
+
+            var taskStatuses = projectTaskStatuses
+                .Select(pts => pts.TaskStatus)
+                .ToList();
+
+            return taskStatuses;
+        }
     }
 }

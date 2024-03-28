@@ -26,5 +26,6 @@ namespace project_api.Interfaces.ServiceInterface
         Task<List<Models.TaskStatus>> GetTaskStatusesForProjectAsync(long projectId);
 
         Task<List<Project>> GetSubprojectsForProject(long ProjectId);
+        Task<List<Models.TaskStatus>>getProjectTaskStatuses(long projectId);
     }
 }
