@@ -31,7 +31,6 @@ export class ProjectsComponent implements OnInit {
     this.projectService.getAllProjects().subscribe(data => {
       this.projekti = data
       this.popuniNizove();
-      console.log(this.sorting.order);
     });
   }
 

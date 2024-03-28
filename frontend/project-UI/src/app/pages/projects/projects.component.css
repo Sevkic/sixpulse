@@ -17,4 +17,7 @@ a{
     margin: 25px 0;
 }
 
-
+.table-responsive > .table > tbody > tr > td > img{
+    width: 35px;
+    height: 35px;
+}

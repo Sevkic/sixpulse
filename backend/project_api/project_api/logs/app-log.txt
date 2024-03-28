@@ -5830,3 +5830,60 @@ INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
 INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
 INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
 WHERE `p0`.`Id` IN (1, 2, 4)
+2024-03-28T13:45:20.6289588Z [Information] Executed DbCommand (4ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__Id_0)
+2024-03-28T13:45:20.6332638Z [Information] Executed DbCommand (2ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__Id_0
+2024-03-28T13:45:20.6382568Z [Information] Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` IN (1, 2, 4)
+2024-03-28T13:45:29.4747216Z [Information] Executed DbCommand (3ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__Id_0)
+2024-03-28T13:45:29.4834205Z [Information] Executed DbCommand (1ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__Id_0
+2024-03-28T13:45:29.4917388Z [Information] Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` IN (1, 2, 4)
+2024-03-28T13:45:43.3758942Z [Information] Executed DbCommand (3ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__Id_0)
+2024-03-28T13:45:43.3804440Z [Information] Executed DbCommand (1ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__Id_0
+2024-03-28T13:45:43.3855125Z [Information] Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` IN (1, 2, 4)
