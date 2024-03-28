@@ -1,7 +1,6 @@
 /* MODULES */
 import { NgModule } from '@angular/core';
 import { BrowserModule, provideClientHydration } from '@angular/platform-browser';
-import { HttpClientModule, provideHttpClient, withFetch } from '@angular/common/http';
 import { AppRoutingModule } from './app-routing.module';
 import { MaterialModule } from './material/material.module'; //<-- ovde importovati module iz Angular Material biblioteke
 import { ReactiveFormsModule} from '@angular/forms';
@@ -29,6 +28,9 @@ import { DEFAULT_DIALOG_CONFIG } from '@angular/cdk/dialog';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { DetectFilterExpandableBarComponent } from './components/detect-filter-expandable-bar/detect-filter-expandable-bar.component';
 import { FaIconLibrary, FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { HTTP_INTERCEPTORS, HttpBackend, HttpClient, HttpClientModule, provideHttpClient, withFetch } from '@angular/common/http';
+
+
 import { NewTaskComponent } from './pages/new-task/new-task.component';
 
 @NgModule({
@@ -55,6 +57,7 @@ import { NewTaskComponent } from './pages/new-task/new-task.component';
     AppRoutingModule,
     MaterialModule,
     ReactiveFormsModule,
+    FontAwesomeModule,
     HttpClientModule,
     FontAwesomeModule,
     HttpClientModule,
