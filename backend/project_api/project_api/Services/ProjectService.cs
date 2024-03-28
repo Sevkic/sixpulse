@@ -74,9 +74,9 @@ namespace project_api.Services
             return await projectRepository.UpdateProjectStatusById(Id, statusId);
         }
 
-        public List<Project> GetSubprojectsForProject(long ProjectId)
+        public async Task<List<Project>> GetSubprojectsForProject(long ProjectId)
         {
-            return projectRepository.getSubprojectsForProject(ProjectId);
+            return await projectRepository.getSubprojectsForProject(ProjectId);
         }
 
         public async Task<List<Models.TaskStatus>> GetTaskStatusesForProjectAsync(long projectId)
