@@ -116,5 +116,10 @@ namespace project_api.Services
         {
             return await _taskRepository.AddTaskToProjectAsync(taskDTO);
         }
+
+        public async Task<PriorityEnum> GetTaskPriority(long taskId)
+        {
+            return await _taskRepository.getTaskPriority(taskId);
+        }
     }
 }
