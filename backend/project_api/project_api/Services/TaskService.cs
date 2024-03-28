@@ -65,9 +65,9 @@ namespace project_api.Services
         {
             return await _taskRepository.DeleteMemberAsync(UserId, TaskId);
         }
-        public List<Models.Task> getTasksForProject(long Id)
+        public async Task<List<Models.Task>> getTasksForProject(long Id)
         {
-            return _taskRepository.getTasksForProject(Id);
+            return await _taskRepository.getTasksForProject(Id);
         }
         public async Task<List<Models.TaskStatus>> GetAllTaskStatuses()
         {
