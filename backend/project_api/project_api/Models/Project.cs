@@ -9,5 +9,7 @@
         public string description { get; set; }
         public DateTime deadline { get; set; }
         public DateTime startline { get; set; }
+        public List<ProjectTaskStatus> ProjectTaskStatuses { get; set; }
+
     }
 }
