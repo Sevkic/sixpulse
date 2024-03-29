@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using project_api.dto;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
 using project_api.Models.DTOs;
@@ -69,7 +70,7 @@ namespace project_api.Controllers
         [ProducesResponseType(200, Type = typeof(List<TaskDto>))]
         public async Task<IActionResult> getAllTasksForProject([FromRoute] long Id)
         {
-            var tasks = _taskService.getTasksForProject(Id);
+            var tasks = await _taskService.getTasksForProject(Id);
 
             if (tasks == null)
             {
@@ -90,5 +91,117 @@ namespace project_api.Controllers
             fileService.SaveFile(file, path);
         }
 
+        [HttpDelete]
+        public async Task<IActionResult> DeleteTaskStatus(long statusId)
+        {
+            var isDeleted = await _taskService.DeleteTaskStatus(statusId);
+            if (isDeleted)
+            {
+                return Ok("Activity successfully deleted.");
+            }
+            else
+            {
+                return NotFound("Activity not found.");
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> AddATaskStatus(string name)
+        {
+            var isAdded = await _taskService.AddTaskStatus(name);
+            if (isAdded)
+            {
+                return Ok("Activity status successfully added.");
+            }
+            else
+            {
+                return BadRequest("Failed to add activity status.");
+            }
+        }
+
+        [HttpPost("{taskId}/status")]
+        public async Task<IActionResult> SetTaskStatus(long taskId, long statusId)
+        {
+            var isUpdated = await _taskService.SetTaskStatus(taskId, statusId);
+            if (isUpdated)
+            {
+                return Ok("Activity status successfully updated.");
+            }
+            else
+            {
+                return NotFound("Activity not found.");
+            }
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetAllTaskStatuses()
+        {
+            var activity = await _taskService.GetAllTaskStatuses();
+            if (activity != null)
+            {
+                return Ok(activity);
+            }
+            else
+            {
+                return NotFound("Activity not found.");
+            }
+        }
+
+        [HttpGet]
+        [Route("Priorities")]
+        [ProducesResponseType(200, Type = typeof(List<int>))]
+        public async Task<IActionResult> GetAllPriorities()
+        {
+            var priorities = await _taskService.GetAllPriorities();
+            return Ok(priorities);
+        }
+
+        [HttpPost("{taskId}/priority")]
+        public async Task<IActionResult> SetTaskPriority(long taskId,int priority)
+        {
+            var isSet = await _taskService.SetTaskPriority(taskId, priority);
+            if (isSet)
+            {
+                return Ok("Task priority successfully updated.");
+            }
+            else
+            {
+                return NotFound("Task not found.");
+            }
+        }
+
+        [HttpGet("{taskId}/linked")]
+        public async Task<IActionResult> getAllLinkedTasks(long taskId)
+        {
+            var tasks = _taskService.getLinkedTasks(taskId);
+
+            if(tasks == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(tasks);
+        }
+
+        [HttpPost("linkTasks")]
+        public void linkTask([FromBody] LinkedTaskDto linkedTaskDto)
+        {
+            _taskService.linkTasks(linkedTaskDto);
+        }
+
+        [HttpDelete("deleteTaskLink")]
+        public void deleteTaskLink([FromBody] LinkedTaskDto linkedTaskDto)
+        {
+            _taskService.deleteTaskLink(linkedTaskDto);
+        }
+
+        [HttpGet("taskPriority/{taskId}")]
+        public async Task<IActionResult> GetTaskPriority(long taskId)
+        {
+            var priority = await _taskService.GetTaskPriority(taskId);
+
+            return Ok(new { priority = priority });
+
+        }
     }
 }

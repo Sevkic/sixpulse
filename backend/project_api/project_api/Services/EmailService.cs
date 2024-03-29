@@ -29,9 +29,12 @@ namespace project_api.Services
             email.From.Add(MailboxAddress.Parse(configuration.GetSection("EmailConfiguration:UserName").Value));
             email.To.Add(MailboxAddress.Parse(request.To));
             email.Subject = request.Subject;
+
+            var emailBody = EmailTemplate.GenerateEmailBody(request.Body);
+
             email.Body = new TextPart(TextFormat.Html)
             {
-                Text = request.Body
+                Text = emailBody
             };
 
             using var smtp = new SmtpClient();

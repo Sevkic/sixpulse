@@ -5,7 +5,7 @@
         public long TaskId { get; set; }
         public DateTime StartTime { get; set; }
         public DateTime EndTime { get; set; }
-        public int Priority { get; set; }
+        public PriorityEnum Priority { get; set; }
         public int Points { get; set; }
         public string Description { get; set; }
         public string Name { get; set; }
