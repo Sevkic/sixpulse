@@ -46,7 +46,7 @@ namespace project_api.Controllers
             var token = _tokenService.GenerateToken(user);
 
 
-            return Ok(new { token = token });
+            return Ok(new { token = token, user.UserId });
         }
 
         [HttpPost("register")]
@@ -54,15 +54,6 @@ namespace project_api.Controllers
         {
             var globalRole = await _userService.GetGlobal(registerDto.RoleId);
             var user = _mapper.Map<UserRegistrationRequest, User>(registerDto);
-            //var User = new User
-            //{
-            //    Username = registerDto.Username,
-            //    Password = registerDto.Password,
-            //    Email = registerDto.Email,
-            //    FirstName = registerDto.FirstName,
-            //    LastName = registerDto.LastName,
-            //    GlobalRole = globalRole,
-            //};
             user.GlobalRole = globalRole;
             user.Password = BCrypt.Net.BCrypt.HashPassword(registerDto.Password);
 

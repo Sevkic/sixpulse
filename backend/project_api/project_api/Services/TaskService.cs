@@ -1,6 +1,8 @@
-﻿using project_api.Interfaces.RepositoryInterface;
+﻿using project_api.dto;
+using project_api.Interfaces.RepositoryInterface;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
+using project_api.Models.DTOs;
 using project_api.Repository;
 
 namespace project_api.Services
@@ -16,6 +18,7 @@ namespace project_api.Services
             this._todoRepository = todoRepository;
         }
 
+        //TASK FUNCTIONS
         public async Task<List<Models.Task>> GetAllTasksForUserAsync(long UserId, string? filterName, int pageNumber = 1, int pageSize = 1000)
         {
             return await _taskRepository.GetAllTasksForUserAsync(UserId,filterName,pageNumber,pageSize);
@@ -26,7 +29,7 @@ namespace project_api.Services
             return await _taskRepository.GetByIdAsync(Id);
         }
 
-
+        // TASK TODOS FUNCTIONS
         public async Task<List<Todos>> GetTodosForTask(long taskId)
         {
             return await _taskRepository.GetTodosForTask(taskId);
@@ -47,9 +50,76 @@ namespace project_api.Services
            return await _taskRepository.UpdateTodoStatus(taskId,todoId);
         }
 
-        public List<Models.Task> getTasksForProject(long Id)
+        //TASK MEMBERS FUNCTIONS
+        public async Task<List<User>> GiveAllMembersOfTask(long Id)
         {
-            return _taskRepository.getTasksForProject(Id);
+            return await _taskRepository.GiveAllMembersOfTask(Id);
+        }
+
+        public async Task<User> AddMemberToTask(long UserId, long TaskId)
+        {
+            return await _taskRepository.AddMemberToTask(UserId, TaskId);
+        }
+
+        public async Task<User> DeleteMemberAsync(long UserId, long TaskId)
+        {
+            return await _taskRepository.DeleteMemberAsync(UserId, TaskId);
+        }
+        public async Task<List<Models.Task>> getTasksForProject(long Id)
+        {
+            return await _taskRepository.getTasksForProject(Id);
+        }
+        public async Task<List<Models.TaskStatus>> GetAllTaskStatuses()
+        {
+            return await _taskRepository.GetAllTaskStatuses();
+        }
+
+        public async Task<bool> AddTaskStatus(string status)
+        {
+            return await _taskRepository.AddTaskStatus(status);
+        }
+
+        public async Task<bool> SetTaskStatus(long activityId, long statusId)
+        {
+            return await _taskRepository.SetTaskStatus(activityId, statusId);
+        }
+
+        public async Task<bool> DeleteTaskStatus(long statusId)
+        {
+            return await _taskRepository.DeleteTaskStatus(statusId);
+        }
+
+        public async Task<List<int>> GetAllPriorities()
+        {
+            return await _taskRepository.GetAllPriorities();
+        }
+        public async Task<bool> SetTaskPriority(long taskId, int priority)
+        {
+            return await _taskRepository.SetTaskPriority(taskId, priority);
+        }
+
+        public List<Models.Task> getLinkedTasks(long taskId)
+        {
+            return _taskRepository.getLinkedTasks(taskId);
+        }
+
+        public void linkTasks(LinkedTaskDto linkedTask)
+        {
+            _taskRepository.linkTasks(linkedTask);
+        }
+
+        public void deleteTaskLink(LinkedTaskDto linkedTask)
+        {
+            _taskRepository.deleteTaskLink(linkedTask);
+        }
+        public async Task<bool> AddTaskToProjectAsync(TaskDto taskDTO)
+        {
+            return await _taskRepository.AddTaskToProjectAsync(taskDTO);
+        }
+
+        public async Task<PriorityEnum> GetTaskPriority(long taskId)
+        {
+            return await _taskRepository.getTaskPriority(taskId);
         }
     }
 }

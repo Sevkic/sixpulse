@@ -1,19 +1,25 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using AutoMapper;
+using Microsoft.EntityFrameworkCore;
 using project_api.Data;
+using project_api.dto;
 using project_api.Interfaces.RepositoryInterface;
 using project_api.Models;
+using project_api.Models.DTOs;
 
 namespace project_api.Repository
 {
     public class TaskRepository : ITaskRepository
     {
         private readonly DataContext _dataContext;
-        
+        private readonly IMapper _mapper;
 
-        public TaskRepository(DataContext dataContext)
+        public TaskRepository(DataContext dataContext, IMapper mapper)
         {
             _dataContext = dataContext;
+            _mapper = mapper;
         }
+
+        // TASK FUNCTIONS
 
         public async Task<List<Models.Task>> GetAllTasksForUserAsync(long UserId, string? filterName, int pageNumber = 1, int pageSize = 1000)
         {
@@ -34,13 +40,15 @@ namespace project_api.Repository
             return await tasks.Skip(skipResults).Take(pageSize).ToListAsync();
         }
 
-        public async Task<Models.Task> GetByIdAsync(long Id)
+        public async Task<Models.Task?> GetByIdAsync(long Id)
         {
             return await _dataContext.Tasks
                 .Include(a => a.Status)
                 .Include(a => a.Project)
                 .FirstOrDefaultAsync(a => a.TaskId == Id);
         }
+
+        // TODOS FUNCTIONS
 
         public async Task<List<Todos>> GetTodosForTask(long taskId)
         {
@@ -75,7 +83,7 @@ namespace project_api.Repository
                 }
 
 
-                var todo = new Todos { Description = todoDescription , Checked = false };
+                var todo = new Todos { Description = todoDescription, Checked = false };
                 task.Todos.Add(todo);
 
                 await _dataContext.SaveChangesAsync();
@@ -88,66 +96,298 @@ namespace project_api.Repository
             }
         }
 
-    public async Task<bool> RemoveTodoFromTask(long taskId, long todoId)
-    {
-        var task = await _dataContext.Tasks
-            .Include(a => a.Todos)
-            .FirstOrDefaultAsync(a => a.TaskId == taskId);
-
-        if (task == null)
+        public async Task<bool> RemoveTodoFromTask(long taskId, long todoId)
         {
-            return false;
+            var task = await _dataContext.Tasks
+                .Include(a => a.Todos)
+                .FirstOrDefaultAsync(a => a.TaskId == taskId);
+
+            if (task == null)
+            {
+                return false;
+            }
+
+            var todoToRemove = task.Todos.FirstOrDefault(t => t.Id == todoId);
+
+            if (todoToRemove == null)
+            {
+                return false;
+            }
+
+            task.Todos.Remove(todoToRemove);
+            await _dataContext.SaveChangesAsync();
+
+            return true;
         }
 
-        var todoToRemove = task.Todos.FirstOrDefault(t => t.Id == todoId);
-
-        if (todoToRemove == null)
+        public async Task<bool> UpdateTodoStatus(long taskId, long todoId)
         {
-            return false;
+            var task = await _dataContext.Tasks
+                .Include(a => a.Todos)
+                .FirstOrDefaultAsync(a => a.TaskId == taskId);
+
+            if (task == null)
+            {
+                return false;
+            }
+
+            var todo = task.Todos.FirstOrDefault(t => t.Id == todoId);
+
+            if (todo == null)
+            {
+                return false;
+            }
+
+            todo.Checked = !todo.Checked;
+
+            await _dataContext.SaveChangesAsync();
+
+            return true;
         }
 
-        task.Todos.Remove(todoToRemove);
-        await _dataContext.SaveChangesAsync();
 
-        return true;
-    }
-
-    public async Task<bool> UpdateTodoStatus(long taskId, long todoId)
-    {
-        var task = await _dataContext.Tasks
-            .Include(a => a.Todos)
-            .FirstOrDefaultAsync(a => a.TaskId == taskId);
-
-        if (task == null)
+        //TASK MEMBERS FUNCTIONS
+        public async Task<List<User>> GiveAllMembersOfTask(long Id)
         {
-            return false;
+            
+            var Task = await _dataContext.Tasks.FirstOrDefaultAsync(t => t.TaskId == Id);
+
+            if(Task == null)
+            {
+                return null;
+            }
+
+            var Users = await _dataContext.UserTasks
+                              .Where(t => t.Task.TaskId == Id)
+                              .Select(u => u.User)
+                              .ToListAsync();
+            return Users;
         }
 
-        var todo = task.Todos.FirstOrDefault(t => t.Id == todoId);
-
-        if (todo == null)
+        public async Task<User> AddMemberToTask(long UserId, long TaskId)
         {
-            return false;
+            var User = await _dataContext.User.FirstOrDefaultAsync(u => u.UserId == UserId);
+            var Task = await _dataContext.Tasks.FirstOrDefaultAsync(t => t.TaskId == TaskId);
+
+            if (User == null || Task == null)
+            {
+                return null;
+            }
+
+            var alreadyExist = await _dataContext.UserTasks.FirstOrDefaultAsync(ut => ut.User == User && ut.Task == Task);
+
+            if (alreadyExist != null)
+            {
+                return null;
+            }
+
+            var projectCheck = await _dataContext.ProjectRole
+                                    .AnyAsync(pr => pr.user.UserId == User.UserId && pr.project.Id == Task.Project.Id);
+
+            if(!projectCheck)
+            {
+                return null;
+            }
+
+            var UserTask = new UserTask { User = User, Task = Task };
+
+            await _dataContext.UserTasks.AddAsync(UserTask);
+            await _dataContext.SaveChangesAsync();
+
+            return User;
         }
 
-        todo.Checked = !todo.Checked;
-
-        await _dataContext.SaveChangesAsync();
-
-        return true;
-    }
-
-    public List<Models.Task> getTasksForProject(long Id)
-    {
-        var tasks = _dataContext.Tasks.Where(t => t.Project.Id == Id).ToList();
-
-        if (tasks == null)
+        public async Task<User> DeleteMemberAsync(long UserId, long TaskId)
         {
-            return null;
+            var existingUserTask = await _dataContext.UserTasks
+                .FirstOrDefaultAsync(ut => ut.UserId == UserId && ut.TaskId == TaskId);
+
+            if (existingUserTask == null)
+            {
+                return null;
+            }
+
+            _dataContext.UserTasks.Remove(existingUserTask);
+            await _dataContext.SaveChangesAsync();
+
+            return await _dataContext.User.FirstOrDefaultAsync(u => u.UserId == UserId);
         }
 
-        return tasks;
-    }
+        public async Task<List<Models.Task>> getTasksForProject(long Id)
+        {
+            var tasks = await _dataContext.Tasks.Where(t => t.Project.Id == Id).ToListAsync();
 
+            if (tasks == null)
+            {
+                return null;
+            }
+
+            return tasks;
+        }
+
+
+        public async Task<List<Models.TaskStatus>> GetAllTaskStatuses()
+        {
+            return await _dataContext.TaskStatus.ToListAsync();
+        }
+
+        public async Task<bool> AddTaskStatus(string status)
+        {
+            try
+            {
+                var newStatus = new Models.TaskStatus { Name = status }; 
+                _dataContext.TaskStatus.Add(newStatus); 
+                await _dataContext.SaveChangesAsync(); 
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        public async Task<bool> SetTaskStatus(long activityId, long statusId)
+        {
+            var activity = await _dataContext.Tasks.FindAsync(activityId);
+            if (activity == null)
+                return false;
+
+            var status = await _dataContext.TaskStatus.FindAsync(statusId);
+            if (status == null)
+                return false;
+
+            activity.Status = status;
+            await _dataContext.SaveChangesAsync();
+            return true;
+        }
+
+        public async Task<bool> DeleteTaskStatus(long statusId)
+        {
+            var status = await _dataContext.TaskStatus.FindAsync(statusId);
+            if (status == null)
+                return false;
+
+            _dataContext.TaskStatus.Remove(status);
+            await _dataContext.SaveChangesAsync();
+            return true;
+        }
+        public async Task<bool> SetTaskPriority(long taskId, int priority)
+        {
+            var task = await _dataContext.Tasks.FirstOrDefaultAsync(t => t.TaskId == taskId);
+            if (task == null)
+                return false;
+
+            task.Priority = (PriorityEnum)priority;
+
+            await _dataContext.SaveChangesAsync();
+            return true;
+        }
+
+
+        public async Task<List<int>> GetAllPriorities()
+        {
+            var priorities = Enum.GetValues(typeof(PriorityEnum)).Cast<PriorityEnum>().Select(e => (int)e).ToList();
+            return await System.Threading.Tasks.Task.FromResult(priorities);
+        }
+
+        public List<Models.Task> getLinkedTasks(long taskId)
+        {
+            var tasks = _dataContext.LinkedTasks.Where(x => x.FirstTaskId == taskId)
+                                                .Include(lt => lt.FirstTask)
+                                                .Include(lt => lt.SecondTask)
+                                                .Select(y => y.SecondTask);
+                                                
+            if (tasks == null )
+            {
+                return null;
+            }
+
+            return tasks.ToList();
+        }
+
+        public void linkTasks(LinkedTaskDto linkedTask)
+        {
+            var t1 = _dataContext.Tasks.FirstOrDefault(t => t.TaskId == linkedTask.firstTaskId);
+            var t2 = _dataContext.Tasks.FirstOrDefault(t => t.TaskId == linkedTask.secondTaskId);
+
+            var Linked1 = new LinkedTasks
+            {
+                FirstTask = t1,
+                SecondTask = t2
+            };
+
+            var Linked2 = new LinkedTasks
+            {
+                FirstTask = t2,
+                SecondTask = t1
+            };
+
+            _dataContext.LinkedTasks.Add(Linked1);
+            _dataContext.LinkedTasks.Add(Linked2);
+            _dataContext.SaveChanges();
+        }
+        public async Task<bool> AddTaskToProjectAsync(TaskDto taskDto)
+        {
+            try
+            {
+                var project = await _dataContext.Project.FirstOrDefaultAsync(p => p.Id == taskDto.ProjectId);
+                if (project == null)
+                {
+                    throw new ArgumentException($"Project with  '{taskDto.ProjectId}' project id not found.");
+                }
+
+        
+                Console.WriteLine(project);
+                
+                
+
+                var status = await _dataContext.TaskStatus.FirstOrDefaultAsync(t => t.Id == taskDto.StatusId);
+                if (project == null)
+                {
+                    throw new ArgumentException($"Project with  '{taskDto.StatusId}' status id not found.");
+                }
+
+                var task = _mapper.Map<Models.Task>(taskDto);
+
+                task.Project = project;
+                task.Status = status;
+           
+
+                _dataContext.Tasks.Add(task);
+
+                await _dataContext.SaveChangesAsync();
+
+                
+
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error adding task to project: {ex.Message}");
+            }
+        }
+        public void deleteTaskLink(LinkedTaskDto linkedTask)
+        {
+            var linked = _dataContext.LinkedTasks.FirstOrDefault(t => t.FirstTaskId == linkedTask.firstTaskId && t.SecondTaskId == linkedTask.secondTaskId);
+            var linked2 = _dataContext.LinkedTasks.FirstOrDefault(t => t.FirstTaskId == linkedTask.secondTaskId && t.SecondTaskId == linkedTask.firstTaskId);
+
+            if (linked != null && linked2 != null)
+            {
+                _dataContext.LinkedTasks.Remove(linked);
+                _dataContext.LinkedTasks.Remove(linked2);
+                _dataContext.SaveChanges();
+            }
+        }
+
+        public async Task<PriorityEnum> getTaskPriority(long taskId)
+        {
+            var task = await _dataContext.Tasks.FindAsync(taskId);
+            if (task != null)
+            {
+                return task.Priority;
+            }
+            throw new ArgumentException($"Task with ID {taskId} not found.");
+        }
     }
 }

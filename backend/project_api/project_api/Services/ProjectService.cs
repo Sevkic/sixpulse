@@ -2,6 +2,8 @@
 using project_api.Interfaces.RepositoryInterface;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
+using project_api.Models.DTOs;
+using project_api.Repository;
 
 namespace project_api.Services
 {
@@ -73,9 +75,27 @@ namespace project_api.Services
             return await projectRepository.UpdateProjectStatusById(Id, statusId);
         }
 
-        public List<Project> GetSubprojectsForProject(long ProjectId)
+        public async Task<List<Project>> GetSubprojectsForProject(long ProjectId)
         {
-            return projectRepository.getSubprojectsForProject(ProjectId);
+            return await projectRepository.getSubprojectsForProject(ProjectId);
+        }
+
+        public async Task<List<Models.TaskStatus>> GetTaskStatusesForProjectAsync(long projectId)
+        {
+            return await projectRepository.GetTaskStatusesForProjectAsync(projectId);
+        }
+
+        public async Task<List<Models.TaskStatus>> getProjectTaskStatuses(long projectId)
+        {
+            return await projectRepository.getProjectTaskStatuses(projectId);
+        }
+        public async Task<bool> AddTaskStatusToProjectAsync(ProjectTaskStatusDto projectTaskStatusDto)
+        {
+            return await projectRepository.AddTaskStatusToProjectAsync(projectTaskStatusDto);
+        }
+        public async Task<bool> RemoveTaskStatusFromProjectAsync(long projectId, long taskStatusId)
+        {
+            return await projectRepository.RemoveTaskStatusFromProjectAsync(projectId, taskStatusId);
         }
     }
 }

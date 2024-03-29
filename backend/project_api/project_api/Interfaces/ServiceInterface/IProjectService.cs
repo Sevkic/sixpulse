@@ -1,5 +1,6 @@
 ﻿using project_api.dto;
 using project_api.Models;
+using project_api.Models.DTOs;
 
 namespace project_api.Interfaces.ServiceInterface
 {
@@ -23,6 +24,11 @@ namespace project_api.Interfaces.ServiceInterface
         Task<List<ProjectStatus>> GetProjectStatuses();
         Task<ProjectStatus?> GetStatusForProjectById(long Id);
         Task<Project?> UpdateProjectStatusById(long Id, long statusId);
-        List<Project> GetSubprojectsForProject(long ProjectId);
+        Task<List<Models.TaskStatus>> GetTaskStatusesForProjectAsync(long projectId);
+
+        Task<List<Project>> GetSubprojectsForProject(long ProjectId);
+        Task<List<Models.TaskStatus>>getProjectTaskStatuses(long projectId);
+        Task<bool> AddTaskStatusToProjectAsync(ProjectTaskStatusDto projectTaskStatusDto);
+        Task<bool> RemoveTaskStatusFromProjectAsync(long projectId, long taskStatusId);
     }
 }
