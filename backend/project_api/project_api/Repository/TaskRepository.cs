@@ -379,5 +379,15 @@ namespace project_api.Repository
                 _dataContext.SaveChanges();
             }
         }
+
+        public async Task<PriorityEnum> getTaskPriority(long taskId)
+        {
+            var task = await _dataContext.Tasks.FindAsync(taskId);
+            if (task != null)
+            {
+                return task.Priority;
+            }
+            throw new ArgumentException($"Task with ID {taskId} not found.");
+        }
     }
 }

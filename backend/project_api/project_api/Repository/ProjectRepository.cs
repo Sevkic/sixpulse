@@ -3,6 +3,7 @@ using project_api.Data;
 using project_api.dto;
 using project_api.Interfaces.RepositoryInterface;
 using project_api.Models;
+using project_api.Models.DTOs;
 
 namespace project_api.Repository
 {
@@ -252,6 +253,48 @@ namespace project_api.Repository
                 .ToList();
 
             return taskStatuses;
+        }
+
+        public async Task<List<Models.TaskStatus>> getProjectTaskStatuses(long projectId)
+        {
+            var projectTaskStatuses = await dataContext.ProjectTaskStatus
+                .Where(pts => pts.ProjectId == projectId)
+                .Include (pts => pts.TaskStatus)
+                .ToListAsync();
+
+            var taskStatuses = projectTaskStatuses
+                .Select(pts => pts.TaskStatus)
+                .ToList();
+
+            return taskStatuses;
+        }
+
+
+        public async Task<bool> AddTaskStatusToProjectAsync(ProjectTaskStatusDto projectTaskStatusDto)
+        {
+            var projectTaskStatus = new ProjectTaskStatus
+            {
+                ProjectId = projectTaskStatusDto.ProjectId,
+                TaskStatusId = projectTaskStatusDto.TaskStatusId
+            };
+
+            dataContext.ProjectTaskStatus.Add(projectTaskStatus);
+            await dataContext.SaveChangesAsync();
+
+            return true;
+        }
+
+        public async Task<bool> RemoveTaskStatusFromProjectAsync(long projectId, long taskStatusId)
+        {
+            var projectTaskStatus = await dataContext.ProjectTaskStatus
+                .FirstOrDefaultAsync(pts => pts.ProjectId == projectId && pts.TaskStatusId == taskStatusId);
+
+            if (projectTaskStatus == null)
+                return false;
+
+            dataContext.ProjectTaskStatus.Remove(projectTaskStatus);
+            await dataContext.SaveChangesAsync();
+            return true;
         }
     }
 }
