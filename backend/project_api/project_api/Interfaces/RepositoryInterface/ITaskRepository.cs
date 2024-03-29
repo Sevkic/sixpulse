@@ -41,5 +41,7 @@ namespace project_api.Interfaces.RepositoryInterface
         public void linkTasks(LinkedTaskDto linkedTask);
         public void deleteTaskLink(LinkedTaskDto linkedTask);
         Task<PriorityEnum> getTaskPriority(long taskId);
+
+        List<Models.Task> getBlockedTasks(long taskId);
     }
 }

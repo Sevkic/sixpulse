@@ -203,5 +203,18 @@ namespace project_api.Controllers
             return Ok(new { priority = priority });
 
         }
+
+        [HttpGet("{taskId}/blocked")]
+        public async Task<IActionResult> getAllBlockedTasks(long taskId)
+        {
+            var tasks = _taskService.getAllBlockedTasks(taskId);
+
+            if (tasks == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(tasks);
+        }
     }
 }

@@ -121,5 +121,10 @@ namespace project_api.Services
         {
             return await _taskRepository.getTaskPriority(taskId);
         }
+
+        public List<Models.Task> getAllBlockedTasks(long taskId)
+        {
+            return _taskRepository.getBlockedTasks(taskId);
+        }
     }
 }

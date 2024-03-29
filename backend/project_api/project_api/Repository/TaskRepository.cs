@@ -389,5 +389,20 @@ namespace project_api.Repository
             }
             throw new ArgumentException($"Task with ID {taskId} not found.");
         }
+
+        public List<Models.Task> getBlockedTasks(long taskId)
+        {
+            var tasks = _dataContext.BlockedTasks.Where(x => x.FromTaskId == taskId)
+                                                .Include(lt => lt.FromTask)
+                                                .Include(lt => lt.ToTask)
+                                                .Select(y => y.ToTask);
+
+            if (tasks == null)
+            {
+                return null;
+            }
+
+            return tasks.ToList();
+        }
     }
 }
