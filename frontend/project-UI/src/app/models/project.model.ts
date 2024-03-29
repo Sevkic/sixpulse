@@ -1,7 +1,7 @@
 export class Project {
     /*
     projectId: number = 0;
-    parentId: number = 0;
+    status: string = "";
     name: string = "Test project";
     startDate: Date = new Date();
     endDate: Date = new Date();
@@ -9,11 +9,12 @@ export class Project {
     status: number = 1;
     */
    id: number = 0;
-   //status: string = "";
+   status: string = ""; //zbog strane projects, ali je na strani projectDetails uradjeno drugacije (dovlaci se posebno status)
    name: string = "";
    deadline: Date = new Date();
    description: string = "";
    startline: Date = new Date();
+    leaders = [];
 }
 
 export interface ProjectStatus
