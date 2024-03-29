@@ -1,10 +1,11 @@
+<!--
 <router-outlet name="profile"></router-outlet>
 
     <div class="wrapper">
         <div class="box">
             <a href="">Home</a> / <a href="">Profile settings</a>
             <br>
-            <h1>Account information</h1>
+            <h3>Account information</h3>
             <hr class="linija">
             <span>Profile photo</span>
             <div class="slika">
@@ -67,4 +68,59 @@
             
         </div>
     </div>
-
+-->
+<div class="container-md my-4">
+    <div class="row">
+        <div class="col">
+            <h3 class="fw-light">Account information</h3>
+        </div>
+    </div>
+    <div class="row">
+        <hr>
+    </div>
+    <div class="row">
+        <div class="row">
+            <span>Profile photo</span>
+        </div>
+        <div class="row">
+            <div class="slika">
+                <img class="pic" src="assets/images/profilepic.png" alt="ne radi">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-2">
+            <label for="First">First name</label>
+            <input class="polje" type="text" name="" id="First" [disabled]="!edit" placeholder="John">
+        </div>
+        <div class="col-2">
+            <label for="Last">Last name</label>
+            <input class="polje" type="text" name="" id="Last" [disabled]="!edit" placeholder="Doe">
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-2">
+            <label for="User">Username</label>
+            <input class="polje" type="text" name="" id="User" [disabled]="!edit" placeholder="john.doe">
+        </div>
+        <div class="col-2">
+            <label for="Role">Account role</label>
+            <input class="polje" type="text" id="Role" disabled placeholder="Developer">
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-2">
+            <div class="edit-div">
+                <button (click)="enableEdit()"  mat-raised-button color="primary" [hidden]="edit">Edit</button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-2">
+            <button [hidden]="!edit" (click)="disableEdit()">Cancel</button>
+        </div>
+        <div class="col-2">
+            <button  mat-raised-button color="primary" [hidden]="!edit">Confirm</button>
+        </div>
+    </div>
+</div>

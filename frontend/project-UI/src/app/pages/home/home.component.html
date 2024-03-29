@@ -4,40 +4,44 @@
         <div class="hello-name">Hello, John!</div>
         <div class="your-tasks">Your Tasks</div>
         <div class="boxes">
-            <div class="past-due task-boxes selected-box">
+            <div class="past-due task-boxes" [class.selected-box]="isBoxSelected('past-due')"
+                (click)="selectTask('past-due')">
                 <div class="text-box">Past Due</div>
-                <div class="box-number">2</div>
+                <div class="box-number">{{ countTasksByType('past-due') }}</div>
             </div>
-            <div class="in-progress task-boxes">
+            <div class="in-progress task-boxes" [class.selected-box]="isBoxSelected('in-progress')"
+                (click)="selectTask('in-progress')">
                 <div class="text-box">In progress</div>
-                <div class="box-number">1</div>
+                <div class="box-number">{{ countTasksByType('in-progress') }}</div>
             </div>
-            <div class="upcoming task-boxes">
+            <div class="upcoming task-boxes" [class.selected-box]="isBoxSelected('upcoming')"
+                (click)="selectTask('upcoming')">
                 <div class="text-box">Upcoming</div>
-                <div class="box-number">0</div>
+                <div class="box-number">{{ countTasksByType('upcoming') }}</div>
             </div>
-            <div class="unscheduled task-boxes">
+            <div class="unscheduled task-boxes" [class.selected-box]="isBoxSelected('unscheduled')"
+                (click)="selectTask('unscheduled')">
                 <div class="text-box">Unscheduled</div>
-                <div class="box-number">0</div>
+                <div class="box-number">{{ countTasksByType('unscheduled') }}</div>
             </div>
-            <div class="closed task-boxes">
+            <div class="closed task-boxes" [class.selected-box]="isBoxSelected('closed')"
+                (click)="selectTask('closed')">
                 <div class="text-box">Closed</div>
-                <div class="box-number">0</div>
+                <div class="box-number">{{ countTasksByType('closed') }}</div>
             </div>
         </div>
         <div class="task-bars">
-            <div class="task-bar">
-                <div class="task-name">Task 1</div>
-                <div class="task-subproject"><a href="/projects">(Project 1 >> Subproject 1)</a></div>
-                <div class="task-duo"><fa-icon [icon]="['fas', 'clock']"></fa-icon>4 day overdue</div>
-                <div class="task-view"><button class="task-view-button">View</button></div>
-            </div>
-            <div class="task-bar">
-                <div class="task-name">Task 2</div>
-                <div class="task-subproject"><a href="/projects">(Project 1 >> Subproject 2)</a></div>
-                <div class="task-duo"><fa-icon [icon]="['fas', 'clock']"></fa-icon> 1 day overdue</div>
-                <div class="task-view"><button class="task-view-button">View</button></div>
-            </div>
+            <ng-container *ngFor="let task of tasks">
+                <div class="task-bar" *ngIf="isTaskVisible(task)">
+                    <div class="task-name"> <a href="/task">{{ task.name }}</a></div>
+                    <div class="task-subproject"><a href="/projects">{{ task.project }}</a></div>
+                    <div class="task-duo">
+                        <fa-icon [icon]="['fas', 'clock']"></fa-icon>
+                        {{ calculateDaysPassed(task.startTime, task.endTime) }} days overdue
+                    </div>
+                    <div class="task-view"><button class="task-view-button">View</button></div>
+                </div>
+            </ng-container>
         </div>
     </div>
 </div>

@@ -11,7 +11,6 @@
     </div>
     
     <div class="filter">
-        <!-- TODO !-->
         <app-detect-filter-expandable-bar></app-detect-filter-expandable-bar>
     </div>
     
@@ -70,7 +69,7 @@
                   <td *ngIf="a.status=='ACTIVE'">{{a.startline}}</td>
                   <td *ngIf="a.status=='ACTIVE'">{{a.deadline}}</td>
                   <td *ngIf="a.status=='ACTIVE'"><img src="assets/images/profilepic.png" alt="nope"></td>
-                  <td *ngIf="a.status=='ACTIVE'"><button mat-flat-button color="primary">View</button></td>
+                  <td *ngIf="a.status=='ACTIVE'"><button mat-flat-button color="primary" routerLink="project/{{a.id}}">View</button></td>
                 </tr>
               </tbody>
             </table>
@@ -93,7 +92,7 @@
                   <td *ngIf="a.status=='ON HOLD'">{{a.startline}}</td>
                   <td *ngIf="a.status=='ON HOLD'">{{a.deadline}}</td>
                   <td *ngIf="a.status=='ON HOLD'"><img src="assets/images/profilepic.png" alt="nope"></td>
-                  <td *ngIf="a.status=='ON HOLD'"><button mat-flat-button color="primary">View</button></td>
+                  <td *ngIf="a.status=='ON HOLD'"><button mat-flat-button color="primary" routerLink="project/{{a.id}}">View</button></td>
                 </tr>
               </tbody>
             </table>
@@ -116,7 +115,7 @@
                   <td *ngIf="a.status=='CLOSED'">{{a.startline}}</td>
                   <td *ngIf="a.status=='CLOSED'">{{a.deadline}}</td>
                   <td *ngIf="a.status=='CLOSED'"><img src="assets/images/profilepic.png" alt="nope"></td>
-                  <td *ngIf="a.status=='CLOSED'"><button mat-flat-button color="primary">View</button></td>
+                  <td *ngIf="a.status=='CLOSED'"><button mat-flat-button color="primary" routerLink="project/{{a.id}}">View</button></td>
                 </tr>
               </tbody>
             </table>

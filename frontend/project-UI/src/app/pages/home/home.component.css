@@ -84,6 +84,11 @@
     font-weight: 400;
 }
 
+.task-name a {
+    text-decoration: none;
+    color: #14213D;
+}
+
 .task-duo {
     margin-right: 200px;
     display: flex;

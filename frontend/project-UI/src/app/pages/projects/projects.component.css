@@ -1,4 +1,5 @@
 .red{
+
     margin-top: 50px;
     height: 70px;
     padding: 0 20px;
@@ -20,4 +21,34 @@ a{
 .table-responsive > .table > tbody > tr > td > img{
     width: 35px;
     height: 35px;
+}
+
+
+.status{
+    background-color: greenyellow;
+    height: 1.5rem;
+    width: 70px;
+    line-height: 1.5rem;
+    margin: auto;
+    padding: 2px 20px;
+    border-radius: 7px;
+}
+
+.view{
+    background-color: rgb(195, 189, 189);
+    height: 1.5rem;
+    margin: auto 0px;
+    border-radius: 15px;
+}
+
+
+
+#add-projects{
+    border-radius: 28px;
+    float: right;
+}
+
+.row img{
+    height: 35px;
+    width: 35px;
 }

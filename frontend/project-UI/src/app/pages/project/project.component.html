@@ -1,38 +1,45 @@
-<div class="wrapper">
-    <div class="box">
-
-        <!--Breadcrumb-->
-        <a style="color: blue;">Project / Project 1</a>
-
-        <div id="titleButton">
-            <h1>{{project?.name}}</h1>
-            <button mat-flat-button id="projectDetailsButton" color="gray" routerLink="details">Project details and
-                members</button>
+<div class="container-md my-4">
+    <div class="row row-cols-2">
+        <div class="col">
+            <h3 class="fw-light">{{project?.name}}</h3>
         </div>
-
+        <div class="col">
+            <button id="projectDetailsButton" class="bg-yellow" mat-flat-button routerLink="details">
+                Project details and members</button>
+        </div>
+    </div>
+    <div class="row">
+        <hr>
+    </div>
+    <div class="row">
         <app-detect-filter-expandable-bar></app-detect-filter-expandable-bar>
-
-        <div id="taskViewButtons">
-            <button mat-flat-button color="{{(selected == 1) ? 'primary' : 'gray'}}" (click)="onClick(1)" #list
+    </div>
+    <div class="row">
+        <!--<div id="taskViewButtons" class="d-flex">-->
+        <div class="col-5">
+            <button mat-flat-button class="{{(selected == 1) ? 'bg-orange text-white mx-1' : 'viewBtn mx-1'}}" (click)="onClick(1)" #list
                 class="viewButtons">List</button>
-
-            <button mat-flat-button color="{{(selected == 2) ? 'primary' : 'gray'}}" (click)="onClick(2)"
+            <button mat-flat-button class="{{(selected == 2) ? 'bg-orange text-white mx-1' : 'viewBtn mx-1'}}" (click)="onClick(2)"
                 class="viewButtons">Board</button>
-
-            <button mat-flat-button color="{{(selected == 3) ? 'primary' : 'gray'}}" (click)="onClick(3)"
+            <button mat-flat-button class="{{(selected == 3) ? 'bg-orange text-white mx-1' : 'viewBtn mx-1'}}" (click)="onClick(3)"
                 class="viewButtons">Timeline</button>
-
+        </div>
+        <div class="col-3"></div>
+        <div class="col-2"></div>
+        <div class="col-2">
             <button mat-flat-button id="addButton" color="light-blue" [matMenuTriggerFor]="addButton"
                 class="viewButtons">+ Add</button>
-
+            
             <mat-menu #addButton="matMenu" xPosition="before">
-                <button mat-menu-item (click)="openDialog()">Task</button>
+                <button mat-menu-item routerLink="newTask">Task</button>
                 <button mat-menu-item>Milestone</button>
                 <button mat-menu-item>Subproject</button>
             </mat-menu>
         </div>
-
-        <!--Task view-->
+        
+        <!--</div>-->
+    </div>
+    <div class="row">
         <div [ngStyle]="{'display': selected == 1 ? 'block' :'none'}">
             <app-list-view></app-list-view>
         </div>
@@ -44,6 +51,5 @@
         <div [ngStyle]="{'display': selected == 3 ? 'block' :'none'}">
             <app-timeline-view></app-timeline-view>
         </div>
-
     </div>
 </div>

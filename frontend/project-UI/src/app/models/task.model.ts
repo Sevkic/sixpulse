@@ -37,3 +37,27 @@ export enum Type{
     task = 'task',
     milestone = 'milestone'
 }
+
+export interface ITask{
+    id: number;
+    title: string;
+    description: string;
+    todos: string[];
+    attachments: string[];
+    assignees: number[];
+    responsible: number;
+    startDate: string;
+    endDate: string;
+    points: number;
+    priority: number;
+    subproject: number;
+    dependsOn: number[];
+    dependentTasks: number[];
+    linkedTasks: number[];
+}
+
+export interface ITaskStatus{
+    id: number,
+    name: string,
+    color: string
+}
