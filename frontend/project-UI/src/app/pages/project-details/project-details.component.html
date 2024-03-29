@@ -1,7 +1,7 @@
 <div class="container-md my-4">
     <div class="row row-cols-2">
         <div class="col">
-            <h3 class="fw-light">{{project.name}}</h3>
+            <h3 class="fw-light">{{project?.name}}</h3>
         </div>
         <div class="col">
             <button mat-flat-button class="border float-end rounded-pill" type="button">Edit</button>
@@ -15,7 +15,7 @@
             <div class="row my-3">
                 <h6 class="fw-normal">Description:</h6>
                 <div class="row mx-auto">
-                    <span class="round-border pt-1 pb-3">{{project.description}}</span>
+                    <span class="round-border pt-1 pb-3">{{project?.description}}</span>
                 </div>
             </div>
             <div class="row my-3">
@@ -101,7 +101,7 @@
                         <h6 class="fw-normal">Start Date:</h6>
                     </div>
                     <div id="div2">
-                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">{{project.startline}}</p>
+                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">{{project?.startline}}</p>
                     </div>
                 </div>
                 <div class="col py-2" style="border-left: 1px solid gray;">
@@ -109,7 +109,7 @@
                         <h6 class="fw-normal">End Date:</h6>
                     </div>
                     <div id="div2">
-                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">{{project.deadline}}</p>
+                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">{{project?.deadline}}</p>
                     </div>
                 </div>
             </div>

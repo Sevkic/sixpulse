@@ -1,4 +1,4 @@
-import { Component, ViewChild, inject } from '@angular/core';
+import { Component, OnInit, ViewChild, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Project } from '../../models/project.model';
 import { ProjectService } from '../../services/project.service';
@@ -10,7 +10,7 @@ import { NewTaskDialogComponent } from '../../components/new-task-dialog/new-tas
   templateUrl: './project.component.html',
   styleUrl: './project.component.css'
 })
-export class ProjectComponent {
+export class ProjectComponent implements OnInit{
   projectService: ProjectService = inject(ProjectService);
   project?: Project | undefined;
   projectId: number = 0;
