@@ -8,7 +8,7 @@ import { Observable } from 'rxjs';
 })
 export class ProjectService {
 
-  private _url = "https://localhost:7276/api/Project/User/3";
+  private _url = "http://localhost:5002/api/Project/User/3";
 
   constructor(protected http: HttpClient) { }
 
