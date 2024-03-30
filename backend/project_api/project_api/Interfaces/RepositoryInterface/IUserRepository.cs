@@ -12,5 +12,7 @@ namespace project_api.Interfaces.RepositoryInterface
         void UpdateUser(User user);
         List<User> GetAllUsers();
         List<User> GetUsersNotOnProject(long projectId);
+
+        List<User> GetUsersNotOnTask(long taskId);
     }
 }
