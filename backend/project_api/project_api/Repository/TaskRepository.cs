@@ -389,5 +389,61 @@ namespace project_api.Repository
             }
             throw new ArgumentException($"Task with ID {taskId} not found.");
         }
+
+        public List<Models.Task> getBlockedTasks(long taskId)
+        {
+            var tasks = _dataContext.BlockedTasks.Where(x => x.FromTaskId == taskId)
+                                                .Include(lt => lt.FromTask)
+                                                .Include(lt => lt.ToTask)
+                                                .Select(y => y.ToTask);
+
+            if (tasks == null)
+            {
+                return null;
+            }
+
+            return tasks.ToList();
+        }
+
+        public List<Models.Task> getBlockedTasksBy(long taskId)
+        {
+            var tasks = _dataContext.BlockedTasks.Where(x => x.ToTaskId == taskId)
+                                                .Include(lt => lt.FromTask)
+                                                .Include(lt => lt.ToTask)
+                                                .Select(y => y.FromTask);
+
+            if(tasks == null)
+            {
+                return null;
+            }
+
+            return tasks.ToList();
+        }
+
+        public void blockTask(BlockedTaskDto blockedTask)
+        {
+            var FromTask = _dataContext.Tasks.FirstOrDefault(t => t.TaskId == blockedTask.FromTaskId);
+            var ToTask = _dataContext.Tasks.FirstOrDefault(t => t.TaskId == blockedTask.ToTaskId);
+
+            var blocked = new BlockedTasks
+            {
+                FromTask = FromTask,
+                ToTask = ToTask
+            };
+
+            _dataContext.BlockedTasks.Add(blocked);
+            _dataContext.SaveChanges();
+        }
+
+        public void unblockTask(BlockedTaskDto blockedTask)
+        {
+            var blocked = _dataContext.BlockedTasks.FirstOrDefault(t => t.FromTaskId == blockedTask.FromTaskId && t.ToTaskId == blockedTask.ToTaskId);
+
+            if(blocked != null)
+            {
+                _dataContext.BlockedTasks.Remove(blocked);
+                _dataContext.SaveChanges();
+            }
+        }
     }
 }

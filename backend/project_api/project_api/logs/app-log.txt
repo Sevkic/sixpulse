@@ -5887,3 +5887,20 @@ INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
 INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
 INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
 WHERE `p0`.`Id` IN (1, 2, 4)
+2024-03-29T21:57:08.6782792Z [Information] Now listening on: https://localhost:7276
+2024-03-29T21:57:08.6808295Z [Information] Now listening on: http://localhost:5002
+2024-03-29T21:57:08.7271479Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-29T21:57:08.7304500Z [Information] Hosting environment: Development
+2024-03-29T21:57:08.7308563Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-29T21:57:27.8574280Z [Error] An unhandled exception has occurred while executing the request.
+2024-03-29T21:57:40.6109059Z [Information] Application is shutting down...
+2024-03-29T21:58:01.5865760Z [Information] Now listening on: https://localhost:7276
+2024-03-29T21:58:01.5894272Z [Information] Now listening on: http://localhost:5002
+2024-03-29T21:58:01.6263027Z [Information] Application started. Press Ctrl+C to shut down.
+2024-03-29T21:58:01.6267844Z [Information] Hosting environment: Development
+2024-03-29T21:58:01.6270478Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-03-29T21:58:18.0115812Z [Information] Executed DbCommand (35ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `BlockedTasks` AS `b`
+INNER JOIN `Tasks` AS `t` ON `b`.`ToTaskId` = `t`.`TaskId`
+WHERE `b`.`FromTaskId` = @__taskId_0
