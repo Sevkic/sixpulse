@@ -132,5 +132,10 @@ namespace project_api.Services
         {
             return _userRepository.GetAllUsers();
         }
+
+        public List<User> GetUsersNotOnProject(long projectId)
+        {
+            return _userRepository.GetUsersNotOnProject(projectId);
+        }
     }
 }

@@ -71,5 +71,29 @@ namespace project_api.Repository
 
             return users;
         }
+
+        public List<User> GetUsersNotOnProject(long projectId)
+        {
+            List<User> users = _context.User.ToList();
+
+            List<User> usersOnProject = _context.ProjectRole.Where(p => p.project.Id == projectId).Include(p => p.user).Select(p => p.user).ToList();
+
+            List<User> notOnProject = new List<User>();
+
+            foreach (var user in users)
+            {
+                if(!usersOnProject.Contains(user))
+                {
+                    notOnProject.Add(user);
+                }
+            }
+
+            if(notOnProject == null)
+            {
+                return null;
+            }
+
+            return notOnProject;
+        }
     }
 }
