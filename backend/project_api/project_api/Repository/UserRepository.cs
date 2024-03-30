@@ -95,5 +95,11 @@ namespace project_api.Repository
 
             return notOnProject;
         }
+
+        public List<User> GetUsersNotOnTask(long taskId)
+        {
+            // TODO: nadji task po id, pa onda usere tog projekta koji nisu na tom tasku
+            return null;
+        }
     }
 }

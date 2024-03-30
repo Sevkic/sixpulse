@@ -75,5 +75,17 @@ namespace project_api.Controllers
 
             return Ok(users);
         }
+
+        [HttpGet("notOnTask")]
+        public async Task<IActionResult> GetUsersNotOnTask(long taskId)
+        {
+            var users = userService.GetUsersNotOnProject(taskId);
+            if (users == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(users);
+        }
     }
 }
