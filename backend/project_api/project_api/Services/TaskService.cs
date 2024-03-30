@@ -131,5 +131,10 @@ namespace project_api.Services
         {
             return _taskRepository.getBlockedTasksBy(taskId);
         }
+
+        public void blockTask(BlockedTaskDto blockedTask)
+        {
+            _taskRepository.blockTask(blockedTask);
+        }
     }
 }

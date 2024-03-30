@@ -419,5 +419,20 @@ namespace project_api.Repository
 
             return tasks.ToList();
         }
+
+        public void blockTask(BlockedTaskDto blockedTask)
+        {
+            var FromTask = _dataContext.Tasks.FirstOrDefault(t => t.TaskId == blockedTask.FromTaskId);
+            var ToTask = _dataContext.Tasks.FirstOrDefault(t => t.TaskId == blockedTask.ToTaskId);
+
+            var blocked = new BlockedTasks
+            {
+                FromTask = FromTask,
+                ToTask = ToTask
+            };
+
+            _dataContext.BlockedTasks.Add(blocked);
+            _dataContext.SaveChanges();
+        }
     }
 }

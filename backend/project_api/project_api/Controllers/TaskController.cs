@@ -233,5 +233,11 @@ namespace project_api.Controllers
 
             return Ok(tasksDto);
         }
+
+        [HttpPost("blockTask")]
+        public void blockTask([FromBody] BlockedTaskDto blockedTask)
+        {
+            _taskService.blockTask(blockedTask);
+        }
     }
 }
