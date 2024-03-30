@@ -59,5 +59,17 @@ namespace project_api.Repository
             _context.Update(user);
             _context.SaveChanges();
         }
+
+        public List<User> GetAllUsers()
+        {
+            var users = _context.User.ToList();
+
+            if(users == null)
+            {
+                return null;
+            }
+
+            return users;
+        }
     }
 }

@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using project_api.dto;
 using project_api.Interfaces.ServiceInterface;
@@ -50,5 +51,17 @@ namespace project_api.Controllers
             }
         }
 
+        [HttpGet("getAllUsers")]
+        public async Task<IActionResult> getAllUsers()
+        {
+            var users = userService.GetAllUsers();
+
+            if(users == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(users);
+        }
     }
 }
