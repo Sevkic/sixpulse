@@ -1,0 +1,168 @@
+<div class="container-md my-4">
+    <div class="row row-cols-2">
+        <div class="col">
+            <h3 class="fw-light">Task 4</h3>
+        </div>
+        <div class="col">
+            <button mat-flat-button class="border float-end rounded-pill" type="button">Edit</button>
+        </div>
+    </div>
+    <div class="row">
+        <hr>
+    </div>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="row my-3">
+                <h4 class="fw-normal">Description:</h4>
+                <div class="row mx-auto">
+                    <span class="round-border pt-1 pb-3">Task Descriptions</span>
+                </div>
+            </div>
+            <div class="row my-3">
+                <div class="row row-cols-2 my-2">
+                    <div class="col">
+                        <h4 class="fw-normal">To-Dos</h4>
+                    </div>
+                    <div class="col p-0">
+                        <button mat-flat-button class="float-end rounded-pill bg-light-blue" type="button">Add subtask</button>
+                    </div>
+                </div>
+                <div class="row mx-auto">
+                    <div class="round-border">
+                        <div class="form-check py-2">
+                            <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault">
+                            <label class="form-check-label" for="flexCheckDefault">
+                              First todo
+                            </label>
+                        </div>
+                        <div class="form-check py-2">
+                            <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault">
+                            <label class="form-check-label" for="flexCheckDefault">
+                              Second todo
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row my-3">
+                <div class="row">
+                    <h6 class="fw-normal">Attachments:</h6>
+                </div>
+                <div class="h-10  mx-auto">
+                    <!-- <div id="chips" *ngIf="files.length > 0">
+                        <mat-chip-set>
+                            <mat-chip-option 
+                                *ngFor="let item of files" 
+                                (removed)="removeFile(item)"
+                                style="font-size: 13px; height: 25px;"
+                            >
+                                {{item.relativePath}}
+                                <button type="button"  matChipRemove>
+                                    <mat-icon>cancel</mat-icon>
+                                </button>
+                            </mat-chip-option>
+                        </mat-chip-set>
+                    </div>
+                    <div *ngIf="files.length == 0">
+                        <p style="color: rgb(179, 179, 179);">No attached files yet :(</p>
+                    </div> -->
+                </div>
+            </div>
+            <div class="row my-3">
+                <div class="row">
+                    <h6 class="fw-normal">Attach file:</h6>
+                </div>
+                <!-- <div class="row mx-auto">
+                    <ngx-file-drop 
+                    dropZoneLabel="Drop files here" (onFileDrop)="dropped($event)" 
+                    (onFileOver)="fileOver($event)" (onFileLeave)="fileLeave($event)"
+                    dropZoneClassName="myDropZone"
+                    contentClassName="myContent"
+                    style="padding-right: 0px;
+                    padding-left: 0px;">
+                        <ng-template 
+                        ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
+                        Drag and drop files or
+                        <button type="button" 
+                            (click)="openFileSelector()"
+                            class="myBrowseBtn"
+                        >
+                            Click to browse
+                        </button>
+                        </ng-template>
+                    </ngx-file-drop>
+                </div> -->
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="row row-cols-2 my-3 round-border">
+                <div class="col py-2">
+                    <div id="div1">
+                        <h6 class="fw-normal">Start Date:</h6>
+                    </div>
+                    <div id="div2">
+                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">prvi datum</p>
+                    </div>
+                </div>
+                <div class="col py-2" style="border-left: 1px solid gray;">
+                    <div id="div1">
+                        <h6 class="fw-normal">End Date:</h6>
+                    </div>
+                    <div id="div2">
+                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">drugi datum</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row row-cols-2">
+                <!-- <div class="col py-2 round-border">
+                    <div id="div1">
+                        <h6 class="fw-normal d-inline" style="margin-right: 20%;">Status:</h6>
+                    
+                        <div class="btn-group dropdown">
+                            <button type="button" 
+                                class="btn btn-secondary dropdown-toggle rounded-pill border-0 text-dark-slate-gray" 
+                                data-bs-toggle="dropdown" #statusBtn
+                                (load)="styleStatus()">
+                                [ngStyle]="{'background-color': projectStatusColor}"
+                                <span #statusSpan>
+                                    {{status.name}}
+                                </span>
+                            </button>
+                            
+                            <ul class="dropdown-menu" #drop>
+                                <li *ngFor="let projectStatus of allProjectStatus">
+                                    <a class="dropdown-item" 
+                                    *ngIf="status.id != projectStatus.id" 
+                                    (click)="changeProjectStatus(projectStatus.id)">
+                                        {{projectStatus.name}}
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col py-2">
+                    <div id="div1">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row round-border mt-3 row-cols-1 py-2">
+                <div class="col">
+                    <div class="row">
+                        <h6 class="fw-normal">Project task status:</h6>
+                    </div>
+                    <div class="row">
+                        <div class="row" *ngFor="let status of taskStatus">
+                            <div class="align-content-center w-100" id="taskStatus">
+                                <button class="rounded-pill border-0" style="background-color: transparent;"><mat-icon [ngStyle]="{'color': status.color}">lens</mat-icon></button> 
+                                <span>{{status.name}}</span>
+                                <button class="rounded-pill border-0" style="background-color: transparent; float: right;"><mat-icon style="font-size: 15px; height: 20px;" class="text-slate-gray">close</mat-icon></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> -->
+    </div>
+</div>
