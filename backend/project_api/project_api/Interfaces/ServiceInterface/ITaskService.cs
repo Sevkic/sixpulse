@@ -43,5 +43,6 @@ namespace project_api.Interfaces.ServiceInterface
         List<Models.Task> getAllBlockedTasks(long taskId);
         List<Models.Task> getBlockedTaskBy(long taskId);
         void blockTask(BlockedTaskDto blockedTask);
+        void unblockTask(BlockedTaskDto blockedTask);
     }
 }

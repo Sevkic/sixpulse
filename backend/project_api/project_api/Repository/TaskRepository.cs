@@ -434,5 +434,16 @@ namespace project_api.Repository
             _dataContext.BlockedTasks.Add(blocked);
             _dataContext.SaveChanges();
         }
+
+        public void unblockTask(BlockedTaskDto blockedTask)
+        {
+            var blocked = _dataContext.BlockedTasks.FirstOrDefault(t => t.FromTaskId == blockedTask.FromTaskId && t.ToTaskId == blockedTask.ToTaskId);
+
+            if(blocked != null)
+            {
+                _dataContext.BlockedTasks.Remove(blocked);
+                _dataContext.SaveChanges();
+            }
+        }
     }
 }

@@ -136,5 +136,10 @@ namespace project_api.Services
         {
             _taskRepository.blockTask(blockedTask);
         }
+
+        public void unblockTask(BlockedTaskDto blockedTask)
+        {
+            _taskRepository.unblockTask(blockedTask);
+        }
     }
 }

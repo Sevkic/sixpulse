@@ -239,5 +239,11 @@ namespace project_api.Controllers
         {
             _taskService.blockTask(blockedTask);
         }
+
+        [HttpPost("unblockTask")]
+        public void unblockTask([FromBody] BlockedTaskDto blockedTask)
+        {
+            _taskService.unblockTask(blockedTask);
+        }
     }
 }
