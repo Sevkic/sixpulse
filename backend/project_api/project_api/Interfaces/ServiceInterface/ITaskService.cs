@@ -41,5 +41,6 @@ namespace project_api.Interfaces.ServiceInterface
         Task<PriorityEnum> GetTaskPriority(long taskId);
 
         List<Models.Task> getAllBlockedTasks(long taskId);
+        List<Models.Task> getBlockedTaskBy(long taskId);
     }
 }

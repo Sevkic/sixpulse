@@ -126,5 +126,10 @@ namespace project_api.Services
         {
             return _taskRepository.getBlockedTasks(taskId);
         }
+
+        public List<Models.Task> getBlockedTaskBy(long taskId)
+        {
+            return _taskRepository.getBlockedTasksBy(taskId);
+        }
     }
 }

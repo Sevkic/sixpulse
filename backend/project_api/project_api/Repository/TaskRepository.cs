@@ -404,5 +404,20 @@ namespace project_api.Repository
 
             return tasks.ToList();
         }
+
+        public List<Models.Task> getBlockedTasksBy(long taskId)
+        {
+            var tasks = _dataContext.BlockedTasks.Where(x => x.ToTaskId == taskId)
+                                                .Include(lt => lt.FromTask)
+                                                .Include(lt => lt.ToTask)
+                                                .Select(y => y.FromTask);
+
+            if(tasks == null)
+            {
+                return null;
+            }
+
+            return tasks.ToList();
+        }
     }
 }

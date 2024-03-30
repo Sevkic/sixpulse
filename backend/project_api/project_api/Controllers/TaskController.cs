@@ -214,7 +214,24 @@ namespace project_api.Controllers
                 return NotFound();
             }
 
-            return Ok(tasks);
+            var tasksDto = mapper.Map<List<TaskDto>>(tasks);
+
+            return Ok(tasksDto);
+        }
+
+        [HttpGet("{taskId}/blockedBy")]
+        public async Task<IActionResult> getTasksBlockedBy(long taskId)
+        {
+            var tasks = _taskService.getBlockedTaskBy(taskId);
+
+            if(tasks == null)
+            {
+                return NotFound();  
+            }
+
+            var tasksDto = mapper.Map<List<TaskDto>>(tasks);
+
+            return Ok(tasksDto);
         }
     }
 }
