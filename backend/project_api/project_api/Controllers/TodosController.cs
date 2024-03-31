@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using project_api.dto;
 using project_api.Interfaces.RepositoryInterface;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
@@ -21,6 +22,7 @@ namespace project_api.Controllers
         }
 
         [HttpGet("{taskId}")]
+        [ProducesResponseType(200, Type = typeof(List<Todos>))]
         public async Task<IActionResult> GetTodosForTask([FromRoute]long taskId)
         {
             var todos = await _taskService.GetTodosForTask(taskId);

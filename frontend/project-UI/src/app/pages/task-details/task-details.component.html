@@ -1,7 +1,7 @@
 <div class="container-md my-4">
     <div class="row row-cols-2">
         <div class="col">
-            <h3 class="fw-light">Task 4</h3>
+            <h3 class="fw-light">{{task?.name}}</h3>
         </div>
         <div class="col">
             <button mat-flat-button class="border float-end rounded-pill" type="button">Edit</button>
@@ -15,7 +15,7 @@
             <div class="row my-3">
                 <h4 class="fw-normal">Description:</h4>
                 <div class="row mx-auto">
-                    <span class="round-border pt-1 pb-3">Task Descriptions</span>
+                    <span class="round-border pt-1 pb-3">{{task?.description}}</span>
                 </div>
             </div>
             <div class="row my-3">
@@ -101,7 +101,7 @@
                         <h6 class="fw-normal">Start Date:</h6>
                     </div>
                     <div id="div2">
-                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">prvi datum</p>
+                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">{{formatStartDate(task?.startTime)}}</p>
                     </div>
                 </div>
                 <div class="col py-2" style="border-left: 1px solid gray;">
@@ -109,9 +109,9 @@
                         <h6 class="fw-normal">End Date:</h6>
                     </div>
                     <div id="div2">
-                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">drugi datum</p>
+                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">{{ formatEndDate(task?.endTime) }}</p>
                     </div>
-                </div>
+                </div> 
             </div>
             <div class="row row-cols-2">
                 <!-- <div class="col py-2 round-border">
@@ -145,7 +145,7 @@
                     <div id="div1">
                     </div>
                 </div>
-            </div>
+            <--</div>
 
             <div class="row round-border mt-3 row-cols-1 py-2">
                 <div class="col">
