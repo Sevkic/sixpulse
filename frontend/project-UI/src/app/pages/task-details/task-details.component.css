@@ -12,6 +12,16 @@
     width: 0%;
     height: 100%;
     border-radius: 10px;
+    animation: increaseWidth 1s forwards;
+}
+
+@keyframes increaseWidth {
+    from {
+        width: 0%; /* Početna vrednost širine */
+    }
+    to {
+        width: var(--progress-width); /* Krajnja vrednost širine koja se dinamički postavlja */
+    }
 }
 
 .progress-text {

@@ -33,6 +33,7 @@ import { HTTP_INTERCEPTORS, HttpBackend, HttpClient, HttpClientModule, provideHt
 
 import { NewTaskComponent } from './pages/new-task/new-task.component';
 import { TaskDetailsComponent } from './pages/task-details/task-details.component';
+import { LoaderComponent } from './components/loader/loader.component';
 
 @NgModule({
   declarations: [
@@ -52,7 +53,8 @@ import { TaskDetailsComponent } from './pages/task-details/task-details.componen
     TimelineViewComponent,
     DetectFilterExpandableBarComponent,
     NewTaskComponent,
-    TaskDetailsComponent
+    TaskDetailsComponent,
+    LoaderComponent
   ],
   imports: [
     BrowserModule,

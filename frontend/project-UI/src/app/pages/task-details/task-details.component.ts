@@ -4,6 +4,7 @@ import { ITodo, Task } from '../../models/task.model';
 import { Dialog } from '@angular/cdk/dialog';
 import { ActivatedRoute } from '@angular/router';
 import { formatDate } from '@angular/common';
+import { LoadingService } from '../../services/loading.service';
 
 @Component({
   selector: 'app-task-details',
@@ -17,18 +18,23 @@ export class TaskDetailsComponent implements OnInit{
   public todos: ITodo[] | undefined;
   taskId: number = 0;
 
-  constructor(private route: ActivatedRoute, public dialog: Dialog)
+  constructor(private route: ActivatedRoute, public dialog: Dialog,private loadingService : LoadingService)
   {}
 
   public ngOnInit()
-   {
+  {
+     this.loadingService.showLoader();
+
     this.taskId = Number(this.route.snapshot.paramMap.get('id'));
     console.log(this.taskId);
     this.taskService.getTaskById(this.taskId).subscribe({
         next: (task) => {
             this.task = task;
             console.log(task)
-        }
+        },
+        complete: () => {
+          this.loadingService.hideLoader();
+      }
     })
     
     this.taskService.getTaskTodos(this.taskId).subscribe(
