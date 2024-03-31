@@ -7,6 +7,8 @@ using project_api.Models.DTOs;
 
 namespace project_api.Controllers
 {
+    [Route("api/[controller]")]
+    [ApiController]
     public class TodosController : ControllerBase
     {
         private readonly ITaskRepository _taskRepository;

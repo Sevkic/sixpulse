@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, numberAttribute } from '@angular/core';
 import { TaskService } from '../../services/task.service';
 import { ITodo, Task } from '../../models/task.model';
 import { Dialog } from '@angular/cdk/dialog';
@@ -20,7 +20,8 @@ export class TaskDetailsComponent implements OnInit{
   constructor(private route: ActivatedRoute, public dialog: Dialog)
   {}
 
-  public ngOnInit() {
+  public ngOnInit()
+   {
     this.taskId = Number(this.route.snapshot.paramMap.get('id'));
     console.log(this.taskId);
     this.taskService.getTaskById(this.taskId).subscribe({
@@ -41,16 +42,38 @@ export class TaskDetailsComponent implements OnInit{
         }
       }
     );
-    
-    ;
+  }
+
+  formatStartDate(date: Date | undefined): string {
+    return date ? formatDate(date, 'yyyy-MM-dd HH:mm', 'en-US') : '';
+  }
+
+  formatEndDate(date: Date | undefined): string {
+    return date ? formatDate(date, 'yyyy-MM-dd HH:mm', 'en-US') : '';
+  }
+
+  getCompletionPercentage(): string {
+    if (!this.todos || this.todos.length === 0) {
+        return "0%";
+    }
+
+    const completedTodos = this.todos.filter(todo => todo.checked).length;
+    const totalTodos = this.todos.length;
+    const completionPercentage = (completedTodos / totalTodos) * 100;
+
+    return completionPercentage.toFixed(2) + "%";
+  }
+
+  getStatusBarColor(): string {
+    const percentage = parseFloat(this.getCompletionPercentage().replace('%', ''));
+    if (percentage < 20) {
+        return 'red';
+    } else if (percentage < 70) {
+        return 'yellow';
+    } else {
+        return 'green';
+    }
 }
 
-formatStartDate(date: Date | undefined): string {
-  return date ? formatDate(date, 'yyyy-MM-dd HH:mm', 'en-US') : '';
-}
-
-formatEndDate(date: Date | undefined): string {
-  return date ? formatDate(date, 'yyyy-MM-dd HH:mm', 'en-US') : '';
-}
 
 }

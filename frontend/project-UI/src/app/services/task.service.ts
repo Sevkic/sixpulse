@@ -16,9 +16,9 @@ export class TaskService {
     return this.http.get<Task>(this.baseUrl + "/Task/" + id)
   }
 
-  getTaskTodos(id : number) : Observable<ITodo>
-  {
-    return this.http.get<ITodo>(this.baseUrl + "/Task/" + id);
+  // https://localhost:7276/api/Todos/3
+  getTaskTodos(id: number): Observable<ITodo[]> {
+    return this.http.get<ITodo[]>(this.baseUrl + "/Todos/" + id);
   }
 
   /*
