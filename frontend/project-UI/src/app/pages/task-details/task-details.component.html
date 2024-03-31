@@ -125,7 +125,7 @@
                         <button type="button" 
                             class="btn btn-secondary dropdown-toggle rounded-pill border-0 text-dark-slate-gray" 
                             data-bs-toggle="dropdown">
-                            Status Name <!-- HTML vrednost za status -->
+                            Status
                         </button>
                         
                         <ul class="dropdown-menu">
@@ -135,7 +135,6 @@
                             <li>
                                 <a class="dropdown-item" href="#">Status 2</a>
                             </li>
-                            <!-- Dodajte više stavki po potrebi -->
                         </ul>
                     </div>
                 </div>
@@ -145,23 +144,32 @@
                 
                     <div class="btn-group dropdown">
                         <button type="button" 
-                            class="btn btn-secondary dropdown-toggle rounded-pill border-0 text-dark-slate-gray" 
+                            class="btn btn-secondary dropdown-toggle rounded-pill border-0" 
                             data-bs-toggle="dropdown">
-                            Priority Name <!-- HTML vrednost za prioritet -->
+                            <ng-container *ngIf="priority !== undefined">
+                                <img [src]="getImageUrl(priority)" alt="Priority Image">
+                            </ng-container>
                         </button>
                         
                         <ul class="dropdown-menu">
-                            <li>
-                                <a class="dropdown-item" href="#">Priority 1</a>
+                            <li *ngFor="let new_priority of priorities">
+                                <a class="dropdown-item" (click)="ChangeTaskPriority(task?.taskId,new_priority)">
+                                    <ng-container *ngIf="new_priority!=priority">
+                                        <div class="image-container">
+                                            <img [src]="getImageUrl(new_priority)" alt="Priority Image">
+                                          </div>
+                                    </ng-container>
+                                </a>
                             </li>
-                            <li>
-                                <a class="dropdown-item" href="#">Priority 2</a>
-                            </li>
-                            <!-- Dodajte više stavki po potrebi -->
                         </ul>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+    <div class="ocean">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+      </div>
 </div>

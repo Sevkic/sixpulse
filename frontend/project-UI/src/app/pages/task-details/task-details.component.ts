@@ -15,7 +15,9 @@ export class TaskDetailsComponent implements OnInit{
 
   private taskService: TaskService = inject(TaskService);
   public task?: Task | undefined;
+  public priorities : number[] = [1,2,3,4];
   public todos: ITodo[] | undefined;
+  public priority : number | undefined;
   taskId: number = 0;
 
   constructor(private route: ActivatedRoute, public dialog: Dialog,private loadingService : LoadingService)
@@ -30,7 +32,6 @@ export class TaskDetailsComponent implements OnInit{
     this.taskService.getTaskById(this.taskId).subscribe({
         next: (task) => {
             this.task = task;
-            console.log(task)
         },
         complete: () => {
           this.loadingService.hideLoader();
@@ -41,13 +42,24 @@ export class TaskDetailsComponent implements OnInit{
       {
         next: (todos) => {
           this.todos = todos;
-          console.log(this.todos);
         },
         error: (response) => {
           console.log(response);
         }
       }
     );
+
+    this.taskService.getTaskPriority(this.taskId).subscribe(
+      {
+        next: (priority) => {
+          this.priority = priority;
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
+
   }
 
   formatStartDate(date: Date | undefined): string {
@@ -79,7 +91,38 @@ export class TaskDetailsComponent implements OnInit{
     } else {
         return 'green';
     }
+  }
+
+  ChangeTaskPriority(taskId: number | undefined, new_priority: number): void {
+  if (taskId !== undefined) {
+    this.taskService.setTaskPriority(taskId, new_priority).subscribe({
+      next: () => {
+        this.priority = new_priority;
+        console.log('Task priority successfully updated.');
+      },
+      error: (err) => {
+        console.error('Error occurred while updating task priority:', err);
+      }
+    });
+  }
 }
+
+  getImageUrl(priority: number): string {
+    switch (priority) {
+        case 1:
+            return '../../assets/images/priority-high.png';
+        case 2:
+          return '../../assets/images/priority-medium.png';
+        case 3:
+          return '../../assets/images/priority-low.png';
+        case 4:
+          return '../../assets/images/priority-very low.png';
+        default:
+          return "";
+            
+    }
+}
+
 
 
 }

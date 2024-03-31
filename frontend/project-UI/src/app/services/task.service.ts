@@ -2,6 +2,8 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Task, Priority,Status,Type, ITask, ITodo } from '../models/task.model';
 import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
+
 
 @Injectable({
   providedIn: 'root'
@@ -19,6 +21,17 @@ export class TaskService {
   // https://localhost:7276/api/Todos/3
   getTaskTodos(id: number): Observable<ITodo[]> {
     return this.http.get<ITodo[]>(this.baseUrl + "/Todos/" + id);
+  }
+  
+
+  setTaskPriority(taskId: number, priority: number): Observable<string> {
+    const url = `${this.baseUrl}/Task/${taskId}/priority`;
+    return this.http.post<any>(url, null, { params: { priority: priority.toString() } });
+  }
+
+  getTaskPriority(id: number): Observable<number> {
+    return this.http.get<{ priority: number }>(this.baseUrl + "/Task/taskPriority/" + id)
+      .pipe(map((response: { priority: number }) => response.priority));
   }
 
   /*
