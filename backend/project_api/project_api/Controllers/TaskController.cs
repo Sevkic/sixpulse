@@ -203,5 +203,47 @@ namespace project_api.Controllers
             return Ok(new { priority = priority });
 
         }
+
+        [HttpGet("{taskId}/blocked")]
+        public async Task<IActionResult> getAllBlockedTasks(long taskId)
+        {
+            var tasks = _taskService.getAllBlockedTasks(taskId);
+
+            if (tasks == null)
+            {
+                return NotFound();
+            }
+
+            var tasksDto = mapper.Map<List<TaskDto>>(tasks);
+
+            return Ok(tasksDto);
+        }
+
+        [HttpGet("{taskId}/blockedBy")]
+        public async Task<IActionResult> getTasksBlockedBy(long taskId)
+        {
+            var tasks = _taskService.getBlockedTaskBy(taskId);
+
+            if(tasks == null)
+            {
+                return NotFound();  
+            }
+
+            var tasksDto = mapper.Map<List<TaskDto>>(tasks);
+
+            return Ok(tasksDto);
+        }
+
+        [HttpPost("blockTask")]
+        public void blockTask([FromBody] BlockedTaskDto blockedTask)
+        {
+            _taskService.blockTask(blockedTask);
+        }
+
+        [HttpPost("unblockTask")]
+        public void unblockTask([FromBody] BlockedTaskDto blockedTask)
+        {
+            _taskService.unblockTask(blockedTask);
+        }
     }
 }
