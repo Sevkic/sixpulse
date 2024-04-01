@@ -29,9 +29,9 @@ namespace project_api.Controllers
         [HttpGet]
         [Route("User/{Id:long}")]
         [ProducesResponseType(200, Type = typeof(List<ProjectDTO>))]
-        public async Task<IActionResult> getAllProjectForUser(long Id, [FromQuery] string? filterName)
+        public async Task<IActionResult> getAllProjectForUser(long Id, [FromQuery] ProjectFilterDto projectFilter)
         {
-            var projects = await projectService.GetAllProjectForUser(Id, filterName);
+            var projects = await projectService.GetAllProjectForUser(Id, projectFilter);
 
             if (projects == null)
             {
@@ -134,6 +134,7 @@ namespace project_api.Controllers
 
             fileService.SaveFile(file, path);
         }
+
 
        
     }
