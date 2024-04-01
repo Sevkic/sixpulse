@@ -96,10 +96,26 @@ namespace project_api.Repository
             return notOnProject;
         }
 
-        public List<User> GetUsersNotOnTask(long taskId)
+        public List<User> GetUsersNotOnTask(long projectId, long taskId)
         {
-            // TODO: nadji task po id, pa onda usere tog projekta koji nisu na tom tasku
-            return null;
+            List<User> usersOnProject = _context.ProjectRole.Where(p => p.project.Id == projectId).Include(p => p.user).Select(p => p.user).ToList();
+            List<User> usersOnTask = _context.UserTasks.Where(t => t.TaskId == taskId).Include(t => t.User).Select(t => t.User).ToList();
+
+            List<User> users = new List<User>();
+
+            foreach(var user in usersOnProject)
+            {
+                if(!usersOnTask.Contains(user)){
+                    users.Add(user);
+                }
+            }
+
+           if(users == null)
+           {
+                return null;
+            }
+
+           return users;
         }
     }
 }
