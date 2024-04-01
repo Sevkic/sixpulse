@@ -6,6 +6,7 @@ using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
 using project_api.Models.DTOs;
 using project_api.Services;
+using System.Runtime.CompilerServices;
 
 namespace project_api.Controllers
 {
@@ -68,9 +69,9 @@ namespace project_api.Controllers
         [HttpGet]
         [Route("Project/{Id:long}")]
         [ProducesResponseType(200, Type = typeof(List<TaskDto>))]
-        public async Task<IActionResult> getAllTasksForProject([FromRoute] long Id)
+        public async Task<IActionResult> getAllTasksForProject([FromRoute] long Id, [FromQuery] TaskFilterDto filter)
         {
-            var tasks = await _taskService.getTasksForProject(Id);
+            var tasks = await _taskService.GetTasksForProject(Id,filter);
 
             if (tasks == null)
             {

@@ -27,7 +27,7 @@ namespace project_api.Interfaces.RepositoryInterface
 
 
         public System.Threading.Tasks.Task SaveChangesAsync();
-        public Task<List<Models.Task>> getTasksForProject(long Id);
+        Task<List<Models.Task>> GetTasksForProject(long projectId, TaskFilterDto filter);
         Task<List<Models.TaskStatus>> GetAllTaskStatuses();
         Task<bool> AddTaskStatus(string status);
         Task<bool> SetTaskStatus(long activityId, long statusId);

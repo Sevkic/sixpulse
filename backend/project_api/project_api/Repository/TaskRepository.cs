@@ -213,13 +213,36 @@ namespace project_api.Repository
             return await _dataContext.User.FirstOrDefaultAsync(u => u.UserId == UserId);
         }
 
-        public async Task<List<Models.Task>> getTasksForProject(long Id)
+        public async Task<List<Models.Task>> GetTasksForProject(long projectId, TaskFilterDto filter)
         {
-            var tasks = await _dataContext.Tasks.Where(t => t.Project.Id == Id).ToListAsync();
+            var tasks = await _dataContext.Tasks.Where(t => t.Project.Id == projectId).ToListAsync();
 
-            if (tasks == null)
+            if (filter != null)
             {
-                return null;
+                if (!string.IsNullOrEmpty(filter.Title))
+                {
+                    tasks = tasks.Where(t => t.Name.Contains(filter.Title)).ToList();
+                }
+
+                if (filter.StartDate.HasValue)
+                {
+                    tasks = tasks.Where(t => t.StartTime >= filter.StartDate).ToList();
+                }
+
+                if (filter.EndDate.HasValue)
+                {
+                    tasks = tasks.Where(t => t.EndTime <= filter.EndDate).ToList();
+                }
+
+                if (filter.TaskStatusId.HasValue)
+                {
+                    tasks = tasks.Where(t => t.Status.Id == filter.TaskStatusId).ToList();
+                }
+
+                if (filter.OwnerId.HasValue)
+                {
+                    tasks = tasks.Where(t => t.ResponsibleUserId == filter.OwnerId).ToList();
+                }
             }
 
             return tasks;
