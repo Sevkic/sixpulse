@@ -39,5 +39,10 @@ namespace project_api.Interfaces.ServiceInterface
         public void linkTasks(LinkedTaskDto linkedTask);
         public void deleteTaskLink(LinkedTaskDto linkedTask);
         Task<PriorityEnum> GetTaskPriority(long taskId);
+
+        List<Models.Task> getAllBlockedTasks(long taskId);
+        List<Models.Task> getBlockedTaskBy(long taskId);
+        void blockTask(BlockedTaskDto blockedTask);
+        void unblockTask(BlockedTaskDto blockedTask);
     }
 }
