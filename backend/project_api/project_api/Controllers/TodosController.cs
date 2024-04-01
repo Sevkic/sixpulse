@@ -83,11 +83,11 @@ namespace project_api.Controllers
 
                 if (isToggled)
                 {
-                    return Ok("Todo status successfully toggled.");
+                    return Ok(new { message = "Todo status successfully toggled." });
                 }
                 else
                 {
-                    return NotFound("Task or Todo not found.");
+                    return NotFound(new { message = "Task or Todo not found." });
                 }
             }
             catch (Exception ex)

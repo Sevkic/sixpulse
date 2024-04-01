@@ -37,6 +37,7 @@ import { LoaderComponent } from './components/loader/loader.component';
 import { BrowserAnimationsModule, provideAnimations } from '@angular/platform-browser/animations';
 import { ToastrModule, provideToastr } from 'ngx-toastr';
 import { CommonModule } from '@angular/common';
+import { NewTodoDialogComponent } from './components/new-todo-dialog/new-todo-dialog.component';
 
 @NgModule({
   declarations: [
@@ -57,7 +58,8 @@ import { CommonModule } from '@angular/common';
     DetectFilterExpandableBarComponent,
     NewTaskComponent,
     TaskDetailsComponent,
-    LoaderComponent
+    LoaderComponent,
+    NewTodoDialogComponent
   ],
   imports: [
     CommonModule,

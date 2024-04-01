@@ -63,7 +63,7 @@ export interface ITask{
 }
 
 export interface ITodo{
-    taskId: number;
+    id: number;
     description: string;
     checked: boolean;
 }

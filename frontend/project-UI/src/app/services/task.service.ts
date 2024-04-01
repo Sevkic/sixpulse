@@ -30,6 +30,11 @@ export class TaskService {
     return this.http.post<any>(`${this.baseUrl}/Task/${taskId}/priority`, null, { params });
   }
 
+  // https://localhost:7276/api/Todos/3/todos/1/toggle-status
+  togleTodoStatus(taskId: number, todoId: number): Observable<any> {
+    return this.http.put<any>(`${this.baseUrl}/Todos/${todoId}/todos/${taskId}/toggle-status`, null);
+  }
+
   getTaskPriority(id: number): Observable<number> {
     return this.http.get<{ priority: number }>(this.baseUrl + "/Task/taskPriority/" + id)
       .pipe(map((response: { priority: number }) => response.priority));

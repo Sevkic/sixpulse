@@ -6,6 +6,7 @@ import { ActivatedRoute } from '@angular/router';
 import { formatDate } from '@angular/common';
 import { LoadingService } from '../../services/loading.service';
 import { ToastrService } from 'ngx-toastr';
+import { NewTodoDialogComponent } from '../../components/new-todo-dialog/new-todo-dialog.component';
 
 
 @Component({
@@ -61,8 +62,64 @@ export class TaskDetailsComponent implements OnInit{
         }
       }
     );
-
   }
+
+  ChangeTaskPriority(taskId: number | undefined, new_priority: number): void {
+    if (taskId !== undefined)
+    {
+      this.taskService.setTaskPriority(taskId, new_priority).subscribe(
+        {
+        next: (response) => {
+          this.priority = new_priority;
+          this.toastr.success('Succesfully changed priority for task');
+          
+          
+        },
+        error: (err) => 
+        {
+          this.toastr.error('Unsuccesfully changed priority for task');
+          console.error('Error occurred while updating task priority:', err);
+        }
+      });
+    }
+  }
+
+  onTodoChecked(todoId: number, taskId: number | undefined): void {
+    if (taskId !== undefined)
+    {
+      this.taskService.togleTodoStatus(todoId, taskId).subscribe(
+        {
+        next: (response) => {
+          this.taskService.getTaskTodos(this.taskId).subscribe(
+            {
+              next: (todos) => {
+                this.todos = todos;
+              },
+              error: (response) => {
+                console.log(response);
+              }
+            }
+          );
+          this.toastr.success('Succesfully changed todo status');
+        },
+        error: (err) => 
+        {
+          this.toastr.error('Unsuccesfully changed todo status');
+          console.error('Error occurred while updating task priority:', err);
+        }
+      });
+    }
+  }
+
+  openDialog(): void {
+    const dialogRef = this.dialog.open<string>(NewTodoDialogComponent);
+
+    dialogRef.closed.subscribe(result => {
+      console.log('The dialog was closed')
+    });
+  }
+
+  
 
   formatStartDate(date: Date | undefined): string {
     return date ? formatDate(date, 'yyyy-MM-dd HH:mm', 'en-US') : '';
@@ -95,23 +152,7 @@ export class TaskDetailsComponent implements OnInit{
     }
   }
 
-  ChangeTaskPriority(taskId: number | undefined, new_priority: number): void {
-  if (taskId !== undefined) {
-    this.taskService.setTaskPriority(taskId, new_priority).subscribe({
-      next: (response) => {
-        this.priority = new_priority;
-        this.toastr.success('Succesfully changed priority for task');
-        
-        
-      },
-      error: (err) => {
-        this.toastr.error('Succesfully changed priority for task');
-        console.error('Error occurred while updating task priority:', err);
-      }
-    });
-  }
-}
-
+ 
   getImageUrl(priority: number): string {
     switch (priority) {
         case 1:
