@@ -116,14 +116,14 @@
             <div class="row row-cols-2">
                 <div class="col py-2 round-border">
                     <div id="div1">
-                        <h6 class="fw-normal d-inline" style="margin-right: 20%;">Status:</h6>
+                        <h6 class="fw-normal d-inline" style="margin-right: 15%;">Status:</h6>
                     
                         <div class="btn-group dropdown">
                             <button type="button" 
                                 class="btn btn-secondary dropdown-toggle rounded-pill border-0 text-dark-slate-gray" 
                                 data-bs-toggle="dropdown" #statusBtn
-                                (load)="styleStatus()">
-                                <!--[ngStyle]="{'background-color': projectStatusColor}"-->
+                                (load)="styleStatus()"
+                                [ngStyle]="{'background-color': projectStatusColor}">
                                 <span #statusSpan>
                                     {{status.name}}
                                 </span>
@@ -150,7 +150,12 @@
             <div class="row round-border mt-3 row-cols-1 py-2">
                 <div class="col">
                     <div class="row">
-                        <h6 class="fw-normal">Project task status:</h6>
+                        <div class="col">
+                            <h6 class="fw-normal">Project task status:</h6>
+                        </div>
+                        <div class="col">
+                            <button mat-flat-button class="float-end rounded-pill bg-light-blue" type="button" (click)="openStatusDialog()">+ Add status</button>
+                        </div>
                     </div>
                     <div class="row">
                         <div class="row" *ngFor="let status of taskStatus">
