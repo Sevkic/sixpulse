@@ -215,37 +215,42 @@ namespace project_api.Repository
 
         public async Task<List<Models.Task>> GetTasksForProject(long projectId, TaskFilterDto filter)
         {
-            var tasks = await _dataContext.Tasks.Where(t => t.Project.Id == projectId).ToListAsync();
+            var tasks = _dataContext.Tasks.Where(t => t.Project.Id == projectId);
 
             if (filter != null)
             {
                 if (!string.IsNullOrEmpty(filter.Title))
                 {
-                    tasks = tasks.Where(t => t.Name.Contains(filter.Title)).ToList();
+                    tasks = tasks.Where(t => t.Name.Contains(filter.Title));
                 }
 
                 if (filter.StartDate.HasValue)
                 {
-                    tasks = tasks.Where(t => t.StartTime >= filter.StartDate).ToList();
+                    tasks = tasks.Where(t => t.StartTime >= filter.StartDate);
                 }
 
                 if (filter.EndDate.HasValue)
                 {
-                    tasks = tasks.Where(t => t.EndTime <= filter.EndDate).ToList();
+                    tasks = tasks.Where(t => t.EndTime <= filter.EndDate);
                 }
 
                 if (filter.TaskStatusId.HasValue)
                 {
-                    tasks = tasks.Where(t => t.Status.Id == filter.TaskStatusId).ToList();
+                    tasks = tasks.Where(t => t.Status.Id == filter.TaskStatusId);
                 }
 
-                if (filter.OwnerId.HasValue)
+                if (filter.TaskPriority.HasValue)
                 {
-                    tasks = tasks.Where(t => t.ResponsibleUserId == filter.OwnerId).ToList();
+                    tasks = tasks.Where(t => t.Priority == filter.TaskPriority);
+                }
+
+                if (filter.Assignee != null && filter.Assignee.Any())
+                {
+                    tasks = tasks.Where(t => t.UserTasks.Any(ut => filter.Assignee.Contains(ut.UserId)));
                 }
             }
 
-            return tasks;
+            return await tasks.ToListAsync();
         }
 
 
