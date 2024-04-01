@@ -21,7 +21,7 @@ export class AddProjectTaskStatusDialogComponent {
   public saveStatus(statusName: String){
 
     console.log(statusName);
-    let projectId = Number(this.route.snapshot.paramMap.get('id'));
+    let projectId = Number(this.route.snapshot.paramMap.get('id')); //potencijalno ne radi?
     /*
     this.projectService.addTaskStatus(statusName).subscribe(
       {

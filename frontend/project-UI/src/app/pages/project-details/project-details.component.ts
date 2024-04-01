@@ -5,9 +5,10 @@ import { Project, ProjectStatus } from '../../models/project.model';
 import { ActivatedRoute } from '@angular/router';
 import { Member } from '../../models/member.model';
 import { ITaskStatus } from '../../models/task.model';
-import { Dialog } from '@angular/cdk/dialog';
+import { Dialog, DialogConfig } from '@angular/cdk/dialog';
 import { InviteMemberDialogComponent } from '../../components/invite-member-dialog/invite-member-dialog.component';
 import { AddProjectTaskStatusDialogComponent } from '../../components/add-project-task-status-dialog/add-project-task-status-dialog.component';
+import { EditProjectDialogComponent } from '../../components/edit-project-dialog/edit-project-dialog.component';
 
 @Component({
   selector: 'app-project-details',
@@ -25,7 +26,7 @@ export class ProjectDetailsComponent implements OnInit {
   public members: Member[] = [];
   public taskStatus: ITaskStatus[] = [];
 
-  constructor(private route: ActivatedRoute, public dialog: Dialog, public statusDialog: Dialog)
+  constructor(private route: ActivatedRoute, public dialog: Dialog)
   {}
 
   public ngOnInit()
@@ -73,6 +74,20 @@ export class ProjectDetailsComponent implements OnInit {
           );
 
           this.taskStatus = this.projectService.getProjectTaskStatus(this.projectId);
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
+  }
+
+  public getProject()
+  {
+    this.projectService.getProjectById(this.projectId).subscribe(
+      {
+        next: (project) => {
+          this.project = project;
         },
         error: (response) => {
           console.log(response);
@@ -181,19 +196,28 @@ export class ProjectDetailsComponent implements OnInit {
     console.log("styleStatus izvrsen");
   }
 
-  openDialog(): void {
+  openInviteDialog(): void {
     const dialogRef = this.dialog.open<string>(InviteMemberDialogComponent);
 
     dialogRef.closed.subscribe(result => {
-      console.log('The dialog was closed')
+      console.log('The invite dialog was closed')
     });
   }
 
   openStatusDialog(): void {
-    const dialogRef = this.statusDialog.open<string>(AddProjectTaskStatusDialogComponent);
+    const dialogRef = this.dialog.open<string>(AddProjectTaskStatusDialogComponent);
 
     dialogRef.closed.subscribe(result => {
-      console.log('The dialog was closed')
+      console.log('The status dialog was closed')
+    });
+  }
+
+  openProjectEditDialog(): void {
+    const dialogRef = this.dialog.open<string>(EditProjectDialogComponent, {data: this.project});
+
+    dialogRef.closed.subscribe(result => {
+      console.log('The edit dialog was closed');
+      this.getProject();
     });
   }
 }

@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Project, ProjectStatus } from '../models/project.model';
+import { Project, ProjectEdit, ProjectStatus } from '../models/project.model';
 import { Member } from '../models/member.model';
 import { ITask, ITaskStatus } from '../models/task.model';
 import { Observable } from 'rxjs';
@@ -46,6 +46,12 @@ export class ProjectService {
   {
     return this.http.put(this.baseUrl + "/ProjectStatus/" + projectId, {statusId: statusId});
   }
+
+  editProject(projectId: number, projectDetails: ProjectEdit) : Observable<any>
+  {
+    return this.http.put(this.baseUrl + "/Project/" + projectId, projectDetails);
+  }
+
   /*
   addTaskStatus(projectId: number, statusName: string) : Observable<any>
   {

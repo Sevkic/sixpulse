@@ -22,3 +22,11 @@ export interface ProjectStatus
     id: number;
     name: string;
 }
+
+export interface ProjectEdit
+{
+    name: string;
+    description: string;
+    deadline: Date;
+    startline: Date;
+}

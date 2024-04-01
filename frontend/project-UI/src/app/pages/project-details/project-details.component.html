@@ -4,7 +4,7 @@
             <h3 class="fw-light">{{project?.name}}</h3>
         </div>
         <div class="col">
-            <button mat-flat-button class="border float-end rounded-pill" type="button">Edit</button>
+            <button mat-flat-button class="border float-end rounded-pill" type="button" (click)="openProjectEditDialog()">Edit</button>
         </div>
     </div>
     <div class="row">
@@ -24,7 +24,7 @@
                         <h6 class="fw-normal">Members:</h6>
                     </div>
                     <div class="col p-0">
-                        <button mat-flat-button class="float-end rounded-pill bg-light-blue" type="button" (click)="openDialog()">+ Invite</button>
+                        <button mat-flat-button class="float-end rounded-pill bg-light-blue" type="button" (click)="openInviteDialog()">+ Invite</button>
                     </div>
                 </div>
                 <div class="row mx-auto">
@@ -101,7 +101,7 @@
                         <h6 class="fw-normal">Start Date:</h6>
                     </div>
                     <div id="div2">
-                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">{{project?.startline}}</p>
+                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">{{project?.startline | date: "shortDate"}}</p>
                     </div>
                 </div>
                 <div class="col py-2" style="border-left: 1px solid gray;">
@@ -109,7 +109,7 @@
                         <h6 class="fw-normal">End Date:</h6>
                     </div>
                     <div id="div2">
-                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">{{project?.deadline}}</p>
+                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">{{project?.deadline  | date: "shortDate"}}</p>
                     </div>
                 </div>
             </div>
