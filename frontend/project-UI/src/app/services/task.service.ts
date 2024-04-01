@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Task, Priority,Status,Type, ITask, ITodo } from '../models/task.model';
 import { Observable } from 'rxjs';
@@ -24,9 +24,10 @@ export class TaskService {
   }
   
 
-  setTaskPriority(taskId: number, priority: number): Observable<string> {
-    const url = `${this.baseUrl}/Task/${taskId}/priority`;
-    return this.http.post<any>(url, null, { params: { priority: priority.toString() } });
+  setTaskPriority(taskId: number, priority: number): Observable<any> {
+    const params = new HttpParams()
+    .set('priority', priority)
+    return this.http.post<any>(`${this.baseUrl}/Task/${taskId}/priority`, null, { params });
   }
 
   getTaskPriority(id: number): Observable<number> {

@@ -34,6 +34,9 @@ import { HTTP_INTERCEPTORS, HttpBackend, HttpClient, HttpClientModule, provideHt
 import { NewTaskComponent } from './pages/new-task/new-task.component';
 import { TaskDetailsComponent } from './pages/task-details/task-details.component';
 import { LoaderComponent } from './components/loader/loader.component';
+import { BrowserAnimationsModule, provideAnimations } from '@angular/platform-browser/animations';
+import { ToastrModule, provideToastr } from 'ngx-toastr';
+import { CommonModule } from '@angular/common';
 
 @NgModule({
   declarations: [
@@ -57,6 +60,7 @@ import { LoaderComponent } from './components/loader/loader.component';
     LoaderComponent
   ],
   imports: [
+    CommonModule,
     BrowserModule,
     AppRoutingModule,
     MaterialModule,
@@ -65,12 +69,16 @@ import { LoaderComponent } from './components/loader/loader.component';
     HttpClientModule,
     FontAwesomeModule,
     HttpClientModule,
-    NgxFileDropModule
+    NgxFileDropModule,
+    BrowserAnimationsModule,
+    ToastrModule.forRoot(),
   ],
   providers: [
     provideClientHydration(),
     provideAnimationsAsync(),
     provideHttpClient(withFetch()),
+    provideAnimations(),
+    provideToastr(),
     {provide: DEFAULT_DIALOG_CONFIG, useValue: {hasBackdrop: true}}
   ],
   bootstrap: [AppComponent]

@@ -5,6 +5,8 @@ import { Dialog } from '@angular/cdk/dialog';
 import { ActivatedRoute } from '@angular/router';
 import { formatDate } from '@angular/common';
 import { LoadingService } from '../../services/loading.service';
+import { ToastrService } from 'ngx-toastr';
+
 
 @Component({
   selector: 'app-task-details',
@@ -20,7 +22,7 @@ export class TaskDetailsComponent implements OnInit{
   public priority : number | undefined;
   taskId: number = 0;
 
-  constructor(private route: ActivatedRoute, public dialog: Dialog,private loadingService : LoadingService)
+  constructor(private route: ActivatedRoute, public dialog: Dialog,private loadingService : LoadingService,private toastr: ToastrService)
   {}
 
   public ngOnInit()
@@ -96,11 +98,14 @@ export class TaskDetailsComponent implements OnInit{
   ChangeTaskPriority(taskId: number | undefined, new_priority: number): void {
   if (taskId !== undefined) {
     this.taskService.setTaskPriority(taskId, new_priority).subscribe({
-      next: () => {
+      next: (response) => {
         this.priority = new_priority;
-        console.log('Task priority successfully updated.');
+        this.toastr.success('Succesfully changed priority for task');
+        
+        
       },
       error: (err) => {
+        this.toastr.error('Succesfully changed priority for task');
         console.error('Error occurred while updating task priority:', err);
       }
     });

@@ -162,11 +162,11 @@ namespace project_api.Controllers
             var isSet = await _taskService.SetTaskPriority(taskId, priority);
             if (isSet)
             {
-                return Ok("Task priority successfully updated.");
+                return Ok(new { message = "Task priority successfully updated." });
             }
             else
             {
-                return NotFound("Task not found.");
+                return NotFound(new { message = "Task priority not updated." });
             }
         }
 
