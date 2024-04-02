@@ -18,6 +18,7 @@ namespace project_api.Controllers
         private readonly IProjectService projectService;
         private readonly FileService fileService;
         private readonly IMapper mapper;
+        private readonly IAttachmentService attachmentService;
 
         public ProjectController(IProjectService projectService, FileService fileService, IMapper mapper)
         {
@@ -135,6 +136,11 @@ namespace project_api.Controllers
             fileService.SaveFile(file, path);
         }
 
+        [HttpGet("{projectId}/getAllAttachments")]
+        public List<Attachment> GetAttachments(long projectId)
+        {
+            return attachmentService.GetAttachmentsForProject(projectId);
+        }
        
     }
 }
