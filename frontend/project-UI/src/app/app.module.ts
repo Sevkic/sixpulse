@@ -38,6 +38,7 @@ import { BrowserAnimationsModule, provideAnimations } from '@angular/platform-br
 import { ToastrModule, provideToastr } from 'ngx-toastr';
 import { CommonModule } from '@angular/common';
 import { NewTodoDialogComponent } from './components/new-todo-dialog/new-todo-dialog.component';
+import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 
 @NgModule({
   declarations: [
@@ -59,7 +60,7 @@ import { NewTodoDialogComponent } from './components/new-todo-dialog/new-todo-di
     NewTaskComponent,
     TaskDetailsComponent,
     LoaderComponent,
-    NewTodoDialogComponent
+    NewTodoDialogComponent,
   ],
   imports: [
     CommonModule,
@@ -81,7 +82,8 @@ import { NewTodoDialogComponent } from './components/new-todo-dialog/new-todo-di
     provideHttpClient(withFetch()),
     provideAnimations(),
     provideToastr(),
-    {provide: DEFAULT_DIALOG_CONFIG, useValue: {hasBackdrop: true}}
+    {provide: DEFAULT_DIALOG_CONFIG, useValue: {hasBackdrop: true}},
+    { provide: MAT_DIALOG_DATA, useValue: {} }
   ],
   bootstrap: [AppComponent]
 })

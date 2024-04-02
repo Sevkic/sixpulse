@@ -1,12 +1,21 @@
 import { Component, OnInit, inject, numberAttribute } from '@angular/core';
 import { TaskService } from '../../services/task.service';
-import { ITodo, Task } from '../../models/task.model';
-import { Dialog } from '@angular/cdk/dialog';
+import { ITodo, Task, TaskMember } from '../../models/task.model';
 import { ActivatedRoute } from '@angular/router';
 import { formatDate } from '@angular/common';
 import { LoadingService } from '../../services/loading.service';
 import { ToastrService } from 'ngx-toastr';
 import { NewTodoDialogComponent } from '../../components/new-todo-dialog/new-todo-dialog.component';
+import { MatDialog } from '@angular/material/dialog';
+
+
+interface Assignee {
+  userId: number;
+  firstName: string;
+  lastName: string;
+  username: string;
+  profilePhotoPath: string;
+}
 
 
 @Component({
@@ -21,9 +30,11 @@ export class TaskDetailsComponent implements OnInit{
   public priorities : number[] = [1,2,3,4];
   public todos: ITodo[] | undefined;
   public priority : number | undefined;
+  public members: TaskMember[] | undefined;
   taskId: number = 0;
+  
 
-  constructor(private route: ActivatedRoute, public dialog: Dialog,private loadingService : LoadingService,private toastr: ToastrService)
+  constructor(private route: ActivatedRoute, public dialog: MatDialog,private loadingService : LoadingService,private toastr: ToastrService)
   {}
 
   public ngOnInit()
@@ -45,6 +56,17 @@ export class TaskDetailsComponent implements OnInit{
       {
         next: (todos) => {
           this.todos = todos;
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
+
+    this.taskService.getMembersOfTask(this.taskId).subscribe(
+      {
+        next: (members) => {
+          this.members = members;
         },
         error: (response) => {
           console.log(response);
@@ -112,14 +134,23 @@ export class TaskDetailsComponent implements OnInit{
   }
 
   openDialog(): void {
-    const dialogRef = this.dialog.open<string>(NewTodoDialogComponent);
-
-    dialogRef.closed.subscribe(result => {
-      console.log('The dialog was closed')
+    const dialogRef = this.dialog.open(NewTodoDialogComponent, {
+      data: { taskId: this.taskId }
+    });
+  
+    dialogRef.afterClosed().subscribe(result => {
+      this.taskService.getTaskTodos(this.taskId).subscribe(
+        {
+          next: (todos) => {
+            this.todos = todos;
+          },
+          error: (response) => {
+            console.log(response);
+          }
+        }
+      );
     });
   }
-
-  
 
   formatStartDate(date: Date | undefined): string {
     return date ? formatDate(date, 'yyyy-MM-dd HH:mm', 'en-US') : '';

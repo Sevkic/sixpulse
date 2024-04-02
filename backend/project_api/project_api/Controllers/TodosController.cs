@@ -51,11 +51,11 @@ namespace project_api.Controllers
 
             if (isAdded)
             {
-                return Ok("Todo successfully added to task.");
+                return Ok( new { message = "Todo successfully added to task." });
             }
             else
             {
-                return NotFound("Task not found.");
+                return NotFound(new { message = "Task not found." });
             }
         }
 

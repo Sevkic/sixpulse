@@ -62,6 +62,14 @@ export interface ITask{
     linkedTasks: number[];
 }
 
+export interface TaskMember{
+    userId : number,
+    firstName : string, 
+    lastName : string,
+    username : string, 
+    profilePhotoPath : string,
+}
+
 export interface ITodo{
     id: number;
     description: string;

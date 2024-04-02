@@ -176,6 +176,22 @@
                     </div>
                 </div>
             </div>
+            <div class="row my-3 round-border">
+                <h5 class="fw-normal my-3">Assignees</h5>
+                <div class="row">
+                    <div class="col">
+                        <div class="list-group">
+                            <ng-container *ngFor="let assignee of members">
+                                <div class="list-group-item my-2">
+                                    <img class="pic small-pic me-2" *ngIf="!assignee.profilePhotoPath" src="assets/images/profilepic.png" alt="Default Profile Picture">
+                                    <img class="pic small-pic me-2" *ngIf="assignee.profilePhotoPath" [src]="assignee.profilePhotoPath" alt="Profile Picture">
+                                    {{ assignee.firstName }} {{ assignee.lastName }}
+                                </div>
+                            </ng-container>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
     <div class="ocean">

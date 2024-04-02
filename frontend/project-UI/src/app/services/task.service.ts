@@ -1,6 +1,6 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Task, Priority,Status,Type, ITask, ITodo } from '../models/task.model';
+import { Task, Priority,Status,Type, ITask, ITodo, TaskMember } from '../models/task.model';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -22,8 +22,21 @@ export class TaskService {
   getTaskTodos(id: number): Observable<ITodo[]> {
     return this.http.get<ITodo[]>(this.baseUrl + "/Todos/" + id);
   }
+
+  // https://localhost:7276/api/TaskMember/3
+  getMembersOfTask(id: number): Observable<TaskMember[]> {
+    return this.http.get<TaskMember[]>(this.baseUrl + "/TaskMember/" + id);
+  }
+
+  // https://localhost:7276/api/Todos/3/todos
+  addTodoToTask(taskId: number, description: string) : Observable<any> {
+    const requestBody = { description: description };
+  
+    return this.http.post(this.baseUrl + "/Todos/" + taskId + "/todos", requestBody)
+  }
   
 
+  // https://localhost:7276/api/Task/3/priority?priority=1
   setTaskPriority(taskId: number, priority: number): Observable<any> {
     const params = new HttpParams()
     .set('priority', priority)
@@ -35,6 +48,7 @@ export class TaskService {
     return this.http.put<any>(`${this.baseUrl}/Todos/${todoId}/todos/${taskId}/toggle-status`, null);
   }
 
+  // https://localhost:7276/api/Task/taskPriority/3
   getTaskPriority(id: number): Observable<number> {
     return this.http.get<{ priority: number }>(this.baseUrl + "/Task/taskPriority/" + id)
       .pipe(map((response: { priority: number }) => response.priority));
