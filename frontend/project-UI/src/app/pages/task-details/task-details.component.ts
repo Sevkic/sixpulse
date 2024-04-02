@@ -5,9 +5,10 @@ import { ActivatedRoute } from '@angular/router';
 import { formatDate } from '@angular/common';
 import { LoadingService } from '../../services/loading.service';
 import { ToastrService } from 'ngx-toastr';
-import { NewTodoDialogComponent } from '../../components/new-todo-dialog/new-todo-dialog.component';
+import { NewTodoDialogComponent } from '../../components/dialogs/new-todo-dialog/new-todo-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
 import {MatIconModule} from '@angular/material/icon'
+import { AddMemberToTaskDialogComponent } from '../../components/dialogs/add-member-to-task-dialog/add-member-to-task-dialog.component';
 
 
 interface Assignee {
@@ -197,8 +198,29 @@ export class TaskDetailsComponent implements OnInit{
     }
   }
 
-  openDialog(): void {
+  openAddTodoDialog(): void {
     const dialogRef = this.dialog.open(NewTodoDialogComponent, {
+      data: { taskId: this.taskId }
+    });
+  
+    dialogRef.afterClosed().subscribe(result => {
+      this.taskService.getTaskTodos(this.taskId).subscribe(
+        {
+          next: (todos) => {
+            this.todos = todos;
+          },
+          error: (response) => {
+            console.log(response);
+          }
+        }
+      );
+    });
+  }
+
+  openAddMemberToTaskDialog(): void {
+    // const possible_tasks = 
+
+    const dialogRef = this.dialog.open(AddMemberToTaskDialogComponent, {
       data: { taskId: this.taskId }
     });
   

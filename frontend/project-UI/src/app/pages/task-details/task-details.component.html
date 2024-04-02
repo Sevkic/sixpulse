@@ -25,7 +25,7 @@
                         <h4 class="fw-normal">To-Dos</h4>
                     </div>
                     <div class="col p-0">
-                        <button mat-flat-button class="float-end rounded-pill bg-light-blue" (click)="openDialog()" type="button">Add subtask</button>
+                        <button mat-flat-button class="float-end rounded-pill bg-light-blue" (click)="openAddTodoDialog()" type="button">Add subtask</button>
                     </div>
                 </div>
                 <div class="row mx-auto">
@@ -183,7 +183,7 @@
                     <h6 class="fw-normal my-3">Assignees</h6>
                 </div>
                 <div class="col text-end">
-                    <button mat-flat-button class="rounded-pill bg-light-blue" (click)="openDialog()" type="button">Add member</button>
+                    <button mat-flat-button class="rounded-pill bg-light-blue my-2 custom-btn" (click)="openAddTodoDialog()" type="button">Add</button>
                 </div>
                 <div class="row">
                     <div class="col">
@@ -200,7 +200,12 @@
                 </div>
             </div>
             <div class="row my-3 round-border">
-                <h6 class="fw-normal my-3">Blocked by</h6>
+                <div class="col">
+                    <h6 class="fw-normal my-3">Blocked by:</h6>
+                </div>
+                <div class="col text-end">
+                    <button mat-flat-button class="rounded-pill bg-light-blue my-2 custom-btn" (click)="openAddTodoDialog()" type="button">Add</button>
+                </div>
                 <div class="row">
                     <div class="col">
                         <div class="list-group">
@@ -214,7 +219,12 @@
                 </div>
             </div>
             <div class="row my-3 round-border">
-                <h6 class="fw-normal my-3">Blocking</h6>
+                <div class="col">
+                    <h6 class="fw-normal my-3">Blocking:</h6>
+                </div>
+                <div class="col text-end">
+                    <button mat-flat-button class="rounded-pill bg-light-blue my-2 custom-btn" (click)="openAddTodoDialog()" type="button">Add</button>
+                </div>
                 <div class="row">
                     <div class="col">
                         <div class="list-group">
@@ -228,7 +238,12 @@
                 </div>
             </div>
             <div class="row my-3 round-border">
-                <h6 class="fw-normal my-3">Linked</h6>
+                <div class="col">
+                    <h6 class="fw-normal my-3">Linked:</h6>
+                </div>
+                <div class="col text-end">
+                    <button mat-flat-button class="rounded-pill bg-light-blue my-2 custom-btn" (click)="openAddTodoDialog()" type="button">Add</button>
+                </div>
                 <div class="row">
                     <div class="col">
                         <div class="list-group">
