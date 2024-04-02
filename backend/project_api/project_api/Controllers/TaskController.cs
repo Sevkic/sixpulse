@@ -7,6 +7,7 @@ using project_api.Models;
 using project_api.Models.DTOs;
 using project_api.Services;
 using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
 
 namespace project_api.Controllers
 {
@@ -71,16 +72,32 @@ namespace project_api.Controllers
         [ProducesResponseType(200, Type = typeof(List<TaskDto>))]
         public async Task<IActionResult> getAllTasksForProject([FromRoute] long Id, [FromQuery] TaskFilterDto filter)
         {
-            var tasks = await _taskService.GetTasksForProject(Id,filter);
+            var tasks = await _taskService.GetTasksForProject(Id, filter);
 
             if (tasks == null)
             {
                 return NotFound();
             }
 
-            var tasksDto = mapper.Map<List<TaskDto>>(tasks);
+            var taskDtos = new List<TaskDto>();
+            foreach (var task in tasks)
+            {
+                var taskDto = new TaskDto
+                {
+                    StartTime = task.StartTime,
+                    EndTime = task.EndTime,
+                    Priority = (PriorityEnum)task.Priority,
+                    Points = task.Points,
+                    Name = task.Name,
+                    ProjectId = task.Project != null ? task.Project.Id : 0, // Provera da li je Project null pre pristupa Id-u
+                    StatusId = task.Status != null ? task.Status.Id : 0, // Provera da li je Status null pre pristupa Id-u
+                    Description = task.Description,
+                    ResponsibleId = task.ResponsibleUserId ?? 0 // Korišćenje null-coalescing operatora za rukovanje null vrednostima
+                };
+                taskDtos.Add(taskDto);
+            }
 
-            return Ok(tasksDto);
+            return Ok(taskDtos);
         }
 
         [HttpPost]

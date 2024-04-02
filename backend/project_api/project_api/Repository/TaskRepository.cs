@@ -216,56 +216,48 @@ namespace project_api.Repository
 
         public async Task<List<Models.Task>> GetTasksForProject(long projectId, TaskFilterDto filter)
         {
-            var tasks = _dataContext.Tasks.Where(t => t.Project.Id == projectId);
+            var tasksQuery = _dataContext.Tasks
+                                .Include(t => t.Project) 
+                                .Include(t => t.Status) 
+                                .Where(t => t.Project.Id == projectId);
 
             if (filter != null)
             {
                 if (!string.IsNullOrEmpty(filter.Title))
                 {
-                    tasks = tasks.Where(t => t.Name.Contains(filter.Title));
+                    tasksQuery = tasksQuery.Where(t => t.Name.Contains(filter.Title));
                 }
 
                 if (filter.StartDate.HasValue)
                 {
-                    tasks = tasks.Where(t => t.StartTime >= filter.StartDate);
+                    tasksQuery = tasksQuery.Where(t => t.StartTime >= filter.StartDate);
                 }
 
                 if (filter.EndDate.HasValue)
                 {
-                    tasks = tasks.Where(t => t.EndTime <= filter.EndDate);
+                    tasksQuery = tasksQuery.Where(t => t.EndTime <= filter.EndDate);
                 }
 
                 if (filter.TaskStatusId.HasValue)
                 {
-                    tasks = tasks.Where(t => t.Status.Id == filter.TaskStatusId.Value);
+                    tasksQuery = tasksQuery.Where(t => t.Status.Id == filter.TaskStatusId);
                 }
 
                 if (filter.TaskPriority.HasValue)
                 {
-                    tasks = tasks.Where(t => t.Priority == filter.TaskPriority);
+                    tasksQuery = tasksQuery.Where(t => t.Priority == filter.TaskPriority);
                 }
 
                 if (filter.Assignee != null && filter.Assignee.Any())
                 {
-                    tasks = tasks.Where(t => t.UserTasks.Any(ut => filter.Assignee.Contains(ut.UserId)));
+                    tasksQuery = tasksQuery.Where(t => t.UserTasks.Any(ut => filter.Assignee.Contains(ut.UserId)));
                 }
             }
-            var taskList = await tasks.ToListAsync();
 
-            foreach (var task in taskList)
-            {
-                Console.WriteLine($"Task ID: {task.TaskId}");
-                Console.WriteLine($"Task Name: {task.Name}");
-                Console.WriteLine($"Start Time: {task.StartTime}");
-                Console.WriteLine($"End Time: {task.EndTime}");
-                Console.WriteLine($"Priority: {task.Priority}");
-                Console.WriteLine($"Status ID: {task.Status.Id}");
-                Console.WriteLine($"Responsible User ID: {task.ResponsibleUserId}");
-                Console.WriteLine($"Project ID: {task.Project.Id}");
-                Console.WriteLine(); // Add a new line for separation
-            }
+            var tasks = await tasksQuery.ToListAsync();
 
-            return await tasks.ToListAsync();
+
+            return tasks;
         }
 
 
