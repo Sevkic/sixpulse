@@ -26,9 +26,9 @@ namespace project_api.Services
             return await projectRepository.DeleteProjectAsync(Id);
         }
 
-        public async Task<List<ProjectDTO>> GetAllProjectForUser(long Id, ProjectFilterDto projectFilter)
+        public async Task<List<ProjectDTO>> GetAllProjectForUser(ProjectFilterDto projectFilter)
         {
-            return await projectRepository.GetAllProjectForUser(Id,projectFilter);
+            return await projectRepository.GetAllProjectForUser(projectFilter);
         }
 
         public async Task<Project> GetByIdAsync(long Id)

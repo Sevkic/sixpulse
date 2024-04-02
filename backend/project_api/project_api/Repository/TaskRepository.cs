@@ -5,6 +5,7 @@ using project_api.dto;
 using project_api.Interfaces.RepositoryInterface;
 using project_api.Models;
 using project_api.Models.DTOs;
+using System.Diagnostics;
 
 namespace project_api.Repository
 {
@@ -236,7 +237,7 @@ namespace project_api.Repository
 
                 if (filter.TaskStatusId.HasValue)
                 {
-                    tasks = tasks.Where(t => t.Status.Id == filter.TaskStatusId);
+                    tasks = tasks.Where(t => t.Status.Id == filter.TaskStatusId.Value);
                 }
 
                 if (filter.TaskPriority.HasValue)
@@ -248,6 +249,20 @@ namespace project_api.Repository
                 {
                     tasks = tasks.Where(t => t.UserTasks.Any(ut => filter.Assignee.Contains(ut.UserId)));
                 }
+            }
+            var taskList = await tasks.ToListAsync();
+
+            foreach (var task in taskList)
+            {
+                Console.WriteLine($"Task ID: {task.TaskId}");
+                Console.WriteLine($"Task Name: {task.Name}");
+                Console.WriteLine($"Start Time: {task.StartTime}");
+                Console.WriteLine($"End Time: {task.EndTime}");
+                Console.WriteLine($"Priority: {task.Priority}");
+                Console.WriteLine($"Status ID: {task.Status.Id}");
+                Console.WriteLine($"Responsible User ID: {task.ResponsibleUserId}");
+                Console.WriteLine($"Project ID: {task.Project.Id}");
+                Console.WriteLine(); // Add a new line for separation
             }
 
             return await tasks.ToListAsync();

@@ -27,11 +27,11 @@ namespace project_api.Controllers
         }
 
         [HttpGet]
-        [Route("User/{Id:long}")]
+        [Route("User/filter")]
         [ProducesResponseType(200, Type = typeof(List<ProjectDTO>))]
-        public async Task<IActionResult> getAllProjectForUser(long Id, [FromQuery] ProjectFilterDto projectFilter)
+        public async Task<IActionResult> getAllProjectForUser([FromQuery] ProjectFilterDto projectFilter)
         {
-            var projects = await projectService.GetAllProjectForUser(Id, projectFilter);
+            var projects = await projectService.GetAllProjectForUser(projectFilter);
 
             if (projects == null)
             {

@@ -36,20 +36,19 @@ namespace project_api.Repository
         }
 
 
-        public async Task<List<ProjectDTO>?> GetAllProjectForUser(long Id, ProjectFilterDto projectFilter)
+        public async Task<List<ProjectDTO>?> GetAllProjectForUser(ProjectFilterDto projectFilter)
         {
-            if (!await dataContext.User.AnyAsync(u => u.UserId == Id))
+            if (!await dataContext.User.AnyAsync(u => u.UserId == projectFilter.UserId))
             {
                 return null;
             }
-
             var ownerRoleId = await dataContext.ProjectRoleType
                .Where(rt => rt.Name == "Owner")
                .Select(rt => rt.Id)
                .FirstOrDefaultAsync();
 
             var projectIds = await dataContext.ProjectRole
-            .Where(pr => pr.user.UserId == Id && pr.RoleType.Id == ownerRoleId)
+            .Where(pr => pr.user.UserId == projectFilter.UserId && pr.RoleType.Id == ownerRoleId)
             .Select(pr => pr.project.Id)
             .ToListAsync();
 
@@ -75,9 +74,17 @@ namespace project_api.Repository
                 projectsQuery = projectsQuery.Where(p => p.RoleType.Id == ownerRoleId && p.user.UserId == projectFilter.OwnerId.Value);
             }
 
+            if (projectFilter.StartDate.HasValue)
+            {
+                projectsQuery = projectsQuery.Where(p => p.project.startline >= projectFilter.StartDate.Value);
+            }
+
+            if (projectFilter.EndDate.HasValue)
+            {
+                projectsQuery = projectsQuery.Where(p => p.project.deadline <= projectFilter.EndDate.Value);
+            }
 
             var projects = await projectsQuery.ToListAsync();
-
             var groupedProjects = projects
                 .GroupBy(p => p.project.Id)
                 .Select(group => new ProjectDTO
