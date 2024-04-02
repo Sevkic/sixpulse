@@ -7205,3 +7205,71 @@ FROM (
 INNER JOIN `Tasks` AS `t0` ON `t`.`TaskId` = `t0`.`TaskId`
 INNER JOIN `TaskStatus` AS `t1` ON `t0`.`StatusId` = `t1`.`Id`
 INNER JOIN `Project` AS `p` ON `t0`.`ProjectId` = `p`.`Id`
+2024-04-02T13:19:20.7655193Z [Information] Executed DbCommand (7ms) [Parameters=[@__UserId_0='?' (DbType = Int64), @__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM (
+    SELECT `u`.`TaskId`
+    FROM `UserTasks` AS `u`
+    WHERE `u`.`UserId` = @__UserId_0
+    LIMIT @__p_2 OFFSET @__p_1
+) AS `t`
+INNER JOIN `Tasks` AS `t0` ON `t`.`TaskId` = `t0`.`TaskId`
+INNER JOIN `TaskStatus` AS `t1` ON `t0`.`StatusId` = `t1`.`Id`
+INNER JOIN `Project` AS `p` ON `t0`.`ProjectId` = `p`.`Id`
+2024-04-02T13:22:38.7143652Z [Information] Executed DbCommand (1ms) [Parameters=[@__UserId_0='?' (DbType = Int64), @__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM (
+    SELECT `u`.`TaskId`
+    FROM `UserTasks` AS `u`
+    WHERE `u`.`UserId` = @__UserId_0
+    LIMIT @__p_2 OFFSET @__p_1
+) AS `t`
+INNER JOIN `Tasks` AS `t0` ON `t`.`TaskId` = `t0`.`TaskId`
+INNER JOIN `TaskStatus` AS `t1` ON `t0`.`StatusId` = `t1`.`Id`
+INNER JOIN `Project` AS `p` ON `t0`.`ProjectId` = `p`.`Id`
+2024-04-02T13:22:47.5037209Z [Information] Executed DbCommand (1ms) [Parameters=[@__UserId_0='?' (DbType = Int64), @__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM (
+    SELECT `u`.`TaskId`
+    FROM `UserTasks` AS `u`
+    WHERE `u`.`UserId` = @__UserId_0
+    LIMIT @__p_2 OFFSET @__p_1
+) AS `t`
+INNER JOIN `Tasks` AS `t0` ON `t`.`TaskId` = `t0`.`TaskId`
+INNER JOIN `TaskStatus` AS `t1` ON `t0`.`StatusId` = `t1`.`Id`
+INNER JOIN `Project` AS `p` ON `t0`.`ProjectId` = `p`.`Id`
+2024-04-02T13:22:56.9704981Z [Information] Executed DbCommand (2ms) [Parameters=[@__UserId_0='?' (DbType = Int64), @__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM (
+    SELECT `u`.`TaskId`
+    FROM `UserTasks` AS `u`
+    WHERE `u`.`UserId` = @__UserId_0
+    LIMIT @__p_2 OFFSET @__p_1
+) AS `t`
+INNER JOIN `Tasks` AS `t0` ON `t`.`TaskId` = `t0`.`TaskId`
+INNER JOIN `TaskStatus` AS `t1` ON `t0`.`StatusId` = `t1`.`Id`
+INNER JOIN `Project` AS `p` ON `t0`.`ProjectId` = `p`.`Id`
+2024-04-02T13:23:01.5499907Z [Information] Executed DbCommand (1ms) [Parameters=[@__UserId_0='?' (DbType = Int64), @__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM (
+    SELECT `u`.`TaskId`
+    FROM `UserTasks` AS `u`
+    WHERE `u`.`UserId` = @__UserId_0
+    LIMIT @__p_2 OFFSET @__p_1
+) AS `t`
+INNER JOIN `Tasks` AS `t0` ON `t`.`TaskId` = `t0`.`TaskId`
+INNER JOIN `TaskStatus` AS `t1` ON `t0`.`StatusId` = `t1`.`Id`
+INNER JOIN `Project` AS `p` ON `t0`.`ProjectId` = `p`.`Id`
+2024-04-02T13:23:17.0350873Z [Information] Executed DbCommand (2ms) [Parameters=[@__UserId_0='?' (DbType = Int64), @__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM (
+    SELECT `u`.`TaskId`
+    FROM `UserTasks` AS `u`
+    WHERE `u`.`UserId` = @__UserId_0
+    LIMIT @__p_2 OFFSET @__p_1
+) AS `t`
+INNER JOIN `Tasks` AS `t0` ON `t`.`TaskId` = `t0`.`TaskId`
+INNER JOIN `TaskStatus` AS `t1` ON `t0`.`StatusId` = `t1`.`Id`
+INNER JOIN `Project` AS `p` ON `t0`.`ProjectId` = `p`.`Id`
+2024-04-02T13:25:19.5457514Z [Error] Hosting failed to start
+2024-04-02T13:25:37.5415313Z [Error] Hosting failed to start

@@ -37,7 +37,8 @@
                         <fa-icon [icon]="['fas', 'clock']"></fa-icon>
                         {{ calculateDaysPassed(task.startTime, task.endTime) }} days overdue
                     </div>
-                    <div class="task-view"><button class="task-view-button">View</button></div>
+                    <div class="task-view"><button (click)="viewProject(task.projectId)"
+                            class="task-view-button">View</button></div>
                 </div>
             </ng-container>
         </div>

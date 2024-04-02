@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 
 interface Task {
@@ -20,13 +21,16 @@ interface Task {
   styleUrls: ['./home.component.css']
 })
 export class HomeComponent implements OnInit {
+  viewProject(projectId: number) {
+    this.router.navigate(['/projects', 'project', projectId, 'details']);
+  }
 
   selectedBox: string | null = null;
   tasks: Task[] = [];
   taskSubscription: Subscription | undefined;
   selectedTaskType: string = 'past-due';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private router: Router) {}
 
   ngOnInit(): void {
     this.fetchTasks();
@@ -100,4 +104,5 @@ export class HomeComponent implements OnInit {
     }
     return true;
   }
+
 }
