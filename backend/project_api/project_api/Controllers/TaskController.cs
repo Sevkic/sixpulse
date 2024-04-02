@@ -122,6 +122,7 @@ namespace project_api.Controllers
             }
         }
 
+        [HttpPost]
         [Route("tasks/{taskId:long}/status/{statusId:long}/set")]
         public async Task<IActionResult> SetTaskStatus(long taskId, long statusId)
         {
