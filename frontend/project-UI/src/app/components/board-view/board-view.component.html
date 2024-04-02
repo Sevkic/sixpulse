@@ -6,10 +6,58 @@
     </div>
     <div class="row horizontal-scrollable">
         <div class="outer">
-            <div class="board">
-                <h3 style="margin-top: 15px;text-align: center;">Past due</h3>
+            <div *ngFor="let s of statusi" class="board">
+                <h3 style="margin-top: 15px;text-align: center;">{{s}}</h3>
                 <hr>
-                <div class="row past-due align-items-center">
+                <!--Past due-->
+                <div *ngIf="s=='Past due'">
+                    <div class="row past-due align-items-center">
+                        <div class="col-9">
+                            <h5 class="taskname">Task 1</h5>
+                        </div>
+                        <div class="col-3">
+                            <img class="img float-end" src="/assets/images/profilepic.png" alt="">
+                        </div>
+                        <div class="col-9">
+                            <p class="info">Subproject 1</p>
+                        </div>
+                        <div class="col-3">
+                            <p class="info">March-12-23</p>
+                        </div>
+                    </div>
+                </div>
+                <!--In Progress-->
+                <div *ngIf="s=='In progress'" class="row in-progress align-items-center">
+                    <div class="col-9">
+                        <h5 class="taskname">Task 1</h5>
+                    </div>
+                    <div class="col-3">
+                        <img class="img float-end" src="/assets/images/profilepic.png" alt="">
+                    </div>
+                    <div class="col-6">
+                        <p class="info">Subproject 1</p>
+                    </div>
+                    <div class="col-6">
+                        <p class="info">March-12-23</p>
+                    </div>
+                </div>
+                <!--On hold-->
+                <div *ngIf="s=='On hold'" class="row on-hold align-items-center">
+                    <div class="col-9">
+                        <h5 class="taskname">Task 1</h5>
+                    </div>
+                    <div class="col-3">
+                        <img class="img float-end" src="/assets/images/profilepic.png" alt="">
+                    </div>
+                    <div class="col-6">
+                        <p class="info">Subproject 1</p>
+                    </div>
+                    <div class="col-6">
+                        <p class="info">March-12-23</p>
+                    </div>
+                </div>
+                <!--Closed-->
+                <div *ngIf="s=='Closed'" class="row closed align-items-center">
                     <div class="col-9">
                         <h5 class="taskname">Task 1</h5>
                     </div>
@@ -24,38 +72,8 @@
                     </div>
                 </div>
             </div> 
-            <div class="board">
-                <h3 style="margin-top: 15px;text-align: center;">In progress</h3>
-                <hr>
-                <div class="row in-progress align-items-center">
-                    <div class="col-9">
-                        <h5 class="taskname">Task 2</h5>
-                    </div>
-                    <div class="col-3">
-                        <img class="img float-end" src="/assets/images/profilepic.png" alt="">
-                    </div>
-                    <div class="col-6">
-                        <p class="info">Subproject 2</p>
-                    </div>
-                    <div class="col-6">
-                        <p class="info">March-28-23</p>
-                    </div>
-                </div>
-            </div> 
-            <div class="board">
-                <h3 style="margin-top: 15px;text-align: center;">On hold</h3>
-                <hr>
-                <div class="row on-hold">
-                    
-                </div>
-            </div> 
-            <div class="board">
-                <h3 style="margin-top: 15px;text-align: center;">Closed</h3>
-                <hr>
-                <div class="row closed">
-                    
-                </div>
-            </div>
+            
         </div>
     </div>
 </div>
+

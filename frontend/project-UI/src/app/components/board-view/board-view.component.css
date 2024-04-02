@@ -38,7 +38,7 @@
     overflow: auto;
 }
 
-.board > .row{
+.board > div{
     width: 90%;
     margin: 5px auto;
 }
