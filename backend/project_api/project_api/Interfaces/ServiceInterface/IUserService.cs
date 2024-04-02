@@ -14,7 +14,9 @@ namespace project_api.Interfaces.ServiceInterface
         UserDetailsDTO GetUserDetails();
         Task<bool> ChangeUserPassword(string username, string newPassword);
         User getUserByUsername(string username);
-
+        List<User> GetAllUsers();
+        List<User> GetUsersNotOnProject(long projectId);
+        List<User> GetUsersNotOnTask(long projectId, long taskId);
     }
 
 

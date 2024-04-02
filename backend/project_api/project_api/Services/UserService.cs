@@ -127,5 +127,20 @@ namespace project_api.Services
             User user = _userRepository.GetByUsername(username).Result;
             return user;
         }
+
+        public List<User> GetAllUsers()
+        {
+            return _userRepository.GetAllUsers();
+        }
+
+        public List<User> GetUsersNotOnProject(long projectId)
+        {
+            return _userRepository.GetUsersNotOnProject(projectId);
+        }
+
+        public List<User> GetUsersNotOnTask(long projectId, long taskId)
+        {
+            return _userRepository.GetUsersNotOnTask(projectId,taskId);
+        }
     }
 }
