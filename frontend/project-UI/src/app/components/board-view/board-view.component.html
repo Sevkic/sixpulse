@@ -10,69 +10,65 @@
                 <h3 style="margin-top: 15px;text-align: center;">{{s}}</h3>
                 <hr>
                 <!--Past due-->
-                <div *ngIf="s=='Past due'">
-                    <div class="row past-due align-items-center">
+                <div *ngFor="let t of taskovi">
+                    <div *ngIf="t.status==s && s=='Past due'" class="row align-items-center" [ngClass]="'past-due'">
                         <div class="col-9">
-                            <h5 class="taskname">Task 1</h5>
+                            <h5 class="taskname">{{t.taskName}}</h5>
                         </div>
                         <div class="col-3">
                             <img class="img float-end" src="/assets/images/profilepic.png" alt="">
                         </div>
                         <div class="col-9">
-                            <p class="info">Subproject 1</p>
+                            <p class="info">Subproject {{t.parentId}}</p>
                         </div>
                         <div class="col-3">
-                            <p class="info">March-12-23</p>
+                            <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
                         </div>
                     </div>
-                </div>
-                <!--In Progress-->
-                <div *ngIf="s=='In progress'" class="row in-progress align-items-center">
-                    <div class="col-9">
-                        <h5 class="taskname">Task 1</h5>
+                    <div *ngIf="t.status==s && s=='In progress'" class="row align-items-center" [ngClass]="'in-progress'">
+                        <div class="col-9">
+                            <h5 class="taskname">{{t.taskName}}</h5>
+                        </div>
+                        <div class="col-3">
+                            <img class="img float-end" src="/assets/images/profilepic.png" alt="">
+                        </div>
+                        <div class="col-9">
+                            <p class="info">Subproject {{t.parentId}}</p>
+                        </div>
+                        <div class="col-3">
+                            <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
+                        </div>
                     </div>
-                    <div class="col-3">
-                        <img class="img float-end" src="/assets/images/profilepic.png" alt="">
+                    <div *ngIf="t.status==s && s=='On hold'" class="row align-items-center" [ngClass]="'on-hold'">
+                        <div class="col-9">
+                            <h5 class="taskname">{{t.taskName}}</h5>
+                        </div>
+                        <div class="col-3">
+                            <img class="img float-end" src="/assets/images/profilepic.png" alt="">
+                        </div>
+                        <div class="col-9">
+                            <p class="info">Subproject {{t.parentId}}</p>
+                        </div>
+                        <div class="col-3">
+                            <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
+                        </div>
                     </div>
-                    <div class="col-6">
-                        <p class="info">Subproject 1</p>
-                    </div>
-                    <div class="col-6">
-                        <p class="info">March-12-23</p>
-                    </div>
-                </div>
-                <!--On hold-->
-                <div *ngIf="s=='On hold'" class="row on-hold align-items-center">
-                    <div class="col-9">
-                        <h5 class="taskname">Task 1</h5>
-                    </div>
-                    <div class="col-3">
-                        <img class="img float-end" src="/assets/images/profilepic.png" alt="">
-                    </div>
-                    <div class="col-6">
-                        <p class="info">Subproject 1</p>
-                    </div>
-                    <div class="col-6">
-                        <p class="info">March-12-23</p>
-                    </div>
-                </div>
-                <!--Closed-->
-                <div *ngIf="s=='Closed'" class="row closed align-items-center">
-                    <div class="col-9">
-                        <h5 class="taskname">Task 1</h5>
-                    </div>
-                    <div class="col-3">
-                        <img class="img float-end" src="/assets/images/profilepic.png" alt="">
-                    </div>
-                    <div class="col-6">
-                        <p class="info">Subproject 1</p>
-                    </div>
-                    <div class="col-6">
-                        <p class="info">March-12-23</p>
+                    <div *ngIf="t.status==s && s=='Closed'" class="row align-items-center" [ngClass]="'closed'">
+                        <div class="col-9">
+                            <h5 class="taskname">{{t.taskName}}</h5>
+                        </div>
+                        <div class="col-3">
+                            <img class="img float-end" src="/assets/images/profilepic.png" alt="">
+                        </div>
+                        <div class="col-9">
+                            <p class="info">Subproject {{t.parentId}}</p>
+                        </div>
+                        <div class="col-3">
+                            <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
+                        </div>
                     </div>
                 </div>
             </div> 
-            
         </div>
     </div>
 </div>
