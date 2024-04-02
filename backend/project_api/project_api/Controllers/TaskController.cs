@@ -18,6 +18,7 @@ namespace project_api.Controllers
         private readonly IUserService _userService;
         private readonly FileService fileService;
         private readonly IMapper mapper;
+        private readonly IAttachmentService attachmentService;
 
         public TaskController(ITaskService taskService,IUserService userService,FileService fileService,IMapper _mapper)
         {
@@ -244,6 +245,12 @@ namespace project_api.Controllers
         public void unblockTask([FromBody] BlockedTaskDto blockedTask)
         {
             _taskService.unblockTask(blockedTask);
+        }
+
+        [HttpGet("{taskId}/getAllAttachments")]
+        public List<Attachment> getAttachments(long taskId)
+        {
+            return attachmentService.GetAttachmentsForTask(taskId);
         }
     }
 }

@@ -1,0 +1,32 @@
+﻿using project_api.Data;
+using project_api.Interfaces.RepositoryInterface;
+using project_api.Models;
+
+namespace project_api.Repository
+{
+    public class AttachmentRepository : IAttachmentRepository
+    {
+
+        private readonly DataContext _context;
+
+        public AttachmentRepository(DataContext context)
+        {
+            _context = context;
+        }
+
+        public List<Attachment> GetAttachmentsForProject(long projectId)
+        {
+            return _context.Attachments.Where(a => a.EntityType == EntityAttachmentType.Project && a.EntityId == projectId).ToList();
+        }
+
+        public List<Attachment> GetAttachmentsForTask(long taskId)
+        {
+            return _context.Attachments.Where(a => a.EntityType == EntityAttachmentType.Task && a.EntityId == taskId).ToList();
+        }
+
+        public Attachment GetAttachment(long id)
+        {
+            return _context.Attachments.First(a => a.AttachmentId == id);
+        }
+    }
+}
