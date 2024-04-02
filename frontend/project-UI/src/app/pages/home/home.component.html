@@ -24,17 +24,15 @@
                 <div class="text-box">Unscheduled</div>
                 <div class="box-number">{{ countTasksByType('unscheduled') }}</div>
             </div>
-            <div class="closed task-boxes" [class.selected-box]="isBoxSelected('closed')"
-                (click)="selectTask('closed')">
-                <div class="text-box">Closed</div>
-                <div class="box-number">{{ countTasksByType('closed') }}</div>
-            </div>
         </div>
         <div class="task-bars">
             <ng-container *ngFor="let task of tasks">
                 <div class="task-bar" *ngIf="isTaskVisible(task)">
-                    <div class="task-name"> <a href="/task">{{ task.name }}</a></div>
-                    <div class="task-subproject"><a href="/projects">{{ task.project }}</a></div>
+                    <div class="task-name"> <a href="projects/project/{{task.projectId}}/details">{{ task.name }}</a>
+                    </div>
+                    <div class="task-subproject"><a href="projects/project/{{task.projectId}}"> (Project {{
+                            task.projectId
+                            }} >> subproject {{task.statusId}})</a></div>
                     <div class="task-duo">
                         <fa-icon [icon]="['fas', 'clock']"></fa-icon>
                         {{ calculateDaysPassed(task.startTime, task.endTime) }} days overdue

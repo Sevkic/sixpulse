@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
 
 interface Task {
+  projectId: number;
   taskId: number;
   startTime: string;
   endTime: string;
@@ -10,6 +11,7 @@ interface Task {
   name: string;
   project: string;
   status: string;
+  statusId: number;
 }
 
 @Component({
@@ -31,8 +33,9 @@ export class HomeComponent implements OnInit {
   }
 
   fetchTasks() {
-    this.taskSubscription = this.http.get<Task[]>('https://localhost:7276/api/Task/User/4').subscribe({
+    this.taskSubscription = this.http.get<Task[]>('http://localhost:5002/api/Task/User/3').subscribe({
       next: (data) => {
+        console.log(data);
         this.tasks = data;
       },
       error: (error) => {
@@ -87,10 +90,13 @@ export class HomeComponent implements OnInit {
       return this.calculateDaysPassed(task.startTime, task.endTime) <= 0;
     } else if (this.selectedBox === 'upcoming') {
       // Add your logic for 'upcoming'
+      return this.calculateDaysPassed(task.startTime, task.endTime) <= 0;
     } else if (this.selectedBox === 'unscheduled') {
       // Add your logic for 'unscheduled'
+      return this.calculateDaysPassed(task.startTime, task.endTime) <= 0;
     } else if (this.selectedBox === 'closed') {
       // Add your logic for 'closed'
+      return this.calculateDaysPassed(task.startTime, task.endTime) <= 0;
     }
     return true;
   }
