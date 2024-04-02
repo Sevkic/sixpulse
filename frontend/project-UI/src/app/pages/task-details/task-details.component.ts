@@ -1,12 +1,13 @@
 import { Component, OnInit, inject, numberAttribute } from '@angular/core';
 import { TaskService } from '../../services/task.service';
-import { ITodo, Task, TaskMember } from '../../models/task.model';
+import { ITodo, Task, TaskDto, TaskMember } from '../../models/task.model';
 import { ActivatedRoute } from '@angular/router';
 import { formatDate } from '@angular/common';
 import { LoadingService } from '../../services/loading.service';
 import { ToastrService } from 'ngx-toastr';
 import { NewTodoDialogComponent } from '../../components/new-todo-dialog/new-todo-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
+import {MatIconModule} from '@angular/material/icon'
 
 
 interface Assignee {
@@ -26,12 +27,17 @@ interface Assignee {
 export class TaskDetailsComponent implements OnInit{
 
   private taskService: TaskService = inject(TaskService);
-  public task?: Task | undefined;
-  public priorities : number[] = [1,2,3,4];
-  public todos: ITodo[] | undefined;
-  public priority : number | undefined;
-  public members: TaskMember[] | undefined;
+  public task?: TaskDto | undefined;
   taskId: number = 0;
+
+  public members: TaskMember[] = [];
+  public priorities : number[] = [1,2,3,4];
+  public todos: ITodo[] = [];
+  public priority : number | undefined;
+
+  public BlockingTasks: TaskDto[] = [];
+  public BlockingBy: TaskDto[] = [];
+  public LinkedTasks: TaskDto[] = [];
   
 
   constructor(private route: ActivatedRoute, public dialog: MatDialog,private loadingService : LoadingService,private toastr: ToastrService)
@@ -84,6 +90,39 @@ export class TaskDetailsComponent implements OnInit{
         }
       }
     );
+
+    this.taskService.getBlockedByTasks(this.taskId).subscribe(
+      {
+        next: (tasks) => {
+          this.BlockingBy = tasks;
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
+
+    this.taskService.getBlockingTasks(this.taskId).subscribe(
+      {
+        next: (tasks) => {
+          this.BlockingTasks = tasks;
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
+
+    this.taskService.getLinkedTasks(this.taskId).subscribe(
+      {
+        next: (tasks) => {
+          this.LinkedTasks = tasks;
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
   }
 
   ChangeTaskPriority(taskId: number | undefined, new_priority: number): void {
@@ -94,8 +133,6 @@ export class TaskDetailsComponent implements OnInit{
         next: (response) => {
           this.priority = new_priority;
           this.toastr.success('Succesfully changed priority for task');
-          
-          
         },
         error: (err) => 
         {
@@ -128,6 +165,33 @@ export class TaskDetailsComponent implements OnInit{
         {
           this.toastr.error('Unsuccesfully changed todo status');
           console.error('Error occurred while updating task priority:', err);
+        }
+      });
+    }
+  }
+
+  deleteTodo(todoId: number, taskId: number | undefined): void {
+    if (taskId !== undefined)
+    {
+      this.taskService.deleteTodo(todoId, taskId).subscribe(
+        {
+        next: (response) => {
+          this.taskService.getTaskTodos(this.taskId).subscribe(
+            {
+              next: (todos) => {
+                this.todos = todos;
+              },
+              error: (response) => {
+                console.log(response);
+              }
+            }
+          );
+          this.toastr.success('Succesfully deleted todo');
+        },
+        error: (err) => 
+        {
+          this.toastr.error('Unsuccesfully deleted todo');
+          console.error('Error occurred while deleting todo:', err);
         }
       });
     }

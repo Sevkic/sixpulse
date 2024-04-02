@@ -205,6 +205,7 @@ namespace project_api.Controllers
         }
 
         [HttpGet("{taskId}/blocked")]
+        [ProducesResponseType(200, Type = typeof(List<TaskDto>))]
         public async Task<IActionResult> getAllBlockedTasks(long taskId)
         {
             var tasks = _taskService.getAllBlockedTasks(taskId);
@@ -220,6 +221,7 @@ namespace project_api.Controllers
         }
 
         [HttpGet("{taskId}/blockedBy")]
+        [ProducesResponseType(200, Type = typeof(List<TaskDto>))]
         public async Task<IActionResult> getTasksBlockedBy(long taskId)
         {
             var tasks = _taskService.getBlockedTaskBy(taskId);

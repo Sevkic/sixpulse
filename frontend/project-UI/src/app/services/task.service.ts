@@ -1,6 +1,6 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Task, Priority,Status,Type, ITask, ITodo, TaskMember } from '../models/task.model';
+import { Task, Priority,Status,Type, ITask, ITodo, TaskMember, TaskDto } from '../models/task.model';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -13,46 +13,66 @@ export class TaskService {
 
   constructor(private http: HttpClient) { }
 
-  getTaskById(id: number) : Observable<Task>
+  getTaskById(id: number) : Observable<TaskDto>
   {
-    return this.http.get<Task>(this.baseUrl + "/Task/" + id)
+    return this.http.get<TaskDto>(this.baseUrl + "/Task/" + id)
   }
-
+  
+  // https://localhost:7276/api/TaskMember/3
+  getMembersOfTask(id: number): Observable<TaskMember[]> {
+    return this.http.get<TaskMember[]>(this.baseUrl + "/TaskMember/" + id);
+  }
+  
+  
   // https://localhost:7276/api/Todos/3
   getTaskTodos(id: number): Observable<ITodo[]> {
     return this.http.get<ITodo[]>(this.baseUrl + "/Todos/" + id);
   }
-
-  // https://localhost:7276/api/TaskMember/3
-  getMembersOfTask(id: number): Observable<TaskMember[]> {
-    return this.http.get<TaskMember[]>(this.baseUrl + "/TaskMember/" + id);
+  
+  // https://localhost:7276/api/Todos/3/todos/1/toggle-status
+  togleTodoStatus(taskId: number, todoId: number): Observable<any> {
+    return this.http.put<any>(this.baseUrl + "/Todos/" + todoId + "/todos/" + taskId + "/toggle-status", null);
   }
 
   // https://localhost:7276/api/Todos/3/todos
   addTodoToTask(taskId: number, description: string) : Observable<any> {
     const requestBody = { description: description };
-  
     return this.http.post(this.baseUrl + "/Todos/" + taskId + "/todos", requestBody)
   }
   
-
+  //https://localhost:7276/api/Todos/3/todos/2
+  deleteTodo(taskId: number, todoId: number): Observable<any> {
+    return this.http.delete<any>(this.baseUrl + "/Todos/" + todoId + "/todos/" + taskId);
+  }
+  
+  // https://localhost:7276/api/Task/taskPriority/3
+  getTaskPriority(id: number): Observable<number> {
+    return this.http.get<{ priority: number }>(this.baseUrl + "/Task/taskPriority/" + id)
+    .pipe(map((response: { priority: number }) => response.priority));
+  }
+  
   // https://localhost:7276/api/Task/3/priority?priority=1
   setTaskPriority(taskId: number, priority: number): Observable<any> {
     const params = new HttpParams()
     .set('priority', priority)
-    return this.http.post<any>(`${this.baseUrl}/Task/${taskId}/priority`, null, { params });
+    return this.http.post<any>(this.baseUrl + "/Task/" + taskId + "/priority", null, { params });
   }
 
-  // https://localhost:7276/api/Todos/3/todos/1/toggle-status
-  togleTodoStatus(taskId: number, todoId: number): Observable<any> {
-    return this.http.put<any>(`${this.baseUrl}/Todos/${todoId}/todos/${taskId}/toggle-status`, null);
+  // https://localhost:7276/api/Task/3/blockedBy
+  getBlockedByTasks(taskId : number) : Observable<TaskDto[]>{
+    return this.http.get<TaskDto[]>(this.baseUrl + "/Task/" + taskId + "/blockedBy");
   }
 
-  // https://localhost:7276/api/Task/taskPriority/3
-  getTaskPriority(id: number): Observable<number> {
-    return this.http.get<{ priority: number }>(this.baseUrl + "/Task/taskPriority/" + id)
-      .pipe(map((response: { priority: number }) => response.priority));
+  // https://localhost:7276/api/Task/3/blocked
+  getBlockingTasks(taskId : number) : Observable<TaskDto[]>{
+    return this.http.get<TaskDto[]>(this.baseUrl + "/Task/" + taskId + "/blocked");
   }
+
+  // https://localhost:7276/api/Task/3/linked
+  getLinkedTasks(taskId : number) : Observable<TaskDto[]>{
+    return this.http.get<TaskDto[]>(this.baseUrl + "/Task/" + taskId + "/linked");
+  }
+
 
   /*
   addTask(addTaskRequest: ITask) : Observable<ITask>{

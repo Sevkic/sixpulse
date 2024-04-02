@@ -44,6 +44,18 @@ export enum Type{
     milestone = 'milestone'
 }
 
+export interface TaskDto {
+    taskId : number,
+    startTime : Date,
+    endTime : Date,
+    priority : number,
+    points: number,
+    name: string,
+    projectId: number,
+    statusId: number,
+    description : string
+}
+
 export interface ITask{
     id: number;
     title: string;

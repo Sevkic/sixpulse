@@ -66,11 +66,11 @@ namespace project_api.Controllers
 
             if (isDeleted)
             {
-                return Ok("Todo successfully removed from task.");
+                return Ok(new { message = "Todo successfully removed from task." });
             }
             else
             {
-                return NotFound("Todo or task not found.");
+                return NotFound(new { message = "Todo or task not found." });
             }
         }
 
