@@ -42,15 +42,21 @@ namespace project_api.Repository
             {
                 return null;
             }
+
             var ownerRoleId = await dataContext.ProjectRoleType
                .Where(rt => rt.Name == "Owner")
                .Select(rt => rt.Id)
                .FirstOrDefaultAsync();
 
             var projectIds = await dataContext.ProjectRole
-            .Where(pr => pr.user.UserId == projectFilter.UserId && pr.RoleType.Id == ownerRoleId)
+            .Where(pr => pr.user.UserId == projectFilter.UserId)
             .Select(pr => pr.project.Id)
             .ToListAsync();
+
+            foreach(var id in projectIds)
+            {
+                Console.WriteLine(id);
+            }
 
             var projectsQuery = dataContext.ProjectRole
             .Where(p => projectIds.Contains(p.project.Id))
@@ -84,7 +90,9 @@ namespace project_api.Repository
                 projectsQuery = projectsQuery.Where(p => p.project.deadline <= projectFilter.EndDate.Value);
             }
 
+
             var projects = await projectsQuery.ToListAsync();
+
             var groupedProjects = projects
                 .GroupBy(p => p.project.Id)
                 .Select(group => new ProjectDTO

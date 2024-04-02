@@ -1,10 +1,12 @@
 ﻿using project_api.Models;
+using System.ComponentModel.DataAnnotations;
 
 namespace project_api.dto
 {
     public class ProjectFilterDto
     {
-        public long? UserId { get; set; }
+        [Required(ErrorMessage = "UserId je obavezan.")]
+        public long UserId { get; set; }
         public string? Title { get; set; }
         public DateTime? StartDate { get; set; }
         public DateTime? EndDate { get; set; }
