@@ -12,6 +12,8 @@ import { ProjectService } from '../../services/project.service';
 import { Member } from '../../models/member.model';
 import { AddMemberToTaskDialogComponent } from '../../components/dialogs/add-member-to-task-dialog/add-member-to-task-dialog.component';
 import { AddBlockedByTaskDialogComponent } from '../../components/dialogs/add-blocked-by-task-dialog/add-blocked-by-task-dialog.component';
+import { AddBlockingTaskDialogComponent } from '../../components/dialogs/add-blocking-task-dialog/add-blocking-task-dialog.component';
+import { AddLinkedTaskDialogComponent } from '../../components/dialogs/add-linked-task-dialog/add-linked-task-dialog.component';
 
 
 interface Assignee {
@@ -287,6 +289,81 @@ export class TaskDetailsComponent implements OnInit{
     });
   }
 
+  deleteTaskFromBlockingBy(BlockingByTaskId : number)
+  {
+    this.taskService.unblockTask(BlockingByTaskId, this.taskId).subscribe(
+      {
+      next: (response) => {
+        this.taskService.getBlockedByTasks(this.taskId).subscribe(
+          {
+            next: (tasks) => {
+              this.BlockingBy = tasks;
+            },
+            error: (response) => {
+              console.log(response);
+            }
+          }
+        );
+        this.toastr.success('Task Succesfully removed from blocking by');
+      },
+      error: (err) => 
+      {
+        this.toastr.error('Task unsuccesfully removed from blocking by');
+        console.error('Error occurred while deleting blocked by tasks:', err);
+      }
+    });
+  }
+
+  deleteTaskFromBlocking(blockingTaskId : number)
+  {
+    this.taskService.unblockTask(this.taskId,blockingTaskId).subscribe(
+      {
+      next: (response) => {
+        this.taskService.getBlockingTasks(this.taskId).subscribe(
+          {
+            next: (tasks) => {
+              this.BlockingTasks = tasks;
+            },
+            error: (response) => {
+              console.log(response);
+            }
+          }
+        );
+        this.toastr.success('Task Succesfully removed from blocking');
+      },
+      error: (err) => 
+      {
+        this.toastr.error('Task unsuccesfully removed from blocking');
+        console.error('Error occurred while deleting blocking task:', err);
+      }
+    });
+  }
+
+  deleteTaskFromLinked(LinkedTaskId : number)
+  {
+    this.taskService.unlinkTask(this.taskId,LinkedTaskId).subscribe(
+      {
+      next: (response) => {
+        this.taskService.getLinkedTasks(this.taskId).subscribe(
+          {
+            next: (tasks) => {
+              this.LinkedTasks = tasks;
+            },
+            error: (response) => {
+              console.log(response);
+            }
+          }
+        );
+        this.toastr.success('Task Succesfully removed from linked tasks');
+      },
+      error: (err) => 
+      {
+        this.toastr.error('Task unsuccesfully removed from linked tasks');
+        console.error('Error occurred while deleting linked tasks:', err);
+      }
+    });
+  }
+
   openAddTaskToBlockedByDialog(): void {
     let possible_tasks: TaskDto[] = [];
     if (this.task !== undefined)
@@ -326,6 +403,86 @@ export class TaskDetailsComponent implements OnInit{
       });
     }
 
+  }
+
+  openAddTaskToBlockDialog(): void {
+    let possible_tasks: TaskDto[] = [];
+    if (this.task !== undefined)
+    {
+      this.projectService.getAllTasksForProject(this.task.projectId).subscribe(
+        {
+        next: (response) => {
+         
+          // uzeti samo u obzir koji ni nisu u nizu blocking
+          possible_tasks = response.filter(task => !this.BlockingTasks.some(blockingTask => blockingTask.taskId === task.taskId));
+          // Izbacite trenutni zadatak iz liste
+          possible_tasks = possible_tasks.filter(task => task.taskId !== this.taskId);
+
+
+          const dialogRef = this.dialog.open(AddBlockingTaskDialogComponent, {
+            data: { possible_tasks: possible_tasks, BlockingTask : this.taskId }
+          });
+          
+          dialogRef.afterClosed().subscribe(result => {
+            this.taskService.getBlockingTasks(this.taskId).subscribe(
+              {
+                next: (tasks) => {
+                  this.BlockingTasks = tasks;
+                },
+                error: (response) => {
+                  console.log(response);
+                }
+              }
+            );
+          });
+
+        },
+        error: (err) => 
+        {
+          console.error('Error occurred while fetching all tasks to blocking:', err);
+        }
+      });
+    }
+  }
+
+  openAddTaskToLinkDialog(): void {
+    let possible_tasks: TaskDto[] = [];
+    if (this.task !== undefined)
+    {
+      this.projectService.getAllTasksForProject(this.task.projectId).subscribe(
+        {
+        next: (response) => {
+         
+          // uzeti samo u obzir koji ni nisu u nizu linked
+          possible_tasks = response.filter(task => !this.LinkedTasks.some(linkedTask => linkedTask.taskId === task.taskId));
+          // Izbacite trenutni zadatak iz liste
+          possible_tasks = possible_tasks.filter(task => task.taskId !== this.taskId);
+
+
+          const dialogRef = this.dialog.open(AddLinkedTaskDialogComponent, {
+            data: { possible_tasks: possible_tasks, linkedTask : this.taskId }
+          });
+          
+          dialogRef.afterClosed().subscribe(result => {
+            this.taskService.getLinkedTasks(this.taskId).subscribe(
+              {
+                next: (tasks) => {
+                  this.LinkedTasks = tasks;
+                },
+                error: (response) => {
+                  console.log(response);
+                }
+              }
+            );
+          });
+
+        },
+        error: (err) => 
+        {
+          console.error('Error occurred while fetching adding linked tasks:', err);
+        }
+      });
+    }
   }
 
   formatStartDate(date: Date | undefined): string {

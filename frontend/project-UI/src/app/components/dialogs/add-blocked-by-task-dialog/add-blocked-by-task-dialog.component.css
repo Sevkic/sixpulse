@@ -21,3 +21,6 @@ button + button {
     max-width: 35%;
     max-height: 35%;
 }
+::ng-deep .mat-tooltip {
+  white-space: pre-line; /* Ovo će omogućiti da se tekst prelomi na novi red tamo gde ima '\n' */
+}

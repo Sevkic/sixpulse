@@ -3,6 +3,9 @@ import { Component, Inject } from '@angular/core';
 import { TaskService } from '../../../services/task.service';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { ToastrService } from 'ngx-toastr';
+import { formatDate } from '@angular/common';
+import { MatTooltipModule } from '@angular/material/tooltip';
+
 
 interface TasksWithCheckStatus {
   id: number;
@@ -27,7 +30,7 @@ export class AddBlockedByTaskDialogComponent {
     ) 
     {
       this.tasksWithCheckStatus = data.possible_tasks.map((task: any) => ({ id: task.taskId, checked: false }));
-      console.log(this.tasksWithCheckStatus)
+      console.log(data.possible_tasks)
     }
 
     checkTask(taskId: number): void {
@@ -56,13 +59,40 @@ export class AddBlockedByTaskDialogComponent {
               this.dialogRef.close();
             },
             error: (error) => {
-              this.toastr.error('Failed to add task to be blocked by');
-              this.toastr.success('Unsuccessfully added task to be blocked by');
+              this.toastr.error('Unsuccessfully added task to be blocked by');
             }
           });
           
           }
        })
     }
+
+    formatDate(date: string | undefined): string {
+      if (!date) return '';
+      const parsedDate = new Date(date);
+  
+      if (isNaN(parsedDate.getTime())) {
+          return '';
+      }
+      return formatDate(parsedDate, 'yyyy-MM-dd HH:mm', 'en-US');
+  }
+
+    differenceDate(startTime: string | undefined, endTime: string | undefined): string {
+      if (!startTime || !endTime) return '';
+  
+      const startDate = new Date(startTime);
+      const endDate = new Date(endTime);
+  
+      if (isNaN(startDate.getTime()) || isNaN(endDate.getTime())) {
+          // Provjeravamo jesu li parsirani datumi valjani
+          return '';
+      }
+  
+      const diffTime = Math.abs(startDate.getTime() - endDate.getTime());
+      const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+      const diffHours = Math.floor((diffTime % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  
+      return `${diffDays}d : ${diffHours}h`;
+  }
 
 }

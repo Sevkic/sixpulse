@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Task, Priority,Status,Type, ITask, ITodo, TaskMember, TaskDto } from '../models/task.model';
 import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { first, map } from 'rxjs/operators';
 
 
 @Injectable({
@@ -107,6 +107,27 @@ export class TaskService {
     const body = { fromTaskId : fromTaskId, toTaskId : toTaskId};
 
     return this.http.post<any>(this.baseUrl + "/Task/tasks/unblock",body);    
+  }
+
+  // https://localhost:7276/api/Task/tasks/link
+  linkTask(firstTaskId : number, secondTaskid : number) : Observable<any>{
+
+    const body = {
+      firstTaskId : firstTaskId,
+      secondTaskId : secondTaskid
+    }
+
+    return this.http.post<any>(this.baseUrl + "/Task/tasks/link",body)
+  }
+
+  unlinkTask(firstTaskId : number, secondTaskid : number) : Observable<any>{
+
+    const body = {
+      firstTaskId : firstTaskId,
+      secondTaskId : secondTaskid
+    }
+
+    return this.http.delete<any>(this.baseUrl + "/Task/tasks/link",{body : body})
   }
 
 

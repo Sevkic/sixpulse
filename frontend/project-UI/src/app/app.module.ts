@@ -41,6 +41,9 @@ import { NewTodoDialogComponent } from './components/dialogs/new-todo-dialog/new
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { AddMemberToTaskDialogComponent } from './components/dialogs/add-member-to-task-dialog/add-member-to-task-dialog.component';
 import { AddBlockedByTaskDialogComponent } from './components/dialogs/add-blocked-by-task-dialog/add-blocked-by-task-dialog.component';
+import { AddBlockingTaskDialogComponent } from './components/dialogs/add-blocking-task-dialog/add-blocking-task-dialog.component';
+import { AddLinkedTaskDialogComponent } from './components/dialogs/add-linked-task-dialog/add-linked-task-dialog.component';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 @NgModule({
   declarations: [
@@ -65,6 +68,8 @@ import { AddBlockedByTaskDialogComponent } from './components/dialogs/add-blocke
     NewTodoDialogComponent,
     AddMemberToTaskDialogComponent,
     AddBlockedByTaskDialogComponent,
+    AddBlockingTaskDialogComponent,
+    AddLinkedTaskDialogComponent,
   ],
   imports: [
     CommonModule,
@@ -79,6 +84,7 @@ import { AddBlockedByTaskDialogComponent } from './components/dialogs/add-blocke
     NgxFileDropModule,
     BrowserAnimationsModule,
     ToastrModule.forRoot(),
+    MatTooltipModule,
   ],
   providers: [
     provideClientHydration(),

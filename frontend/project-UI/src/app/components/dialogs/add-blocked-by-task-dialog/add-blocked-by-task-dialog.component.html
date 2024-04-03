@@ -10,8 +10,8 @@
                         <tr>
                             <th>Select</th>
                             <th>Name</th>
-                            <th>First Name</th>
-                            <th>Last Name</th>
+                            <th>Deadline</th>
+                            <th>Status</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -20,7 +20,8 @@
                                 <input type="checkbox" (change)="checkTask(task.taskId)">
                             </td>
                             <td>{{task.name}}</td>
-                            <td></td>
+                            <td matTooltip="Start: {{formatDate(task.startTime)}} End:    {{formatDate(task.endTime)}}">{{differenceDate(task.startTime,task.endTime)}}</td>
+                            <td>Active</td>
                         </tr>
                     </tbody>
                 </table>
