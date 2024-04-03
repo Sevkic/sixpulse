@@ -27,7 +27,7 @@ namespace project_api.Interfaces.RepositoryInterface
 
 
         public System.Threading.Tasks.Task SaveChangesAsync();
-        public Task<List<Models.Task>> getTasksForProject(long Id);
+        public Task<List<Models.Task>> GetTasksForProject(long projectId, TaskFilterDto filter);
         Task<List<Models.TaskStatus>> GetAllTaskStatuses();
         Task<bool> AddTaskStatus(string status);
         Task<bool> SetTaskStatus(long activityId, long statusId);
@@ -41,5 +41,10 @@ namespace project_api.Interfaces.RepositoryInterface
         public void linkTasks(LinkedTaskDto linkedTask);
         public void deleteTaskLink(LinkedTaskDto linkedTask);
         Task<PriorityEnum> getTaskPriority(long taskId);
+
+        List<Models.Task> getBlockedTasks(long taskId);
+        List<Models.Task> getBlockedTasksBy(long taskId);
+        void blockTask(BlockedTaskDto blockedTask);
+        void unblockTask(BlockedTaskDto blockedTask);
     }
 }

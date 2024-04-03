@@ -5,6 +5,7 @@ using project_api.dto;
 using project_api.Interfaces.RepositoryInterface;
 using project_api.Models;
 using project_api.Models.DTOs;
+using System.Diagnostics;
 
 namespace project_api.Repository
 {
@@ -213,14 +214,48 @@ namespace project_api.Repository
             return await _dataContext.User.FirstOrDefaultAsync(u => u.UserId == UserId);
         }
 
-        public async Task<List<Models.Task>> getTasksForProject(long Id)
+        public async Task<List<Models.Task>> GetTasksForProject(long projectId, TaskFilterDto filter)
         {
-            var tasks = await _dataContext.Tasks.Where(t => t.Project.Id == Id).ToListAsync();
+            var tasksQuery = _dataContext.Tasks
+                                .Include(t => t.Project) 
+                                .Include(t => t.Status) 
+                                .Where(t => t.Project.Id == projectId);
 
-            if (tasks == null)
+            if (filter != null)
             {
-                return null;
+                if (!string.IsNullOrEmpty(filter.Title))
+                {
+                    tasksQuery = tasksQuery.Where(t => t.Name.Contains(filter.Title));
+                }
+
+                if (filter.StartDate.HasValue)
+                {
+                    tasksQuery = tasksQuery.Where(t => t.StartTime >= filter.StartDate);
+                }
+
+                if (filter.EndDate.HasValue)
+                {
+                    tasksQuery = tasksQuery.Where(t => t.EndTime <= filter.EndDate);
+                }
+
+                if (filter.TaskStatusId.HasValue)
+                {
+                    tasksQuery = tasksQuery.Where(t => t.Status.Id == filter.TaskStatusId);
+                }
+
+                if (filter.TaskPriority.HasValue)
+                {
+                    tasksQuery = tasksQuery.Where(t => t.Priority == filter.TaskPriority);
+                }
+
+                if (filter.Assignee != null && filter.Assignee.Any())
+                {
+                    tasksQuery = tasksQuery.Where(t => t.UserTasks.Any(ut => filter.Assignee.Contains(ut.UserId)));
+                }
             }
+
+            var tasks = await tasksQuery.ToListAsync();
+
 
             return tasks;
         }
@@ -388,6 +423,62 @@ namespace project_api.Repository
                 return task.Priority;
             }
             throw new ArgumentException($"Task with ID {taskId} not found.");
+        }
+
+        public List<Models.Task> getBlockedTasks(long taskId)
+        {
+            var tasks = _dataContext.BlockedTasks.Where(x => x.FromTaskId == taskId)
+                                                .Include(lt => lt.FromTask)
+                                                .Include(lt => lt.ToTask)
+                                                .Select(y => y.ToTask);
+
+            if (tasks == null)
+            {
+                return null;
+            }
+
+            return tasks.ToList();
+        }
+
+        public List<Models.Task> getBlockedTasksBy(long taskId)
+        {
+            var tasks = _dataContext.BlockedTasks.Where(x => x.ToTaskId == taskId)
+                                                .Include(lt => lt.FromTask)
+                                                .Include(lt => lt.ToTask)
+                                                .Select(y => y.FromTask);
+
+            if(tasks == null)
+            {
+                return null;
+            }
+
+            return tasks.ToList();
+        }
+
+        public void blockTask(BlockedTaskDto blockedTask)
+        {
+            var FromTask = _dataContext.Tasks.FirstOrDefault(t => t.TaskId == blockedTask.FromTaskId);
+            var ToTask = _dataContext.Tasks.FirstOrDefault(t => t.TaskId == blockedTask.ToTaskId);
+
+            var blocked = new BlockedTasks
+            {
+                FromTask = FromTask,
+                ToTask = ToTask
+            };
+
+            _dataContext.BlockedTasks.Add(blocked);
+            _dataContext.SaveChanges();
+        }
+
+        public void unblockTask(BlockedTaskDto blockedTask)
+        {
+            var blocked = _dataContext.BlockedTasks.FirstOrDefault(t => t.FromTaskId == blockedTask.FromTaskId && t.ToTaskId == blockedTask.ToTaskId);
+
+            if(blocked != null)
+            {
+                _dataContext.BlockedTasks.Remove(blocked);
+                _dataContext.SaveChanges();
+            }
         }
     }
 }

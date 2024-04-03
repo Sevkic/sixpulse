@@ -10,6 +10,9 @@ namespace project_api.Interfaces.RepositoryInterface
         Task<IEnumerable<User>> GetAllUsersAsync();
         Task<User> GetByUsername(string username);
         void UpdateUser(User user);
+        List<User> GetAllUsers();
+        List<User> GetUsersNotOnProject(long projectId);
 
+        List<User> GetUsersNotOnTask(long projectId, long taskId);
     }
 }

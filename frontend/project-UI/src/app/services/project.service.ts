@@ -11,6 +11,8 @@ import { Observable } from 'rxjs';
 export class ProjectService {
   private baseUrl = "https://localhost:7276/api";
 
+  private _url = "http://localhost:5002/api/Project/User/3";
+
   constructor(protected http: HttpClient) { }
 
   getProjectById(id: number) : Observable<Project>
@@ -45,8 +47,8 @@ export class ProjectService {
     return this.http.put(this.baseUrl + "/ProjectStatus/" + projectId, {statusId: statusId});
   }
 
-  getAllProjects(){
-
+  getAllProjects() : Observable<Project[]>{
+    return this.http.get<Project[]>(this._url);
   }
 
   /* Ako se uopste budu potprojekti dovlacili zasebno */
@@ -58,7 +60,8 @@ export class ProjectService {
         startline: new Date(),
         deadline: new Date(),
         description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
-        status: "ACTIVE"
+        status: "ACTIVE",
+        leaders: []
       },
       {
         id: 2,
@@ -66,7 +69,8 @@ export class ProjectService {
         startline: new Date(),
         deadline: new Date(),
         description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
-        status: "ACTIVE"
+        status: "ACTIVE",
+        leaders: []
       },
       {
         id: 3,
@@ -74,7 +78,8 @@ export class ProjectService {
         startline: new Date(),
         deadline: new Date(),
         description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
-        status: "ACTIVE"
+        status: "ACTIVE",
+        leaders: []
       },
       {
         id: 4,
@@ -82,7 +87,8 @@ export class ProjectService {
         startline: new Date(),
         deadline: new Date(),
         description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
-        status: "ACTIVE"
+        status: "ACTIVE",
+        leaders: []
       },
     ];
   }

@@ -59,5 +59,63 @@ namespace project_api.Repository
             _context.Update(user);
             _context.SaveChanges();
         }
+
+        public List<User> GetAllUsers()
+        {
+            var users = _context.User.ToList();
+
+            if(users == null)
+            {
+                return null;
+            }
+
+            return users;
+        }
+
+        public List<User> GetUsersNotOnProject(long projectId)
+        {
+            List<User> users = _context.User.ToList();
+
+            List<User> usersOnProject = _context.ProjectRole.Where(p => p.project.Id == projectId).Include(p => p.user).Select(p => p.user).ToList();
+
+            List<User> notOnProject = new List<User>();
+
+            foreach (var user in users)
+            {
+                if(!usersOnProject.Contains(user))
+                {
+                    notOnProject.Add(user);
+                }
+            }
+
+            if(notOnProject == null)
+            {
+                return null;
+            }
+
+            return notOnProject;
+        }
+
+        public List<User> GetUsersNotOnTask(long projectId, long taskId)
+        {
+            List<User> usersOnProject = _context.ProjectRole.Where(p => p.project.Id == projectId).Include(p => p.user).Select(p => p.user).ToList();
+            List<User> usersOnTask = _context.UserTasks.Where(t => t.TaskId == taskId).Include(t => t.User).Select(t => t.User).ToList();
+
+            List<User> users = new List<User>();
+
+            foreach(var user in usersOnProject)
+            {
+                if(!usersOnTask.Contains(user)){
+                    users.Add(user);
+                }
+            }
+
+           if(users == null)
+           {
+                return null;
+            }
+
+           return users;
+        }
     }
 }
