@@ -36,33 +36,62 @@ namespace project_api.Repository
         }
 
 
-        public async Task<List<ProjectDTO>?> GetAllProjectForUser(long Id, string filterName)
+        public async Task<List<ProjectDTO>?> GetAllProjectForUser(ProjectFilterDto projectFilter)
         {
-            if (!await dataContext.User.AnyAsync(u => u.UserId == Id))
+            if (!await dataContext.User.AnyAsync(u => u.UserId == projectFilter.UserId))
             {
                 return null;
             }
 
+            var ownerRoleId = await dataContext.ProjectRoleType
+               .Where(rt => rt.Name == "Owner")
+               .Select(rt => rt.Id)
+               .FirstOrDefaultAsync();
 
             var projectIds = await dataContext.ProjectRole
-                .Where(pr => pr.user.UserId == Id)
-                .Select(pr => pr.project.Id)
+            .Where(pr => pr.user.UserId == projectFilter.UserId)
+            .Select(pr => pr.project.Id)
+            .ToListAsync();
 
-                .ToListAsync();
-
-            var projects = await dataContext.ProjectRole
-                .Where(p => projectIds.Contains(p.project.Id))
-                .Include(p => p.project)
-                    .ThenInclude(p => p.Status)
-                .Include(p => p.user)
-                .Include(p => p.RoleType)
-                .ToListAsync();
-
-
-            if (!string.IsNullOrWhiteSpace(filterName))
+            foreach(var id in projectIds)
             {
-                projects = projects.Where(p => p.project.name.Contains(filterName)).ToList();
+                Console.WriteLine(id);
             }
+
+            var projectsQuery = dataContext.ProjectRole
+            .Where(p => projectIds.Contains(p.project.Id))
+            .Include(p => p.project.Status)
+            .Include(p => p.user)
+            .Include(p => p.RoleType)
+            .AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(projectFilter.Title))
+            {
+                projectsQuery = projectsQuery.Where(p => p.project.name.Contains(projectFilter.Title));
+            }
+
+            if (projectFilter.ProjectStatusId.HasValue)
+            {
+                projectsQuery = projectsQuery.Where(p => p.project.Status.Id == projectFilter.ProjectStatusId.Value);
+            }
+
+            if (projectFilter.OwnerId.HasValue)
+            {
+                projectsQuery = projectsQuery.Where(p => p.RoleType.Id == ownerRoleId && p.user.UserId == projectFilter.OwnerId.Value);
+            }
+
+            if (projectFilter.StartDate.HasValue)
+            {
+                projectsQuery = projectsQuery.Where(p => p.project.startline >= projectFilter.StartDate.Value);
+            }
+
+            if (projectFilter.EndDate.HasValue)
+            {
+                projectsQuery = projectsQuery.Where(p => p.project.deadline <= projectFilter.EndDate.Value);
+            }
+
+
+            var projects = await projectsQuery.ToListAsync();
 
             var groupedProjects = projects
                 .GroupBy(p => p.project.Id)
@@ -75,13 +104,14 @@ namespace project_api.Repository
                     description = group.First().project.description,
                     startline = group.First().project.startline,
                     Leaders = group.Where(p => p.RoleType.Id == 2)
-                      .Select(p => new UserProfile
-                      {
-                          CreatorId = p.user.UserId,
-                          profilePicture = p.user.ProfilePhotoPath
-                      })
-                      .ToList()
-                }).ToList();
+                        .Select(p => new UserProfile
+                        {
+                            CreatorId = p.user.UserId,
+                            profilePicture = p.user.ProfilePhotoPath
+                        })
+                        .ToList()
+                })
+                .ToList();
 
             return groupedProjects;
         }

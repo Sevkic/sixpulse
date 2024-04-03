@@ -5,6 +5,7 @@ using project_api.dto;
 using project_api.Interfaces.RepositoryInterface;
 using project_api.Models;
 using project_api.Models.DTOs;
+using System.Diagnostics;
 
 namespace project_api.Repository
 {
@@ -215,14 +216,48 @@ namespace project_api.Repository
             return await _dataContext.User.FirstOrDefaultAsync(u => u.UserId == UserId);
         }
 
-        public async Task<List<Models.Task>> getTasksForProject(long Id)
+        public async Task<List<Models.Task>> GetTasksForProject(long projectId, TaskFilterDto filter)
         {
-            var tasks = await _dataContext.Tasks.Where(t => t.Project.Id == Id).ToListAsync();
+            var tasksQuery = _dataContext.Tasks
+                                .Include(t => t.Project) 
+                                .Include(t => t.Status) 
+                                .Where(t => t.Project.Id == projectId);
 
-            if (tasks == null)
+            if (filter != null)
             {
-                return null;
+                if (!string.IsNullOrEmpty(filter.Title))
+                {
+                    tasksQuery = tasksQuery.Where(t => t.Name.Contains(filter.Title));
+                }
+
+                if (filter.StartDate.HasValue)
+                {
+                    tasksQuery = tasksQuery.Where(t => t.StartTime >= filter.StartDate);
+                }
+
+                if (filter.EndDate.HasValue)
+                {
+                    tasksQuery = tasksQuery.Where(t => t.EndTime <= filter.EndDate);
+                }
+
+                if (filter.TaskStatusId.HasValue)
+                {
+                    tasksQuery = tasksQuery.Where(t => t.Status.Id == filter.TaskStatusId);
+                }
+
+                if (filter.TaskPriority.HasValue)
+                {
+                    tasksQuery = tasksQuery.Where(t => t.Priority == filter.TaskPriority);
+                }
+
+                if (filter.Assignee != null && filter.Assignee.Any())
+                {
+                    tasksQuery = tasksQuery.Where(t => t.UserTasks.Any(ut => filter.Assignee.Contains(ut.UserId)));
+                }
             }
+
+            var tasks = await tasksQuery.ToListAsync();
+
 
             return tasks;
         }
