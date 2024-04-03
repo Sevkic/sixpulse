@@ -20,11 +20,12 @@ namespace project_api.Controllers
         private readonly IMapper mapper;
         private readonly IAttachmentService attachmentService;
 
-        public ProjectController(IProjectService projectService, FileService fileService, IMapper mapper)
+        public ProjectController(IProjectService projectService, FileService fileService, IMapper mapper, IAttachmentService attachmentService)
         {
             this.projectService = projectService;
             this.fileService = fileService;
             this.mapper = mapper;
+            this.attachmentService = attachmentService;
         }
 
         [HttpGet]
