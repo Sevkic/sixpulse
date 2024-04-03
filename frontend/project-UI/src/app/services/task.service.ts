@@ -33,6 +33,17 @@ export class TaskService {
 
     return this.http.post<any>(this.baseUrl + "/TaskMember/",body);
   }
+
+  // https://localhost:7276/api/TaskMember
+  removeMemberFromTask(userId : number, taskId : number) : Observable<any>{
+
+    const body = {
+      userId : userId,
+      taskId : taskId
+    }
+
+    return this.http.delete<any>(`${this.baseUrl}/TaskMember`, { body: body });
+  }
   
   
   // https://localhost:7276/api/Todos/3

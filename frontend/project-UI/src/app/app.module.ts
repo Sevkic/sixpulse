@@ -40,6 +40,7 @@ import { CommonModule } from '@angular/common';
 import { NewTodoDialogComponent } from './components/dialogs/new-todo-dialog/new-todo-dialog.component';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { AddMemberToTaskDialogComponent } from './components/dialogs/add-member-to-task-dialog/add-member-to-task-dialog.component';
+import { AddBlockedByTaskDialogComponent } from './components/dialogs/add-blocked-by-task-dialog/add-blocked-by-task-dialog.component';
 
 @NgModule({
   declarations: [
@@ -63,6 +64,7 @@ import { AddMemberToTaskDialogComponent } from './components/dialogs/add-member-
     LoaderComponent,
     NewTodoDialogComponent,
     AddMemberToTaskDialogComponent,
+    AddBlockedByTaskDialogComponent,
   ],
   imports: [
     CommonModule,

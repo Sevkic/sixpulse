@@ -47,6 +47,7 @@
   left: 0;
   right: 0;
   overflow-x: hidden;
+  z-index: -1; /* Postavljanje z-indexa na negativnu vrijednost */
 }
 
 .wave {

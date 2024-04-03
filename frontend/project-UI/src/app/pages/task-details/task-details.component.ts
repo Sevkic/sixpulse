@@ -11,6 +11,7 @@ import {MatIconModule} from '@angular/material/icon'
 import { ProjectService } from '../../services/project.service';
 import { Member } from '../../models/member.model';
 import { AddMemberToTaskDialogComponent } from '../../components/dialogs/add-member-to-task-dialog/add-member-to-task-dialog.component';
+import { AddBlockedByTaskDialogComponent } from '../../components/dialogs/add-blocked-by-task-dialog/add-blocked-by-task-dialog.component';
 
 
 interface Assignee {
@@ -263,7 +264,27 @@ export class TaskDetailsComponent implements OnInit{
 
   deleteMemberFromTask(memberId : number)
   {
-    
+    this.taskService.removeMemberFromTask(memberId, this.taskId).subscribe(
+      {
+      next: (response) => {
+        this.taskService.getMembersOfTask(this.taskId).subscribe(
+          {
+            next: (member) => {
+              this.members = member;
+            },
+            error: (response) => {
+              console.log(response);
+            }
+          }
+        );
+        this.toastr.success('User Succesfully removed from task');
+      },
+      error: (err) => 
+      {
+        this.toastr.error('User unsuccesfully removed from task');
+        console.error('Error occurred while deleting todo:', err);
+      }
+    });
   }
 
   openAddTaskToBlockedByDialog(): void {
@@ -277,6 +298,24 @@ export class TaskDetailsComponent implements OnInit{
           possible_tasks = possible_tasks.filter(task => {
             return this.BlockingBy.findIndex(blockedTask => blockedTask.taskId === task.taskId) === -1;
           });
+
+          const dialogRef = this.dialog.open(AddBlockedByTaskDialogComponent, {
+            data: { possible_tasks: possible_tasks }
+          });
+        
+          dialogRef.afterClosed().subscribe(result => {
+            this.taskService.getTaskTodos(this.taskId).subscribe(
+              {
+                next: (todos) => {
+                  this.todos = todos;
+                },
+                error: (response) => {
+                  console.log(response);
+                }
+              }
+            );
+          });
+
         },
         error: (err) => 
         {
@@ -285,24 +324,6 @@ export class TaskDetailsComponent implements OnInit{
       });
     }
 
-    console.log(possible_tasks)
-
-    const dialogRef = this.dialog.open(AddMemberToTaskDialogComponent, {
-      data: { taskId: this.taskId }
-    });
-  
-    dialogRef.afterClosed().subscribe(result => {
-      this.taskService.getTaskTodos(this.taskId).subscribe(
-        {
-          next: (todos) => {
-            this.todos = todos;
-          },
-          error: (response) => {
-            console.log(response);
-          }
-        }
-      );
-    });
   }
 
   formatStartDate(date: Date | undefined): string {
@@ -328,11 +349,11 @@ export class TaskDetailsComponent implements OnInit{
   getStatusBarColor(): string {
     const percentage = parseFloat(this.getCompletionPercentage().replace('%', ''));
     if (percentage < 20) {
-        return 'red';
+        return '#DC143C';
     } else if (percentage < 70) {
-        return 'yellow';
+        return 'orange';
     } else {
-        return 'green';
+        return '#7FFF00';
     }
   }
 
