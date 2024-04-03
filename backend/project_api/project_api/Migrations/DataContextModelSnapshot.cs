@@ -309,6 +309,9 @@ namespace project_api.Migrations
                     b.Property<long>("ProjectId")
                         .HasColumnType("bigint");
 
+                    b.Property<long?>("ResponsibleUserId")
+                        .HasColumnType("bigint");
+
                     b.Property<DateTime>("StartTime")
                         .HasColumnType("datetime(6)");
 
@@ -318,6 +321,8 @@ namespace project_api.Migrations
                     b.HasKey("TaskId");
 
                     b.HasIndex("ProjectId");
+
+                    b.HasIndex("ResponsibleUserId");
 
                     b.HasIndex("StatusId");
 
@@ -594,6 +599,10 @@ namespace project_api.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("project_api.Models.User", "ResponsibleUser")
+                        .WithMany()
+                        .HasForeignKey("ResponsibleUserId");
+
                     b.HasOne("project_api.Models.TaskStatus", "Status")
                         .WithMany()
                         .HasForeignKey("StatusId")
@@ -601,6 +610,8 @@ namespace project_api.Migrations
                         .IsRequired();
 
                     b.Navigation("Project");
+
+                    b.Navigation("ResponsibleUser");
 
                     b.Navigation("Status");
                 });

@@ -9,7 +9,9 @@
         public int Points { get; set; }
         public string Description { get; set; }
         public string Name { get; set; }
+        public long? ResponsibleUserId { get; set; }
 
+        public User? ResponsibleUser { get; set; }
         public Project Project { get; set; }
         public TaskStatus Status { get; set; }
         public ICollection<UserTask> UserTasks { get; set; }
@@ -17,5 +19,6 @@
         public ICollection<LinkedTasks> LinkedTasks { get; set; }
         public ICollection<BlockedTasks> BlockedTasks { get; set; }
         public ICollection<Todos> Todos { get; set; }
+        
     }
 }
