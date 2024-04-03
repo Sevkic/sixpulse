@@ -1333,3 +1333,40 @@ SELECT `p`.`ProjectTaskStatusId`, `p`.`ProjectId`, `p`.`TaskStatusId`, `t`.`Id`,
 FROM `ProjectTaskStatus` AS `p`
 INNER JOIN `TaskStatus` AS `t` ON `p`.`TaskStatusId` = `t`.`Id`
 WHERE `p`.`ProjectId` = @__projectId_0
+2024-04-03T09:55:08.4790458Z [Information] Now listening on: https://localhost:7276
+2024-04-03T09:55:08.4816010Z [Information] Now listening on: http://localhost:5002
+2024-04-03T09:55:08.4828340Z [Information] Application started. Press Ctrl+C to shut down.
+2024-04-03T09:55:08.4833794Z [Information] Hosting environment: Development
+2024-04-03T09:55:08.4836067Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-04-03T09:56:01.8149127Z [Information] Now listening on: https://localhost:7276
+2024-04-03T09:56:01.8169713Z [Information] Now listening on: http://localhost:5002
+2024-04-03T09:56:01.8179379Z [Information] Application started. Press Ctrl+C to shut down.
+2024-04-03T09:56:01.8183173Z [Information] Hosting environment: Development
+2024-04-03T09:56:01.8186062Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-04-03T09:56:01.9726134Z [Error] An unhandled exception has occurred while executing the request.
+2024-04-03T09:56:11.8280431Z [Information] Now listening on: http://localhost:5002
+2024-04-03T09:56:11.8321575Z [Information] Application started. Press Ctrl+C to shut down.
+2024-04-03T09:56:11.8328995Z [Information] Hosting environment: Development
+2024-04-03T09:56:11.8332155Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-04-03T09:56:24.8293130Z [Warning] Failed to determine the https port for redirect.
+2024-04-03T09:56:42.8112227Z [Information] Now listening on: http://localhost:5002
+2024-04-03T09:56:42.8155487Z [Information] Application started. Press Ctrl+C to shut down.
+2024-04-03T09:56:42.8162366Z [Information] Hosting environment: Development
+2024-04-03T09:56:42.8165041Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-04-03T09:56:56.8931378Z [Warning] Failed to determine the https port for redirect.
+2024-04-03T09:56:57.9937077Z [Information] Executed DbCommand (35ms) [Parameters=[@__taskDto_ProjectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Project` AS `p`
+WHERE `p`.`Id` = @__taskDto_ProjectId_0
+LIMIT 1
+2024-04-03T09:56:58.0614978Z [Information] Executed DbCommand (2ms) [Parameters=[@__taskDto_StatusId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`Id`, `t`.`Name`
+FROM `TaskStatus` AS `t`
+WHERE `t`.`Id` = @__taskDto_StatusId_0
+LIMIT 1
+2024-04-03T09:56:58.1975923Z [Information] Executed DbCommand (5ms) [Parameters=[@p0='?' (Size = 4000), @p1='?' (DbType = DateTime), @p2='?' (Size = 4000), @p3='?' (DbType = Int32), @p4='?' (DbType = Int32), @p5='?' (DbType = Int64), @p6='?' (DbType = DateTime), @p7='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+INSERT INTO `Tasks` (`Description`, `EndTime`, `Name`, `Points`, `Priority`, `ProjectId`, `StartTime`, `StatusId`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+SELECT `TaskId`
+FROM `Tasks`
+WHERE ROW_COUNT() = 1 AND `TaskId` = LAST_INSERT_ID();

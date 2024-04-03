@@ -326,47 +326,47 @@ namespace project_api.Repository
             _dataContext.LinkedTasks.Add(Linked2);
             _dataContext.SaveChanges();
         }
-        public async Task<bool> AddTaskToProjectAsync(TaskDto taskDto)
+        public async Task<TaskDto> AddTaskToProjectAsync(TaskDto taskDto)
         {
             try
             {
+                // Pronađite projekat na osnovu ID-ja
                 var project = await _dataContext.Project.FirstOrDefaultAsync(p => p.Id == taskDto.ProjectId);
                 if (project == null)
                 {
-                    throw new ArgumentException($"Project with  '{taskDto.ProjectId}' project id not found.");
+                    throw new ArgumentException($"Project with '{taskDto.ProjectId}' project id not found.");
                 }
 
-        
-                Console.WriteLine(project);
-                
-                
-
+                // Pronađite status zadatka na osnovu ID-ja
                 var status = await _dataContext.TaskStatus.FirstOrDefaultAsync(t => t.Id == taskDto.StatusId);
-                if (project == null)
+                if (status == null)
                 {
-                    throw new ArgumentException($"Project with  '{taskDto.StatusId}' status id not found.");
+                    throw new ArgumentException($"Task status with '{taskDto.StatusId}' status id not found.");
                 }
 
+                // Mapirajte TaskDto u Task model
                 var task = _mapper.Map<Models.Task>(taskDto);
 
+                // Postavite referencu na projekat i status zadatka
                 task.Project = project;
                 task.Status = status;
-           
 
+                // Dodajte zadatak u bazu podataka
                 _dataContext.Tasks.Add(task);
 
+                // Sačuvajte promene u bazi podataka
                 await _dataContext.SaveChangesAsync();
 
-                
-
-
-                return true;
+                // Mapirajte dodati zadatak nazad u TaskDto i vratite ga
+                var addedTaskDto = _mapper.Map<TaskDto>(task);
+                return addedTaskDto;
             }
             catch (Exception ex)
             {
                 throw new Exception($"Error adding task to project: {ex.Message}");
             }
         }
+
         public void deleteTaskLink(LinkedTaskDto linkedTask)
         {
             var linked = _dataContext.LinkedTasks.FirstOrDefault(t => t.FirstTaskId == linkedTask.firstTaskId && t.SecondTaskId == linkedTask.secondTaskId);

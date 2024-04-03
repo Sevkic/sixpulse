@@ -27,9 +27,9 @@ namespace project_api.Controllers
             try
             {
                 var result = await _taskService.AddTaskToProjectAsync(taskDTO);
-                if (result)
+                if (result != null)
                 {
-                    return Ok(taskDTO);
+                    return Ok(result);
                 }
                 else
                 {
