@@ -42,9 +42,9 @@ export class ProjectService {
     return this.http.get<ProjectStatus[]>(this.baseUrl + "/ProjectStatus");
   }
   
-  // https://localhost:7276/api/Task/Project/1
+  // https://localhost:7276/api/Task/projects/1/tasks
   getAllTasksForProject(projectId : number) : Observable<TaskDto[]>{
-    return this.http.get<TaskDto[]>(this.baseUrl + "/Task/Project/" + projectId);
+    return this.http.get<TaskDto[]>(this.baseUrl + "/Task/projects/" + projectId + "/tasks");
   }
 
   // https://localhost:7276/api/ProjectMember/1

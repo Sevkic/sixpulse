@@ -294,20 +294,22 @@ export class TaskDetailsComponent implements OnInit{
       this.projectService.getAllTasksForProject(this.task.projectId).subscribe(
         {
         next: (response) => {
-          possible_tasks = response;
-          possible_tasks = possible_tasks.filter(task => {
-            return this.BlockingBy.findIndex(blockedTask => blockedTask.taskId === task.taskId) === -1;
-          });
+         
+          // uzeti samo u obzir koji ni nisu u nizu blocked by
+          possible_tasks = response.filter(task => !this.BlockingBy.some(blockedTask => blockedTask.taskId === task.taskId));
+          // Izbacite trenutni zadatak iz liste
+          possible_tasks = possible_tasks.filter(task => task.taskId !== this.taskId);
+
 
           const dialogRef = this.dialog.open(AddBlockedByTaskDialogComponent, {
-            data: { possible_tasks: possible_tasks }
+            data: { possible_tasks: possible_tasks, toBeBlocked : this.taskId }
           });
-        
+          
           dialogRef.afterClosed().subscribe(result => {
-            this.taskService.getTaskTodos(this.taskId).subscribe(
+            this.taskService.getBlockedByTasks(this.taskId).subscribe(
               {
-                next: (todos) => {
-                  this.todos = todos;
+                next: (tasks) => {
+                  this.BlockingBy = tasks;
                 },
                 error: (response) => {
                   console.log(response);

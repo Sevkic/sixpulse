@@ -15,7 +15,7 @@ export class TaskService {
 
   getTaskById(id: number) : Observable<TaskDto>
   {
-    return this.http.get<TaskDto>(this.baseUrl + "/Task/" + id)
+    return this.http.get<TaskDto>(this.baseUrl + "/Task/tasks/" + id)
   }
   
   // https://localhost:7276/api/TaskMember/3
@@ -67,32 +67,46 @@ export class TaskService {
     return this.http.delete<any>(this.baseUrl + "/Todos/" + todoId + "/todos/" + taskId);
   }
   
-  // https://localhost:7276/api/Task/taskPriority/3
+  // https://localhost:7276/api/Task/tasks/3/priority
   getTaskPriority(id: number): Observable<number> {
-    return this.http.get<{ priority: number }>(this.baseUrl + "/Task/taskPriority/" + id)
+    return this.http.get<{ priority: number }>(this.baseUrl + "/Task/tasks/" + id + "/priority")
     .pipe(map((response: { priority: number }) => response.priority));
   }
   
-  // https://localhost:7276/api/Task/3/priority?priority=1
+  // https://localhost:7276/api/Task/tasks/3/priority/2/set
   setTaskPriority(taskId: number, priority: number): Observable<any> {
-    const params = new HttpParams()
-    .set('priority', priority)
-    return this.http.post<any>(this.baseUrl + "/Task/" + taskId + "/priority", null, { params });
+    return this.http.post<any>(this.baseUrl + "/Task/tasks/" + taskId + "/priority/" + priority + "/set", null,);
   }
 
-  // https://localhost:7276/api/Task/3/blockedBy
+  // https://localhost:7276/api/Task/tasks/3/blockedBy
   getBlockedByTasks(taskId : number) : Observable<TaskDto[]>{
-    return this.http.get<TaskDto[]>(this.baseUrl + "/Task/" + taskId + "/blockedBy");
+    return this.http.get<TaskDto[]>(this.baseUrl + "/Task/tasks/" + taskId + "/blockedBy");
   }
 
-  // https://localhost:7276/api/Task/3/blocked
+  // https://localhost:7276/api/Task/tasks/4/blocked
   getBlockingTasks(taskId : number) : Observable<TaskDto[]>{
-    return this.http.get<TaskDto[]>(this.baseUrl + "/Task/" + taskId + "/blocked");
+    return this.http.get<TaskDto[]>(this.baseUrl + "/Task/tasks/" + taskId + "/blocked");
   }
 
-  // https://localhost:7276/api/Task/3/linked
+  // https://localhost:7276/api/Task/tasks/3/linked
   getLinkedTasks(taskId : number) : Observable<TaskDto[]>{
-    return this.http.get<TaskDto[]>(this.baseUrl + "/Task/" + taskId + "/linked");
+    return this.http.get<TaskDto[]>(this.baseUrl + "/Task/tasks/" + taskId + "/linked");
+  }
+
+  //https://localhost:7276/api/Task/tasks/block
+  blockTask(fromTaskId : number, toTaskId : number) : Observable<any>
+  {
+    const body = { fromTaskId : fromTaskId, toTaskId : toTaskId};
+
+    return this.http.post<any>(this.baseUrl + "/Task/tasks/block",body);    
+  }
+
+  // https://localhost:7276/api/Task/tasks/unblock
+  unblockTask(fromTaskId : number, toTaskId : number) : Observable<any>
+  {
+    const body = { fromTaskId : fromTaskId, toTaskId : toTaskId};
+
+    return this.http.post<any>(this.baseUrl + "/Task/tasks/unblock",body);    
   }
 
 

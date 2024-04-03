@@ -84,6 +84,7 @@ namespace project_api.Controllers
             {
                 var taskDto = new TaskDto
                 {
+                    TaskId = task.TaskId,
                     StartTime = task.StartTime,
                     EndTime = task.EndTime,
                     Priority = (PriorityEnum)task.Priority,

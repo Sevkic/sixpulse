@@ -30,8 +30,9 @@ export class HomeComponent implements OnInit {
     this.fetchTasks();
   }
 
+  // https://localhost:7276/api/Task/user/3/tasks?pageNumber=1&pageSize=1000
   fetchTasks() {
-    this.taskSubscription = this.http.get<Task[]>('https://localhost:7276/api/Task/User/4').subscribe({
+    this.taskSubscription = this.http.get<Task[]>('https://localhost:7276/api/Task/user/3/tasks').subscribe({
       next: (data) => {
         this.tasks = data;
       },
