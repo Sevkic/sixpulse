@@ -41,6 +41,7 @@ namespace project_api
             builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
             builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
             builder.Services.AddScoped<IUserActivityRepository, UserActivityRepository>();
+            builder.Services.AddScoped<IAttachmentRepository, AttachmentRepository>();
 
             //Services
             builder.Services.AddScoped<IUserService, UserService>();
@@ -52,6 +53,7 @@ namespace project_api
             builder.Services.AddScoped<FileService>();
             builder.Services.AddScoped<ITodoRepository, TodoRepository>();
             builder.Services.AddScoped<IUserActivityService, UserActivityService>();
+            builder.Services.AddScoped<IAttachmentService, AttachmentService>();
 
             //AutoMapper
             builder.Services.AddAutoMapper(typeof(AutoMapperTask));
