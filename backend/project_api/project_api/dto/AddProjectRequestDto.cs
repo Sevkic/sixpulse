@@ -15,5 +15,6 @@ namespace project_api.dto
         public DateTime deadline { get; set; }
         [Required]
         public DateTime startline { get; set; }
+        public long? parentId { get; set; }
     }
 }

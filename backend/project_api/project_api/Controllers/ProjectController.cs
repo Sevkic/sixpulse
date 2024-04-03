@@ -61,10 +61,8 @@ namespace project_api.Controllers
                 return BadRequest(ModelState);
             }
 
-            //map to domain model
-            var ProjectDomainModel = mapper.Map<Project>(requestDto);
 
-            ProjectDomainModel = await projectService.CreateAsync(ProjectDomainModel);
+           var ProjectDomainModel = await projectService.CreateAsync(requestDto);
 
             if (ProjectDomainModel == null)
             {
