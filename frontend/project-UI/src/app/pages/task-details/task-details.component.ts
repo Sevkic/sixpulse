@@ -8,6 +8,8 @@ import { ToastrService } from 'ngx-toastr';
 import { NewTodoDialogComponent } from '../../components/dialogs/new-todo-dialog/new-todo-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
 import {MatIconModule} from '@angular/material/icon'
+import { ProjectService } from '../../services/project.service';
+import { Member } from '../../models/member.model';
 import { AddMemberToTaskDialogComponent } from '../../components/dialogs/add-member-to-task-dialog/add-member-to-task-dialog.component';
 
 
@@ -28,6 +30,8 @@ interface Assignee {
 export class TaskDetailsComponent implements OnInit{
 
   private taskService: TaskService = inject(TaskService);
+  private projectService : ProjectService = inject(ProjectService);
+
   public task?: TaskDto | undefined;
   taskId: number = 0;
 
@@ -218,7 +222,70 @@ export class TaskDetailsComponent implements OnInit{
   }
 
   openAddMemberToTaskDialog(): void {
-    // const possible_tasks = 
+    let possible_members: Member[] = [];
+    if (this.task !== undefined)
+    {
+      this.projectService.getAllMembersForProject(this.task.projectId).subscribe(
+        {
+        next: (response) => {
+          possible_members = response;
+          
+          //dobijanje svih mogucih usera koji koji se vec ne nalaze na tasku
+          possible_members = possible_members.filter(member => {
+            return this.members.findIndex(existing_member => existing_member.userId === member.userId) === -1;
+          });
+
+          const dialogRef = this.dialog.open(AddMemberToTaskDialogComponent, {
+            data: { members: possible_members, taskId : this.taskId }
+          });
+        
+          dialogRef.afterClosed().subscribe(result => {
+            this.taskService.getMembersOfTask(this.taskId).subscribe(
+              {
+                next: (members) => {
+                  this.members = members;
+                },
+                error: (response) => {
+                  console.log(response);
+                }
+              }
+            );
+          });
+
+        },
+        error: (err) => 
+        {
+          console.error('Error occurred while fetching all tasks for project id:', err);
+        }
+      });
+    }
+  }
+
+  deleteMemberFromTask(memberId : number)
+  {
+    
+  }
+
+  openAddTaskToBlockedByDialog(): void {
+    let possible_tasks: TaskDto[] = [];
+    if (this.task !== undefined)
+    {
+      this.projectService.getAllTasksForProject(this.task.projectId).subscribe(
+        {
+        next: (response) => {
+          possible_tasks = response;
+          possible_tasks = possible_tasks.filter(task => {
+            return this.BlockingBy.findIndex(blockedTask => blockedTask.taskId === task.taskId) === -1;
+          });
+        },
+        error: (err) => 
+        {
+          console.error('Error occurred while fetching all tasks for project id:', err);
+        }
+      });
+    }
+
+    console.log(possible_tasks)
 
     const dialogRef = this.dialog.open(AddMemberToTaskDialogComponent, {
       data: { taskId: this.taskId }

@@ -22,6 +22,17 @@ export class TaskService {
   getMembersOfTask(id: number): Observable<TaskMember[]> {
     return this.http.get<TaskMember[]>(this.baseUrl + "/TaskMember/" + id);
   }
+
+  // https://localhost:7276/api/TaskMember
+  addMemberToTask(userId : number, taskId : number) : Observable<any>{
+
+    const body = {
+      userId : userId,
+      taskId : taskId
+    }
+
+    return this.http.post<any>(this.baseUrl + "/TaskMember/",body);
+  }
   
   
   // https://localhost:7276/api/Todos/3
