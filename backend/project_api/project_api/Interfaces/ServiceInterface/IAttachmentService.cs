@@ -9,5 +9,6 @@ namespace project_api.Interfaces.ServiceInterface
         public List<Attachment> GetAttachmentsForProject(long projectId);
 
         public Attachment GetAttachment(long attachmentId);
+        public void SaveAttachment(Attachment attachment);
     }
 }

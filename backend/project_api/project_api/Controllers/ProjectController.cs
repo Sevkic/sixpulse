@@ -133,7 +133,7 @@ namespace project_api.Controllers
         {
             String path = "..\\..\\..\\..\\Files\\Project\\" + Id;
 
-            fileService.SaveFile(file, path);
+            fileService.SaveFile(file, path, Id, EntityAttachmentType.Project);
         }
 
         [HttpGet("{projectId}/getAllAttachments")]

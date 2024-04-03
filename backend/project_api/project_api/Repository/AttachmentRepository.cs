@@ -28,5 +28,11 @@ namespace project_api.Repository
         {
             return _context.Attachments.First(a => a.AttachmentId == id);
         }
+
+        public void SaveAttachment(Attachment attachment)
+        {
+            _context.Attachments.Add(attachment);
+            _context.SaveChanges();
+        }
     }
 }

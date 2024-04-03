@@ -28,6 +28,9 @@ namespace project_api.Services
             return repository.GetAttachment(attachmentId);
         }
 
-        
+        public void SaveAttachment(Attachment attachment)
+        {
+            repository.SaveAttachment(attachment);
+        }
     }
 }

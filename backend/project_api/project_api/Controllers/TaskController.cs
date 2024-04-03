@@ -89,7 +89,7 @@ namespace project_api.Controllers
         {
             String path = "..\\..\\..\\..\\Files\\Task\\" + Id;
 
-            fileService.SaveFile(file, path);
+            fileService.SaveFile(file, path, Id, EntityAttachmentType.Task);
         }
 
         [HttpDelete]
