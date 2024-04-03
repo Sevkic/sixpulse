@@ -5095,3 +5095,83 @@ VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
 SELECT `TaskId`
 FROM `Tasks`
 WHERE ROW_COUNT() = 1 AND `TaskId` = LAST_INSERT_ID();
+2024-04-03T16:11:23.9301338Z [Information] Now listening on: http://localhost:5002
+2024-04-03T16:11:23.9333959Z [Information] Application started. Press Ctrl+C to shut down.
+2024-04-03T16:11:23.9338724Z [Information] Hosting environment: Development
+2024-04-03T16:11:23.9340919Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-04-03T16:11:35.3655217Z [Warning] Failed to determine the https port for redirect.
+2024-04-03T16:11:36.4408415Z [Information] Executed DbCommand (41ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__projectFilter_UserId_0)
+2024-04-03T16:11:36.4766955Z [Information] Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`
+FROM `ProjectRoleType` AS `p`
+WHERE `p`.`Name` = 'Owner'
+LIMIT 1
+2024-04-03T16:11:36.5139710Z [Information] Executed DbCommand (2ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__projectFilter_UserId_0
+2024-04-03T16:11:36.5781630Z [Information] Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` IN (3, 4)
+2024-04-03T16:11:44.8761294Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__projectFilter_UserId_0)
+2024-04-03T16:11:44.8795439Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`
+FROM `ProjectRoleType` AS `p`
+WHERE `p`.`Name` = 'Owner'
+LIMIT 1
+2024-04-03T16:11:44.8824518Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__projectFilter_UserId_0
+2024-04-03T16:11:44.9036886Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectFilter_Title_1_rewritten='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` IN (3, 4) AND (`p0`.`name` LIKE @__projectFilter_Title_1_rewritten)
+2024-04-03T16:14:05.1375068Z [Information] Now listening on: http://localhost:5002
+2024-04-03T16:14:05.1407064Z [Information] Application started. Press Ctrl+C to shut down.
+2024-04-03T16:14:05.1412373Z [Information] Hosting environment: Development
+2024-04-03T16:14:05.1414708Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-04-03T16:14:14.1722074Z [Warning] Failed to determine the https port for redirect.
+2024-04-03T16:14:15.2138706Z [Information] Executed DbCommand (29ms) [Parameters=[@__projectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`, `t0`.`Id`, `t0`.`Name`
+FROM `Tasks` AS `t`
+INNER JOIN `Project` AS `p` ON `t`.`ProjectId` = `p`.`Id`
+INNER JOIN `TaskStatus` AS `t0` ON `t`.`StatusId` = `t0`.`Id`
+WHERE `p`.`Id` = @__projectId_0
+2024-04-03T16:14:22.4123253Z [Information] Executed DbCommand (5ms) [Parameters=[@__projectId_0='?' (DbType = Int64), @__filter_Title_1_rewritten='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`, `t0`.`Id`, `t0`.`Name`
+FROM `Tasks` AS `t`
+INNER JOIN `Project` AS `p` ON `t`.`ProjectId` = `p`.`Id`
+INNER JOIN `TaskStatus` AS `t0` ON `t`.`StatusId` = `t0`.`Id`
+WHERE (`p`.`Id` = @__projectId_0) AND (`t`.`Name` LIKE @__filter_Title_1_rewritten)
+2024-04-03T16:35:38.1647550Z [Information] Now listening on: http://localhost:5002
+2024-04-03T16:35:38.1693921Z [Information] Application started. Press Ctrl+C to shut down.
+2024-04-03T16:35:38.1700905Z [Information] Hosting environment: Development
+2024-04-03T16:35:38.1703610Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-04-03T16:35:39.3180229Z [Error] An unhandled exception has occurred while executing the request.
+2024-04-03T16:36:51.5013883Z [Information] Now listening on: http://localhost:5002
+2024-04-03T16:36:51.5055874Z [Information] Application started. Press Ctrl+C to shut down.
+2024-04-03T16:36:51.5061558Z [Information] Hosting environment: Development
+2024-04-03T16:36:51.5064048Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-04-03T16:36:52.5079630Z [Error] An unhandled exception has occurred while executing the request.

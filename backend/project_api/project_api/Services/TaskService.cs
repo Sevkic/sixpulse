@@ -109,7 +109,7 @@ namespace project_api.Services
         {
             _taskRepository.deleteTaskLink(linkedTask);
         }
-        public async Task<TaskDto> AddTaskToProjectAsync(TaskDto taskDTO)
+        public async Task<AddTaskToProjectDto> AddTaskToProjectAsync(AddTaskToProjectDto taskDTO)
         {
             return await _taskRepository.AddTaskToProjectAsync(taskDTO);
         }

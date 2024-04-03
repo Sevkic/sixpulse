@@ -361,7 +361,7 @@ namespace project_api.Repository
             _dataContext.LinkedTasks.Add(Linked2);
             _dataContext.SaveChanges();
         }
-        public async Task<TaskDto> AddTaskToProjectAsync(TaskDto taskDto)
+        public async Task<AddTaskToProjectDto> AddTaskToProjectAsync(AddTaskToProjectDto taskDto)
         {
             try
             {
@@ -393,7 +393,7 @@ namespace project_api.Repository
                 await _dataContext.SaveChangesAsync();
 
                 // Mapirajte dodati zadatak nazad u TaskDto i vratite ga
-                var addedTaskDto = _mapper.Map<TaskDto>(task);
+                var addedTaskDto = _mapper.Map<AddTaskToProjectDto>(task);
                 return addedTaskDto;
             }
             catch (Exception ex)
