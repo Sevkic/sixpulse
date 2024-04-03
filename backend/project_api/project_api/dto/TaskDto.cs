@@ -1,4 +1,6 @@
-﻿using System.Runtime.CompilerServices;
+﻿using Microsoft.EntityFrameworkCore.Storage.ValueConversion.Internal;
+using System.Runtime.CompilerServices;
+using System.Text.Json.Serialization;
 
 namespace project_api.Models.DTOs
 {

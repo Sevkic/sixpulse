@@ -59,6 +59,7 @@ namespace project_api
             builder.Services.AddAutoMapper(typeof(AutoMapperProject));
             builder.Services.AddAutoMapper(typeof(AutoMapperNotification));
             builder.Services.AddAutoMapper(typeof(AutoMapperUserRegistration));
+            builder.Services.AddAutoMapper(typeof(AutoMapperTaskToProject));
 
             builder.Services.AddHttpContextAccessor();
 

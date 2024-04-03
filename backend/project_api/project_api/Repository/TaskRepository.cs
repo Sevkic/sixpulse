@@ -365,34 +365,68 @@ namespace project_api.Repository
         {
             try
             {
-                // Pronađite projekat na osnovu ID-ja
                 var project = await _dataContext.Project.FirstOrDefaultAsync(p => p.Id == taskDto.ProjectId);
                 if (project == null)
                 {
                     throw new ArgumentException($"Project with '{taskDto.ProjectId}' project id not found.");
                 }
 
-                // Pronađite status zadatka na osnovu ID-ja
                 var status = await _dataContext.TaskStatus.FirstOrDefaultAsync(t => t.Id == taskDto.StatusId);
                 if (status == null)
                 {
                     throw new ArgumentException($"Task status with '{taskDto.StatusId}' status id not found.");
                 }
 
-                // Mapirajte TaskDto u Task model
                 var task = _mapper.Map<Models.Task>(taskDto);
 
-                // Postavite referencu na projekat i status zadatka
                 task.Project = project;
                 task.Status = status;
 
-                // Dodajte zadatak u bazu podataka
+                if (taskDto.Urls != null && taskDto.Urls.Any())
+                {
+                    var attachments = taskDto.Urls.Select(url => new Attachment { Url = url });
+                    _dataContext.Attachments.AddRange(attachments);
+                }
+
+                if (taskDto.BlockedBy != null && taskDto.BlockedBy.Any())
+                {
+                    var blockedTasks = await _dataContext.Tasks
+                        .Where(t => taskDto.BlockedBy.Contains(t.TaskId))
+                        .ToListAsync();
+
+                    foreach (var blockedTask in blockedTasks)
+                    {
+                        _dataContext.BlockedTasks.Add(new BlockedTasks { FromTask = blockedTask, ToTask = task });
+                    }
+                }
+
+                if (taskDto.Linked != null && taskDto.Linked.Any())
+                {
+                    var linkedTasks = await _dataContext.Tasks
+                        .Where(t => taskDto.Linked.Contains(t.TaskId))
+                        .ToListAsync();
+
+                    foreach (var linkedTask in linkedTasks)
+                    {
+                        _dataContext.LinkedTasks.Add(new LinkedTasks { FirstTask = task, SecondTask = linkedTask });
+                    }
+                }
+
                 _dataContext.Tasks.Add(task);
 
-                // Sačuvajte promene u bazi podataka
                 await _dataContext.SaveChangesAsync();
 
-                // Mapirajte dodati zadatak nazad u TaskDto i vratite ga
+                // Dodaj to-do zadatke (to-dos)
+                if (taskDto.ToDos != null && taskDto.ToDos.Any())
+                {
+                    foreach (var todoDescription in taskDto.ToDos)
+                    {
+                        await AddTodoToTask(task.TaskId, todoDescription);
+                    }
+                }
+
+              
+
                 var addedTaskDto = _mapper.Map<AddTaskToProjectDto>(task);
                 return addedTaskDto;
             }

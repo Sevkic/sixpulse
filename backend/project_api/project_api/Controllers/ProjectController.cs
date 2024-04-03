@@ -52,6 +52,7 @@ namespace project_api.Controllers
         }
 
         [HttpPost]
+        [Route("project/create")]
         public async Task<IActionResult> CreateProject([FromBody] AddProjectRequestDto requestDto)
         {
 

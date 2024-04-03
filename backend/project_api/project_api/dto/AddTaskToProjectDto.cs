@@ -1,4 +1,4 @@
-﻿using project_api.Migrations;
+﻿using project_api.Models;
 
 namespace project_api.dto
 {
