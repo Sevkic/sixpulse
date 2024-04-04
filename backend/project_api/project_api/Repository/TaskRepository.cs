@@ -412,6 +412,17 @@ namespace project_api.Repository
                     }
                 }
 
+                if(taskDto.Blocking != null && taskDto.Blocking.Any())
+                {
+                    var blocking = await _dataContext.Tasks
+                        .Where(t => taskDto.Blocking.Contains(t.TaskId))
+                        .ToListAsync();
+                    foreach (var blockingTask in blocking)
+                    {
+                        _dataContext.BlockedTasks.Add(new BlockedTasks { FromTask = task, ToTask = blockingTask });
+                    }
+                }
+
                 _dataContext.Tasks.Add(task);
 
                 await _dataContext.SaveChangesAsync();
