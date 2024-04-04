@@ -1,0 +1,82 @@
+.container{
+    border: 1px solid rgb(177, 172, 172);
+    margin-top: 15px;
+}
+
+.row{
+    margin-top: 20px;
+}
+
+.col{
+    border: 1px solid black;
+    margin: 0 15px;
+}
+
+.horizontal-scrollable > .row { 
+    display: inline;
+    overflow-x: auto; 
+    white-space: nowrap; 
+}
+
+.outer {
+    white-space: nowrap;
+    position: relative;
+    overflow-x: scroll;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+.outer > .board {
+    width: 40%;
+    float: none;
+    height: 400px;
+    margin: 0 20px;
+    margin-bottom: 20px;
+    display: inline-block;
+    border: 1px solid rgb(177, 172, 172);
+    justify-content: center;
+    overflow: auto;
+}
+
+.board > div{
+    width: 90%;
+    margin: 5px auto;
+}
+
+
+
+.past-due{
+    background-color: rgb(255, 147, 147,0.4);
+}
+
+.in-progress{
+    background-color: rgb(76, 175, 80,0.12);
+}
+
+.on-hold{
+    background-color: rgb(246, 174, 45,0.4);
+}
+
+.closed{
+    background-color: rgb(0, 142, 255,0.4);
+}
+
+.img{
+    width: 57%;
+    height: 100%;
+}
+
+p{
+    margin-bottom: 0px;
+}
+
+.taskname{
+    margin-bottom: 0px;
+}
+
+.info{
+    font-size: 1vw;
+}
+
+
+
