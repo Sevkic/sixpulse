@@ -21,9 +21,10 @@ interface Task {
   styleUrls: ['./home.component.css']
 })
 export class HomeComponent implements OnInit {
-  viewProject(projectId: number) {
-    this.router.navigate(['/projects', 'project', projectId, 'details']);
+  viewTask(taskId: number) {
+    this.router.navigate(['/home/tasks/task', taskId, 'details']);
   }
+  
 
   selectedBox: string | null = null;
   tasks: Task[] = [];

@@ -115,7 +115,8 @@ namespace project_api.Repository
                 return false;
             }
 
-            task.Todos.Remove(todoToRemove);
+            _dataContext.Todos.Remove(todoToRemove);
+            //task.Todos.Remove(todoToRemove);
             await _dataContext.SaveChangesAsync();
 
             return true;

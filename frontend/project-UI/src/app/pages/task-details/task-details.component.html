@@ -136,7 +136,7 @@
                     <h6 class="fw-normal d-inline" style="margin-right: 20%;">Status:</h6>
                     <div class="btn-group dropdown">
                         <button type="button" 
-                            class="btn btn-secondary dropdown-toggle rounded-pill border-0 text-dark-slate-gray" 
+                            class="btn btn-secondary dropdown-toggle rounded-pill text-dark" style="background-color: white; border: 1px solid grey;" 
                             data-bs-toggle="dropdown">
                             Status
                         </button>
@@ -152,12 +152,12 @@
                     </div>
                 </div>
                 <!-- Priority dropdown -->
-                <div class="col py-2 round-border bg-white">
+                <div class="col py-2 round-border">
                     <h6 class="fw-normal d-inline" style="margin-right: 20%;">Priority:</h6>
                 
                     <div class="btn-group dropdown">
                         <button type="button" 
-                            class="btn btn-secondary dropdown-toggle rounded-pill border-0" 
+                            class="btn btn-secondary dropdown-toggle rounded text-dark" style="background-color: white; border: 1px solid grey;"
                             data-bs-toggle="dropdown">
                             <ng-container *ngIf="priority !== undefined">
                                 <img [src]="getImageUrl(priority)" alt="Priority Image">

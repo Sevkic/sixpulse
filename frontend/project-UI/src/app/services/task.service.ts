@@ -9,7 +9,7 @@ import { first, map } from 'rxjs/operators';
   providedIn: 'root'
 })
 export class TaskService {
-  private baseUrl = "https://localhost:7276/api";
+  private baseUrl = "http://localhost:5002/api";
 
   constructor(private http: HttpClient) { }
 
@@ -18,12 +18,12 @@ export class TaskService {
     return this.http.get<TaskDto>(this.baseUrl + "/Task/tasks/" + id)
   }
   
-  // https://localhost:7276/api/TaskMember/3
+  // https://localhost:5002/api/TaskMember/3
   getMembersOfTask(id: number): Observable<TaskMember[]> {
     return this.http.get<TaskMember[]>(this.baseUrl + "/TaskMember/" + id);
   }
 
-  // https://localhost:7276/api/TaskMember
+  // https://localhost:5002/api/TaskMember
   addMemberToTask(userId : number, taskId : number) : Observable<any>{
 
     const body = {
@@ -34,7 +34,7 @@ export class TaskService {
     return this.http.post<any>(this.baseUrl + "/TaskMember/",body);
   }
 
-  // https://localhost:7276/api/TaskMember
+  // https://localhost:5002/api/TaskMember
   removeMemberFromTask(userId : number, taskId : number) : Observable<any>{
 
     const body = {
@@ -46,54 +46,54 @@ export class TaskService {
   }
   
   
-  // https://localhost:7276/api/Todos/3
+  // https://localhost:5002/api/Todos/3
   getTaskTodos(id: number): Observable<ITodo[]> {
     return this.http.get<ITodo[]>(this.baseUrl + "/Todos/" + id);
   }
   
-  // https://localhost:7276/api/Todos/3/todos/1/toggle-status
+  // https://localhost:5002/api/Todos/3/todos/1/toggle-status
   togleTodoStatus(taskId: number, todoId: number): Observable<any> {
     return this.http.put<any>(this.baseUrl + "/Todos/" + todoId + "/todos/" + taskId + "/toggle-status", null);
   }
 
-  // https://localhost:7276/api/Todos/3/todos
+  // https://localhost:5002/api/Todos/3/todos
   addTodoToTask(taskId: number, description: string) : Observable<any> {
     const requestBody = { description: description };
     return this.http.post(this.baseUrl + "/Todos/" + taskId + "/todos", requestBody)
   }
   
-  //https://localhost:7276/api/Todos/3/todos/2
+  //https://localhost:5002/api/Todos/3/todos/2
   deleteTodo(taskId: number, todoId: number): Observable<any> {
     return this.http.delete<any>(this.baseUrl + "/Todos/" + todoId + "/todos/" + taskId);
   }
   
-  // https://localhost:7276/api/Task/tasks/3/priority
+  // https://localhost:5002/api/Task/tasks/3/priority
   getTaskPriority(id: number): Observable<number> {
     return this.http.get<{ priority: number }>(this.baseUrl + "/Task/tasks/" + id + "/priority")
     .pipe(map((response: { priority: number }) => response.priority));
   }
   
-  // https://localhost:7276/api/Task/tasks/3/priority/2/set
+  // https://localhost:5002/api/Task/tasks/3/priority/2/set
   setTaskPriority(taskId: number, priority: number): Observable<any> {
     return this.http.post<any>(this.baseUrl + "/Task/tasks/" + taskId + "/priority/" + priority + "/set", null,);
   }
 
-  // https://localhost:7276/api/Task/tasks/3/blockedBy
+  // https://localhost:5002/api/Task/tasks/3/blockedBy
   getBlockedByTasks(taskId : number) : Observable<TaskDto[]>{
     return this.http.get<TaskDto[]>(this.baseUrl + "/Task/tasks/" + taskId + "/blockedBy");
   }
 
-  // https://localhost:7276/api/Task/tasks/4/blocked
+  // https://localhost:5002/api/Task/tasks/4/blocked
   getBlockingTasks(taskId : number) : Observable<TaskDto[]>{
     return this.http.get<TaskDto[]>(this.baseUrl + "/Task/tasks/" + taskId + "/blocked");
   }
 
-  // https://localhost:7276/api/Task/tasks/3/linked
+  // https://localhost:5002/api/Task/tasks/3/linked
   getLinkedTasks(taskId : number) : Observable<TaskDto[]>{
     return this.http.get<TaskDto[]>(this.baseUrl + "/Task/tasks/" + taskId + "/linked");
   }
 
-  //https://localhost:7276/api/Task/tasks/block
+  //https://localhost:5002/api/Task/tasks/block
   blockTask(fromTaskId : number, toTaskId : number) : Observable<any>
   {
     const body = { fromTaskId : fromTaskId, toTaskId : toTaskId};
@@ -101,7 +101,7 @@ export class TaskService {
     return this.http.post<any>(this.baseUrl + "/Task/tasks/block",body);    
   }
 
-  // https://localhost:7276/api/Task/tasks/unblock
+  // https://localhost:5002/api/Task/tasks/unblock
   unblockTask(fromTaskId : number, toTaskId : number) : Observable<any>
   {
     const body = { fromTaskId : fromTaskId, toTaskId : toTaskId};
@@ -109,7 +109,7 @@ export class TaskService {
     return this.http.post<any>(this.baseUrl + "/Task/tasks/unblock",body);    
   }
 
-  // https://localhost:7276/api/Task/tasks/link
+  // https://localhost:5002/api/Task/tasks/link
   linkTask(firstTaskId : number, secondTaskid : number) : Observable<any>{
 
     const body = {
