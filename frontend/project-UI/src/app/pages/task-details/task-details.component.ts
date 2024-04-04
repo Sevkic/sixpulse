@@ -516,6 +516,12 @@ export class TaskDetailsComponent implements OnInit{
     }
   }
 
+  isResponsible(userId: number): boolean {
+    console.log(userId,this.task?.responsibleId)
+    return this.task?.responsibleId === userId;
+}
+
+
  
   getImageUrl(priority: number): string {
     switch (priority) {

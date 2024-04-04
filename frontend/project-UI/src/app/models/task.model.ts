@@ -54,6 +54,7 @@ export interface TaskDto {
     projectId: number,
     statusId: number,
     description : string
+    responsibleId : number
 }
 
 export interface ITask{

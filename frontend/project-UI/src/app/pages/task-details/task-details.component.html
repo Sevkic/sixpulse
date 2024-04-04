@@ -189,11 +189,12 @@
                     <div class="col">
                         <div class="list-group">
                             <ng-container *ngFor="let assignee of members">
-                                <div class="list-group-item mb-2 d-flex align-items-end">
+                                <div class="list-group-item mb-2 d-flex align-items-end" [ngClass]="{'responsible': isResponsible(assignee.userId)}">
                                     <div class="me-auto">
                                         <img class="pic small-pic me-2" *ngIf="!assignee.profilePhotoPath" src="assets/images/profilepic.png" alt="Default Profile Picture">
                                         <img class="pic small-pic me-2" *ngIf="assignee.profilePhotoPath" [src]="assignee.profilePhotoPath" alt="Profile Picture">
                                         {{ assignee.firstName }} {{ assignee.lastName }}
+                                        <span class="responsible-text mx-5" *ngIf="assignee.userId === task?.responsibleId" >responsible</span>
                                     </div>
                                     <div style="text-align: center; cursor: pointer;" (click)="deleteMemberFromTask(assignee.userId)"><mat-icon>delete</mat-icon></div>
                                 </div>
