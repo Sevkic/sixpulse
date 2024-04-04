@@ -9,7 +9,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class ProjectService {
-  private baseUrl = "https://localhost:7276/api";
+  private baseUrl = "http://localhost:5002/api";
 
   private _url = "http://localhost:5002/api/Project/User/filter";
 
