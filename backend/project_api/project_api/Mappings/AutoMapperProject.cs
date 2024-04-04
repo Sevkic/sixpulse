@@ -31,6 +31,7 @@ namespace project_api.Mappings
             //    .ForMember(dest => dest.parentId, opt => opt.MapFrom(src => src.parent.Id)); // Pristupanje Id svojstvu unutar objekta parent
             CreateMap<AddProjectRequestDto, Project>();
             CreateMap<UpdateProjectDto, Project>().ReverseMap();
+            CreateMap<Project, ProjectDTO>().ReverseMap();
 
 
             CreateMap<Project, ReturnSingleProjectDto>()
