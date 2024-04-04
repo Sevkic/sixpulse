@@ -10,8 +10,6 @@
         public string Description { get; set; }
         public string Name { get; set; }
         public long? ResponsibleUserId { get; set; }
-
-        public User? ResponsibleUser { get; set; }
         public Project Project { get; set; }
         public TaskStatus Status { get; set; }
         public ICollection<UserTask> UserTasks { get; set; }

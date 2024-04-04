@@ -5,15 +5,17 @@ import { Project, ProjectStatus } from '../../models/project.model';
 import { ActivatedRoute } from '@angular/router';
 import { Member } from '../../models/member.model';
 import { ITaskStatus } from '../../models/task.model';
-import { Dialog } from '@angular/cdk/dialog';
+import { Dialog, DialogConfig } from '@angular/cdk/dialog';
 import { InviteMemberDialogComponent } from '../../components/invite-member-dialog/invite-member-dialog.component';
+import { AddProjectTaskStatusDialogComponent } from '../../components/add-project-task-status-dialog/add-project-task-status-dialog.component';
+import { EditProjectDialogComponent } from '../../components/edit-project-dialog/edit-project-dialog.component';
 
 @Component({
   selector: 'app-project-details',
   templateUrl: './project-details.component.html',
   styleUrl: './project-details.component.css'
 })
-export class ProjectDetailsComponent implements OnInit, AfterViewInit, AfterViewChecked {
+export class ProjectDetailsComponent implements OnInit {
 
   private projectService: ProjectService = inject(ProjectService);
   public project?: Project | undefined;
@@ -23,10 +25,7 @@ export class ProjectDetailsComponent implements OnInit, AfterViewInit, AfterView
   public allProjectStatus: ProjectStatus[] = [];
   public members: Member[] = [];
   public taskStatus: ITaskStatus[] = [];
-/*
-  @ViewChild('statusBtn') statusBtn!: ElementRef;
-  @ViewChild('statusSpan') statusSpan!: ElementRef;
-*/
+
   constructor(private route: ActivatedRoute, public dialog: Dialog)
   {}
 
@@ -44,6 +43,7 @@ export class ProjectDetailsComponent implements OnInit, AfterViewInit, AfterView
               next: (status) => {
                 this.status = status;
                 console.log(this.status);
+                this.styleStatus();
               },
               error: (response) => {
                 console.log(response);
@@ -80,56 +80,20 @@ export class ProjectDetailsComponent implements OnInit, AfterViewInit, AfterView
         }
       }
     );
-    /*
-    this.projectService.getProjectStatus(projectId).subscribe(
-      {
-        next: (status) => {
-          this.status = status;
-          console.log(this.status);
-        },
-        error: (response) => {
-          console.log(response);
-        }
-      }
-    );
-      */
-     /*
-    this.projectService.getAllProjectStatus().subscribe(
-      {
-        next: (status) => {
-          this.allProjectStatus = status;
-        },
-        error: (response) => {
-          console.log(response);
-        }
-      }
-    );
-      */
-     /*
-    this.projectService.getAllProjectMembers(projectId).subscribe(
-      {
-        next: (members) => {
-          this.members = members;
-        },
-        error: (response) => {
-          console.log(response);
-        }
-      }
-    );
-      */
-     /*
-    this.taskStatus = this.projectService.getProjectTaskStatus(projectId);
-    */
   }
 
-  ngAfterViewInit()
+  public getProject()
   {
-    this.styleStatus();
-  }
-
-  ngAfterViewChecked()
-  {
-    this.styleStatus();
+    this.projectService.getProjectById(this.projectId).subscribe(
+      {
+        next: (project) => {
+          this.project = project;
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
   }
 
   /* DRAG AND DROP */
@@ -228,18 +192,32 @@ export class ProjectDetailsComponent implements OnInit, AfterViewInit, AfterView
         this.projectStatusColor = "lightgray";
         break;
     }
-/*
-    this.statusSpan.nativeElement.innerHTML = this.status.name;
-    this.statusBtn.nativeElement.style = 'background-color: ' + this.projectStatusColor;
-*/
+
     console.log("styleStatus izvrsen");
   }
 
-  openDialog(): void {
+  openInviteDialog(): void {
     const dialogRef = this.dialog.open<string>(InviteMemberDialogComponent);
 
     dialogRef.closed.subscribe(result => {
-      console.log('The dialog was closed')
+      console.log('The invite dialog was closed')
+    });
+  }
+
+  openStatusDialog(): void {
+    const dialogRef = this.dialog.open<string>(AddProjectTaskStatusDialogComponent);
+
+    dialogRef.closed.subscribe(result => {
+      console.log('The status dialog was closed')
+    });
+  }
+
+  openProjectEditDialog(): void {
+    const dialogRef = this.dialog.open<string>(EditProjectDialogComponent, {data: this.project});
+
+    dialogRef.closed.subscribe(result => {
+      console.log('The edit dialog was closed');
+      this.getProject();
     });
   }
 }

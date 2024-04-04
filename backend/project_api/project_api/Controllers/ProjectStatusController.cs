@@ -7,7 +7,7 @@ using project_api.Services;
 
 namespace project_api.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/[controller]/projectstatus")]
     [ApiController]
     public class ProjectStatusController : ControllerBase
     {
@@ -20,7 +20,7 @@ namespace project_api.Controllers
             this.mapper = mapper;
         }
 
-        [HttpGet]
+        [HttpGet("get/allstatuses")]
         [ProducesResponseType(200, Type = typeof(List<ProjectStatus>))]
         public async Task<IActionResult> getAllProjectStatuses()
         {
@@ -35,7 +35,7 @@ namespace project_api.Controllers
         }
 
         [HttpGet]
-        [Route("{Id:long}")]
+        [HttpGet("get/{Id:long}/status")]
         [ProducesResponseType(200, Type = typeof(List<ProjectStatus>))]
         public async Task<IActionResult> getStatusForProjectById([FromRoute] long Id)
         {

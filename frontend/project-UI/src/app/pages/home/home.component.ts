@@ -1,8 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 
 interface Task {
+  projectId: number;
   taskId: number;
   startTime: string;
   endTime: string;
@@ -10,6 +12,7 @@ interface Task {
   name: string;
   project: string;
   status: string;
+  statusId: number;
 }
 
 @Component({
@@ -18,13 +21,16 @@ interface Task {
   styleUrls: ['./home.component.css']
 })
 export class HomeComponent implements OnInit {
+  viewProject(projectId: number) {
+    this.router.navigate(['/projects', 'project', projectId, 'details']);
+  }
 
   selectedBox: string | null = null;
   tasks: Task[] = [];
   taskSubscription: Subscription | undefined;
   selectedTaskType: string = 'past-due';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private router: Router) {}
 
   ngOnInit(): void {
     this.fetchTasks();
@@ -32,8 +38,9 @@ export class HomeComponent implements OnInit {
 
   // https://localhost:7276/api/Task/user/3/tasks?pageNumber=1&pageSize=1000
   fetchTasks() {
-    this.taskSubscription = this.http.get<Task[]>('https://localhost:7276/api/Task/user/3/tasks').subscribe({
+    this.taskSubscription = this.http.get<Task[]>('http://localhost:5002/api/Task/User/3/tasks').subscribe({
       next: (data) => {
+        console.log(data);
         this.tasks = data;
       },
       error: (error) => {
@@ -88,11 +95,15 @@ export class HomeComponent implements OnInit {
       return this.calculateDaysPassed(task.startTime, task.endTime) <= 0;
     } else if (this.selectedBox === 'upcoming') {
       // Add your logic for 'upcoming'
+      return this.calculateDaysPassed(task.startTime, task.endTime) <= 0;
     } else if (this.selectedBox === 'unscheduled') {
       // Add your logic for 'unscheduled'
+      return this.calculateDaysPassed(task.startTime, task.endTime) <= 0;
     } else if (this.selectedBox === 'closed') {
       // Add your logic for 'closed'
+      return this.calculateDaysPassed(task.startTime, task.endTime) <= 0;
     }
     return true;
   }
+
 }

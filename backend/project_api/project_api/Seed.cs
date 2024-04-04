@@ -263,6 +263,17 @@ namespace project_api.Data
                     Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 1),
                     Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1)
                 },
+                new Models.Task
+                {
+                    Name = "Task 5",
+                    Description = "Task 5 description",
+                    StartTime = DateTime.Now,
+                    EndTime = DateTime.Now.AddHours(46),
+                    Priority = PriorityEnum.Low,
+                    Points = 3,
+                    Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 1),
+                    Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 1)
+                },
             };
                 _dataContext.Tasks.AddRange(tasks);
                 _dataContext.SaveChanges();

@@ -17,7 +17,7 @@ namespace project_api.Services
         }
 
         // PROJECT FUNCTIONS
-        public async Task<Project> CreateAsync(Project project)
+        public async Task<Project> CreateAsync(AddProjectRequestDto project)
         {
             return await projectRepository.CreateAsync(project);
         }

@@ -1,0 +1,42 @@
+<div class="container mx-0 px-0 px-3">
+    <div class="row mx-0 my-2">
+        <h6 class="mx-0 px-0">Edit project details</h6>
+    </div>
+    <form>
+        <div class="row">
+            <label>Title:</label>
+        </div>
+        <div class="row">
+            <input type="text" class="form-control" name="name" [(ngModel)]="project.name">
+        </div>
+        <div class="row">
+            <label>Description:</label>
+        </div>
+        <div class="row">
+            <input type="text" class="form-control" name="description" [(ngModel)]="project.description">
+        </div>
+
+        <div class="row">
+            <label>Start Date:</label>
+        </div>
+        <div class="row">
+            <input type="date" class="form-control" name="startline" [(ngModel)]="project.startline">
+        </div>
+
+        <div class="row">
+            <label>End Date:</label>
+        </div>
+        <div class="row">
+            <input type="date" class="form-control" name="deadline" [(ngModel)]="project.deadline">
+        </div>
+        <div class="row">
+            <div class="col">
+                <button mat-flat-button (click)="editProject()">Save</button>
+            </div>
+            <div class="col">
+                <button mat-flat-button style="float: right;" (click)="dialogRef.close()">Cancel</button>
+            </div>
+        </div>
+    </form>
+
+</div>

@@ -20,13 +20,15 @@ namespace project_api.Controllers
         private readonly IUserService _userService;
         private readonly FileService fileService;
         private readonly IMapper mapper;
+        private readonly IAttachmentService attachmentService;
 
-        public TaskController(ITaskService taskService,IUserService userService,FileService fileService,IMapper _mapper)
+        public TaskController(ITaskService taskService,IUserService userService,FileService fileService,IMapper _mapper, IAttachmentService attachmentService)
         {
             this._taskService = taskService;
             this._userService = userService;
             this.fileService = fileService;
             mapper = _mapper;
+            this.attachmentService = attachmentService;
         }
 
         [HttpGet]
@@ -107,7 +109,7 @@ namespace project_api.Controllers
         {
             String path = "..\\..\\..\\..\\Files\\Task\\" + Id;
 
-            fileService.SaveFile(file, path);
+            fileService.SaveFile(file, path, Id, EntityAttachmentType.Task);
         }
 
         [HttpDelete]
@@ -278,6 +280,12 @@ namespace project_api.Controllers
         public void unblockTask([FromBody] BlockedTaskDto blockedTask)
         {
             _taskService.unblockTask(blockedTask);
+        }
+
+        [HttpGet("{taskId}/getAllAttachments")]
+        public List<Attachment> getAttachments(long taskId)
+        {
+            return attachmentService.GetAttachmentsForTask(taskId);
         }
     }
 }
