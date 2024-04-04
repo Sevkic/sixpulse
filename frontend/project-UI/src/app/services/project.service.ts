@@ -11,7 +11,9 @@ import { Observable } from 'rxjs';
 export class ProjectService {
   private baseUrl = "https://localhost:7276/api";
 
-  private _url = "http://localhost:5002/api/Project/User/3";
+  private _url = "http://localhost:5002/api/Project/User/filter";
+
+  private url = "http://localhost:5002/api";//Task/user/3/tasks
 
   constructor(protected http: HttpClient) { }
 
@@ -29,22 +31,22 @@ export class ProjectService {
     };
     */
     
-    return this.http.get<Project>(this.baseUrl + "/Project/" + id)
+    return this.http.get<Project>(this.url + "/Project/" + id)
   }
 
   getProjectStatus(id: number) : Observable<ProjectStatus>
   {
-    return this.http.get<ProjectStatus>(this.baseUrl + "/ProjectStatus/" + id)
+    return this.http.get<ProjectStatus>(this.url + "/ProjectStatus/projectstatus/get/" + id + "/status")
   }
 
   getAllProjectStatus() : Observable<ProjectStatus[]>
   {
-    return this.http.get<ProjectStatus[]>(this.baseUrl + "/ProjectStatus");
+    return this.http.get<ProjectStatus[]>(this.url + "/ProjectStatus/projectstatus/get/allstatuses");
   }
   
   changeProjectStatus(projectId: number, statusId: number) : Observable<any>
   {
-    return this.http.put(this.baseUrl + "/ProjectStatus/" + projectId, {statusId: statusId});
+    return this.http.put(this.url + "/ProjectStatus/projectstatus/" + projectId, {statusId: statusId});
   }
 
   editProject(projectId: number, projectDetails: ProjectEdit) : Observable<any>
@@ -64,7 +66,7 @@ export class ProjectService {
   }
   */
   getAllProjects() : Observable<Project[]>{
-    return this.http.get<Project[]>(this._url);
+    return this.http.get<Project[]>(this._url + "?UserId=3");
   }
 
   /* Ako se uopste budu potprojekti dovlacili zasebno */
@@ -148,7 +150,7 @@ export class ProjectService {
       }
     ];
     */
-    return this.http.get<Member[]>(this.baseUrl + "/ProjectMember/" + id)
+    return this.http.get<Member[]>(this.url + "/ProjectMember/" + id)
   }
 
   /* Ovo je za odabir povezanih taskova pri kreiranju taska, mozda treba novi interfejs ili tako nesto? */

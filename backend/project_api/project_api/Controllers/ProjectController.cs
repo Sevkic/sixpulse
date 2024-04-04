@@ -18,20 +18,22 @@ namespace project_api.Controllers
         private readonly IProjectService projectService;
         private readonly FileService fileService;
         private readonly IMapper mapper;
+        private readonly IAttachmentService attachmentService;
 
-        public ProjectController(IProjectService projectService, FileService fileService, IMapper mapper)
+        public ProjectController(IProjectService projectService, FileService fileService, IMapper mapper, IAttachmentService attachmentService)
         {
             this.projectService = projectService;
             this.fileService = fileService;
             this.mapper = mapper;
+            this.attachmentService = attachmentService;
         }
 
         [HttpGet]
-        [Route("User/{Id:long}")]
+        [Route("User/filter")]
         [ProducesResponseType(200, Type = typeof(List<ProjectDTO>))]
-        public async Task<IActionResult> getAllProjectForUser(long Id, [FromQuery] string? filterName)
+        public async Task<IActionResult> getAllProjectForUser([FromQuery] ProjectFilterDto projectFilter)
         {
-            var projects = await projectService.GetAllProjectForUser(Id, filterName);
+            var projects = await projectService.GetAllProjectForUser(projectFilter);
 
             if (projects == null)
             {
@@ -52,6 +54,7 @@ namespace project_api.Controllers
         }
 
         [HttpPost]
+        [Route("project/create")]
         public async Task<IActionResult> CreateProject([FromBody] AddProjectRequestDto requestDto)
         {
 
@@ -60,10 +63,8 @@ namespace project_api.Controllers
                 return BadRequest(ModelState);
             }
 
-            //map to domain model
-            var ProjectDomainModel = mapper.Map<Project>(requestDto);
 
-            ProjectDomainModel = await projectService.CreateAsync(ProjectDomainModel);
+           var ProjectDomainModel = await projectService.CreateAsync(requestDto);
 
             if (ProjectDomainModel == null)
             {
@@ -132,9 +133,14 @@ namespace project_api.Controllers
         {
             String path = "..\\..\\..\\..\\Files\\Project\\" + Id;
 
-            fileService.SaveFile(file, path);
+            fileService.SaveFile(file, path, Id, EntityAttachmentType.Project);
         }
 
+        [HttpGet("{projectId}/getAllAttachments")]
+        public List<Attachment> GetAttachments(long projectId)
+        {
+            return attachmentService.GetAttachmentsForProject(projectId);
+        }
        
     }
 }

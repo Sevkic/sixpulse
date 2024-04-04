@@ -27,14 +27,14 @@ namespace project_api.Interfaces.RepositoryInterface
 
 
         public System.Threading.Tasks.Task SaveChangesAsync();
-        public Task<List<Models.Task>> getTasksForProject(long Id);
+        public Task<List<Models.Task>> GetTasksForProject(long projectId, TaskFilterDto filter);
         Task<List<Models.TaskStatus>> GetAllTaskStatuses();
         Task<bool> AddTaskStatus(string status);
         Task<bool> SetTaskStatus(long activityId, long statusId);
         Task<bool> DeleteTaskStatus(long statusId);
         public Task<List<int>> GetAllPriorities();
         Task<bool> SetTaskPriority(long taskId, int priority);
-        Task<bool> AddTaskToProjectAsync(TaskDto taskDto);
+        Task<AddTaskToProjectDto> AddTaskToProjectAsync(AddTaskToProjectDto taskDto);
 
 
         public List<Models.Task> getLinkedTasks(long taskId);

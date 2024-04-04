@@ -1,4 +1,6 @@
-﻿namespace project_api.Models
+﻿using System.Text.Json.Serialization;
+
+namespace project_api.Models
 {
     public enum PriorityEnum
     {

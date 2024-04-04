@@ -6,6 +6,8 @@ using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
 using project_api.Models.DTOs;
 using project_api.Services;
+using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
 
 namespace project_api.Controllers
 {
@@ -18,17 +20,19 @@ namespace project_api.Controllers
         private readonly IUserService _userService;
         private readonly FileService fileService;
         private readonly IMapper mapper;
+        private readonly IAttachmentService attachmentService;
 
-        public TaskController(ITaskService taskService,IUserService userService,FileService fileService,IMapper _mapper)
+        public TaskController(ITaskService taskService,IUserService userService,FileService fileService,IMapper _mapper, IAttachmentService attachmentService)
         {
             this._taskService = taskService;
             this._userService = userService;
             this.fileService = fileService;
             mapper = _mapper;
+            this.attachmentService = attachmentService;
         }
 
         [HttpGet]
-        [Route("User/{Id:long}")]
+        [Route("user/{Id:long}/tasks")]
         [ProducesResponseType(200, Type = typeof(List<TaskDto>))]
         public async Task<IActionResult> getAllTaskForUser(long Id, [FromQuery] string? filterName, int pageNumber = 1, int pageSize = 1000)
         {
@@ -48,7 +52,7 @@ namespace project_api.Controllers
         }
 
         [HttpGet]
-        [Route("{Id:long}")]
+        [Route("tasks/{Id:long}")]
         [ProducesResponseType(200, Type = typeof(TaskDto))]
         public async Task<IActionResult> getTaskById([FromRoute]long Id)
         {   
@@ -66,32 +70,49 @@ namespace project_api.Controllers
         }
 
         [HttpGet]
-        [Route("Project/{Id:long}")]
+        [Route("projects/{Id:long}/tasks")]
         [ProducesResponseType(200, Type = typeof(List<TaskDto>))]
-        public async Task<IActionResult> getAllTasksForProject([FromRoute] long Id)
+        public async Task<IActionResult> getAllTasksForProject([FromRoute] long Id, [FromQuery] TaskFilterDto filter)
         {
-            var tasks = await _taskService.getTasksForProject(Id);
+            var tasks = await _taskService.GetTasksForProject(Id, filter);
 
             if (tasks == null)
             {
                 return NotFound();
             }
 
-            var tasksDto = mapper.Map<List<TaskDto>>(tasks);
+            var taskDtos = new List<TaskDto>();
+            foreach (var task in tasks)
+            {
+                var taskDto = new TaskDto
+                {
+                    StartTime = task.StartTime,
+                    EndTime = task.EndTime,
+                    Priority = (PriorityEnum)task.Priority,
+                    Points = task.Points,
+                    Name = task.Name,
+                    ProjectId = task.Project != null ? task.Project.Id : 0, // Provera da li je Project null pre pristupa Id-u
+                    StatusId = task.Status != null ? task.Status.Id : 0, // Provera da li je Status null pre pristupa Id-u
+                    Description = task.Description,
+                    ResponsibleId = task.ResponsibleUserId ?? 0 // Korišćenje null-coalescing operatora za rukovanje null vrednostima
+                };
+                taskDtos.Add(taskDto);
+            }
 
-            return Ok(tasksDto);
+            return Ok(taskDtos);
         }
 
         [HttpPost]
-        [Route("File/{Id:long}")]
+        [Route("tasks/{Id:long}/upload")]
         public void uploadTaskFile([FromRoute] long Id, IFormFile file)
         {
             String path = "..\\..\\..\\..\\Files\\Task\\" + Id;
 
-            fileService.SaveFile(file, path);
+            fileService.SaveFile(file, path, Id, EntityAttachmentType.Task);
         }
 
         [HttpDelete]
+        [Route("tasks/delete/status")]
         public async Task<IActionResult> DeleteTaskStatus(long statusId)
         {
             var isDeleted = await _taskService.DeleteTaskStatus(statusId);
@@ -106,6 +127,7 @@ namespace project_api.Controllers
         }
 
         [HttpPost]
+        [Route("tasks/add")]
         public async Task<IActionResult> AddATaskStatus(string name)
         {
             var isAdded = await _taskService.AddTaskStatus(name);
@@ -119,7 +141,8 @@ namespace project_api.Controllers
             }
         }
 
-        [HttpPost("{taskId}/status")]
+        [HttpPost]
+        [Route("tasks/{taskId:long}/status/{statusId:long}/set")]
         public async Task<IActionResult> SetTaskStatus(long taskId, long statusId)
         {
             var isUpdated = await _taskService.SetTaskStatus(taskId, statusId);
@@ -134,6 +157,7 @@ namespace project_api.Controllers
         }
 
         [HttpGet]
+        [Route("tasks/statuses")]
         public async Task<IActionResult> GetAllTaskStatuses()
         {
             var activity = await _taskService.GetAllTaskStatuses();
@@ -148,7 +172,7 @@ namespace project_api.Controllers
         }
 
         [HttpGet]
-        [Route("Priorities")]
+        [Route("tasks/priorities")]
         [ProducesResponseType(200, Type = typeof(List<int>))]
         public async Task<IActionResult> GetAllPriorities()
         {
@@ -156,7 +180,8 @@ namespace project_api.Controllers
             return Ok(priorities);
         }
 
-        [HttpPost("{taskId}/priority")]
+        [HttpPost]
+        [Route("tasks/{taskId:long}/priority/{priority:int}/set")]
         public async Task<IActionResult> SetTaskPriority(long taskId,int priority)
         {
             var isSet = await _taskService.SetTaskPriority(taskId, priority);
@@ -170,7 +195,8 @@ namespace project_api.Controllers
             }
         }
 
-        [HttpGet("{taskId}/linked")]
+        [HttpGet]
+        [Route("tasks/{taskId:long}/linked")]
         public async Task<IActionResult> getAllLinkedTasks(long taskId)
         {
             var tasks = _taskService.getLinkedTasks(taskId);
@@ -183,19 +209,22 @@ namespace project_api.Controllers
             return Ok(tasks);
         }
 
-        [HttpPost("linkTasks")]
+        [HttpPost]
+        [Route("tasks/link")]
         public void linkTask([FromBody] LinkedTaskDto linkedTaskDto)
         {
             _taskService.linkTasks(linkedTaskDto);
         }
 
-        [HttpDelete("deleteTaskLink")]
+        [HttpDelete]
+        [Route("tasks/link")]
         public void deleteTaskLink([FromBody] LinkedTaskDto linkedTaskDto)
         {
             _taskService.deleteTaskLink(linkedTaskDto);
         }
 
-        [HttpGet("taskPriority/{taskId}")]
+        [HttpGet]
+        [Route("tasks/{taskId:long}/priority")]
         public async Task<IActionResult> GetTaskPriority(long taskId)
         {
             var priority = await _taskService.GetTaskPriority(taskId);
@@ -204,7 +233,8 @@ namespace project_api.Controllers
 
         }
 
-        [HttpGet("{taskId}/blocked")]
+        [HttpGet]
+        [Route("tasks/{taskId:long}/blocked")]
         public async Task<IActionResult> getAllBlockedTasks(long taskId)
         {
             var tasks = _taskService.getAllBlockedTasks(taskId);
@@ -219,7 +249,8 @@ namespace project_api.Controllers
             return Ok(tasksDto);
         }
 
-        [HttpGet("{taskId}/blockedBy")]
+        [HttpGet]
+        [Route("tasks/{taskId:long}/blockedBy")]
         public async Task<IActionResult> getTasksBlockedBy(long taskId)
         {
             var tasks = _taskService.getBlockedTaskBy(taskId);
@@ -234,16 +265,24 @@ namespace project_api.Controllers
             return Ok(tasksDto);
         }
 
-        [HttpPost("blockTask")]
+        [HttpPost]
+        [Route("tasks/block")]
         public void blockTask([FromBody] BlockedTaskDto blockedTask)
         {
             _taskService.blockTask(blockedTask);
         }
 
-        [HttpPost("unblockTask")]
+        [HttpPost]
+        [Route("tasks/unblock")]
         public void unblockTask([FromBody] BlockedTaskDto blockedTask)
         {
             _taskService.unblockTask(blockedTask);
+        }
+
+        [HttpGet("{taskId}/getAllAttachments")]
+        public List<Attachment> getAttachments(long taskId)
+        {
+            return attachmentService.GetAttachmentsForTask(taskId);
         }
     }
 }
