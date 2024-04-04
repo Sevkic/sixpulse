@@ -51,7 +51,7 @@ export class ProjectService {
 
   editProject(projectId: number, projectDetails: ProjectEdit) : Observable<any>
   {
-    return this.http.put(this.baseUrl + "/Project/" + projectId, projectDetails);
+    return this.http.put(this.url + "/Project/" + projectId, projectDetails);
   }
 
   /*
