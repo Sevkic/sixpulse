@@ -23,4 +23,16 @@ export class BoardViewComponent implements OnInit{
   ngOnInit(){
     
   }
+
+  onDragStart() : void{
+    console.log("drag start");
+  }
+
+  onDragMove(event: PointerEvent) : void{
+    console.log(`drag move ${Math.round(event.clientX)} ${Math.round(event.clientY)} `);
+  }
+
+  onDragEnd() : void{
+    console.log("drag end");
+  }
 }
