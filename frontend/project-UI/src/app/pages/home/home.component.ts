@@ -37,7 +37,7 @@ export class HomeComponent implements OnInit {
   }
 
   fetchTasks() {
-    this.taskSubscription = this.http.get<Task[]>('http://localhost:5002/api/Task/User/3').subscribe({
+    this.taskSubscription = this.http.get<Task[]>('http://localhost:5002/api/Task/User/3/tasks').subscribe({
       next: (data) => {
         console.log(data);
         this.tasks = data;
