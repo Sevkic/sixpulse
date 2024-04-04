@@ -21,9 +21,10 @@ interface Task {
   styleUrls: ['./home.component.css']
 })
 export class HomeComponent implements OnInit {
-  viewProject(projectId: number) {
-    this.router.navigate(['/projects', 'project', projectId, 'details']);
+  viewTask(taskId: number) {
+    this.router.navigate(['/home/tasks/task', taskId, 'details']);
   }
+  
 
   selectedBox: string | null = null;
   tasks: Task[] = [];
@@ -36,6 +37,7 @@ export class HomeComponent implements OnInit {
     this.fetchTasks();
   }
 
+  // https://localhost:7276/api/Task/user/3/tasks?pageNumber=1&pageSize=1000
   fetchTasks() {
     this.taskSubscription = this.http.get<Task[]>('http://localhost:5002/api/Task/User/3/tasks').subscribe({
       next: (data) => {

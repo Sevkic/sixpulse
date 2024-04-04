@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using project_api.dto;
 using project_api.Interfaces.RepositoryInterface;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
@@ -6,6 +7,8 @@ using project_api.Models.DTOs;
 
 namespace project_api.Controllers
 {
+    [Route("api/[controller]")]
+    [ApiController]
     public class TodosController : ControllerBase
     {
         private readonly ITaskRepository _taskRepository;
@@ -21,6 +24,7 @@ namespace project_api.Controllers
         }
 
         [HttpGet("{taskId}")]
+        [ProducesResponseType(200, Type = typeof(List<Todos>))]
         public async Task<IActionResult> GetTodosForTask([FromRoute]long taskId)
         {
             var todos = await _taskService.GetTodosForTask(taskId);
@@ -47,11 +51,11 @@ namespace project_api.Controllers
 
             if (isAdded)
             {
-                return Ok("Todo successfully added to task.");
+                return Ok( new { message = "Todo successfully added to task." });
             }
             else
             {
-                return NotFound("Task not found.");
+                return NotFound(new { message = "Task not found." });
             }
         }
 
@@ -62,11 +66,11 @@ namespace project_api.Controllers
 
             if (isDeleted)
             {
-                return Ok("Todo successfully removed from task.");
+                return Ok(new { message = "Todo successfully removed from task." });
             }
             else
             {
-                return NotFound("Todo or task not found.");
+                return NotFound(new { message = "Todo or task not found." });
             }
         }
 
@@ -79,11 +83,11 @@ namespace project_api.Controllers
 
                 if (isToggled)
                 {
-                    return Ok("Todo status successfully toggled.");
+                    return Ok(new { message = "Todo status successfully toggled." });
                 }
                 else
                 {
-                    return NotFound("Task or Todo not found.");
+                    return NotFound(new { message = "Task or Todo not found." });
                 }
             }
             catch (Exception ex)

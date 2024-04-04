@@ -32,6 +32,18 @@ import { HTTP_INTERCEPTORS, HttpBackend, HttpClient, HttpClientModule, provideHt
 
 
 import { NewTaskComponent } from './pages/new-task/new-task.component';
+import { TaskDetailsComponent } from './pages/task-details/task-details.component';
+import { LoaderComponent } from './components/loader/loader.component';
+import { BrowserAnimationsModule, provideAnimations } from '@angular/platform-browser/animations';
+import { ToastrModule, provideToastr } from 'ngx-toastr';
+import { CommonModule } from '@angular/common';
+import { NewTodoDialogComponent } from './components/dialogs/new-todo-dialog/new-todo-dialog.component';
+import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { AddMemberToTaskDialogComponent } from './components/dialogs/add-member-to-task-dialog/add-member-to-task-dialog.component';
+import { AddBlockedByTaskDialogComponent } from './components/dialogs/add-blocked-by-task-dialog/add-blocked-by-task-dialog.component';
+import { AddBlockingTaskDialogComponent } from './components/dialogs/add-blocking-task-dialog/add-blocking-task-dialog.component';
+import { AddLinkedTaskDialogComponent } from './components/dialogs/add-linked-task-dialog/add-linked-task-dialog.component';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 @NgModule({
   declarations: [
@@ -50,9 +62,17 @@ import { NewTaskComponent } from './pages/new-task/new-task.component';
     BoardViewComponent,
     TimelineViewComponent,
     DetectFilterExpandableBarComponent,
-    NewTaskComponent
+    NewTaskComponent,
+    TaskDetailsComponent,
+    LoaderComponent,
+    NewTodoDialogComponent,
+    AddMemberToTaskDialogComponent,
+    AddBlockedByTaskDialogComponent,
+    AddBlockingTaskDialogComponent,
+    AddLinkedTaskDialogComponent,
   ],
   imports: [
+    CommonModule,
     BrowserModule,
     AppRoutingModule,
     MaterialModule,
@@ -61,13 +81,19 @@ import { NewTaskComponent } from './pages/new-task/new-task.component';
     HttpClientModule,
     FontAwesomeModule,
     HttpClientModule,
-    NgxFileDropModule
+    NgxFileDropModule,
+    BrowserAnimationsModule,
+    ToastrModule.forRoot(),
+    MatTooltipModule,
   ],
   providers: [
     provideClientHydration(),
     provideAnimationsAsync(),
     provideHttpClient(withFetch()),
-    {provide: DEFAULT_DIALOG_CONFIG, useValue: {hasBackdrop: true}}
+    provideAnimations(),
+    provideToastr(),
+    {provide: DEFAULT_DIALOG_CONFIG, useValue: {hasBackdrop: true}},
+    { provide: MAT_DIALOG_DATA, useValue: {} }
   ],
   bootstrap: [AppComponent]
 })

@@ -115,7 +115,8 @@ namespace project_api.Repository
                 return false;
             }
 
-            task.Todos.Remove(todoToRemove);
+            _dataContext.Todos.Remove(todoToRemove);
+            //task.Todos.Remove(todoToRemove);
             await _dataContext.SaveChangesAsync();
 
             return true;
@@ -170,25 +171,27 @@ namespace project_api.Repository
             var User = await _dataContext.User.FirstOrDefaultAsync(u => u.UserId == UserId);
             var Task = await _dataContext.Tasks.FirstOrDefaultAsync(t => t.TaskId == TaskId);
 
+
             if (User == null || Task == null)
             {
                 return null;
             }
 
-            var alreadyExist = await _dataContext.UserTasks.FirstOrDefaultAsync(ut => ut.User == User && ut.Task == Task);
+            var alreadyExist = await _dataContext.UserTasks.FirstOrDefaultAsync(ut => ut.User.UserId == User.UserId && ut.Task.TaskId == Task.TaskId);
 
             if (alreadyExist != null)
             {
                 return null;
             }
 
-            var projectCheck = await _dataContext.ProjectRole
-                                    .AnyAsync(pr => pr.user.UserId == User.UserId && pr.project.Id == Task.Project.Id);
+            // PRAVI GRESKU
+            //var projectCheck = await _dataContext.ProjectRole
+            //                        .AnyAsync(pr => pr.user.UserId == User.UserId && pr.project.Id == Task.Project.Id);
 
-            if(!projectCheck)
-            {
-                return null;
-            }
+            //if (projectCheck == null)
+            //{
+            //    return null;
+            //}
 
             var UserTask = new UserTask { User = User, Task = Task };
 

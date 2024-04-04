@@ -353,6 +353,16 @@ namespace project_api.Data
                     },
                     new LinkedTasks
                     {
+                        FirstTask = _dataContext.Tasks.FirstOrDefault(t1 => t1.TaskId == 2),
+                        SecondTask = _dataContext.Tasks.FirstOrDefault(t2 => t2.TaskId == 1),
+                    },
+                    new LinkedTasks
+                    {
+                        FirstTask = _dataContext.Tasks.FirstOrDefault(t1 => t1.TaskId == 3),
+                        SecondTask = _dataContext.Tasks.FirstOrDefault(t2 => t2.TaskId == 1),
+                    },
+                    new LinkedTasks
+                    {
                         FirstTask = _dataContext.Tasks.FirstOrDefault(t1 => t1.TaskId == 1),
                         SecondTask = _dataContext.Tasks.FirstOrDefault(t2 => t2.TaskId == 3)
                     }

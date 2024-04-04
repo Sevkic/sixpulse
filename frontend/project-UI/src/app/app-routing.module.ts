@@ -14,6 +14,7 @@ import { ListViewComponent } from './components/list-view/list-view.component';
 import { BoardViewComponent } from './components/board-view/board-view.component';
 import { TimelineViewComponent } from './components/timeline-view/timeline-view.component';
 import { NewTaskComponent } from './pages/new-task/new-task.component';
+import { TaskDetailsComponent } from './pages/task-details/task-details.component';
 
 const routes: Routes = [
   {
@@ -48,7 +49,11 @@ const routes: Routes = [
         path: "projects",
         component: ProjectsComponent,
         title: "Projects"
-      }
+      },
+      {
+        path: "home/tasks/task/:id/details",
+        component: TaskDetailsComponent
+      },
     ]
   },
   {

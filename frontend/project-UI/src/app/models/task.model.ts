@@ -1,12 +1,18 @@
+
 export class Task{
-    parentProjectId: number = 0;
     taskId: number = 0;
     name: string = "taskName";
+    description: string = "taskDescription";
+    startTime : Date = new Date();
+    endTime : Date = new Date();
+
+    parentProjectId: number = 0;
     priority: Priority = Priority.very_low;
     status: Status = Status.past_due;
     process: number = 0;
     type: Type = Type.task;
     due: number = 0;
+
     //Assignees ?
 
     constructor(parentProjectId: number,taskId: number,name: string,priority: Priority,status: Status, process: number,type: Type,due: number){
@@ -20,7 +26,7 @@ export class Task{
         this.due = due;
     }
 }
-export enum Priority{
+export enum Priority{ 
     very_low = 'very_low',
     low = 'low',
     medium = 'medium',
@@ -36,6 +42,19 @@ export enum Status{
 export enum Type{
     task = 'task',
     milestone = 'milestone'
+}
+
+export interface TaskDto {
+    taskId : number,
+    startTime : Date,
+    endTime : Date,
+    priority : number,
+    points: number,
+    name: string,
+    projectId: number,
+    statusId: number,
+    description : string
+    responsibleId : number
 }
 
 export interface ITask{
@@ -54,6 +73,20 @@ export interface ITask{
     dependsOn: number[];
     dependentTasks: number[];
     linkedTasks: number[];
+}
+
+export interface TaskMember{
+    userId : number,
+    firstName : string, 
+    lastName : string,
+    username : string, 
+    profilePhotoPath : string,
+}
+
+export interface ITodo{
+    id: number;
+    description: string;
+    checked: boolean;
 }
 
 export interface ITaskStatus{

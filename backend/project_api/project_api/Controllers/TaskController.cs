@@ -86,6 +86,7 @@ namespace project_api.Controllers
             {
                 var taskDto = new TaskDto
                 {
+                    TaskId = task.TaskId,
                     StartTime = task.StartTime,
                     EndTime = task.EndTime,
                     Priority = (PriorityEnum)task.Priority,
@@ -187,11 +188,11 @@ namespace project_api.Controllers
             var isSet = await _taskService.SetTaskPriority(taskId, priority);
             if (isSet)
             {
-                return Ok("Task priority successfully updated.");
+                return Ok(new { message = "Task priority successfully updated." });
             }
             else
             {
-                return NotFound("Task not found.");
+                return NotFound(new { message = "Task priority not updated." });
             }
         }
 
@@ -235,6 +236,7 @@ namespace project_api.Controllers
 
         [HttpGet]
         [Route("tasks/{taskId:long}/blocked")]
+        [ProducesResponseType(200, Type = typeof(List<TaskDto>))]
         public async Task<IActionResult> getAllBlockedTasks(long taskId)
         {
             var tasks = _taskService.getAllBlockedTasks(taskId);
@@ -251,6 +253,7 @@ namespace project_api.Controllers
 
         [HttpGet]
         [Route("tasks/{taskId:long}/blockedBy")]
+        [ProducesResponseType(200, Type = typeof(List<TaskDto>))]
         public async Task<IActionResult> getTasksBlockedBy(long taskId)
         {
             var tasks = _taskService.getBlockedTaskBy(taskId);
