@@ -79,4 +79,9 @@ p{
 }
 
 
+.draggable{
+    cursor: move;
+    user-select: none;
+}
+
 

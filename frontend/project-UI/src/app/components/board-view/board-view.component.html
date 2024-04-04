@@ -9,9 +9,9 @@
             <div *ngFor="let s of statusi" class="board">
                 <h3 style="margin-top: 15px;text-align: center;">{{s}}</h3>
                 <hr>
-                <!--Past due-->
+                <!-- Staticki sam dodelio klase za css, smisliti neku ideju kako to da se odradi dinamicki za svaki moguci status, sto ugradjeni, sto custom -->
                 <div *ngFor="let t of taskovi">
-                    <div *ngIf="t.status==s && s=='Past due'" class="row align-items-center" [ngClass]="'past-due'">
+                    <div appDraggable *ngIf="t.status==s && s=='Past due'" class="row align-items-center" [ngClass]="'past-due'">
                         <div class="col-9">
                             <h5 class="taskname">{{t.taskName}}</h5>
                         </div>
@@ -25,7 +25,7 @@
                             <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
                         </div>
                     </div>
-                    <div *ngIf="t.status==s && s=='In progress'" class="row align-items-center" [ngClass]="'in-progress'">
+                    <div appDraggable *ngIf="t.status==s && s=='In progress'" class="row align-items-center" [ngClass]="'in-progress'">
                         <div class="col-9">
                             <h5 class="taskname">{{t.taskName}}</h5>
                         </div>
@@ -39,7 +39,7 @@
                             <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
                         </div>
                     </div>
-                    <div *ngIf="t.status==s && s=='On hold'" class="row align-items-center" [ngClass]="'on-hold'">
+                    <div appDraggable *ngIf="t.status==s && s=='On hold'" class="row align-items-center" [ngClass]="'on-hold'">
                         <div class="col-9">
                             <h5 class="taskname">{{t.taskName}}</h5>
                         </div>
@@ -53,7 +53,7 @@
                             <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
                         </div>
                     </div>
-                    <div *ngIf="t.status==s && s=='Closed'" class="row align-items-center" [ngClass]="'closed'">
+                    <div appDraggable *ngIf="t.status==s && s=='Closed'" class="row align-items-center" [ngClass]="'closed'">
                         <div class="col-9">
                             <h5 class="taskname">{{t.taskName}}</h5>
                         </div>
