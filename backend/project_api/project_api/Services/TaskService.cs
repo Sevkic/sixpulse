@@ -65,10 +65,7 @@ namespace project_api.Services
         {
             return await _taskRepository.DeleteMemberAsync(UserId, TaskId);
         }
-        public async Task<List<Models.Task>> getTasksForProject(long Id)
-        {
-            return await _taskRepository.getTasksForProject(Id);
-        }
+     
         public async Task<List<Models.TaskStatus>> GetAllTaskStatuses()
         {
             return await _taskRepository.GetAllTaskStatuses();
@@ -112,7 +109,7 @@ namespace project_api.Services
         {
             _taskRepository.deleteTaskLink(linkedTask);
         }
-        public async Task<bool> AddTaskToProjectAsync(TaskDto taskDTO)
+        public async Task<AddTaskToProjectDto> AddTaskToProjectAsync(AddTaskToProjectDto taskDTO)
         {
             return await _taskRepository.AddTaskToProjectAsync(taskDTO);
         }
@@ -140,6 +137,11 @@ namespace project_api.Services
         public void unblockTask(BlockedTaskDto blockedTask)
         {
             _taskRepository.unblockTask(blockedTask);
+        }
+
+        public Task<List<Models.Task>> GetTasksForProject(long projectId, TaskFilterDto filter)
+        {
+            return _taskRepository.GetTasksForProject(projectId, filter);
         }
     }
 }

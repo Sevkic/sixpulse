@@ -5,6 +5,7 @@ using project_api.dto;
 using project_api.Interfaces.RepositoryInterface;
 using project_api.Models;
 using project_api.Models.DTOs;
+using System.Diagnostics;
 
 namespace project_api.Repository
 {
@@ -213,14 +214,48 @@ namespace project_api.Repository
             return await _dataContext.User.FirstOrDefaultAsync(u => u.UserId == UserId);
         }
 
-        public async Task<List<Models.Task>> getTasksForProject(long Id)
+        public async Task<List<Models.Task>> GetTasksForProject(long projectId, TaskFilterDto filter)
         {
-            var tasks = await _dataContext.Tasks.Where(t => t.Project.Id == Id).ToListAsync();
+            var tasksQuery = _dataContext.Tasks
+                                .Include(t => t.Project) 
+                                .Include(t => t.Status) 
+                                .Where(t => t.Project.Id == projectId);
 
-            if (tasks == null)
+            if (filter != null)
             {
-                return null;
+                if (!string.IsNullOrEmpty(filter.Title))
+                {
+                    tasksQuery = tasksQuery.Where(t => t.Name.Contains(filter.Title));
+                }
+
+                if (filter.StartDate.HasValue)
+                {
+                    tasksQuery = tasksQuery.Where(t => t.StartTime >= filter.StartDate);
+                }
+
+                if (filter.EndDate.HasValue)
+                {
+                    tasksQuery = tasksQuery.Where(t => t.EndTime <= filter.EndDate);
+                }
+
+                if (filter.TaskStatusId.HasValue)
+                {
+                    tasksQuery = tasksQuery.Where(t => t.Status.Id == filter.TaskStatusId);
+                }
+
+                if (filter.TaskPriority.HasValue)
+                {
+                    tasksQuery = tasksQuery.Where(t => t.Priority == filter.TaskPriority);
+                }
+
+                if (filter.Assignee != null && filter.Assignee.Any())
+                {
+                    tasksQuery = tasksQuery.Where(t => t.UserTasks.Any(ut => filter.Assignee.Contains(ut.UserId)));
+                }
             }
+
+            var tasks = await tasksQuery.ToListAsync();
+
 
             return tasks;
         }
@@ -326,47 +361,92 @@ namespace project_api.Repository
             _dataContext.LinkedTasks.Add(Linked2);
             _dataContext.SaveChanges();
         }
-        public async Task<bool> AddTaskToProjectAsync(TaskDto taskDto)
+        public async Task<AddTaskToProjectDto> AddTaskToProjectAsync(AddTaskToProjectDto taskDto)
         {
             try
             {
                 var project = await _dataContext.Project.FirstOrDefaultAsync(p => p.Id == taskDto.ProjectId);
                 if (project == null)
                 {
-                    throw new ArgumentException($"Project with  '{taskDto.ProjectId}' project id not found.");
+                    throw new ArgumentException($"Project with '{taskDto.ProjectId}' project id not found.");
                 }
 
-        
-                Console.WriteLine(project);
-                
-                
-
                 var status = await _dataContext.TaskStatus.FirstOrDefaultAsync(t => t.Id == taskDto.StatusId);
-                if (project == null)
+                if (status == null)
                 {
-                    throw new ArgumentException($"Project with  '{taskDto.StatusId}' status id not found.");
+                    throw new ArgumentException($"Task status with '{taskDto.StatusId}' status id not found.");
                 }
 
                 var task = _mapper.Map<Models.Task>(taskDto);
 
                 task.Project = project;
                 task.Status = status;
-           
+
+                if (taskDto.Urls != null && taskDto.Urls.Any())
+                {
+                    var attachments = taskDto.Urls.Select(url => new Attachment { Url = url });
+                    _dataContext.Attachments.AddRange(attachments);
+                }
+
+                if (taskDto.BlockedBy != null && taskDto.BlockedBy.Any())
+                {
+                    var blockedTasks = await _dataContext.Tasks
+                        .Where(t => taskDto.BlockedBy.Contains(t.TaskId))
+                        .ToListAsync();
+
+                    foreach (var blockedTask in blockedTasks)
+                    {
+                        _dataContext.BlockedTasks.Add(new BlockedTasks { FromTask = blockedTask, ToTask = task });
+                    }
+                }
+
+                if (taskDto.Linked != null && taskDto.Linked.Any())
+                {
+                    var linkedTasks = await _dataContext.Tasks
+                        .Where(t => taskDto.Linked.Contains(t.TaskId))
+                        .ToListAsync();
+
+                    foreach (var linkedTask in linkedTasks)
+                    {
+                        _dataContext.LinkedTasks.Add(new LinkedTasks { FirstTask = task, SecondTask = linkedTask });
+                    }
+                }
+
+                if(taskDto.Blocking != null && taskDto.Blocking.Any())
+                {
+                    var blocking = await _dataContext.Tasks
+                        .Where(t => taskDto.Blocking.Contains(t.TaskId))
+                        .ToListAsync();
+                    foreach (var blockingTask in blocking)
+                    {
+                        _dataContext.BlockedTasks.Add(new BlockedTasks { FromTask = task, ToTask = blockingTask });
+                    }
+                }
 
                 _dataContext.Tasks.Add(task);
 
                 await _dataContext.SaveChangesAsync();
 
-                
+                // Dodaj to-do zadatke (to-dos)
+                if (taskDto.ToDos != null && taskDto.ToDos.Any())
+                {
+                    foreach (var todoDescription in taskDto.ToDos)
+                    {
+                        await AddTodoToTask(task.TaskId, todoDescription);
+                    }
+                }
 
+              
 
-                return true;
+                var addedTaskDto = _mapper.Map<AddTaskToProjectDto>(task);
+                return addedTaskDto;
             }
             catch (Exception ex)
             {
                 throw new Exception($"Error adding task to project: {ex.Message}");
             }
         }
+
         public void deleteTaskLink(LinkedTaskDto linkedTask)
         {
             var linked = _dataContext.LinkedTasks.FirstOrDefault(t => t.FirstTaskId == linkedTask.firstTaskId && t.SecondTaskId == linkedTask.secondTaskId);

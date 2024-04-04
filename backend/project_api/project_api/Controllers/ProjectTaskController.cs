@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using project_api.dto;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
 using project_api.Models.DTOs;
@@ -21,15 +22,16 @@ namespace project_api.Controllers
             _projectService = projectService;
         }
 
-        [HttpPost("add")]
-        public async Task<IActionResult> AddTaskToProject([FromBody] TaskDto taskDTO)
+        [HttpPost]
+        [Route("add")]
+        public async Task<IActionResult> AddTaskToProject([FromBody] AddTaskToProjectDto taskDto)
         {
             try
             {
-                var result = await _taskService.AddTaskToProjectAsync(taskDTO);
-                if (result)
+                var result = await _taskService.AddTaskToProjectAsync(taskDto);
+                if (result != null)
                 {
-                    return Ok(taskDTO);
+                    return Ok(result);
                 }
                 else
                 {

@@ -17,7 +17,7 @@ namespace project_api.Services
         }
 
         // PROJECT FUNCTIONS
-        public async Task<Project> CreateAsync(Project project)
+        public async Task<Project> CreateAsync(AddProjectRequestDto project)
         {
             return await projectRepository.CreateAsync(project);
         }
@@ -26,9 +26,9 @@ namespace project_api.Services
             return await projectRepository.DeleteProjectAsync(Id);
         }
 
-        public async Task<List<ProjectDTO>> GetAllProjectForUser(long Id, string filterName)
+        public async Task<List<ProjectDTO>> GetAllProjectForUser(ProjectFilterDto projectFilter)
         {
-            return await projectRepository.GetAllProjectForUser(Id,filterName);
+            return await projectRepository.GetAllProjectForUser(projectFilter);
         }
 
         public async Task<Project> GetByIdAsync(long Id)

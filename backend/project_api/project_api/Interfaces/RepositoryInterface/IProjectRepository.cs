@@ -7,9 +7,9 @@ namespace project_api.Interfaces.RepositoryInterface
     public interface IProjectRepository
     {
         //PROJECT FUNCTIONS
-        Task<List<ProjectDTO>?> GetAllProjectForUser(long Id, string filterName);
+        Task<List<ProjectDTO>?> GetAllProjectForUser(ProjectFilterDto projectFilter);
         Task<Project?> GetByIdAsync(long Id);
-        Task<Project> CreateAsync(Project project);
+        Task<Project> CreateAsync(AddProjectRequestDto project);
         Task<Project?> DeleteProjectAsync(long Id);
         Task<Project>? UpdateAsync(long Id, Project project);
         
