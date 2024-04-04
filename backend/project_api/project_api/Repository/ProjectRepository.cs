@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using AutoMapper;
+using Microsoft.EntityFrameworkCore;
 using project_api.Data;
 using project_api.dto;
 using project_api.Interfaces.RepositoryInterface;
@@ -11,24 +12,37 @@ namespace project_api.Repository
     {
 
         private readonly DataContext dataContext;
+        private readonly IMapper mapper; 
 
-        public ProjectRepository(DataContext dataContext)
+        public ProjectRepository(DataContext dataContext,IMapper mapper)
         {
             this.dataContext = dataContext;
+            this.mapper = mapper;
         }
 
         //PROJECT FUNCTIONS
 
-        public async Task<Project> CreateAsync(Project project)
+        public async Task<Project> CreateAsync(AddProjectRequestDto projectDto)
         {
-            var existingProject = await dataContext.Project.FirstOrDefaultAsync(p => p.name == project.name);
+            var existingProject = await dataContext.Project.FirstOrDefaultAsync(p => p.name == projectDto.name);
 
-            if(existingProject != null)
+            if (existingProject != null)
             {
                 return null;
             }
 
+            var project = mapper.Map<Project>(projectDto);
+
             project.Status = await dataContext.ProjectStatus.FirstOrDefaultAsync(a => a.Id == 1);
+
+            if (projectDto.parentId.HasValue)
+            {
+                var parentProject = await dataContext.Project.FirstOrDefaultAsync(p => p.Id == projectDto.parentId);
+                if (parentProject != null)
+                {
+                    project.parent = parentProject;
+                }
+            }
 
             await dataContext.Project.AddAsync(project);
             await dataContext.SaveChangesAsync();

@@ -10,8 +10,8 @@ namespace project_api.Interfaces.ServiceInterface
         // TASK FUNCTIONS
         Task<List<Models.Task>> GetAllTasksForUserAsync(long UserId,string? filterName, int pageNumber = 1, int pageSize = 1000);
         public Task<Models.Task> GetByIdAsync(long Id);
-        Task<List<Models.Task>> GetTasksForProject(long projectId, TaskFilterDto filter);
-        Task<bool> AddTaskToProjectAsync(TaskDto taskDTO);
+        Task<List<Models.Task>> GetTasksForProject(long Id, TaskFilterDto filter);
+        Task<AddTaskToProjectDto> AddTaskToProjectAsync(AddTaskToProjectDto taskDTO);
 
 
         // TASK TODOS FUNCTIONS
