@@ -33,7 +33,11 @@ namespace project_api.Repository
 
             var project = mapper.Map<Project>(projectDto);
 
-            project.Status = await dataContext.ProjectStatus.FirstOrDefaultAsync(a => a.Id == 1);
+            if (!projectDto.statusId.HasValue)
+            {
+                project.Status = await dataContext.ProjectStatus.FirstOrDefaultAsync(a => a.Id == 1);
+            }
+
 
             if (projectDto.parentId.HasValue)
             {

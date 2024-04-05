@@ -17,7 +17,7 @@ export class AddSubprojectDialogComponent {
 
 
   projectDetails: Subproject = {
-    // status: '',
+    status: 0,
     name: '',
     deadline: new Date(),
     description: '',
