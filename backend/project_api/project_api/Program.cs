@@ -54,6 +54,7 @@ namespace project_api
             builder.Services.AddScoped<ITodoRepository, TodoRepository>();
             builder.Services.AddScoped<IUserActivityService, UserActivityService>();
             builder.Services.AddScoped<IAttachmentService, AttachmentService>();
+            builder.Services.AddScoped<IGlobalRolesService, GlobalRolesService>();
 
             //AutoMapper
             builder.Services.AddAutoMapper(typeof(AutoMapperTask));
