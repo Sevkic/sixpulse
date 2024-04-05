@@ -1,6 +1,6 @@
 import { Directive, OnDestroy, OnInit, TemplateRef, ViewContainerRef } from '@angular/core';
 import { DraggableDirective } from './draggable.directive';
-import { GlobalPositionStrategy, Overlay, OverlayRef, PositionStrategy } from '@angular/cdk/overlay';
+import { GlobalPositionStrategy, Overlay, OverlayRef } from '@angular/cdk/overlay';
 import { TemplatePortal } from '@angular/cdk/portal';
 
 @Directive({
@@ -22,7 +22,6 @@ export class DraggableHelperDirective implements OnInit,OnDestroy {
     this.draggable.dragMove.subscribe(event => this.onDragMove(event));
     this.draggable.dragEnd.subscribe(() =>this.onDragEnd());
   
-    //create an overlay
     this.overlayRef = this.overlay.create({
       positionStrategy: this.positionStrategy
     });
@@ -33,7 +32,6 @@ export class DraggableHelperDirective implements OnInit,OnDestroy {
 
   private onDragStart(event: PointerEvent): void{
 
-    //determine relative position
     const clientRect = this.draggable.element.nativeElement.getBoundingClientRect();
     this.startPosition = {
       x: event.clientX - clientRect.left,
@@ -44,20 +42,16 @@ export class DraggableHelperDirective implements OnInit,OnDestroy {
   private onDragMove(event: PointerEvent): void{
     if(!this.overlayRef.hasAttached())
     {
-      //render the helper
       this.overlayRef.attach(new TemplatePortal(this.templateRef,this.viewContainerRef));
     }
 
-    
-    //position the helper
+
     this.positionStrategy.left(`${event.clientX - this.startPosition.x}px`);
     this.positionStrategy.top(`${event.clientY - this.startPosition.y}px`);
     this.positionStrategy.apply();
   }
 
   private onDragEnd(): void{
-    //remove the helper
-    //this.viewContainerRef.clear();
     this.overlayRef.detach();
   }
 

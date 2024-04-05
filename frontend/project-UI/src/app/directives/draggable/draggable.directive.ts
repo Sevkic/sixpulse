@@ -1,13 +1,8 @@
-import { ContentChild, Directive, ElementRef, HostBinding, HostListener, Input, Output, TemplateRef, ViewContainerRef } from '@angular/core';
-import { EventEmitter } from '@angular/core';
-import { DraggableHelperDirective } from './draggable-helper.directive';
-
+import { Directive, ElementRef, HostBinding, HostListener, Output,EventEmitter } from '@angular/core';
 @Directive({
   selector: '[appDraggable]'
 })
 export class DraggableDirective {
-
-  //private dragging = false;
 
   @HostBinding('class.draggable') draggable = true;
   @HostBinding('attr.touch-action') touchAction = 'none';
@@ -20,15 +15,11 @@ export class DraggableDirective {
 
   constructor(public element: ElementRef) {}
 
-  //@ContentChild(DraggableHelperDirective) helper!: DraggableHelperDirective;
-
 
   @HostListener('pointerdown', ['$event']) 
   onPointerDown(event: PointerEvent) : void{
     this.dragging = true;
     this.dragStart.emit(event);
-
-    //this.helper.onDragStart();
   }
 
   @HostListener('document:pointermove', ['$event']) 
@@ -46,8 +37,6 @@ export class DraggableDirective {
 
     this.dragging=false;
     this.dragEnd.emit(event);
-
-    //this.helper.onDragEnd();
   }
 
 }
