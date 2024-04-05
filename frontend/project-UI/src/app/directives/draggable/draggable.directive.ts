@@ -1,4 +1,4 @@
-import { ContentChild, Directive, HostBinding, HostListener, Input, Output, TemplateRef, ViewContainerRef } from '@angular/core';
+import { ContentChild, Directive, ElementRef, HostBinding, HostListener, Input, Output, TemplateRef, ViewContainerRef } from '@angular/core';
 import { EventEmitter } from '@angular/core';
 import { DraggableHelperDirective } from './draggable-helper.directive';
 
@@ -7,13 +7,18 @@ import { DraggableHelperDirective } from './draggable-helper.directive';
 })
 export class DraggableDirective {
 
-  private dragging = false;
+  //private dragging = false;
 
   @HostBinding('class.draggable') draggable = true;
+  @HostBinding('attr.touch-action') touchAction = 'none';
 
   @Output() dragStart = new EventEmitter<PointerEvent>();
   @Output() dragMove = new EventEmitter<PointerEvent>();
   @Output() dragEnd = new EventEmitter<PointerEvent>();
+
+  @HostBinding('class.dragging') dragging = false;
+
+  constructor(public element: ElementRef) {}
 
   //@ContentChild(DraggableHelperDirective) helper!: DraggableHelperDirective;
 
@@ -26,18 +31,18 @@ export class DraggableDirective {
     //this.helper.onDragStart();
   }
 
-  @HostListener('pointermove', ['$event']) 
+  @HostListener('document:pointermove', ['$event']) 
   onPointerMove(event: PointerEvent) : void{
     if(!this.dragging)
-      return;
+      {return;}
 
       this.dragMove.emit(event);
   }
 
-  @HostListener('pointerup', ['$event']) 
+  @HostListener('document:pointerup', ['$event']) 
   onPointerUp(event: PointerEvent) : void{
     if(!this.dragging)
-      return;
+      {return;}
 
     this.dragging=false;
     this.dragEnd.emit(event);

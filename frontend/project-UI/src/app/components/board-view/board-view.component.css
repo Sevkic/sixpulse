@@ -1,5 +1,4 @@
-@import "@angular/cdk/overlay-prebuilt.css";
-@include cdk-overlay();
+
 
 .container{
     border: 1px solid rgb(177, 172, 172);
@@ -8,6 +7,9 @@
 
 .row{
     margin-top: 20px;
+    &.dragging {
+        background: coral;
+      }
 }
 
 .col{

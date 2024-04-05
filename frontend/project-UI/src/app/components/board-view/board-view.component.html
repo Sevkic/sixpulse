@@ -27,8 +27,19 @@
                         </div>
                         <!-- helper -->
                         
-                        <div *appDraggableHelper class="past-due">
-                            Dragging..
+                        <div *appDraggableHelper class="row align-items-center past-due">
+                            <div class="col-9">
+                                <h5 class="taskname">{{t.taskName}}</h5>
+                            </div>
+                            <div class="col-3">
+                                <img class="img float-end" src="/assets/images/profilepic.png" alt="">
+                            </div>
+                            <div class="col-9">
+                                <p class="info">Subproject {{t.parentId}}</p>
+                            </div>
+                            <div class="col-3">
+                                <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
+                            </div>
                         </div>
                         
                     </div>
@@ -46,6 +57,23 @@
                         <div class="col-3">
                             <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
                         </div>
+
+                        <!-- helper -->
+                        
+                        <div *appDraggableHelper class="row align-items-center past-due">
+                            <div class="col-9">
+                                <h5 class="taskname">{{t.taskName}}</h5>
+                            </div>
+                            <div class="col-3">
+                                <img class="img float-end" src="/assets/images/profilepic.png" alt="">
+                            </div>
+                            <div class="col-9">
+                                <p class="info">Subproject {{t.parentId}}</p>
+                            </div>
+                            <div class="col-3">
+                                <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
+                            </div>
+                        </div>
                     </div>
                     <div *ngIf="t.status==s && s=='On hold'" class="row align-items-center" [ngClass]="'on-hold'"
                     appDraggable>
@@ -61,6 +89,23 @@
                         <div class="col-3">
                             <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
                         </div>
+
+                        <!-- helper -->
+                        
+                        <div *appDraggableHelper class="row align-items-center past-due">
+                            <div class="col-9">
+                                <h5 class="taskname">{{t.taskName}}</h5>
+                            </div>
+                            <div class="col-3">
+                                <img class="img float-end" src="/assets/images/profilepic.png" alt="">
+                            </div>
+                            <div class="col-9">
+                                <p class="info">Subproject {{t.parentId}}</p>
+                            </div>
+                            <div class="col-3">
+                                <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
+                            </div>
+                        </div>
                     </div>
                     <div *ngIf="t.status==s && s=='Closed'" class="row align-items-center" [ngClass]="'closed'"
                     appDraggable>
@@ -75,6 +120,23 @@
                         </div>
                         <div class="col-3">
                             <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
+                        </div>
+
+                        <!-- helper -->
+                        
+                        <div *appDraggableHelper class="row align-items-center past-due">
+                            <div class="col-9">
+                                <h5 class="taskname">{{t.taskName}}</h5>
+                            </div>
+                            <div class="col-3">
+                                <img class="img float-end" src="/assets/images/profilepic.png" alt="">
+                            </div>
+                            <div class="col-9">
+                                <p class="info">Subproject {{t.parentId}}</p>
+                            </div>
+                            <div class="col-3">
+                                <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
+                            </div>
                         </div>
                     </div>
                 </div>
