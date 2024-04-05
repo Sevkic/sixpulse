@@ -6,6 +6,7 @@ import { AppRoutingModule } from './app-routing.module';
 import { MaterialModule } from './material/material.module'; //<-- ovde importovati module iz Angular Material biblioteke
 import { ReactiveFormsModule} from '@angular/forms';
 import { DraggableModule } from './directives/draggable/draggable.module';
+import {OverlayModule} from '@angular/cdk/overlay';
 
 /* COMPONENTS */
 import { AppComponent } from './app.component';

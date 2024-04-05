@@ -15,16 +15,15 @@ export class DraggableDirective {
   @Output() dragMove = new EventEmitter<PointerEvent>();
   @Output() dragEnd = new EventEmitter<PointerEvent>();
 
-  @ContentChild(DraggableHelperDirective) helper!: DraggableHelperDirective;
+  //@ContentChild(DraggableHelperDirective) helper!: DraggableHelperDirective;
 
-  constructor(private viewContainerRef: ViewContainerRef) {}
 
   @HostListener('pointerdown', ['$event']) 
   onPointerDown(event: PointerEvent) : void{
     this.dragging = true;
     this.dragStart.emit(event);
 
-    this.helper.onDragStart();
+    //this.helper.onDragStart();
   }
 
   @HostListener('pointermove', ['$event']) 
@@ -43,7 +42,7 @@ export class DraggableDirective {
     this.dragging=false;
     this.dragEnd.emit(event);
 
-    this.helper.onDragEnd();
+    //this.helper.onDragEnd();
   }
 
 }

@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DraggableDirective } from './draggable.directive';
 import { DraggableHelperDirective } from './draggable-helper.directive';
+import { OverlayModule } from '@angular/cdk/overlay';
 
 
 
@@ -15,7 +16,8 @@ import { DraggableHelperDirective } from './draggable-helper.directive';
     DraggableHelperDirective
   ],
   imports: [
-    CommonModule
+    CommonModule,
+    OverlayModule
   ]
 })
 export class DraggableModule { }
