@@ -1,6 +1,6 @@
 export class Subproject
 {
-   status: number = 0; 
+   statusId: number = 0; 
    name: string = "";
    deadline: Date = new Date();
    description: string = "";

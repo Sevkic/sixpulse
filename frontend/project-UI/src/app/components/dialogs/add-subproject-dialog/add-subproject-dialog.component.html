@@ -5,8 +5,8 @@
         <input type="text" id="name" [(ngModel)]="projectDetails.name" name="name">
     </div>
     <div>
-        <label for="status">Status:</label>
-        <input type="number" id="status" [(ngModel)]="projectDetails.status" name="status">
+        <label for="statusId">Status:</label>
+        <input type="number" id="status" min="0" [(ngModel)]="projectDetails.statusId" name="statusId">
     </div>
     <div>
         <label for="description">Description</label>
@@ -14,7 +14,7 @@
     </div>
     <div>
         <label for="parentId">ID roditeljskog zadatka:</label>
-        <input type="number" id="parentId" [(ngModel)]="projectDetails.parentId" name="parentId">
+        <input type="number" id="parentId" min = 0 [(ngModel)]="projectDetails.parentId" name="parentId">
     </div>
     <div>
         <label for="startDate">Početak:</label>
