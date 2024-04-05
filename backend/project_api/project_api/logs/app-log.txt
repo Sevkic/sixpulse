@@ -5931,3 +5931,862 @@ FROM `Project` AS `p`
 INNER JOIN `ProjectStatus` AS `p0` ON `p`.`StatusId` = `p0`.`Id`
 WHERE `p`.`Id` = @__Id_0
 LIMIT 1
+2024-04-05T20:08:37.5779151Z [Information] Now listening on: http://localhost:5002
+2024-04-05T20:08:37.5812845Z [Information] Application started. Press Ctrl+C to shut down.
+2024-04-05T20:08:37.5821790Z [Information] Hosting environment: Development
+2024-04-05T20:08:37.5826966Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-04-05T20:09:29.3041843Z [Information] Now listening on: http://localhost:5002
+2024-04-05T20:09:29.3111936Z [Information] Application started. Press Ctrl+C to shut down.
+2024-04-05T20:09:29.3129824Z [Information] Hosting environment: Development
+2024-04-05T20:09:29.3140955Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-04-05T21:12:32.0798376Z [Warning] Failed to determine the https port for redirect.
+2024-04-05T21:12:59.7248126Z [Information] Now listening on: http://localhost:5002
+2024-04-05T21:12:59.7278587Z [Information] Application started. Press Ctrl+C to shut down.
+2024-04-05T21:12:59.7285810Z [Information] Hosting environment: Development
+2024-04-05T21:12:59.7291322Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-04-05T21:13:16.9839263Z [Warning] Failed to determine the https port for redirect.
+2024-04-05T21:13:17.8992250Z [Warning] The query uses a row limiting operator ('Skip'/'Take') without an 'OrderBy' operator. This may lead to unpredictable results. If the 'Distinct' operator is used after 'OrderBy', then make sure to use the 'OrderBy' operator after 'Distinct' as the ordering would otherwise get erased.
+2024-04-05T21:13:17.9004715Z [Warning] The query uses a row limiting operator ('Skip'/'Take') without an 'OrderBy' operator. This may lead to unpredictable results. If the 'Distinct' operator is used after 'OrderBy', then make sure to use the 'OrderBy' operator after 'Distinct' as the ordering would otherwise get erased.
+2024-04-05T21:13:18.0824482Z [Information] Executed DbCommand (32ms) [Parameters=[@__UserId_0='?' (DbType = Int64), @__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`ResponsibleUserId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM (
+    SELECT `u`.`TaskId`
+    FROM `UserTasks` AS `u`
+    WHERE `u`.`UserId` = @__UserId_0
+    LIMIT @__p_2 OFFSET @__p_1
+) AS `t`
+INNER JOIN `Tasks` AS `t0` ON `t`.`TaskId` = `t0`.`TaskId`
+INNER JOIN `TaskStatus` AS `t1` ON `t0`.`StatusId` = `t1`.`Id`
+INNER JOIN `Project` AS `p` ON `t0`.`ProjectId` = `p`.`Id`
+2024-04-05T21:13:20.3805491Z [Information] Executed DbCommand (2ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`, `t0`.`Id`, `t0`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Tasks` AS `t`
+INNER JOIN `TaskStatus` AS `t0` ON `t`.`StatusId` = `t0`.`Id`
+INNER JOIN `Project` AS `p` ON `t`.`ProjectId` = `p`.`Id`
+WHERE `t`.`TaskId` = @__Id_0
+LIMIT 1
+2024-04-05T21:13:20.4268224Z [Information] Executed DbCommand (3ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `Tasks` AS `t`
+WHERE `t`.`TaskId` = @__p_0
+LIMIT 1
+2024-04-05T21:13:20.4937335Z [Information] Executed DbCommand (2ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `u0`.`UserId`, `u0`.`Email`, `u0`.`FirstName`, `u0`.`GlobalRoleId`, `u0`.`LastName`, `u0`.`Password`, `u0`.`ProfilePhotoPath`, `u0`.`Username`
+FROM `UserTasks` AS `u`
+INNER JOIN `Tasks` AS `t` ON `u`.`TaskId` = `t`.`TaskId`
+INNER JOIN `User` AS `u0` ON `u`.`UserId` = `u0`.`UserId`
+WHERE `t`.`TaskId` = @__Id_0
+2024-04-05T21:13:20.5036967Z [Information] Executed DbCommand (2ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`ResponsibleUserId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Checked`, `t1`.`Description`, `t1`.`TaskId`
+FROM (
+    SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+    FROM `Tasks` AS `t`
+    WHERE `t`.`TaskId` = @__taskId_0
+    LIMIT 1
+) AS `t0`
+LEFT JOIN `Todos` AS `t1` ON `t0`.`TaskId` = `t1`.`TaskId`
+ORDER BY `t0`.`TaskId`
+2024-04-05T21:13:20.5369129Z [Information] Executed DbCommand (1ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `LinkedTasks` AS `l`
+INNER JOIN `Tasks` AS `t` ON `l`.`SecondTaskId` = `t`.`TaskId`
+WHERE `l`.`FirstTaskId` = @__taskId_0
+2024-04-05T21:13:23.5936775Z [Information] Executed DbCommand (2ms) [Parameters=[@__UserId_0='?' (DbType = Int64), @__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`ResponsibleUserId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM (
+    SELECT `u`.`TaskId`
+    FROM `UserTasks` AS `u`
+    WHERE `u`.`UserId` = @__UserId_0
+    LIMIT @__p_2 OFFSET @__p_1
+) AS `t`
+INNER JOIN `Tasks` AS `t0` ON `t`.`TaskId` = `t0`.`TaskId`
+INNER JOIN `TaskStatus` AS `t1` ON `t0`.`StatusId` = `t1`.`Id`
+INNER JOIN `Project` AS `p` ON `t0`.`ProjectId` = `p`.`Id`
+2024-04-05T21:13:28.3030666Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__projectFilter_UserId_0)
+2024-04-05T21:13:28.3158933Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`
+FROM `ProjectRoleType` AS `p`
+WHERE `p`.`Name` = 'Owner'
+LIMIT 1
+2024-04-05T21:13:28.3273112Z [Information] Executed DbCommand (2ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__projectFilter_UserId_0
+2024-04-05T21:13:28.3580845Z [Information] Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` = 1
+2024-04-05T21:13:30.7120737Z [Information] Executed DbCommand (1ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`, `p0`.`Id`, `p0`.`Name`
+FROM `Project` AS `p`
+INNER JOIN `ProjectStatus` AS `p0` ON `p`.`StatusId` = `p0`.`Id`
+WHERE `p`.`Id` = @__Id_0
+LIMIT 1
+2024-04-05T21:15:46.1496210Z [Information] Executed DbCommand (6ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`, `p0`.`Id`, `p0`.`Name`
+FROM `Project` AS `p`
+INNER JOIN `ProjectStatus` AS `p0` ON `p`.`StatusId` = `p0`.`Id`
+WHERE `p`.`Id` = @__Id_0
+LIMIT 1
+2024-04-05T21:16:21.0551503Z [Information] Executed DbCommand (4ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`, `p0`.`Id`, `p0`.`Name`
+FROM `Project` AS `p`
+INNER JOIN `ProjectStatus` AS `p0` ON `p`.`StatusId` = `p0`.`Id`
+WHERE `p`.`Id` = @__Id_0
+LIMIT 1
+2024-04-05T21:16:27.4300227Z [Information] Executed DbCommand (2ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`, `p0`.`Id`, `p0`.`Name`
+FROM `Project` AS `p`
+INNER JOIN `ProjectStatus` AS `p0` ON `p`.`StatusId` = `p0`.`Id`
+WHERE `p`.`Id` = @__Id_0
+LIMIT 1
+2024-04-05T21:16:27.5009285Z [Information] Executed DbCommand (1ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`, `p0`.`Id`, `p0`.`Name`
+FROM `Project` AS `p`
+INNER JOIN `ProjectStatus` AS `p0` ON `p`.`StatusId` = `p0`.`Id`
+WHERE `p`.`Id` = @__Id_0
+LIMIT 1
+2024-04-05T21:16:33.2259050Z [Information] Executed DbCommand (2ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`, `p0`.`Id`, `p0`.`Name`
+FROM `Project` AS `p`
+INNER JOIN `ProjectStatus` AS `p0` ON `p`.`StatusId` = `p0`.`Id`
+WHERE `p`.`Id` = @__Id_0
+LIMIT 1
+2024-04-05T21:17:08.9096888Z [Information] Executed DbCommand (2ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__projectFilter_UserId_0)
+2024-04-05T21:17:08.9150264Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`
+FROM `ProjectRoleType` AS `p`
+WHERE `p`.`Name` = 'Owner'
+LIMIT 1
+2024-04-05T21:17:08.9179698Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__projectFilter_UserId_0
+2024-04-05T21:17:08.9221356Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` = 1
+2024-04-05T21:17:12.6958122Z [Information] Executed DbCommand (1ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`, `p0`.`Id`, `p0`.`Name`
+FROM `Project` AS `p`
+INNER JOIN `ProjectStatus` AS `p0` ON `p`.`StatusId` = `p0`.`Id`
+WHERE `p`.`Id` = @__Id_0
+LIMIT 1
+2024-04-05T21:17:59.0025670Z [Information] Executed DbCommand (6ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`, `p0`.`Id`, `p0`.`Name`
+FROM `Project` AS `p`
+INNER JOIN `ProjectStatus` AS `p0` ON `p`.`StatusId` = `p0`.`Id`
+WHERE `p`.`Id` = @__Id_0
+LIMIT 1
+2024-04-05T21:19:59.8118930Z [Information] Executed DbCommand (5ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`FirstName`, `u`.`LastName`, `p1`.`Name` AS `RoleName`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p1` ON `p`.`RoleTypeId` = `p1`.`Id`
+WHERE `p0`.`Id` = @__Id_0
+2024-04-05T21:20:01.3321097Z [Information] Executed DbCommand (1ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`, `p0`.`Id`, `p0`.`Name`
+FROM `Project` AS `p`
+INNER JOIN `ProjectStatus` AS `p0` ON `p`.`StatusId` = `p0`.`Id`
+WHERE `p`.`Id` = @__Id_0
+LIMIT 1
+2024-04-05T21:22:56.9214619Z [Information] Executed DbCommand (5ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__projectFilter_UserId_0)
+2024-04-05T21:22:56.9272642Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`
+FROM `ProjectRoleType` AS `p`
+WHERE `p`.`Name` = 'Owner'
+LIMIT 1
+2024-04-05T21:22:56.9309116Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__projectFilter_UserId_0
+2024-04-05T21:22:56.9347517Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` = 1
+2024-04-05T21:23:03.3012391Z [Information] Executed DbCommand (2ms) [Parameters=[@__UserId_0='?' (DbType = Int64), @__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`ResponsibleUserId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM (
+    SELECT `u`.`TaskId`
+    FROM `UserTasks` AS `u`
+    WHERE `u`.`UserId` = @__UserId_0
+    LIMIT @__p_2 OFFSET @__p_1
+) AS `t`
+INNER JOIN `Tasks` AS `t0` ON `t`.`TaskId` = `t0`.`TaskId`
+INNER JOIN `TaskStatus` AS `t1` ON `t0`.`StatusId` = `t1`.`Id`
+INNER JOIN `Project` AS `p` ON `t0`.`ProjectId` = `p`.`Id`
+2024-04-05T21:23:08.3574629Z [Information] Executed DbCommand (13ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`, `t0`.`Id`, `t0`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Tasks` AS `t`
+INNER JOIN `TaskStatus` AS `t0` ON `t`.`StatusId` = `t0`.`Id`
+INNER JOIN `Project` AS `p` ON `t`.`ProjectId` = `p`.`Id`
+WHERE `t`.`TaskId` = @__Id_0
+LIMIT 1
+2024-04-05T21:23:08.3632064Z [Information] Executed DbCommand (3ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `BlockedTasks` AS `b`
+INNER JOIN `Tasks` AS `t` ON `b`.`FromTaskId` = `t`.`TaskId`
+WHERE `b`.`ToTaskId` = @__taskId_0
+2024-04-05T21:23:08.3642137Z [Information] Executed DbCommand (9ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `Tasks` AS `t`
+WHERE `t`.`TaskId` = @__Id_0
+LIMIT 1
+2024-04-05T21:23:08.3684843Z [Information] Executed DbCommand (3ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `BlockedTasks` AS `b`
+INNER JOIN `Tasks` AS `t` ON `b`.`ToTaskId` = `t`.`TaskId`
+WHERE `b`.`FromTaskId` = @__taskId_0
+2024-04-05T21:23:08.3701190Z [Information] Executed DbCommand (5ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`ResponsibleUserId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Checked`, `t1`.`Description`, `t1`.`TaskId`
+FROM (
+    SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+    FROM `Tasks` AS `t`
+    WHERE `t`.`TaskId` = @__taskId_0
+    LIMIT 1
+) AS `t0`
+LEFT JOIN `Todos` AS `t1` ON `t0`.`TaskId` = `t1`.`TaskId`
+ORDER BY `t0`.`TaskId`
+2024-04-05T21:23:08.3819559Z [Information] Executed DbCommand (2ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `u0`.`UserId`, `u0`.`Email`, `u0`.`FirstName`, `u0`.`GlobalRoleId`, `u0`.`LastName`, `u0`.`Password`, `u0`.`ProfilePhotoPath`, `u0`.`Username`
+FROM `UserTasks` AS `u`
+INNER JOIN `Tasks` AS `t` ON `u`.`TaskId` = `t`.`TaskId`
+INNER JOIN `User` AS `u0` ON `u`.`UserId` = `u0`.`UserId`
+WHERE `t`.`TaskId` = @__Id_0
+2024-04-05T21:23:08.4158450Z [Information] Executed DbCommand (1ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `LinkedTasks` AS `l`
+INNER JOIN `Tasks` AS `t` ON `l`.`SecondTaskId` = `t`.`TaskId`
+WHERE `l`.`FirstTaskId` = @__taskId_0
+2024-04-05T21:23:09.8956774Z [Information] Executed DbCommand (2ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__projectFilter_UserId_0)
+2024-04-05T21:23:09.8994934Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`
+FROM `ProjectRoleType` AS `p`
+WHERE `p`.`Name` = 'Owner'
+LIMIT 1
+2024-04-05T21:23:09.9030792Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__projectFilter_UserId_0
+2024-04-05T21:23:09.9069961Z [Information] Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` = 1
+2024-04-05T21:23:25.2403649Z [Information] Executed DbCommand (2ms) [Parameters=[@__UserId_0='?' (DbType = Int64), @__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`ResponsibleUserId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM (
+    SELECT `u`.`TaskId`
+    FROM `UserTasks` AS `u`
+    WHERE `u`.`UserId` = @__UserId_0
+    LIMIT @__p_2 OFFSET @__p_1
+) AS `t`
+INNER JOIN `Tasks` AS `t0` ON `t`.`TaskId` = `t0`.`TaskId`
+INNER JOIN `TaskStatus` AS `t1` ON `t0`.`StatusId` = `t1`.`Id`
+INNER JOIN `Project` AS `p` ON `t0`.`ProjectId` = `p`.`Id`
+2024-04-05T21:23:25.7249200Z [Information] Executed DbCommand (2ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__projectFilter_UserId_0)
+2024-04-05T21:23:25.7280138Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`
+FROM `ProjectRoleType` AS `p`
+WHERE `p`.`Name` = 'Owner'
+LIMIT 1
+2024-04-05T21:23:25.7314768Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__projectFilter_UserId_0
+2024-04-05T21:23:25.7352623Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` = 1
+2024-04-05T21:23:46.8244204Z [Information] Executed DbCommand (7ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__projectFilter_UserId_0)
+2024-04-05T21:23:46.8466065Z [Information] Executed DbCommand (8ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`
+FROM `ProjectRoleType` AS `p`
+WHERE `p`.`Name` = 'Owner'
+LIMIT 1
+2024-04-05T21:23:46.8501015Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`
+FROM `ProjectRoleType` AS `p`
+WHERE `p`.`Name` = 'Owner'
+LIMIT 1
+2024-04-05T21:23:46.8508534Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__projectFilter_UserId_0
+2024-04-05T21:23:46.8547129Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__projectFilter_UserId_0
+2024-04-05T21:23:46.8557527Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` = 1
+2024-04-05T21:23:46.8581366Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` = 1
+2024-04-05T21:23:47.0098712Z [Information] Executed DbCommand (2ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__projectFilter_UserId_0)
+2024-04-05T21:23:47.0139729Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`
+FROM `ProjectRoleType` AS `p`
+WHERE `p`.`Name` = 'Owner'
+LIMIT 1
+2024-04-05T21:23:47.0176308Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__projectFilter_UserId_0
+2024-04-05T21:23:47.0221778Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` = 1
+2024-04-05T21:23:50.3803091Z [Information] Executed DbCommand (2ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__projectFilter_UserId_0)
+2024-04-05T21:23:50.3842058Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`
+FROM `ProjectRoleType` AS `p`
+WHERE `p`.`Name` = 'Owner'
+LIMIT 1
+2024-04-05T21:23:50.3873381Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__projectFilter_UserId_0
+2024-04-05T21:23:50.3905923Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` = 1
+2024-04-05T21:24:59.8758195Z [Information] Executed DbCommand (2ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__projectFilter_UserId_0)
+2024-04-05T21:24:59.8813848Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`
+FROM `ProjectRoleType` AS `p`
+WHERE `p`.`Name` = 'Owner'
+LIMIT 1
+2024-04-05T21:24:59.8845627Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__projectFilter_UserId_0
+2024-04-05T21:24:59.8878607Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` = 1
+2024-04-05T21:26:27.9930910Z [Information] Executed DbCommand (3ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__projectFilter_UserId_0)
+2024-04-05T21:26:27.9968348Z [Information] Executed DbCommand (6ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__projectFilter_UserId_0)
+2024-04-05T21:26:28.0067766Z [Information] Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`
+FROM `ProjectRoleType` AS `p`
+WHERE `p`.`Name` = 'Owner'
+LIMIT 1
+2024-04-05T21:26:28.0300580Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__projectFilter_UserId_0
+2024-04-05T21:26:28.0309048Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__projectFilter_UserId_0
+2024-04-05T21:26:28.0347072Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` = 1
+2024-04-05T21:26:28.0358123Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` = 1
+2024-04-05T21:26:48.0272498Z [Information] Executed DbCommand (2ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__projectFilter_UserId_0)
+2024-04-05T21:26:48.0303366Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`
+FROM `ProjectRoleType` AS `p`
+WHERE `p`.`Name` = 'Owner'
+LIMIT 1
+2024-04-05T21:26:48.0332222Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__projectFilter_UserId_0
+2024-04-05T21:26:48.0370154Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` = 1
+2024-04-05T21:27:08.0106298Z [Information] Executed DbCommand (2ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__projectFilter_UserId_0)
+2024-04-05T21:27:08.0135698Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`
+FROM `ProjectRoleType` AS `p`
+WHERE `p`.`Name` = 'Owner'
+LIMIT 1
+2024-04-05T21:27:08.0165181Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__projectFilter_UserId_0
+2024-04-05T21:27:08.0209846Z [Information] Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` = 1
+2024-04-05T21:27:39.9655436Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__projectFilter_UserId_0)
+2024-04-05T21:27:39.9713725Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`
+FROM `ProjectRoleType` AS `p`
+WHERE `p`.`Name` = 'Owner'
+LIMIT 1
+2024-04-05T21:27:39.9744769Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__projectFilter_UserId_0
+2024-04-05T21:27:39.9777374Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` = 1
+2024-04-05T21:27:48.2885065Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__projectFilter_UserId_0)
+2024-04-05T21:27:48.2939839Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`
+FROM `ProjectRoleType` AS `p`
+WHERE `p`.`Name` = 'Owner'
+LIMIT 1
+2024-04-05T21:27:48.2969248Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__projectFilter_UserId_0
+2024-04-05T21:27:48.3005380Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` = 1
+2024-04-05T21:27:49.6551768Z [Information] Executed DbCommand (2ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__projectFilter_UserId_0)
+2024-04-05T21:27:49.6579898Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`
+FROM `ProjectRoleType` AS `p`
+WHERE `p`.`Name` = 'Owner'
+LIMIT 1
+2024-04-05T21:27:49.6615400Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__projectFilter_UserId_0
+2024-04-05T21:27:49.6650160Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` = 1
+2024-04-05T21:31:55.6846355Z [Information] Executed DbCommand (3ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__projectFilter_UserId_0)
+2024-04-05T21:31:55.6878454Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`
+FROM `ProjectRoleType` AS `p`
+WHERE `p`.`Name` = 'Owner'
+LIMIT 1
+2024-04-05T21:31:55.6908401Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__projectFilter_UserId_0
+2024-04-05T21:31:55.6950216Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` = 1
+2024-04-05T21:34:12.2673665Z [Information] Executed DbCommand (4ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__projectFilter_UserId_0)
+2024-04-05T21:34:12.2741077Z [Information] Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`
+FROM `ProjectRoleType` AS `p`
+WHERE `p`.`Name` = 'Owner'
+LIMIT 1
+2024-04-05T21:34:12.2772393Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__projectFilter_UserId_0
+2024-04-05T21:34:12.2812093Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` = 1
+2024-04-05T21:34:12.3187912Z [Information] Executed DbCommand (2ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__projectFilter_UserId_0)
+2024-04-05T21:34:12.3223249Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`
+FROM `ProjectRoleType` AS `p`
+WHERE `p`.`Name` = 'Owner'
+LIMIT 1
+2024-04-05T21:34:12.3257679Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__projectFilter_UserId_0
+2024-04-05T21:34:12.3302383Z [Information] Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` = 1
+2024-04-05T21:37:12.8484591Z [Information] Executed DbCommand (8ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__projectFilter_UserId_0)
+2024-04-05T21:37:12.8600519Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`
+FROM `ProjectRoleType` AS `p`
+WHERE `p`.`Name` = 'Owner'
+LIMIT 1
+2024-04-05T21:37:12.8784151Z [Information] Executed DbCommand (8ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__projectFilter_UserId_0
+2024-04-05T21:37:12.8877512Z [Information] Executed DbCommand (8ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`
+FROM `ProjectRoleType` AS `p`
+WHERE `p`.`Name` = 'Owner'
+LIMIT 1
+2024-04-05T21:37:12.8887034Z [Information] Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` = 1
+2024-04-05T21:37:12.8913114Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__projectFilter_UserId_0
+2024-04-05T21:37:12.8953720Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` = 1
+2024-04-05T21:42:15.5304372Z [Information] Executed DbCommand (2ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__projectFilter_UserId_0)
+2024-04-05T21:42:15.5396919Z [Information] Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`
+FROM `ProjectRoleType` AS `p`
+WHERE `p`.`Name` = 'Owner'
+LIMIT 1
+2024-04-05T21:42:15.5448886Z [Information] Executed DbCommand (2ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__projectFilter_UserId_0
+2024-04-05T21:42:15.5638777Z [Information] Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` = 1
+2024-04-05T21:42:15.5791998Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__projectFilter_UserId_0
+2024-04-05T21:42:15.5831195Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` = 1
+2024-04-05T21:42:19.8294361Z [Information] Executed DbCommand (2ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__projectFilter_UserId_0)
+2024-04-05T21:42:19.8322729Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`
+FROM `ProjectRoleType` AS `p`
+WHERE `p`.`Name` = 'Owner'
+LIMIT 1
+2024-04-05T21:42:19.8350384Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__projectFilter_UserId_0
+2024-04-05T21:42:19.8384375Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` = 1
+2024-04-05T21:42:21.7539850Z [Information] Executed DbCommand (1ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`, `p0`.`Id`, `p0`.`Name`
+FROM `Project` AS `p`
+INNER JOIN `ProjectStatus` AS `p0` ON `p`.`StatusId` = `p0`.`Id`
+WHERE `p`.`Id` = @__Id_0
+LIMIT 1
+2024-04-05T21:47:05.3628337Z [Information] Executed DbCommand (2ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`, `p0`.`Id`, `p0`.`Name`
+FROM `Project` AS `p`
+INNER JOIN `ProjectStatus` AS `p0` ON `p`.`StatusId` = `p0`.`Id`
+WHERE `p`.`Id` = @__Id_0
+LIMIT 1
+2024-04-05T21:47:05.3762661Z [Information] Executed DbCommand (2ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`, `p0`.`Id`, `p0`.`Name`
+FROM `Project` AS `p`
+INNER JOIN `ProjectStatus` AS `p0` ON `p`.`StatusId` = `p0`.`Id`
+WHERE `p`.`Id` = @__Id_0
+LIMIT 1
+2024-04-05T21:48:47.0002534Z [Information] Executed DbCommand (2ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`, `p0`.`Id`, `p0`.`Name`
+FROM `Project` AS `p`
+INNER JOIN `ProjectStatus` AS `p0` ON `p`.`StatusId` = `p0`.`Id`
+WHERE `p`.`Id` = @__Id_0
+LIMIT 1
+2024-04-05T21:48:47.0264278Z [Information] Executed DbCommand (1ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`, `p0`.`Id`, `p0`.`Name`
+FROM `Project` AS `p`
+INNER JOIN `ProjectStatus` AS `p0` ON `p`.`StatusId` = `p0`.`Id`
+WHERE `p`.`Id` = @__Id_0
+LIMIT 1
+2024-04-05T21:49:57.7151809Z [Information] Executed DbCommand (2ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`, `p0`.`Id`, `p0`.`Name`
+FROM `Project` AS `p`
+INNER JOIN `ProjectStatus` AS `p0` ON `p`.`StatusId` = `p0`.`Id`
+WHERE `p`.`Id` = @__Id_0
+LIMIT 1
+2024-04-05T21:50:01.2166755Z [Information] Executed DbCommand (2ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`, `p0`.`Id`, `p0`.`Name`
+FROM `Project` AS `p`
+INNER JOIN `ProjectStatus` AS `p0` ON `p`.`StatusId` = `p0`.`Id`
+WHERE `p`.`Id` = @__Id_0
+LIMIT 1
+2024-04-05T21:50:04.2309405Z [Information] Executed DbCommand (2ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`, `p0`.`Id`, `p0`.`Name`
+FROM `Project` AS `p`
+INNER JOIN `ProjectStatus` AS `p0` ON `p`.`StatusId` = `p0`.`Id`
+WHERE `p`.`Id` = @__Id_0
+LIMIT 1
+2024-04-05T21:50:08.9723434Z [Information] Executed DbCommand (2ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`, `p0`.`Id`, `p0`.`Name`
+FROM `Project` AS `p`
+INNER JOIN `ProjectStatus` AS `p0` ON `p`.`StatusId` = `p0`.`Id`
+WHERE `p`.`Id` = @__Id_0
+LIMIT 1
+2024-04-05T21:50:12.6225117Z [Information] Executed DbCommand (2ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`, `p0`.`Id`, `p0`.`Name`
+FROM `Project` AS `p`
+INNER JOIN `ProjectStatus` AS `p0` ON `p`.`StatusId` = `p0`.`Id`
+WHERE `p`.`Id` = @__Id_0
+LIMIT 1
+2024-04-05T21:50:33.0232932Z [Information] Executed DbCommand (2ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`, `p0`.`Id`, `p0`.`Name`
+FROM `Project` AS `p`
+INNER JOIN `ProjectStatus` AS `p0` ON `p`.`StatusId` = `p0`.`Id`
+WHERE `p`.`Id` = @__Id_0
+LIMIT 1
+2024-04-05T21:50:49.3122914Z [Information] Executed DbCommand (2ms) [Parameters=[@__projectDto_name_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Project` AS `p`
+WHERE `p`.`name` = @__projectDto_name_0
+LIMIT 1
+2024-04-05T21:50:49.3203305Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`Name`
+FROM `ProjectStatus` AS `p`
+WHERE `p`.`Id` = 1
+LIMIT 1
+2024-04-05T21:50:49.3269784Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectDto_parentId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Project` AS `p`
+WHERE `p`.`Id` = @__projectDto_parentId_0
+LIMIT 1
+2024-04-05T21:50:49.4343063Z [Information] Executed DbCommand (8ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = DateTime), @p2='?' (Size = 4000), @p3='?' (Size = 4000), @p4='?' (DbType = Int64), @p5='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+INSERT INTO `Project` (`StatusId`, `deadline`, `description`, `name`, `parentId`, `startline`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5);
+SELECT `Id`
+FROM `Project`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();

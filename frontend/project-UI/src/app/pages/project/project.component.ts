@@ -4,6 +4,7 @@ import { Project } from '../../models/project.model';
 import { ProjectService } from '../../services/project.service';
 import { Dialog } from '@angular/cdk/dialog';
 import { NewTaskDialogComponent } from '../../components/new-task-dialog/new-task-dialog.component';
+import { AddSubprojectDialogComponent } from '../../components/dialogs/add-subproject-dialog/add-subproject-dialog.component';
 
 @Component({
   selector: 'app-project',
@@ -15,7 +16,7 @@ export class ProjectComponent implements OnInit{
   project?: Project | undefined;
   projectId: number = 0;
 
-  constructor(private route: ActivatedRoute, public dialog: Dialog){
+  constructor(private route: ActivatedRoute, public dialog: Dialog, private addSubProject : AddSubprojectDialogComponent){
   }
 
   ngOnInit(){
@@ -28,6 +29,7 @@ export class ProjectComponent implements OnInit{
           this.project = project;
         },
         error: (response) => {
+          console.log("Oprem");
           console.log(response);
         }
       }
@@ -50,4 +52,17 @@ export class ProjectComponent implements OnInit{
       console.log('The dialog was closed')
     });
   }
+
+  openAddSubprojectDialog(): void {
+    const dialogRef = this.dialog.open(AddSubprojectDialogComponent, {
+      width: '400px', 
+    });
+
+    dialogRef.closed.subscribe(result => {
+      console.log('The dialog was closed');
+    });
+  }
+
+ 
+  
 }

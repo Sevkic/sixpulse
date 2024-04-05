@@ -14,7 +14,8 @@ export class Project {
    deadline: Date = new Date();
    description: string = "";
    startline: Date = new Date();
-    leaders = [];
+   leaders = [];
+   parentId = -1;
 }
 
 export interface ProjectStatus
@@ -29,4 +30,5 @@ export interface ProjectEdit
     description: string;
     deadline: Date;
     startline: Date;
+    parentId: number;
 }

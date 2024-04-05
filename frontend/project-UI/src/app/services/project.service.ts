@@ -4,6 +4,7 @@ import { Project, ProjectEdit, ProjectStatus } from '../models/project.model';
 import { Member } from '../models/member.model';
 import { ITask, ITaskStatus, Task, TaskDto } from '../models/task.model';
 import { Observable } from 'rxjs';
+import { Subproject } from '../models/subproject.model';
 
 @Injectable({
   providedIn: 'root'
@@ -64,6 +65,10 @@ export class ProjectService {
     return this.http.put(this.url + "/Project/" + projectId, projectDetails);
   }
 
+  addSubProject(projectDetails: Subproject) 
+  {
+    return this.http.post(this.url + "/Project/project/create",projectDetails);
+  }
   /*
   addTaskStatus(projectId: number, statusName: string) : Observable<any>
   {
@@ -89,7 +94,8 @@ export class ProjectService {
         deadline: new Date(),
         description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
         status: "ACTIVE",
-        leaders: []
+        leaders: [],
+        parentId: 1
       },
       {
         id: 2,
@@ -98,7 +104,8 @@ export class ProjectService {
         deadline: new Date(),
         description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
         status: "ACTIVE",
-        leaders: []
+        leaders: [],
+        parentId: 1
       },
       {
         id: 3,
@@ -107,7 +114,9 @@ export class ProjectService {
         deadline: new Date(),
         description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
         status: "ACTIVE",
-        leaders: []
+        leaders: [],
+        parentId: 1
+
       },
       {
         id: 4,
@@ -116,7 +125,8 @@ export class ProjectService {
         deadline: new Date(),
         description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
         status: "ACTIVE",
-        leaders: []
+        leaders: [],
+        parentId: 1
       },
     ];
   }
@@ -220,6 +230,8 @@ export class ProjectService {
     ];
   }
 
+
+
   getProjectTaskStatus(projectId: number) : ITaskStatus[]{
     return [
       {
@@ -244,6 +256,7 @@ export class ProjectService {
       }
     ];
   }
+
 
 
 }

@@ -3,7 +3,7 @@ import { NgModule } from '@angular/core';
 import { BrowserModule, provideClientHydration } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { MaterialModule } from './material/material.module'; //<-- ovde importovati module iz Angular Material biblioteke
-import { ReactiveFormsModule} from '@angular/forms';
+import { ReactiveFormsModule, FormsModule} from '@angular/forms';
 import { faClock } from '@fortawesome/free-solid-svg-icons';
 import { NgxFileDropModule } from 'ngx-file-drop';
 
@@ -44,6 +44,7 @@ import { AddBlockedByTaskDialogComponent } from './components/dialogs/add-blocke
 import { AddBlockingTaskDialogComponent } from './components/dialogs/add-blocking-task-dialog/add-blocking-task-dialog.component';
 import { AddLinkedTaskDialogComponent } from './components/dialogs/add-linked-task-dialog/add-linked-task-dialog.component';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { AddSubprojectDialogComponent } from './components/dialogs/add-subproject-dialog/add-subproject-dialog.component';
 
 @NgModule({
   declarations: [
@@ -70,6 +71,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
     AddBlockedByTaskDialogComponent,
     AddBlockingTaskDialogComponent,
     AddLinkedTaskDialogComponent,
+    AddSubprojectDialogComponent,
   ],
   imports: [
     CommonModule,
@@ -85,6 +87,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
     BrowserAnimationsModule,
     ToastrModule.forRoot(),
     MatTooltipModule,
+    FormsModule,
   ],
   providers: [
     provideClientHydration(),
@@ -93,7 +96,8 @@ import { MatTooltipModule } from '@angular/material/tooltip';
     provideAnimations(),
     provideToastr(),
     {provide: DEFAULT_DIALOG_CONFIG, useValue: {hasBackdrop: true}},
-    { provide: MAT_DIALOG_DATA, useValue: {} }
+    { provide: MAT_DIALOG_DATA, useValue: {} },
+    AddSubprojectDialogComponent,
   ],
   bootstrap: [AppComponent]
 })

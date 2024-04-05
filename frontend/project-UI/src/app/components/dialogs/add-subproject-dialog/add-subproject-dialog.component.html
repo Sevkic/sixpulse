@@ -1,0 +1,28 @@
+<div>
+    <h2>Dodavanje podzadatka</h2>
+    <div>
+        <label for="name">Ime:</label>
+        <input type="text" id="name" [(ngModel)]="projectDetails.name" name="name">
+    </div>
+    <!-- <div>
+        <label for="status">Status:</label>
+        <input type="text" id="status" [(ngModel)]="projectDetails.status" name="status">
+    </div> -->
+    <div>
+        <label for="description">Description</label>
+        <input type="text" id="description" [(ngModel)]="projectDetails.description" name="description">
+    </div>
+    <div>
+        <label for="parentId">ID roditeljskog zadatka:</label>
+        <input type="number" id="parentId" [(ngModel)]="projectDetails.parentId" name="parentId">
+    </div>
+    <div>
+        <label for="startDate">Početak:</label>
+        <input type="date" id="startDate" [(ngModel)]="projectDetails.startline" name="startDate">
+    </div>
+    <div>
+        <label for="endDate">Završetak:</label>
+        <input type="date" id="endDate" [(ngModel)]="projectDetails.deadline" name="endDate">
+    </div>
+    <button class="btn btn-primary" (click)="addSubProject()">Dodaj podzadatak</button>
+</div>
