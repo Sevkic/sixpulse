@@ -12,7 +12,7 @@
                 <!-- Staticki sam dodelio klase za css, smisliti neku ideju kako to da se odradi dinamicki za svaki moguci status, sto ugradjeni, sto custom -->
                 <div *ngFor="let t of taskovi">
                     <div *ngIf="t.status==s && s=='Past due'" class="row align-items-center" [ngClass]="'past-due'"
-                    appDraggable>
+                    appDraggable [helper]="helper">
                         <div class="col-9">
                             <h5 class="taskname">{{t.taskName}}</h5>
                         </div>
@@ -26,6 +26,11 @@
                             <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
                         </div>
                     </div>
+                    <ng-template #helper >
+                        <div class="past-due">
+                            Draging..
+                        </div>
+                    </ng-template>
                     <div *ngIf="t.status==s && s=='In progress'" class="row align-items-center" [ngClass]="'in-progress'"
                     appDraggable>
                         <div class="col-9">

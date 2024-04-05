@@ -1,4 +1,4 @@
-import { Directive, HostBinding, HostListener, Output } from '@angular/core';
+import { Directive, HostBinding, HostListener, Input, Output, TemplateRef, ViewContainerRef } from '@angular/core';
 import { EventEmitter } from '@angular/core';
 
 @Directive({
@@ -14,10 +14,17 @@ export class DraggableDirective {
   @Output() dragMove = new EventEmitter<PointerEvent>();
   @Output() dragEnd = new EventEmitter<PointerEvent>();
 
+  @Input() helper!: TemplateRef<any>;
+
+  constructor(private viewContainerRef: ViewContainerRef) {}
+
   @HostListener('pointerdown', ['$event']) 
   onPointerDown(event: PointerEvent) : void{
     this.dragging = true;
     this.dragStart.emit(event);
+
+    //render the helper
+    this.viewContainerRef.createEmbeddedView(this.helper);
   }
 
   @HostListener('pointermove', ['$event']) 
@@ -35,6 +42,9 @@ export class DraggableDirective {
 
     this.dragging=false;
     this.dragEnd.emit(event);
+
+    //remove the helper
+    this.viewContainerRef.clear();
   }
 
 }
