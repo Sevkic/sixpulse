@@ -1,10 +1,22 @@
-import { Directive } from '@angular/core';
+import { Directive, TemplateRef, ViewContainerRef } from '@angular/core';
 
 @Directive({
-  selector: '[appDraggableHelper]'
+  selector: '[appDraggableHelper]',
+  exportAs: 'appDraggableHelper'
 })
 export class DraggableHelperDirective {
 
-  constructor() { }
+  constructor(private templateRef: TemplateRef<any>,
+              private viewContainerRef: ViewContainerRef) { }
+
+  onDragStart(): void{
+    //render the helper
+    this.viewContainerRef.createEmbeddedView(this.templateRef);
+  }
+
+  onDragEnd(): void{
+    //remove the helper
+    this.viewContainerRef.clear();
+  }
 
 }

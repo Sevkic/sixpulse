@@ -11,7 +11,8 @@ import { DraggableHelperDirective } from './draggable-helper.directive';
     DraggableHelperDirective
   ],
   exports: [
-    DraggableDirective
+    DraggableDirective,
+    DraggableHelperDirective
   ],
   imports: [
     CommonModule
