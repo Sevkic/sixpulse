@@ -24,10 +24,6 @@ export class BoardViewComponent implements OnInit{
     {taskId:5,parentId:2,taskName:"task 5",deadline:new Date(),status:'Closed'}
   ]
 
-  nizovi =[this.pastDue,this.inProgress,this.onHold,this.closed];
-
-
-  
 
   ngOnInit(){
     
@@ -44,4 +40,19 @@ export class BoardViewComponent implements OnInit{
   onDragEnd() : void{
     console.log("drag end");
   }
+
+  move(task: Task,toList: Task[],status: string) {
+    remove(task,this.pastDue);
+    remove(task,this.inProgress);
+    remove(task,this.onHold);
+    remove(task,this.closed);
+    task.status=status;
+    toList.push(task);
+  }
 }
+function remove(task: Task, list: { taskId: number; parentId: number; taskName: string; deadline: Date; status: string; }[]) {
+  if(list.indexOf(task) != -1){
+    list.splice(list.indexOf(task),1)
+  }
+}
+
