@@ -44,6 +44,7 @@ import { AddBlockedByTaskDialogComponent } from './components/dialogs/add-blocke
 import { AddBlockingTaskDialogComponent } from './components/dialogs/add-blocking-task-dialog/add-blocking-task-dialog.component';
 import { AddLinkedTaskDialogComponent } from './components/dialogs/add-linked-task-dialog/add-linked-task-dialog.component';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { TaskListViewComponent } from './components/task-list-view/task-list-view.component';
 
 @NgModule({
   declarations: [
@@ -70,6 +71,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
     AddBlockedByTaskDialogComponent,
     AddBlockingTaskDialogComponent,
     AddLinkedTaskDialogComponent,
+    TaskListViewComponent,
   ],
   imports: [
     CommonModule,

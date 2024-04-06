@@ -15,6 +15,7 @@ import { BoardViewComponent } from './components/board-view/board-view.component
 import { TimelineViewComponent } from './components/timeline-view/timeline-view.component';
 import { NewTaskComponent } from './pages/new-task/new-task.component';
 import { TaskDetailsComponent } from './pages/task-details/task-details.component';
+import { TaskListViewComponent } from './components/task-list-view/task-list-view.component';
 
 const routes: Routes = [
   {
@@ -46,6 +47,10 @@ const routes: Routes = [
         component: ProjectComponent
       },
       {
+        path: "projects/project/:id/tasks",
+        component: TaskListViewComponent
+      },
+      {
         path: "projects",
         component: ProjectsComponent,
         title: "Projects"
@@ -63,11 +68,11 @@ const routes: Routes = [
   },
   {
     path: "home",
-    component: HomeComponent, 
+    component: HomeComponent,
     title: "Home page",
     children: [
       {
-        path: "", 
+        path: "",
         component: NavbarComponent,
         outlet: "header"
       }
