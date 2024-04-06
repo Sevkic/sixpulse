@@ -5,6 +5,7 @@ import { DraggableHelperDirective } from './draggable-helper.directive';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { DroppableDirective } from './droppable.directive';
 import { DropzoneDirective } from './dropzone.directive';
+import { DroppableService } from '../../services/droppable.service';
 
 
 
@@ -17,11 +18,16 @@ import { DropzoneDirective } from './dropzone.directive';
   ],
   exports: [
     DraggableDirective,
-    DraggableHelperDirective
+    DraggableHelperDirective,
+    DroppableDirective,
+    DropzoneDirective
   ],
   imports: [
     CommonModule,
     OverlayModule
+  ],
+  providers: [
+    DroppableService
   ]
 })
 export class DraggableModule { }
