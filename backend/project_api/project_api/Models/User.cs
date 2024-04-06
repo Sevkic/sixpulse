@@ -9,6 +9,7 @@
         public string Password { get; set; }
         public string Email { get; set; }
         public string? ProfilePhotoPath { get; set; }
+        public long GlobalRoleId { get; set; }
         public GlobalRole GlobalRole { get; set; }
         public ICollection<Comment> Comments { get; set; }
         public ICollection<UserTask> UserTasks { get; set; }

@@ -6,8 +6,7 @@
         public string LastName {  get; set; }
         public string Username {  get; set; }
         public string Email { get; set; }
-        // ovo nam treba za account update?
-        //private string password;
-        //public List<ProjectDTO> userProjects {  get; set; }
+        public string GlobalRole { get; set; }
+        public string ProfileImage {  get; set; }
     }
 }
