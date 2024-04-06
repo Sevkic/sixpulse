@@ -143,5 +143,10 @@ namespace project_api.Services
         {
             return _taskRepository.GetTasksForProject(projectId, filter);
         }
+
+        public async Task<List<GanntTaskDto>> getAllTasksForProjects(long id)
+        {
+            return await _taskRepository.getAllTasksForProjects(id);
+        }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 using project_api.Data;
 using project_api.dto;
@@ -527,6 +528,36 @@ namespace project_api.Repository
                 _dataContext.BlockedTasks.Remove(blocked);
                 _dataContext.SaveChanges();
             }
+        }
+
+        public async Task<List<GanntTaskDto>> getAllTasksForProjects(long id)
+        {
+
+            var existingProject = await _dataContext.Project.FirstOrDefaultAsync(t => t.Id == id);
+
+            if(existingProject == null)
+            {
+                return null;
+            }
+
+
+            var tasks = await _dataContext.Tasks
+            .Include(t => t.Project)
+            .Include(t => t.LinkedTasks)
+            .Where(t => t.Project.Id == id || t.Project.parent.Id == id)
+            .Select(t => new GanntTaskDto
+            {
+                id = t.TaskId.ToString(),
+                title = t.Name,
+                start = new DateTimeOffset(t.StartTime).ToUnixTimeSeconds(),
+                end = new DateTimeOffset(t.EndTime).ToUnixTimeSeconds(),
+                group_id = t.Project.Id.ToString(),
+                links = t.LinkedTasks.Select(lt => lt.SecondTaskId.ToString()).ToArray(),
+                //progress = t.Progress // Pretpostavljam da se progres čuva u bazi kao nullable long?
+            })
+            .ToListAsync();
+
+            return tasks;
         }
     }
 }

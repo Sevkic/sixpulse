@@ -1,8 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { finalize, of } from 'rxjs';
 import { delay } from 'rxjs/operators';
-import { random, randomItems } from './helper';
-import { GanttBaselineItem, GanttItem, GanttPrintService, GanttSelectedEvent, GanttTableDragDroppedEvent, GanttTableDragEndedEvent, GanttTableDragStartedEvent, GanttView, GanttViewType, NgxGanttComponent } from '@worktile/gantt';
+import { GanttBaselineItem, GanttGroup, GanttItem, GanttPrintService, GanttSelectedEvent, GanttTableDragDroppedEvent, GanttTableDragEndedEvent, GanttTableDragStartedEvent, GanttView, GanttViewType, NgxGanttComponent } from '@worktile/gantt';
 
 
 @Component({
@@ -27,7 +26,7 @@ export class TimelineViewComponent implements OnInit {
     loading = false;
 
     items: GanttItem[] = [
-      { id: '000001', title: 'Task 1', start: 1617361997, end: 1625483597, links: ['000003', '000004', '0000029'] },
+      { id: '000001', title: 'Task 1', start: 1617361997, end: 1625483597, links: ['000003', '000004'], progress : 0.5, group_id : "1" },
       { id: '000002', title: 'Task 2', start: 1610536397, end: 1610622797},
       { id: '000003', title: 'Task 3', start: 1628507597, end: 1633345997},
       { id: '000005', title: 'Task 5', start: 1628075597, end: 1629544397, color: '#709dc1' },
@@ -36,11 +35,14 @@ export class TimelineViewComponent implements OnInit {
       { id: '000009', title: 'Task 9', start: 1639307597, end: 1640344397 },
     ];
 
+    groups : GanttGroup[] = [
+        {id : "1", title : "Group 1"}
+    ]
+
+
     toolbarOptions = {
         viewTypes: [GanttViewType.day, GanttViewType.week, GanttViewType.month]
     };
-
-    baselineItems: GanttBaselineItem[] = [];
 
     viewOptions = {
         dateFormat: {
@@ -57,6 +59,11 @@ export class TimelineViewComponent implements OnInit {
     ngOnInit(): void {
         // Inicijalizacija
     }
+
+    goToToday() {
+        this.ganttComponent.scrollToToday();
+    }
+    
     
 
     barClick(event: any) {
@@ -120,21 +127,7 @@ export class TimelineViewComponent implements OnInit {
         // Implementacija promene prikaza
         this.selectedViewType = event.viewType;
     }
-
-    refresh() {
-        // Implementacija osvežavanja
-        this.loading = true;
-        of(randomItems(30))
-            .pipe(
-                delay(2000),
-                finalize(() => {
-                    this.loading = false;
-                })
-            )
-            .subscribe((res) => {
-                this.items = res;
-            });
-    }
+    
 
     onDragDropped(event: GanttTableDragDroppedEvent) {
         // Implementacija završetka povlačenja

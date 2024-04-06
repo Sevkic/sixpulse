@@ -8,13 +8,16 @@
                     (click)="selectView(view.value)">
                 {{ view.name }}
             </button>
+            <button type="button" class="btn" style="background-color: lightcoral; width: 100px; color: white; font-weight: bold;" (click)="goToToday()">
+                Scroll to today
+            </button>
         </div>
         <div class="col-12">
             <div class="table-responsive" style="height: 70vh;">
                 <ngx-gantt
                     #gantt
                     [items]="items"
-                    [baselineItems]="baselineItems"
+                    [groups]="groups"
                     [viewType]="viewType"
                     [draggable]="true"
                     [linkable]="true"

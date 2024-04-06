@@ -49,6 +49,8 @@ namespace project_api.Mappings
                 .ForMember(dest => dest.RoleName, opt => opt.MapFrom(src => src.RoleType.Name))
                 .ForMember(dest => dest.ProfilePicture, opt => opt.MapFrom(src => src.user.ProfilePhotoPath))
                 .ReverseMap();
+
+            CreateMap<Project, GanttGroupDto>().ReverseMap();
         }
     }
 }
