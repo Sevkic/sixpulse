@@ -1,0 +1,543 @@
+import { Component, OnInit, inject, numberAttribute } from '@angular/core';
+import { TaskService } from '../../services/task.service';
+import { ITodo, Task, TaskDto, TaskMember } from '../../models/task.model';
+import { ActivatedRoute } from '@angular/router';
+import { formatDate } from '@angular/common';
+import { LoadingService } from '../../services/loading.service';
+import { ToastrService } from 'ngx-toastr';
+import { NewTodoDialogComponent } from '../../components/dialogs/new-todo-dialog/new-todo-dialog.component';
+import { MatDialog } from '@angular/material/dialog';
+import {MatIconModule} from '@angular/material/icon'
+import { ProjectService } from '../../services/project.service';
+import { Member } from '../../models/member.model';
+import { AddMemberToTaskDialogComponent } from '../../components/dialogs/add-member-to-task-dialog/add-member-to-task-dialog.component';
+import { AddBlockedByTaskDialogComponent } from '../../components/dialogs/add-blocked-by-task-dialog/add-blocked-by-task-dialog.component';
+import { AddBlockingTaskDialogComponent } from '../../components/dialogs/add-blocking-task-dialog/add-blocking-task-dialog.component';
+import { AddLinkedTaskDialogComponent } from '../../components/dialogs/add-linked-task-dialog/add-linked-task-dialog.component';
+
+
+interface Assignee {
+  userId: number;
+  firstName: string;
+  lastName: string;
+  username: string;
+  profilePhotoPath: string;
+}
+
+
+@Component({
+  selector: 'app-task-details',
+  templateUrl: './task-details.component.html',
+  styleUrl: './task-details.component.css'
+})
+export class TaskDetailsComponent implements OnInit{
+
+  private taskService: TaskService = inject(TaskService);
+  private projectService : ProjectService = inject(ProjectService);
+
+  public task?: TaskDto | undefined;
+  taskId: number = 0;
+
+  public members: TaskMember[] = [];
+  public priorities : number[] = [1,2,3,4];
+  public todos: ITodo[] = [];
+  public priority : number | undefined;
+
+  public BlockingTasks: TaskDto[] = [];
+  public BlockingBy: TaskDto[] = [];
+  public LinkedTasks: TaskDto[] = [];
+  
+
+  constructor(private route: ActivatedRoute, public dialog: MatDialog,private loadingService : LoadingService,private toastr: ToastrService)
+  {}
+
+  public ngOnInit()
+  {
+     this.loadingService.showLoader();
+
+    this.taskId = Number(this.route.snapshot.paramMap.get('id'));
+    console.log(this.taskId);
+    this.taskService.getTaskById(this.taskId).subscribe({
+        next: (task) => {
+            this.task = task;
+        },
+        complete: () => {
+          this.loadingService.hideLoader();
+      }
+    })
+    
+    this.taskService.getTaskTodos(this.taskId).subscribe(
+      {
+        next: (todos) => {
+          this.todos = todos;
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
+
+    this.taskService.getMembersOfTask(this.taskId).subscribe(
+      {
+        next: (members) => {
+          this.members = members;
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
+
+    this.taskService.getTaskPriority(this.taskId).subscribe(
+      {
+        next: (priority) => {
+          this.priority = priority;
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
+
+    this.taskService.getBlockedByTasks(this.taskId).subscribe(
+      {
+        next: (tasks) => {
+          this.BlockingBy = tasks;
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
+
+    this.taskService.getBlockingTasks(this.taskId).subscribe(
+      {
+        next: (tasks) => {
+          this.BlockingTasks = tasks;
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
+
+    this.taskService.getLinkedTasks(this.taskId).subscribe(
+      {
+        next: (tasks) => {
+          this.LinkedTasks = tasks;
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
+  }
+
+  ChangeTaskPriority(taskId: number | undefined, new_priority: number): void {
+    if (taskId !== undefined)
+    {
+      this.taskService.setTaskPriority(taskId, new_priority).subscribe(
+        {
+        next: (response) => {
+          this.priority = new_priority;
+          this.toastr.success('Succesfully changed priority for task');
+        },
+        error: (err) => 
+        {
+          this.toastr.error('Unsuccesfully changed priority for task');
+          console.error('Error occurred while updating task priority:', err);
+        }
+      });
+    }
+  }
+
+  onTodoChecked(todoId: number, taskId: number | undefined): void {
+    if (taskId !== undefined)
+    {
+      this.taskService.togleTodoStatus(todoId, taskId).subscribe(
+        {
+        next: (response) => {
+          this.taskService.getTaskTodos(this.taskId).subscribe(
+            {
+              next: (todos) => {
+                this.todos = todos;
+              },
+              error: (response) => {
+                console.log(response);
+              }
+            }
+          );
+          this.toastr.success('Succesfully changed todo status');
+        },
+        error: (err) => 
+        {
+          this.toastr.error('Unsuccesfully changed todo status');
+          console.error('Error occurred while updating task priority:', err);
+        }
+      });
+    }
+  }
+
+  deleteTodo(todoId: number, taskId: number | undefined): void {
+    if (taskId !== undefined)
+    {
+      this.taskService.deleteTodo(todoId, taskId).subscribe(
+        {
+        next: (response) => {
+          this.taskService.getTaskTodos(this.taskId).subscribe(
+            {
+              next: (todos) => {
+                this.todos = todos;
+              },
+              error: (response) => {
+                console.log(response);
+              }
+            }
+          );
+          this.toastr.success('Succesfully deleted todo');
+        },
+        error: (err) => 
+        {
+          this.toastr.error('Unsuccesfully deleted todo');
+          console.error('Error occurred while deleting todo:', err);
+        }
+      });
+    }
+  }
+
+  openAddTodoDialog(): void {
+    const dialogRef = this.dialog.open(NewTodoDialogComponent, {
+      data: { taskId: this.taskId }
+    });
+  
+    dialogRef.afterClosed().subscribe(result => {
+      this.taskService.getTaskTodos(this.taskId).subscribe(
+        {
+          next: (todos) => {
+            this.todos = todos;
+          },
+          error: (response) => {
+            console.log(response);
+          }
+        }
+      );
+    });
+  }
+
+  openAddMemberToTaskDialog(): void {
+    let possible_members: Member[] = [];
+    if (this.task !== undefined)
+    {
+      this.projectService.getAllMembersForProject(this.task.projectId).subscribe(
+        {
+        next: (response) => {
+          possible_members = response;
+          
+          //dobijanje svih mogucih usera koji koji se vec ne nalaze na tasku
+          possible_members = possible_members.filter(member => {
+            return this.members.findIndex(existing_member => existing_member.userId === member.userId) === -1;
+          });
+
+          const dialogRef = this.dialog.open(AddMemberToTaskDialogComponent, {
+            data: { members: possible_members, taskId : this.taskId }
+          });
+        
+          dialogRef.afterClosed().subscribe(result => {
+            this.taskService.getMembersOfTask(this.taskId).subscribe(
+              {
+                next: (members) => {
+                  this.members = members;
+                },
+                error: (response) => {
+                  console.log(response);
+                }
+              }
+            );
+          });
+
+        },
+        error: (err) => 
+        {
+          console.error('Error occurred while fetching all tasks for project id:', err);
+        }
+      });
+    }
+  }
+
+  deleteMemberFromTask(memberId : number)
+  {
+    this.taskService.removeMemberFromTask(memberId, this.taskId).subscribe(
+      {
+      next: (response) => {
+        this.taskService.getMembersOfTask(this.taskId).subscribe(
+          {
+            next: (member) => {
+              this.members = member;
+            },
+            error: (response) => {
+              console.log(response);
+            }
+          }
+        );
+        this.toastr.success('User Succesfully removed from task');
+      },
+      error: (err) => 
+      {
+        this.toastr.error('User unsuccesfully removed from task');
+        console.error('Error occurred while deleting todo:', err);
+      }
+    });
+  }
+
+  deleteTaskFromBlockingBy(BlockingByTaskId : number)
+  {
+    this.taskService.unblockTask(BlockingByTaskId, this.taskId).subscribe(
+      {
+      next: (response) => {
+        this.taskService.getBlockedByTasks(this.taskId).subscribe(
+          {
+            next: (tasks) => {
+              this.BlockingBy = tasks;
+            },
+            error: (response) => {
+              console.log(response);
+            }
+          }
+        );
+        this.toastr.success('Task Succesfully removed from blocking by');
+      },
+      error: (err) => 
+      {
+        this.toastr.error('Task unsuccesfully removed from blocking by');
+        console.error('Error occurred while deleting blocked by tasks:', err);
+      }
+    });
+  }
+
+  deleteTaskFromBlocking(blockingTaskId : number)
+  {
+    this.taskService.unblockTask(this.taskId,blockingTaskId).subscribe(
+      {
+      next: (response) => {
+        this.taskService.getBlockingTasks(this.taskId).subscribe(
+          {
+            next: (tasks) => {
+              this.BlockingTasks = tasks;
+            },
+            error: (response) => {
+              console.log(response);
+            }
+          }
+        );
+        this.toastr.success('Task Succesfully removed from blocking');
+      },
+      error: (err) => 
+      {
+        this.toastr.error('Task unsuccesfully removed from blocking');
+        console.error('Error occurred while deleting blocking task:', err);
+      }
+    });
+  }
+
+  deleteTaskFromLinked(LinkedTaskId : number)
+  {
+    this.taskService.unlinkTask(this.taskId,LinkedTaskId).subscribe(
+      {
+      next: (response) => {
+        this.taskService.getLinkedTasks(this.taskId).subscribe(
+          {
+            next: (tasks) => {
+              this.LinkedTasks = tasks;
+            },
+            error: (response) => {
+              console.log(response);
+            }
+          }
+        );
+        this.toastr.success('Task Succesfully removed from linked tasks');
+      },
+      error: (err) => 
+      {
+        this.toastr.error('Task unsuccesfully removed from linked tasks');
+        console.error('Error occurred while deleting linked tasks:', err);
+      }
+    });
+  }
+
+  openAddTaskToBlockedByDialog(): void {
+    let possible_tasks: TaskDto[] = [];
+    if (this.task !== undefined)
+    {
+      this.projectService.getAllTasksForProject(this.task.projectId).subscribe(
+        {
+        next: (response) => {
+         
+          // uzeti samo u obzir koji ni nisu u nizu blocked by
+          possible_tasks = response.filter(task => !this.BlockingBy.some(blockedTask => blockedTask.taskId === task.taskId));
+          // Izbacite trenutni zadatak iz liste
+          possible_tasks = possible_tasks.filter(task => task.taskId !== this.taskId);
+
+
+          const dialogRef = this.dialog.open(AddBlockedByTaskDialogComponent, {
+            data: { possible_tasks: possible_tasks, toBeBlocked : this.taskId }
+          });
+          
+          dialogRef.afterClosed().subscribe(result => {
+            this.taskService.getBlockedByTasks(this.taskId).subscribe(
+              {
+                next: (tasks) => {
+                  this.BlockingBy = tasks;
+                },
+                error: (response) => {
+                  console.log(response);
+                }
+              }
+            );
+          });
+
+        },
+        error: (err) => 
+        {
+          console.error('Error occurred while fetching all tasks for project id:', err);
+        }
+      });
+    }
+
+  }
+
+  openAddTaskToBlockDialog(): void {
+    let possible_tasks: TaskDto[] = [];
+    if (this.task !== undefined)
+    {
+      this.projectService.getAllTasksForProject(this.task.projectId).subscribe(
+        {
+        next: (response) => {
+         
+          // uzeti samo u obzir koji ni nisu u nizu blocking
+          possible_tasks = response.filter(task => !this.BlockingTasks.some(blockingTask => blockingTask.taskId === task.taskId));
+          // Izbacite trenutni zadatak iz liste
+          possible_tasks = possible_tasks.filter(task => task.taskId !== this.taskId);
+
+
+          const dialogRef = this.dialog.open(AddBlockingTaskDialogComponent, {
+            data: { possible_tasks: possible_tasks, BlockingTask : this.taskId }
+          });
+          
+          dialogRef.afterClosed().subscribe(result => {
+            this.taskService.getBlockingTasks(this.taskId).subscribe(
+              {
+                next: (tasks) => {
+                  this.BlockingTasks = tasks;
+                },
+                error: (response) => {
+                  console.log(response);
+                }
+              }
+            );
+          });
+
+        },
+        error: (err) => 
+        {
+          console.error('Error occurred while fetching all tasks to blocking:', err);
+        }
+      });
+    }
+  }
+
+  openAddTaskToLinkDialog(): void {
+    let possible_tasks: TaskDto[] = [];
+    if (this.task !== undefined)
+    {
+      this.projectService.getAllTasksForProject(this.task.projectId).subscribe(
+        {
+        next: (response) => {
+         
+          // uzeti samo u obzir koji ni nisu u nizu linked
+          possible_tasks = response.filter(task => !this.LinkedTasks.some(linkedTask => linkedTask.taskId === task.taskId));
+          // Izbacite trenutni zadatak iz liste
+          possible_tasks = possible_tasks.filter(task => task.taskId !== this.taskId);
+
+
+          const dialogRef = this.dialog.open(AddLinkedTaskDialogComponent, {
+            data: { possible_tasks: possible_tasks, linkedTask : this.taskId }
+          });
+          
+          dialogRef.afterClosed().subscribe(result => {
+            this.taskService.getLinkedTasks(this.taskId).subscribe(
+              {
+                next: (tasks) => {
+                  this.LinkedTasks = tasks;
+                },
+                error: (response) => {
+                  console.log(response);
+                }
+              }
+            );
+          });
+
+        },
+        error: (err) => 
+        {
+          console.error('Error occurred while fetching adding linked tasks:', err);
+        }
+      });
+    }
+  }
+
+  formatStartDate(date: Date | undefined): string {
+    return date ? formatDate(date, 'yyyy-MM-dd HH:mm', 'en-US') : '';
+  }
+
+  formatEndDate(date: Date | undefined): string {
+    return date ? formatDate(date, 'yyyy-MM-dd HH:mm', 'en-US') : '';
+  }
+
+  getCompletionPercentage(): string {
+    if (!this.todos || this.todos.length === 0) {
+        return "0%";
+    }
+
+    const completedTodos = this.todos.filter(todo => todo.checked).length;
+    const totalTodos = this.todos.length;
+    const completionPercentage = (completedTodos / totalTodos) * 100;
+
+    return completionPercentage.toFixed(2) + "%";
+  }
+
+  getStatusBarColor(): string {
+    const percentage = parseFloat(this.getCompletionPercentage().replace('%', ''));
+    if (percentage < 20) {
+        return '#DC143C';
+    } else if (percentage < 70) {
+        return 'orange';
+    } else {
+        return '#7FFF00';
+    }
+  }
+
+  isResponsible(userId: number): boolean {
+    return this.task?.responsibleId === userId;
+}
+
+
+ 
+  getImageUrl(priority: number): string {
+    switch (priority) {
+        case 1:
+            return '../../assets/images/priority-high.png';
+        case 2:
+          return '../../assets/images/priority-medium.png';
+        case 3:
+          return '../../assets/images/priority-low.png';
+        case 4:
+          return '../../assets/images/priority-very low.png';
+        default:
+          return "";
+            
+    }
+}
+
+
+
+}

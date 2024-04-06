@@ -32,5 +32,10 @@ namespace project_api.Services
         {
             repository.SaveAttachment(attachment);
         }
+
+        public List<Attachment> GetAttachmentsForEntity(long entityId, EntityAttachmentType type)
+        {
+            return repository.GetAttachmentsForEntity(entityId, type);
+        }
     }
 }

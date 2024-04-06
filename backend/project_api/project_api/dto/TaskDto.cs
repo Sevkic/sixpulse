@@ -6,6 +6,7 @@ namespace project_api.Models.DTOs
 {
     public class TaskDto
     {
+        public long TaskId { get; set; }
         public DateTime StartTime { get; set; }
         public DateTime EndTime { get; set; }
         public PriorityEnum Priority { get; set; }

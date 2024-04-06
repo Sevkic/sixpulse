@@ -1,14 +1,135 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Task, Priority,Status,Type, ITask } from '../models/task.model';
+import { Task, Priority,Status,Type, ITask, ITodo, TaskMember, TaskDto } from '../models/task.model';
 import { Observable } from 'rxjs';
+import { first, map } from 'rxjs/operators';
+
 
 @Injectable({
   providedIn: 'root'
 })
 export class TaskService {
+  private baseUrl = "http://localhost:5002/api";
 
   constructor(private http: HttpClient) { }
+
+  getTaskById(id: number) : Observable<TaskDto>
+  {
+    return this.http.get<TaskDto>(this.baseUrl + "/Task/tasks/" + id)
+  }
+  
+  // https://localhost:5002/api/TaskMember/3
+  getMembersOfTask(id: number): Observable<TaskMember[]> {
+    return this.http.get<TaskMember[]>(this.baseUrl + "/TaskMember/" + id);
+  }
+
+  // https://localhost:5002/api/TaskMember
+  addMemberToTask(userId : number, taskId : number) : Observable<any>{
+
+    const body = {
+      userId : userId,
+      taskId : taskId
+    }
+
+    return this.http.post<any>(this.baseUrl + "/TaskMember/",body);
+  }
+
+  // https://localhost:5002/api/TaskMember
+  removeMemberFromTask(userId : number, taskId : number) : Observable<any>{
+
+    const body = {
+      userId : userId,
+      taskId : taskId
+    }
+
+    return this.http.delete<any>(`${this.baseUrl}/TaskMember`, { body: body });
+  }
+  
+  
+  // https://localhost:5002/api/Todos/3
+  getTaskTodos(id: number): Observable<ITodo[]> {
+    return this.http.get<ITodo[]>(this.baseUrl + "/Todos/" + id);
+  }
+  
+  // https://localhost:5002/api/Todos/3/todos/1/toggle-status
+  togleTodoStatus(taskId: number, todoId: number): Observable<any> {
+    return this.http.put<any>(this.baseUrl + "/Todos/" + todoId + "/todos/" + taskId + "/toggle-status", null);
+  }
+
+  // https://localhost:5002/api/Todos/3/todos
+  addTodoToTask(taskId: number, description: string) : Observable<any> {
+    const requestBody = { description: description };
+    return this.http.post(this.baseUrl + "/Todos/" + taskId + "/todos", requestBody)
+  }
+  
+  //https://localhost:5002/api/Todos/3/todos/2
+  deleteTodo(taskId: number, todoId: number): Observable<any> {
+    return this.http.delete<any>(this.baseUrl + "/Todos/" + todoId + "/todos/" + taskId);
+  }
+  
+  // https://localhost:5002/api/Task/tasks/3/priority
+  getTaskPriority(id: number): Observable<number> {
+    return this.http.get<{ priority: number }>(this.baseUrl + "/Task/tasks/" + id + "/priority")
+    .pipe(map((response: { priority: number }) => response.priority));
+  }
+  
+  // https://localhost:5002/api/Task/tasks/3/priority/2/set
+  setTaskPriority(taskId: number, priority: number): Observable<any> {
+    return this.http.post<any>(this.baseUrl + "/Task/tasks/" + taskId + "/priority/" + priority + "/set", null,);
+  }
+
+  // https://localhost:5002/api/Task/tasks/3/blockedBy
+  getBlockedByTasks(taskId : number) : Observable<TaskDto[]>{
+    return this.http.get<TaskDto[]>(this.baseUrl + "/Task/tasks/" + taskId + "/blockedBy");
+  }
+
+  // https://localhost:5002/api/Task/tasks/4/blocked
+  getBlockingTasks(taskId : number) : Observable<TaskDto[]>{
+    return this.http.get<TaskDto[]>(this.baseUrl + "/Task/tasks/" + taskId + "/blocked");
+  }
+
+  // https://localhost:5002/api/Task/tasks/3/linked
+  getLinkedTasks(taskId : number) : Observable<TaskDto[]>{
+    return this.http.get<TaskDto[]>(this.baseUrl + "/Task/tasks/" + taskId + "/linked");
+  }
+
+  //https://localhost:5002/api/Task/tasks/block
+  blockTask(fromTaskId : number, toTaskId : number) : Observable<any>
+  {
+    const body = { fromTaskId : fromTaskId, toTaskId : toTaskId};
+
+    return this.http.post<any>(this.baseUrl + "/Task/tasks/block",body);    
+  }
+
+  // https://localhost:5002/api/Task/tasks/unblock
+  unblockTask(fromTaskId : number, toTaskId : number) : Observable<any>
+  {
+    const body = { fromTaskId : fromTaskId, toTaskId : toTaskId};
+
+    return this.http.post<any>(this.baseUrl + "/Task/tasks/unblock",body);    
+  }
+
+  // https://localhost:5002/api/Task/tasks/link
+  linkTask(firstTaskId : number, secondTaskid : number) : Observable<any>{
+
+    const body = {
+      firstTaskId : firstTaskId,
+      secondTaskId : secondTaskid
+    }
+
+    return this.http.post<any>(this.baseUrl + "/Task/tasks/link",body)
+  }
+
+  unlinkTask(firstTaskId : number, secondTaskid : number) : Observable<any>{
+
+    const body = {
+      firstTaskId : firstTaskId,
+      secondTaskId : secondTaskid
+    }
+
+    return this.http.delete<any>(this.baseUrl + "/Task/tasks/link",{body : body})
+  }
+
 
   /*
   addTask(addTaskRequest: ITask) : Observable<ITask>{

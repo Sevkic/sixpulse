@@ -2,14 +2,14 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Project, ProjectEdit, ProjectStatus } from '../models/project.model';
 import { Member } from '../models/member.model';
-import { ITask, ITaskStatus } from '../models/task.model';
+import { ITask, ITaskStatus, Task, TaskDto } from '../models/task.model';
 import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProjectService {
-  private baseUrl = "https://localhost:7276/api";
+  private baseUrl = "http://localhost:5002/api";
 
   private _url = "http://localhost:5002/api/Project/User/filter";
 
@@ -30,6 +30,16 @@ export class ProjectService {
   getAllProjectStatus() : Observable<ProjectStatus[]>
   {
     return this.http.get<ProjectStatus[]>(this.url + "/ProjectStatus/projectstatus/get/allstatuses");
+  }
+  
+  // https://localhost:7276/api/Task/projects/1/tasks
+  getAllTasksForProject(projectId : number) : Observable<TaskDto[]>{
+    return this.http.get<TaskDto[]>(this.baseUrl + "/Task/projects/" + projectId + "/tasks");
+  }
+
+  // https://localhost:7276/api/ProjectMember/1
+  getAllMembersForProject(projectId : number) : Observable<Member[]>{
+    return this.http.get<Member[]>(this.baseUrl + "/ProjectMember/" + projectId);
   }
   
   changeProjectStatus(projectId: number, statusId: number) : Observable<any>
