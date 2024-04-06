@@ -1,1 +1,32 @@
-<p>timeline-view works!</p>
+<div class="container mt-4">
+    <div class="row">
+      <div class="col-12">
+        <div class="btn-group" role="group" aria-label="Pogledi">
+          <button type="button" class="btn btn-sm" 
+                  *ngFor="let view of views" 
+                  [class.active]="view.value === viewType" 
+                  (click)="selectView(view.value)">
+            {{ view.name }}
+          </button>
+        </div>
+      </div>
+      <div class="col-12">
+        <div class="table-responsive" style="height: 100vh;">
+          <ngx-gantt [items]="items" [viewType]="viewType" [viewOptions]="viewOptions">
+            <ngx-gantt-table class="table table-striped">
+              <ngx-gantt-column name="Title">
+                <ng-template #cell let-item="item">{{ item.title }}</ng-template>
+              </ngx-gantt-column>
+              <ngx-gantt-column name="Start">
+                <ng-template #cell let-item="item">{{ item.start }}</ng-template>
+              </ngx-gantt-column>
+              <ngx-gantt-column name="End">
+                <ng-template #cell let-item="item">{{ item.end }}</ng-template>
+              </ngx-gantt-column>
+            </ngx-gantt-table>
+          </ngx-gantt>
+        </div>
+      </div>
+    </div>
+  </div>
+  
