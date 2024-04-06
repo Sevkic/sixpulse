@@ -160,10 +160,13 @@
                     <div class="row">
                         <div class="row" *ngFor="let status of taskStatus">
                             <div class="align-content-center w-100" id="taskStatus">
-                                <button class="rounded-pill border-0" style="background-color: transparent;"><mat-icon [ngStyle]="{'color': status.color}">lens</mat-icon></button> 
+                                <button class="rounded-pill border-0" style="background-color: transparent;"> <!-- <mat-icon [ngStyle]="{'color': status.color}">lens</mat-icon> --> </button> 
                                 <span>{{status.name}}</span>
-                                <button class="rounded-pill border-0" style="background-color: transparent; float: right;"><mat-icon style="font-size: 15px; height: 20px;" class="text-slate-gray">close</mat-icon></button>
+                                <button class="rounded-pill border-0" style="background-color: transparent; float: right;" (click)="removeProjectTaskStatus(status.id)"><mat-icon style="font-size: 15px; height: 20px;" class="text-slate-gray">close</mat-icon></button>
                             </div>
+                        </div>
+                        <div class="row" *ngIf="taskStatus.length == 0">
+                            <p style="color: rgb(179, 179, 179);">No task status yet :(</p>
                         </div>
                     </div>
                 </div>

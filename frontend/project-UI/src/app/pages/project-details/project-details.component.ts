@@ -9,6 +9,7 @@ import { Dialog, DialogConfig } from '@angular/cdk/dialog';
 import { InviteMemberDialogComponent } from '../../components/invite-member-dialog/invite-member-dialog.component';
 import { AddProjectTaskStatusDialogComponent } from '../../components/add-project-task-status-dialog/add-project-task-status-dialog.component';
 import { EditProjectDialogComponent } from '../../components/edit-project-dialog/edit-project-dialog.component';
+import { response } from 'express';
 
 @Component({
   selector: 'app-project-details',
@@ -73,7 +74,22 @@ export class ProjectDetailsComponent implements OnInit {
             }
           );
 
-          this.taskStatus = this.projectService.getProjectTaskStatus(this.projectId);
+          this.getProjectTaskStatus();
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
+  }
+
+  public getProjectTaskStatus()
+  {
+    this.projectService.getProjectTaskStatus(this.projectId).subscribe(
+      {
+        next: (taskStatuses) => {
+          console.log("GET PROJECT TASK STATUS");
+          this.taskStatus = taskStatuses;
         },
         error: (response) => {
           console.log(response);
@@ -194,6 +210,21 @@ export class ProjectDetailsComponent implements OnInit {
     }
 
     console.log("styleStatus izvrsen");
+  }
+
+  public removeProjectTaskStatus(statusId: number)
+  {
+    this.projectService.removeProjectTaskStatus(this.projectId, statusId).subscribe(
+    {
+      next: (response) => {
+        console.log(response);
+        this.getProjectTaskStatus();
+      },
+      error: (response) => {
+        console.log(response);
+        this.getProjectTaskStatus();
+      }
+    });
   }
 
   openInviteDialog(): void {
