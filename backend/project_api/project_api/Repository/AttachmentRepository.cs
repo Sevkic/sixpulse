@@ -34,5 +34,10 @@ namespace project_api.Repository
             _context.Attachments.Add(attachment);
             _context.SaveChanges();
         }
+
+        public List<Attachment> GetAttachmentsForEntity(long entityId, EntityAttachmentType type)
+        {
+            return _context.Attachments.Where(at => at.EntityId == entityId && at.EntityType == type).ToList();
+        }
     }
 }
