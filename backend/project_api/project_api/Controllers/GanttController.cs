@@ -40,7 +40,7 @@ namespace project_api.Controllers
         }
 
         [HttpGet]
-        [Route("Project/{Id:long}")]
+        [Route("Tasks/{Id:long}")]
         [ProducesResponseType(200, Type = typeof(List<GanntTaskDto>))]
         public async Task<IActionResult> getAllTaskForProjects([FromRoute] long Id)
         {

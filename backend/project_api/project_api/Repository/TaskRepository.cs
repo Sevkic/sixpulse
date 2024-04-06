@@ -552,7 +552,7 @@ namespace project_api.Repository
                 start = new DateTimeOffset(t.StartTime).ToUnixTimeSeconds(),
                 end = new DateTimeOffset(t.EndTime).ToUnixTimeSeconds(),
                 group_id = t.Project.Id.ToString(),
-                links = t.LinkedTasks.Select(lt => lt.SecondTaskId.ToString()).ToArray(),
+                links = t.BlockedTasks.Select(lt => lt.ToTaskId.ToString()).ToArray(),
                 //progress = t.Progress // Pretpostavljam da se progres čuva u bazi kao nullable long?
             })
             .ToListAsync();

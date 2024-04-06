@@ -4,7 +4,7 @@ namespace project_api.dto
 {
     public class GanttGroupDto
     {
-        public long Id { get; set; }
-        public string name { get; set; }
+        public string Id { get; set; }
+        public string title { get; set; }
     }
 }

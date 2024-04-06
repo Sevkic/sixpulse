@@ -1,7 +1,9 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, inject } from '@angular/core';
 import { finalize, of } from 'rxjs';
 import { delay } from 'rxjs/operators';
 import { GanttBaselineItem, GanttGroup, GanttItem, GanttPrintService, GanttSelectedEvent, GanttTableDragDroppedEvent, GanttTableDragEndedEvent, GanttTableDragStartedEvent, GanttView, GanttViewType, NgxGanttComponent } from '@worktile/gantt';
+import { ActivatedRoute } from '@angular/router';
+import { ProjectService } from '../../services/project.service';
 
 
 @Component({
@@ -11,6 +13,13 @@ import { GanttBaselineItem, GanttGroup, GanttItem, GanttPrintService, GanttSelec
     providers: [GanttPrintService]
 })
 export class TimelineViewComponent implements OnInit {
+
+    projectId : number | undefined;
+    public items: GanttItem[] = [];
+    groups : GanttGroup[] = []
+
+    private projectService : ProjectService = inject(ProjectService);
+
     views = [
         { name: 'Day', value: GanttViewType.day },
         { name: 'Week', value: GanttViewType.week },
@@ -24,21 +33,6 @@ export class TimelineViewComponent implements OnInit {
 
     isBaselineChecked = false;
     loading = false;
-
-    items: GanttItem[] = [
-      { id: '000001', title: 'Task 1', start: 1617361997, end: 1625483597, links: ['000003', '000004'], progress : 0.5, group_id : "1" },
-      { id: '000002', title: 'Task 2', start: 1610536397, end: 1610622797},
-      { id: '000003', title: 'Task 3', start: 1628507597, end: 1633345997},
-      { id: '000005', title: 'Task 5', start: 1628075597, end: 1629544397, color: '#709dc1' },
-      { id: '000006', title: 'Task 6', start: 1641121997, end: 1645528397 },
-      { id: '000007', title: 'Task 7', start: 1639393997, end: 1640862797 },
-      { id: '000009', title: 'Task 9', start: 1639307597, end: 1640344397 },
-    ];
-
-    groups : GanttGroup[] = [
-        {id : "1", title : "Group 1"}
-    ]
-
 
     toolbarOptions = {
         viewTypes: [GanttViewType.day, GanttViewType.week, GanttViewType.month]
@@ -54,10 +48,51 @@ export class TimelineViewComponent implements OnInit {
         }
     };
 
-    constructor(private printService: GanttPrintService) {}
+    constructor(private printService: GanttPrintService,private route: ActivatedRoute) {}
 
-    ngOnInit(): void {
-        // Inicijalizacija
+
+    public ngOnInit() {
+        this.projectId = Number(this.route.snapshot.paramMap.get('id'));
+        
+        this.projectService.getAllTasksProjectGantt(this.projectId).subscribe({
+            next: (tasks) => {
+
+                
+
+                this.items = tasks;
+            },
+            error: (response) => {
+                console.log(response);
+            }
+        });
+
+        this.projectService.getAllSubProjectsForProjectGantt(this.projectId).subscribe({
+            next: (subprojects) => {
+
+                const currentProjectGroupId = this.projectId ? this.projectId.toString() : '';
+                const currentProjectGroupTitle = 'Project tasks';
+                
+                // Provera da li je trenutni projekat već prisutan u listi grupa
+                const existingProjectGroup = subprojects.find(group => group.id === currentProjectGroupId);
+        
+                if (!existingProjectGroup) {
+                    // Dodavanje trenutnog projekta kao grupe samo ako već nije prisutan
+                    const currentProjectGroup: GanttGroup = {
+                        id: currentProjectGroupId,
+                        title: currentProjectGroupTitle
+                    };
+                    subprojects.push(currentProjectGroup);
+                }
+        
+                this.groups = subprojects;
+
+            },
+            error: (response) => {
+                console.log(response);
+            }
+        });
+
+      
     }
 
     goToToday() {

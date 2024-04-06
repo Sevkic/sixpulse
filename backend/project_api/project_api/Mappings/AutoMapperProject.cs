@@ -50,7 +50,9 @@ namespace project_api.Mappings
                 .ForMember(dest => dest.ProfilePicture, opt => opt.MapFrom(src => src.user.ProfilePhotoPath))
                 .ReverseMap();
 
-            CreateMap<Project, GanttGroupDto>().ReverseMap();
+            CreateMap<Project, GanttGroupDto>()
+                .ForMember(dest => dest.title, opt => opt.MapFrom(src => src.name))
+                .ReverseMap();
         }
     }
 }
