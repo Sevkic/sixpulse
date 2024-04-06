@@ -1,32 +1,63 @@
 <div class="container mt-4">
     <div class="row">
-      <div class="col-12">
-        <div class="btn-group" role="group" aria-label="Pogledi">
-          <button type="button" class="btn btn-sm" 
-                  *ngFor="let view of views" 
-                  [class.active]="view.value === viewType" 
-                  (click)="selectView(view.value)">
-            {{ view.name }}
-          </button>
+        <div class="btn-group" role="group" aria-label="View Buttons">
+            <button type="button" 
+                    class="btn btn-outline-secondary btn-sm" 
+                    *ngFor="let view of views" 
+                    [class.active]="view.value === selectedViewType" 
+                    (click)="selectView(view.value)">
+                {{ view.name }}
+            </button>
         </div>
-      </div>
-      <div class="col-12">
-        <div class="table-responsive" style="height: 100vh;">
-          <ngx-gantt [items]="items" [viewType]="viewType" [viewOptions]="viewOptions">
-            <ngx-gantt-table class="table table-striped">
-              <ngx-gantt-column name="Title">
-                <ng-template #cell let-item="item">{{ item.title }}</ng-template>
-              </ngx-gantt-column>
-              <ngx-gantt-column name="Start">
-                <ng-template #cell let-item="item">{{ item.start }}</ng-template>
-              </ngx-gantt-column>
-              <ngx-gantt-column name="End">
-                <ng-template #cell let-item="item">{{ item.end }}</ng-template>
-              </ngx-gantt-column>
-            </ngx-gantt-table>
-          </ngx-gantt>
+        <div class="col-12">
+            <div class="table-responsive" style="height: 70vh;">
+                <ngx-gantt
+                    #gantt
+                    [items]="items"
+                    [baselineItems]="baselineItems"
+                    [viewType]="viewType"
+                    [draggable]="true"
+                    [linkable]="true"
+                    [selectable]="true"
+                    [multiple]="true"
+                    [viewOptions]="viewOptions"
+                    [toolbarOptions]="toolbarOptions"
+                    [loading]="loading"
+                    [virtualScrollEnabled]="true"
+                    (barClick)="barClick($event)"
+                    (viewChange)="viewChange($event)"
+                    (lineClick)="lineClick($event)"
+                    (dragMoved)="dragMoved($event)"
+                    (dragEnded)="dragEnded($event)"
+                    (selectedChange)="selectedChange($event)"
+                    (linkDragEnded)="linkDragEnded($event)"
+                >
+                    <ngx-gantt-table
+                        [draggable]="true"
+                        (dragDropped)="onDragDropped($event)"
+                        (dragStarted)="onDragStarted($event)"
+                        (dragEnded)="onDragEnded($event)"
+                    >
+                        <ngx-gantt-column name="Title" width="160px">
+                            <ng-template #cell let-item="item"> {{ item.title }} </ng-template>
+                        </ngx-gantt-column>
+                        <ngx-gantt-column name="Start Time" width="200px">
+                            <ng-template #cell let-item="item">
+                                {{ item.start * 1000 | date : 'yyyy-MM-dd HH:mm' }}
+                            </ng-template>
+                        </ngx-gantt-column>
+                        <ngx-gantt-column name="End Time" width="200px">
+                            <ng-template #cell let-item="item">
+                                {{ item.end * 1000 | date : 'yyyy-MM-dd HH:mm' }}
+                            </ng-template>
+                        </ngx-gantt-column>
+                    </ngx-gantt-table>
+
+                    <ng-template #bar let-item="item">
+                        <span style="color: #fff">&nbsp;&nbsp;{{ item.title }} </span>
+                    </ng-template>
+                </ngx-gantt>
+            </div>
         </div>
-      </div>
     </div>
-  </div>
-  
+</div>
