@@ -10,7 +10,8 @@
                 <h3 style="margin-top: 15px;text-align: center;">{{s}}</h3>
                 <hr>
                 <!-- Staticki sam dodelio klase za css, smisliti neku ideju kako to da se odradi dinamicki za svaki moguci status, sto ugradjeni, sto custom -->
-                <div *ngFor="let t of taskovi">
+                <div *ngFor="let t of pastDue">
+                    <!---->
                     <div *ngIf="t.status==s && s=='Past due'" class="row align-items-center" [ngClass]="'past-due'"
                     appDraggable>
                         <div class="col-9">
@@ -40,9 +41,12 @@
                             <div class="col-3">
                                 <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
                             </div>
-                        </div>
-                        
+                        </div>    
                     </div>
+                </div>
+                <!--in progress-->
+                <div *ngFor="let t of inProgress">
+                    <!---->
                     <div *ngIf="t.status==s && s=='In progress'" class="row align-items-center" [ngClass]="'in-progress'"
                     appDraggable>
                         <div class="col-9">
@@ -57,7 +61,6 @@
                         <div class="col-3">
                             <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
                         </div>
-
                         <!-- helper -->
                         
                         <div *appDraggableHelper class="row align-items-center past-due">
@@ -73,8 +76,12 @@
                             <div class="col-3">
                                 <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
                             </div>
-                        </div>
+                        </div>    
                     </div>
+                </div>
+                <!--on hold-->
+                <div *ngFor="let t of onHold">
+                    <!---->
                     <div *ngIf="t.status==s && s=='On hold'" class="row align-items-center" [ngClass]="'on-hold'"
                     appDraggable>
                         <div class="col-9">
@@ -89,7 +96,6 @@
                         <div class="col-3">
                             <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
                         </div>
-
                         <!-- helper -->
                         
                         <div *appDraggableHelper class="row align-items-center past-due">
@@ -105,8 +111,12 @@
                             <div class="col-3">
                                 <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
                             </div>
-                        </div>
+                        </div>    
                     </div>
+                </div>
+                <!--closed-->
+                <div *ngFor="let t of closed">
+                    <!---->
                     <div *ngIf="t.status==s && s=='Closed'" class="row align-items-center" [ngClass]="'closed'"
                     appDraggable>
                         <div class="col-9">
@@ -121,7 +131,6 @@
                         <div class="col-3">
                             <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
                         </div>
-
                         <!-- helper -->
                         
                         <div *appDraggableHelper class="row align-items-center past-due">
@@ -137,7 +146,7 @@
                             <div class="col-3">
                                 <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
                             </div>
-                        </div>
+                        </div>    
                     </div>
                 </div>
             </div> 
