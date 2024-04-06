@@ -15,7 +15,9 @@ import { Subproject } from '../../../models/subproject.model';
 })
 export class AddSubprojectDialogComponent {
 
-
+  statuses: any[] = [];
+  projects: Project[] = [];
+  
   projectDetails: Subproject = {
     statusId: 0,
     name: '',
@@ -31,6 +33,11 @@ export class AddSubprojectDialogComponent {
     @Inject(MAT_DIALOG_DATA) public data: any,
   ) {}
 
+  ngOnInit(): void {
+    this.getAllProjectStatuses();
+    this.getAllProjects();
+  }
+
   addSubProject(): void {
     this.projectService.addSubProject(this.projectDetails).subscribe(
       (response) => {
@@ -42,4 +49,14 @@ export class AddSubprojectDialogComponent {
       }
     );
   }
+  
+  getAllProjectStatuses(): void{
+    this.projectService.getAllProjectStatus().subscribe(statuses => this.statuses = statuses)
+  }
+
+  getAllProjects(): void
+  {
+    this.projectService.getAllProjects().subscribe(projects => this.projects = projects);
+  }
+
 }
