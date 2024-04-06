@@ -5931,3 +5931,161 @@ FROM `Project` AS `p`
 INNER JOIN `ProjectStatus` AS `p0` ON `p`.`StatusId` = `p0`.`Id`
 WHERE `p`.`Id` = @__Id_0
 LIMIT 1
+2024-04-06T13:09:57.5162390Z [Information] Now listening on: http://localhost:5002
+2024-04-06T13:09:57.5733932Z [Information] Application started. Press Ctrl+C to shut down.
+2024-04-06T13:09:57.5738611Z [Information] Hosting environment: Development
+2024-04-06T13:09:57.5740630Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-04-06T13:10:12.1556379Z [Warning] Failed to determine the https port for redirect.
+2024-04-06T13:10:37.0308459Z [Error] An unhandled exception has occurred while executing the request.
+2024-04-06T13:10:58.1955715Z [Information] Now listening on: http://localhost:5002
+2024-04-06T13:10:58.2459695Z [Information] Application started. Press Ctrl+C to shut down.
+2024-04-06T13:10:58.2465636Z [Information] Hosting environment: Development
+2024-04-06T13:10:58.2467324Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-04-06T13:12:11.3999723Z [Warning] Failed to determine the https port for redirect.
+2024-04-06T13:12:11.8169229Z [Information] Authenticating User: johndoe
+2024-04-06T13:12:12.7747834Z [Information] Executed DbCommand (55ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-06T13:12:13.2570042Z [Information] User authenticated successfully: johndoe
+2024-04-06T13:12:34.5630358Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-06T13:12:34.5832446Z [Information] Executed DbCommand (3ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-06T13:12:34.5892928Z [Error] An unhandled exception has occurred while executing the request.
+2024-04-06T13:13:30.0465240Z [Information] Now listening on: http://localhost:5002
+2024-04-06T13:13:30.0974364Z [Information] Application started. Press Ctrl+C to shut down.
+2024-04-06T13:13:30.0980331Z [Information] Hosting environment: Development
+2024-04-06T13:13:30.0982640Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-04-06T13:13:47.4717651Z [Warning] Failed to determine the https port for redirect.
+2024-04-06T13:13:47.8381200Z [Information] Authenticating User: johndoe
+2024-04-06T13:13:48.6638346Z [Information] Executed DbCommand (35ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-06T13:13:49.1424084Z [Information] User authenticated successfully: johndoe
+2024-04-06T13:14:08.5589392Z [Information] Executed DbCommand (5ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-06T13:14:08.5830511Z [Information] Executed DbCommand (2ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-06T13:17:06.7882466Z [Information] Now listening on: http://localhost:5002
+2024-04-06T13:17:06.8330604Z [Information] Application started. Press Ctrl+C to shut down.
+2024-04-06T13:17:06.8337945Z [Information] Hosting environment: Development
+2024-04-06T13:17:06.8339949Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-04-06T13:17:32.8104204Z [Information] Now listening on: http://localhost:5002
+2024-04-06T13:17:32.8610583Z [Information] Application started. Press Ctrl+C to shut down.
+2024-04-06T13:17:32.8615809Z [Information] Hosting environment: Development
+2024-04-06T13:17:32.8617237Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-04-06T13:17:47.6650676Z [Warning] Failed to determine the https port for redirect.
+2024-04-06T13:17:47.9980634Z [Information] Authenticating User: johndoe
+2024-04-06T13:17:48.8465866Z [Information] Executed DbCommand (33ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-06T13:17:49.3315386Z [Information] User authenticated successfully: johndoe
+2024-04-06T13:18:37.8674057Z [Information] Executed DbCommand (3ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-06T13:18:37.8880855Z [Information] Executed DbCommand (2ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-06T13:20:18.8687352Z [Information] Now listening on: http://localhost:5002
+2024-04-06T13:20:18.9302498Z [Information] Application started. Press Ctrl+C to shut down.
+2024-04-06T13:20:18.9309995Z [Information] Hosting environment: Development
+2024-04-06T13:20:18.9311749Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-04-06T13:20:32.5360608Z [Warning] Failed to determine the https port for redirect.
+2024-04-06T13:20:32.8513422Z [Information] Authenticating User: johndoe
+2024-04-06T13:20:33.6807744Z [Information] Executed DbCommand (34ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-06T13:20:34.1706159Z [Information] User authenticated successfully: johndoe
+2024-04-06T13:20:51.6217772Z [Information] Executed DbCommand (4ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-06T13:20:51.6426039Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-06T13:21:07.6753416Z [Information] Now listening on: http://localhost:5002
+2024-04-06T13:21:07.7355220Z [Information] Application started. Press Ctrl+C to shut down.
+2024-04-06T13:21:07.7366144Z [Information] Hosting environment: Development
+2024-04-06T13:21:07.7368161Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-04-06T13:21:22.2088486Z [Warning] Failed to determine the https port for redirect.
+2024-04-06T13:21:22.7018471Z [Information] Authenticating User: johndoe
+2024-04-06T13:21:23.8215094Z [Information] Executed DbCommand (37ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-06T13:21:24.3989015Z [Information] User authenticated successfully: johndoe
+2024-04-06T13:21:38.1740932Z [Information] Executed DbCommand (12ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-06T13:35:46.1591847Z [Information] Now listening on: http://localhost:5002
+2024-04-06T13:35:46.2032834Z [Information] Application started. Press Ctrl+C to shut down.
+2024-04-06T13:35:46.2037167Z [Information] Hosting environment: Development
+2024-04-06T13:35:46.2038822Z [Information] Content root path: D:\Stuff\desktop\si\sixpulse\backend\project_api\project_api
+2024-04-06T13:35:58.0790554Z [Warning] Failed to determine the https port for redirect.
+2024-04-06T13:35:58.4531451Z [Information] Authenticating User: johndoe
+2024-04-06T13:35:59.3086522Z [Information] Executed DbCommand (35ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-06T13:35:59.7999936Z [Information] User authenticated successfully: johndoe
+2024-04-06T13:36:15.7664730Z [Information] Executed DbCommand (4ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-06T13:36:15.8052387Z [Information] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-04-06T13:36:15.8357624Z [Information] Executed DbCommand (2ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-06T13:36:46.2691379Z [Information] Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Int64), @p1='?' (DbType = Int32), @p2='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+INSERT INTO `Attachments` (`EntityId`, `EntityType`, `Url`)
+VALUES (@p0, @p1, @p2);
+SELECT `AttachmentId`
+FROM `Attachments`
+WHERE ROW_COUNT() = 1 AND `AttachmentId` = LAST_INSERT_ID();
+2024-04-06T13:36:52.1528565Z [Information] Executed DbCommand (2ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-06T13:36:52.1620286Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-04-06T13:36:52.1652537Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)

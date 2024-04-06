@@ -93,8 +93,13 @@ namespace project_api.Services
             if (user != null)
             {
                 UserDetailsDTO userDTO = mapper.Map<UserDetailsDTO>(user);
-
-                userDTO.ProfileImage = _attachmentService.GetAttachmentsForEntity(user.UserId, EntityAttachmentType.User).FirstOrDefault().Url;
+                string globalRole = _globalRoleRepository.GetById(user.GlobalRoleId).Result.Name;
+                userDTO.GlobalRole = globalRole;
+                Attachment userAttachment = _attachmentService.GetAttachmentsForEntity(user.UserId, EntityAttachmentType.User).FirstOrDefault();
+                if (userAttachment != null)
+                {
+                    userDTO.ProfileImage = userAttachment.Url;
+                }
                 return userDTO;
             }
             else
