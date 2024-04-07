@@ -553,7 +553,7 @@ namespace project_api.Repository
                 end = new DateTimeOffset(t.EndTime).ToUnixTimeSeconds(),
                 group_id = t.Project.Id.ToString(),
                 links = t.BlockedTasks.Select(lt => lt.ToTaskId.ToString()).ToArray(),
-                progress = (float?)(t.Todos.Count(todo => todo.Checked) / (double)t.Todos.Count())
+                progress = (float?)(t.Todos.Count(todo => todo.Checked) / (float)t.Todos.Count())
             })
             .ToListAsync();
 

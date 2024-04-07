@@ -45,6 +45,7 @@ import { AddBlockingTaskDialogComponent } from './components/dialogs/add-blockin
 import { AddLinkedTaskDialogComponent } from './components/dialogs/add-linked-task-dialog/add-linked-task-dialog.component';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { NgxGanttModule } from '@worktile/gantt';
+import { DeleteBlockedTaskDialogComponent } from './components/dialogs/delete-blocked-task-dialog/delete-blocked-task-dialog.component';
 
 @NgModule({
   declarations: [
@@ -71,6 +72,7 @@ import { NgxGanttModule } from '@worktile/gantt';
     AddBlockedByTaskDialogComponent,
     AddBlockingTaskDialogComponent,
     AddLinkedTaskDialogComponent,
+    DeleteBlockedTaskDialogComponent,
   ],
   imports: [
     CommonModule,

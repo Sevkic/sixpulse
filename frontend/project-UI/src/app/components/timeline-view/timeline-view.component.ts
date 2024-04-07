@@ -6,6 +6,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ProjectService } from '../../services/project.service';
 import { ToastrService } from 'ngx-toastr';
 import { TaskService } from '../../services/task.service';
+import { DeleteBlockedTaskDialogComponent } from '../dialogs/delete-blocked-task-dialog/delete-blocked-task-dialog.component';
+import { MatDialog } from '@angular/material/dialog';
 
 
 @Component({
@@ -52,7 +54,7 @@ export class TimelineViewComponent implements OnInit {
         }
     };
 
-    constructor(private printService: GanttPrintService,private route: ActivatedRoute,private router: Router,private toastr: ToastrService) {}
+    constructor(private printService: GanttPrintService,private route: ActivatedRoute,private router: Router,private toastr: ToastrService,public dialog: MatDialog) {}
 
 
     public ngOnInit() {
@@ -105,10 +107,42 @@ export class TimelineViewComponent implements OnInit {
     }
 
     lineClick(event: any) {
-      // Implementacija klika na liniju
       console.log('Clicked on line', event);
-      // Dodajte logiku za prikaz detalja ili izvršenje akcija na osnovu klika
-      // Razmisliti sta da se desi na klik veze izmedju 2 taska
+      this.openAddTaskToLinkDialog(event.source.id,event.target.id)
+    }
+
+    openAddTaskToLinkDialog(first_task : number,second_task : number): void {
+    const dialogRef = this.dialog.open(DeleteBlockedTaskDialogComponent, {
+    data: { first_task: first_task, second_task : second_task }
+    });
+    
+    dialogRef.afterClosed().subscribe(result => {
+
+        if(result)
+        {
+        this.taskService.unblockTask(first_task,second_task).subscribe(
+            {
+            next: (result) => {
+                this.toastr.success("Link between tasks succesfully removed")
+                
+                const taskToUpdate = this.items.find(item => item.id === first_task.toString());
+                if (taskToUpdate) {
+                    if (taskToUpdate.links) {
+                        taskToUpdate.links = taskToUpdate.links.filter(linkId => linkId !== second_task.toString());
+                    }
+                    this.items = [...this.items,taskToUpdate]
+                }
+
+            },
+            error: (response) => {
+                this.toastr.error("Link between tasks unsuccesfully removed")
+                console.log(response);
+            }
+            }
+            );
+        }
+    });
+
     }
 
     dragMoved(event: any) {
@@ -143,7 +177,20 @@ export class TimelineViewComponent implements OnInit {
     }
 
     linkDragEnded(event: any) {
-        console.log(event)
+        
+    this.taskService.blockTask(Number(event.source.id),Number(event.target.id)).subscribe(
+        {
+        next: (response) => {
+            this.toastr.success(`Task ${event.source.title} is succesfully blocking ${event.target.title}`);
+            console.log(response)
+        },
+        error: (err) => 
+        {
+            this.toastr.error('Link between two tasks unsuccesfully created');
+            console.error('Error occurred while making link with two tasks:', err);
+        }
+        });
+
     }
 
     print(name: string) {
