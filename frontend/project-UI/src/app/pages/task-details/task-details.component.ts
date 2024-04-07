@@ -1,6 +1,6 @@
 import { Component, OnInit, inject, numberAttribute } from '@angular/core';
 import { TaskService } from '../../services/task.service';
-import { ITodo, Task, TaskDto, TaskMember } from '../../models/task.model';
+import { Attachment, ITodo, Task, TaskDto, TaskMember } from '../../models/task.model';
 import { ActivatedRoute } from '@angular/router';
 import { formatDate } from '@angular/common';
 import { LoadingService } from '../../services/loading.service';
@@ -14,7 +14,7 @@ import { AddMemberToTaskDialogComponent } from '../../components/dialogs/add-mem
 import { AddBlockedByTaskDialogComponent } from '../../components/dialogs/add-blocked-by-task-dialog/add-blocked-by-task-dialog.component';
 import { AddBlockingTaskDialogComponent } from '../../components/dialogs/add-blocking-task-dialog/add-blocking-task-dialog.component';
 import { AddLinkedTaskDialogComponent } from '../../components/dialogs/add-linked-task-dialog/add-linked-task-dialog.component';
-import { NgxFileDropEntry } from 'ngx-file-drop';
+import { FileSystemDirectoryEntry, FileSystemFileEntry, NgxFileDropEntry } from 'ngx-file-drop';
 
 
 interface Assignee {
@@ -43,6 +43,7 @@ export class TaskDetailsComponent implements OnInit{
   public priorities : number[] = [1,2,3,4];
   public todos: ITodo[] = [];
   public priority : number | undefined;
+  public attachments : Attachment[] = [];
 
   public BlockingTasks: TaskDto[] = [];
   public BlockingBy: TaskDto[] = [];
@@ -71,6 +72,17 @@ export class TaskDetailsComponent implements OnInit{
       {
         next: (todos) => {
           this.todos = todos;
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
+
+    this.taskService.getAllFilesForTask(this.taskId).subscribe(
+      {
+        next: (files) => {
+          this.attachments = files;
         },
         error: (response) => {
           console.log(response);
@@ -486,11 +498,11 @@ export class TaskDetailsComponent implements OnInit{
     }
   }
 
-  public files: NgxFileDropEntry[] = [];
+  public dropped_files: NgxFileDropEntry[] = [];
 
-  public dropped(files: NgxFileDropEntry[]) 
+  public dropped(dropped_files: NgxFileDropEntry[]) 
   {
-    for (const droppedFile of files) 
+    for (const droppedFile of dropped_files) 
     {
       if (droppedFile.fileEntry.isFile) 
       {
@@ -498,7 +510,7 @@ export class TaskDetailsComponent implements OnInit{
         fileEntry.file((file: File) => 
         {
           console.log(droppedFile.relativePath, file);
-          this.files.push(droppedFile);
+          this.dropped_files.push(droppedFile);
           this.uploadFile(file)
         });
       } 
@@ -534,23 +546,21 @@ export class TaskDetailsComponent implements OnInit{
     console.log(event);
   }
 
-  public removeFile(file: NgxFileDropEntry)
+  public removeFile(attachmentId : number)
   {
-    let index = this.files.indexOf(file);
-    this.files.splice(index, 1);
+    //brisanje
+    //ne postoji jos endpoint
   }
 
-  relativePaths() : string[]
-  {
-    let fileArray = [];
-
-    for(let file of this.files)
-    {
-      fileArray.push(file.relativePath);
+  openFileInNewTab(fileUrl: string) {
+    const newTab = window.open(`file:///${fileUrl}`, '_blank');
+    if (newTab) {
+      newTab.focus();
+    } else {
+      alert('Pop-up blockers might prevent opening the file in a new tab.');
     }
-
-    return fileArray;
   }
+
 
   formatStartDate(date: Date | undefined): string {
     return date ? formatDate(date, 'yyyy-MM-dd HH:mm', 'en-US') : '';

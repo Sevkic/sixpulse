@@ -75,6 +75,12 @@ export interface ITask{
     linkedTasks: number[];
 }
 
+export interface Attachment
+{
+    attachmentId: number,
+    url: string
+}
+
 export interface TaskMember{
     userId : number,
     firstName : string, 

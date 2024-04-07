@@ -57,21 +57,21 @@
                     <h6 class="fw-normal">Attachments:</h6>
                 </div>
                 <div class="h-10  mx-auto">
-                    <div id="chips" *ngIf="files.length > 0">
+                    <div id="chips" *ngIf="attachments.length > 0">
                         <mat-chip-set>
                             <mat-chip-option 
-                                *ngFor="let item of files" 
-                                (removed)="removeFile(item)"
+                                *ngFor="let item of attachments" 
                                 style="font-size: 13px; height: 25px;"
+                                (click)="openFileInNewTab(item.url)"
                             >
-                                {{item.relativePath}}
+                                {{item.url.substring(item.url.lastIndexOf('\\') + 1)}}
                                 <button type="button"  matChipRemove>
                                     <mat-icon>cancel</mat-icon>
                                 </button>
                             </mat-chip-option>
                         </mat-chip-set>
                     </div>
-                    <div *ngIf="files.length == 0">
+                    <div *ngIf="attachments.length == 0">
                         <p style="color: rgb(179, 179, 179);">No attached files yet :(</p>
                     </div>
                 </div>
