@@ -149,11 +149,11 @@ namespace project_api.Controllers
             var isUpdated = await _taskService.SetTaskStatus(taskId, statusId);
             if (isUpdated)
             {
-                return Ok("Activity status successfully updated.");
+                return Ok(new { message = "Activity status successfully updated." });
             }
             else
             {
-                return NotFound("Activity not found.");
+                return NotFound(new { message = "Activity not found." });
             }
         }
 

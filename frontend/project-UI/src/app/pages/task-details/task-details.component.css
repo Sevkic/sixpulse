@@ -89,3 +89,8 @@
   50% {transform: translateX(-25%);}
   100% {transform: translateX(-50%);}
 }
+
+.image-container img
+{
+  width: 25px;
+}

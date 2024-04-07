@@ -1,6 +1,6 @@
 import { Component, OnInit, inject, numberAttribute } from '@angular/core';
 import { TaskService } from '../../services/task.service';
-import { ITodo, Task, TaskDto, TaskMember } from '../../models/task.model';
+import { ITaskStatus, ITodo, Task, TaskDto, TaskMember } from '../../models/task.model';
 import { ActivatedRoute } from '@angular/router';
 import { formatDate } from '@angular/common';
 import { LoadingService } from '../../services/loading.service';
@@ -39,9 +39,11 @@ export class TaskDetailsComponent implements OnInit{
   taskId: number = 0;
 
   public members: TaskMember[] = [];
-  public priorities : number[] = [1,2,3,4];
+  public priorities : number[] = [1,2,3];
   public todos: ITodo[] = [];
   public priority : number | undefined;
+  public taskStatus: ITaskStatus[] = [];
+  public status: ITaskStatus = {id: 0, name: ""};
 
   public BlockingTasks: TaskDto[] = [];
   public BlockingBy: TaskDto[] = [];
@@ -60,6 +62,17 @@ export class TaskDetailsComponent implements OnInit{
     this.taskService.getTaskById(this.taskId).subscribe({
         next: (task) => {
             this.task = task;
+            this.projectService.getProjectTaskStatus(this.task.projectId).subscribe(
+              {
+                next: (taskStatuses) => {
+                  this.taskStatus = taskStatuses;
+                  this.status = this.taskStatus[this.taskStatus.findIndex(s => s.id === this.task!.statusId)];
+                },
+                error: (response) => {
+                  console.log(response);
+                }
+              }
+            );
         },
         complete: () => {
           this.loadingService.hideLoader();
@@ -144,8 +157,28 @@ export class TaskDetailsComponent implements OnInit{
         },
         error: (err) => 
         {
+          // izbacuje gresku ali prolazi?
           this.toastr.error('Unsuccesfully changed priority for task');
           console.error('Error occurred while updating task priority:', err);
+        }
+      });
+    }
+  }
+
+  changeTaskStatus(newStatusId: number)
+  {
+    if(this.task !== undefined)
+    {
+      this.taskService.setTaskStatus(this.taskId, newStatusId).subscribe({
+        next: (response) => {
+          this.task!.statusId = newStatusId;
+          this.status = this.taskStatus[this.taskStatus.findIndex(s => s.id === newStatusId)];
+          this.toastr.success('Succesfully changed status for task');
+        },
+        error: (err) => 
+        {
+          this.toastr.error('Unsuccesfully changed status for task');
+          console.error('Error occurred while updating task status:', err);
         }
       });
     }
@@ -525,13 +558,13 @@ export class TaskDetailsComponent implements OnInit{
   getImageUrl(priority: number): string {
     switch (priority) {
         case 1:
-            return '../../assets/images/priority-high.png';
+            return '../../assets/images/high-priority.svg';
         case 2:
-          return '../../assets/images/priority-medium.png';
+          return '../../assets/images/medium-priority.svg';
         case 3:
-          return '../../assets/images/priority-low.png';
-        case 4:
-          return '../../assets/images/priority-very low.png';
+          return '../../assets/images/low-priority.svg';
+        //case 4:
+        //  return '../../assets/images/priority-very low.png';
         default:
           return "";
             

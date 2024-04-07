@@ -78,6 +78,12 @@ export class TaskService {
     return this.http.post<any>(this.baseUrl + "/Task/tasks/" + taskId + "/priority/" + priority + "/set", null,);
   }
 
+  // http://localhost:5002/api/Task/tasks/1/status/2/set
+  setTaskStatus(taskId: number, new_status: number) : Observable<any>
+  {
+    return this.http.post<any>(this.baseUrl + "/Task/tasks/" + taskId + "/status/" + new_status + "/set", null);
+  }
+
   // https://localhost:5002/api/Task/tasks/3/blockedBy
   getBlockedByTasks(taskId : number) : Observable<TaskDto[]>{
     return this.http.get<TaskDto[]>(this.baseUrl + "/Task/tasks/" + taskId + "/blockedBy");

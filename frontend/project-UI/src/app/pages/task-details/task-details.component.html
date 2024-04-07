@@ -133,20 +133,22 @@
             <div class="row row-cols-2 bg-white">
                 <!-- Status dropdown -->
                 <div class="col py-2 round-border">
-                    <h6 class="fw-normal d-inline" style="margin-right: 20%;">Status:</h6>
+                    <h6 class="fw-normal d-inline" style="margin-right: 3%;">Status:</h6>
                     <div class="btn-group dropdown">
                         <button type="button" 
-                            class="btn btn-secondary dropdown-toggle rounded-pill text-dark" style="background-color: white; border: 1px solid grey;" 
+                            class="btn btn-secondary dropdown-toggle rounded-pill text-dark" 
+                            style="background-color: white; border: 1px solid grey;" 
                             data-bs-toggle="dropdown">
-                            Status
+                            {{status.name}}
                         </button>
                         
                         <ul class="dropdown-menu">
-                            <li>
-                                <a class="dropdown-item" href="#">Status 1</a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item" href="#">Status 2</a>
+                            <li *ngFor="let status of taskStatus">
+                                <a class="dropdown-item" 
+                                *ngIf="status.id != task?.statusId" 
+                                (click)="changeTaskStatus(status.id)">
+                                    {{status.name}}
+                                </a>
                             </li>
                         </ul>
                     </div>
@@ -155,7 +157,7 @@
                 <div class="col py-2 round-border">
                     <h6 class="fw-normal d-inline" style="margin-right: 20%;">Priority:</h6>
                 
-                    <div class="btn-group dropdown">
+                    <div class="btn-group dropdown image-container">
                         <button type="button" 
                             class="btn btn-secondary dropdown-toggle rounded text-dark" style="background-color: white; border: 1px solid grey;"
                             data-bs-toggle="dropdown">
@@ -165,12 +167,15 @@
                         </button>
                         
                         <ul class="dropdown-menu">
-                            <li *ngFor="let new_priority of priorities">
-                                <a class="dropdown-item" (click)="ChangeTaskPriority(task?.taskId,new_priority)">
-                                    <ng-container *ngIf="new_priority!=priority">
+                            <li *ngFor="let new_priority of priorities;">
+                                <a *ngIf="new_priority!=priority" class="dropdown-item" (click)="ChangeTaskPriority(task?.taskId,new_priority)">
+                                    <ng-container>
                                         <div class="image-container">
                                             <img [src]="getImageUrl(new_priority)" alt="Priority Image">
-                                          </div>
+                                            <span style="margin-left: 10%;" *ngIf="new_priority == 3">Low</span>
+                                            <span style="margin-left: 10%;" *ngIf="new_priority == 2">Medium</span>
+                                            <span style="margin-left: 10%;" *ngIf="new_priority == 1">High</span>
+                                        </div>
                                     </ng-container>
                                 </a>
                             </li>
