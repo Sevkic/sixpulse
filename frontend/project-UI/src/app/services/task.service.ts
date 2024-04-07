@@ -120,6 +120,7 @@ export class TaskService {
     return this.http.post<any>(this.baseUrl + "/Task/tasks/link",body)
   }
 
+  // https://localhost:5002/api/Task/tasks/unlink
   unlinkTask(firstTaskId : number, secondTaskid : number) : Observable<any>{
 
     const body = {
@@ -128,6 +129,22 @@ export class TaskService {
     }
 
     return this.http.delete<any>(this.baseUrl + "/Task/tasks/link",{body : body})
+  }
+
+  // https://localhost:5002/api/Gantt/Date/Task/{id}
+  updateTaskDatGantt(taskId : number,start : number,end : number) : Observable<any>
+  {
+    const body = { start : start, end : end};
+
+    return this.http.put<any>(this.baseUrl + "/Gantt/Date/Task/" + taskId,body);    
+  }
+
+  // http://localhost:5002/api/tasks/${taskId}/upload
+  uploadTaskFile(taskId: number, file: File) {
+    const formData = new FormData();
+    formData.append('file', file);
+
+    return this.http.post(this.baseUrl + "/Task/tasks/" + taskId + "/upload", formData);
   }
 
 

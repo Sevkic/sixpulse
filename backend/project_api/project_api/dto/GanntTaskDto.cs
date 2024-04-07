@@ -8,7 +8,7 @@
         public long end { get; set; }
         public string group_id { get; set; }
         public string?[] links { get; set; }
-        //public long? progress { get; set; }
+        public float? progress { get; set; }
     }
 
 }

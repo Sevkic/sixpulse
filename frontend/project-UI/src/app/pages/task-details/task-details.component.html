@@ -57,7 +57,7 @@
                     <h6 class="fw-normal">Attachments:</h6>
                 </div>
                 <div class="h-10  mx-auto">
-                    <!-- <div id="chips" *ngIf="files.length > 0">
+                    <div id="chips" *ngIf="files.length > 0">
                         <mat-chip-set>
                             <mat-chip-option 
                                 *ngFor="let item of files" 
@@ -73,14 +73,14 @@
                     </div>
                     <div *ngIf="files.length == 0">
                         <p style="color: rgb(179, 179, 179);">No attached files yet :(</p>
-                    </div> -->
+                    </div>
                 </div>
             </div>
             <div class="row my-3">
                 <div class="row">
                     <h6 class="fw-normal">Attach file:</h6>
                 </div>
-                <!-- <div class="row mx-auto">
+                <div class="row mx-auto">
                     <ngx-file-drop 
                     dropZoneLabel="Drop files here" (onFileDrop)="dropped($event)" 
                     (onFileOver)="fileOver($event)" (onFileLeave)="fileLeave($event)"
@@ -99,7 +99,7 @@
                         </button>
                         </ng-template>
                     </ngx-file-drop>
-                </div> -->
+                </div>
             </div>
         </div>
         <div class="col-md-4">
@@ -265,8 +265,4 @@
             </div>
         </div>
     </div>
-    <div class="ocean">
-        <div class="wave"></div>
-        <div class="wave"></div>
-      </div>
 </div>

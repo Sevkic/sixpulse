@@ -14,6 +14,7 @@ import { AddMemberToTaskDialogComponent } from '../../components/dialogs/add-mem
 import { AddBlockedByTaskDialogComponent } from '../../components/dialogs/add-blocked-by-task-dialog/add-blocked-by-task-dialog.component';
 import { AddBlockingTaskDialogComponent } from '../../components/dialogs/add-blocking-task-dialog/add-blocking-task-dialog.component';
 import { AddLinkedTaskDialogComponent } from '../../components/dialogs/add-linked-task-dialog/add-linked-task-dialog.component';
+import { NgxFileDropEntry } from 'ngx-file-drop';
 
 
 interface Assignee {
@@ -483,6 +484,72 @@ export class TaskDetailsComponent implements OnInit{
         }
       });
     }
+  }
+
+  public files: NgxFileDropEntry[] = [];
+
+  public dropped(files: NgxFileDropEntry[]) 
+  {
+    for (const droppedFile of files) 
+    {
+      if (droppedFile.fileEntry.isFile) 
+      {
+        const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
+        fileEntry.file((file: File) => 
+        {
+          console.log(droppedFile.relativePath, file);
+          this.files.push(droppedFile);
+          this.uploadFile(file)
+        });
+      } 
+      else 
+      {
+        const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
+        console.log(droppedFile.relativePath, fileEntry);
+      }
+    }
+  }
+
+  uploadFile(file : File)
+  {
+    this.taskService.uploadTaskFile(this.taskId, file).subscribe(
+      response => {
+        console.log('File succesfully uploaded', response);
+        this.toastr.success('File succesfully uploaded');
+      },
+      error => {
+        console.error('File succesfully uploaded', error);
+        this.toastr.error('File succesfully uploaded');
+      }
+    );
+  }
+
+  public fileOver(event: Event)
+  {
+    console.log(event);
+  }
+
+  public fileLeave(event: Event)
+  {
+    console.log(event);
+  }
+
+  public removeFile(file: NgxFileDropEntry)
+  {
+    let index = this.files.indexOf(file);
+    this.files.splice(index, 1);
+  }
+
+  relativePaths() : string[]
+  {
+    let fileArray = [];
+
+    for(let file of this.files)
+    {
+      fileArray.push(file.relativePath);
+    }
+
+    return fileArray;
   }
 
   formatStartDate(date: Date | undefined): string {

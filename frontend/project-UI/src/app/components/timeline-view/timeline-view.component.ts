@@ -4,6 +4,8 @@ import { delay } from 'rxjs/operators';
 import { GanttBaselineItem, GanttGroup, GanttItem, GanttPrintService, GanttSelectedEvent, GanttTableDragDroppedEvent, GanttTableDragEndedEvent, GanttTableDragStartedEvent, GanttView, GanttViewType, NgxGanttComponent } from '@worktile/gantt';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ProjectService } from '../../services/project.service';
+import { ToastrService } from 'ngx-toastr';
+import { TaskService } from '../../services/task.service';
 
 
 @Component({
@@ -19,6 +21,8 @@ export class TimelineViewComponent implements OnInit {
     groups : GanttGroup[] = []
 
     private projectService : ProjectService = inject(ProjectService);
+    private taskService: TaskService = inject(TaskService);
+
 
     views = [
         { name: 'Day', value: GanttViewType.day },
@@ -48,7 +52,7 @@ export class TimelineViewComponent implements OnInit {
         }
     };
 
-    constructor(private printService: GanttPrintService,private route: ActivatedRoute,private router: Router) {}
+    constructor(private printService: GanttPrintService,private route: ActivatedRoute,private router: Router,private toastr: ToastrService) {}
 
 
     public ngOnInit() {
@@ -57,6 +61,7 @@ export class TimelineViewComponent implements OnInit {
         this.projectService.getAllTasksProjectGantt(this.projectId).subscribe({
             next: (tasks) => {
                 this.items = tasks;
+                console.log(tasks)
             },
             error: (response) => {
                 console.log(response);
@@ -88,8 +93,6 @@ export class TimelineViewComponent implements OnInit {
                 console.log(response);
             }
         });
-
-      
     }
 
     goToToday() {
@@ -117,7 +120,18 @@ export class TimelineViewComponent implements OnInit {
     dragEnded(event: any) {
         console.log('Item is being dragged - ended', event);
 
-        
+        this.taskService.updateTaskDatGantt(Number(event.item.id),event.item.start,event.item.end).subscribe(
+            {
+            next: (response) => {
+                this.toastr.success('Task date succesfully updated');
+              console.log(response)
+            },
+            error: (err) => 
+            {
+              this.toastr.error('Task date unsuccesfully updated');
+              console.error('Error occurred while updating task date:', err);
+            }
+          });
         
     }
 

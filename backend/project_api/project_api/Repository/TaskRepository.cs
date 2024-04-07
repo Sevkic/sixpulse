@@ -553,7 +553,7 @@ namespace project_api.Repository
                 end = new DateTimeOffset(t.EndTime).ToUnixTimeSeconds(),
                 group_id = t.Project.Id.ToString(),
                 links = t.BlockedTasks.Select(lt => lt.ToTaskId.ToString()).ToArray(),
-                //progress = t.Progress // Pretpostavljam da se progres čuva u bazi kao nullable long?
+                progress = (float?)(t.Todos.Count(todo => todo.Checked) / (double)t.Todos.Count())
             })
             .ToListAsync();
 
@@ -575,5 +575,26 @@ namespace project_api.Repository
             await _dataContext.SaveChangesAsync();
             return true;
         }
+
+        private float CalculateProgress(ICollection<Todos> todos)
+        {
+            if (todos == null || todos.Count == 0)
+            {
+                return 0;
+            }
+
+            // Broj odrađenih to-do stavki
+            int completedTodos = todos.Count(t => t.Checked);
+
+            // Ukupan broj to-do stavki
+            int totalTodos = todos.Count;
+
+            // Izračunajte procenat završenosti
+            float progress = (float)completedTodos / totalTodos;
+
+            return progress;
+        }
+
     }
+
 }
