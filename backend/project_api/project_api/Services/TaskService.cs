@@ -148,5 +148,10 @@ namespace project_api.Services
         {
             return await _taskRepository.getAllTasksForProjects(id);
         }
+
+        public async Task<bool> updateDateOfTask(long taskId, long start, long end)
+        {
+            return await _taskRepository.updateDateOfTask(taskId, start, end);
+        }
     }
 }

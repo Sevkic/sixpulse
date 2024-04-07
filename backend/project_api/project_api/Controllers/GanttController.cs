@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using project_api.dto;
 using project_api.Interfaces.ServiceInterface;
+using project_api.Models;
 
 namespace project_api.Controllers
 {
@@ -51,9 +52,21 @@ namespace project_api.Controllers
                 return NotFound();
             }
 
-
             return Ok(tasks);
         }
 
+        [HttpPut]
+        [Route("Date/Task/{Id:long}")]
+        public async Task<IActionResult> UpdateDate([FromRoute] long Id, [FromBody] UpdateDateGanttTaskDto updateRequest)
+        {
+
+            bool response = await _taskService.updateDateOfTask(Id, updateRequest.start, updateRequest.end);
+
+            if(!response)
+            {
+                return NotFound(new { message = "Task not found/Date not updated" });
+            }
+            return Ok(new {message = "Datetime updated"});
+        }
     }
 }

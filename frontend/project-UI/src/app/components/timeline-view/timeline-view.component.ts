@@ -2,7 +2,7 @@ import { Component, OnInit, ViewChild, inject } from '@angular/core';
 import { finalize, of } from 'rxjs';
 import { delay } from 'rxjs/operators';
 import { GanttBaselineItem, GanttGroup, GanttItem, GanttPrintService, GanttSelectedEvent, GanttTableDragDroppedEvent, GanttTableDragEndedEvent, GanttTableDragStartedEvent, GanttView, GanttViewType, NgxGanttComponent } from '@worktile/gantt';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ProjectService } from '../../services/project.service';
 
 
@@ -48,7 +48,7 @@ export class TimelineViewComponent implements OnInit {
         }
     };
 
-    constructor(private printService: GanttPrintService,private route: ActivatedRoute) {}
+    constructor(private printService: GanttPrintService,private route: ActivatedRoute,private router: Router) {}
 
 
     public ngOnInit() {
@@ -56,9 +56,6 @@ export class TimelineViewComponent implements OnInit {
         
         this.projectService.getAllTasksProjectGantt(this.projectId).subscribe({
             next: (tasks) => {
-
-                
-
                 this.items = tasks;
             },
             error: (response) => {
@@ -81,7 +78,7 @@ export class TimelineViewComponent implements OnInit {
                         id: currentProjectGroupId,
                         title: currentProjectGroupTitle
                     };
-                    subprojects.push(currentProjectGroup);
+                    subprojects.unshift(currentProjectGroup);
                 }
         
                 this.groups = subprojects;
@@ -98,14 +95,10 @@ export class TimelineViewComponent implements OnInit {
     goToToday() {
         this.ganttComponent.scrollToToday();
     }
-    
-    
 
     barClick(event: any) {
-      // Implementacija klika na traku
       console.log('Clicked on bar', event);
-      // Dodajte logiku za prikaz detalja ili izvršenje akcija na osnovu klika
-      // Razmisliti sta da se desi na klik taska
+      window.open(`/home/tasks/task/${event.item.id}/details`, '_blank');
     }
 
     lineClick(event: any) {
@@ -117,15 +110,15 @@ export class TimelineViewComponent implements OnInit {
 
     dragMoved(event: any) {
       // Implementacija pomeranja
-      console.log('Item is being dragged', event);
+    //   console.log('Item is being dragged', event);
       // Dodajte logiku za osvežavanje prikaza ili ažuriranje podataka tokom pomeranja
     }
 
     dragEnded(event: any) {
-        // Implementacija pomeranja
         console.log('Item is being dragged - ended', event);
-        // Promeniti zapravo vreme taska
-        // Dodajte logiku za osvežavanje prikaza ili ažuriranje podataka tokom pomeranja
+
+        
+        
     }
 
     selectedChange(event: GanttSelectedEvent) {
@@ -141,10 +134,6 @@ export class TimelineViewComponent implements OnInit {
 
     print(name: string) {
         this.printService.print(name);
-    }
-
-    scrollToToday() {
-        // Implementacija skrolovanja na današnji datum
     }
 
     switchChange() {

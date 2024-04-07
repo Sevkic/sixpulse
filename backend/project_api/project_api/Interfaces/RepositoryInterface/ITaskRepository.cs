@@ -50,5 +50,6 @@ namespace project_api.Interfaces.RepositoryInterface
         // GANTT FUNCTIONS
 
         Task<List<GanntTaskDto>> getAllTasksForProjects(long id);
+        Task<bool> updateDateOfTask(long taskId, long start, long end);
     }
 }

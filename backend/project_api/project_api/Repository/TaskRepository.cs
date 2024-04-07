@@ -152,10 +152,10 @@ namespace project_api.Repository
         //TASK MEMBERS FUNCTIONS
         public async Task<List<User>> GiveAllMembersOfTask(long Id)
         {
-            
+
             var Task = await _dataContext.Tasks.FirstOrDefaultAsync(t => t.TaskId == Id);
 
-            if(Task == null)
+            if (Task == null)
             {
                 return null;
             }
@@ -221,8 +221,8 @@ namespace project_api.Repository
         public async Task<List<Models.Task>> GetTasksForProject(long projectId, TaskFilterDto filter)
         {
             var tasksQuery = _dataContext.Tasks
-                                .Include(t => t.Project) 
-                                .Include(t => t.Status) 
+                                .Include(t => t.Project)
+                                .Include(t => t.Status)
                                 .Where(t => t.Project.Id == projectId);
 
             if (filter != null)
@@ -274,9 +274,9 @@ namespace project_api.Repository
         {
             try
             {
-                var newStatus = new Models.TaskStatus { Name = status }; 
-                _dataContext.TaskStatus.Add(newStatus); 
-                await _dataContext.SaveChangesAsync(); 
+                var newStatus = new Models.TaskStatus { Name = status };
+                _dataContext.TaskStatus.Add(newStatus);
+                await _dataContext.SaveChangesAsync();
                 return true;
             }
             catch
@@ -335,8 +335,8 @@ namespace project_api.Repository
                                                 .Include(lt => lt.FirstTask)
                                                 .Include(lt => lt.SecondTask)
                                                 .Select(y => y.SecondTask);
-                                                
-            if (tasks == null )
+
+            if (tasks == null)
             {
                 return null;
             }
@@ -416,7 +416,7 @@ namespace project_api.Repository
                     }
                 }
 
-                if(taskDto.Blocking != null && taskDto.Blocking.Any())
+                if (taskDto.Blocking != null && taskDto.Blocking.Any())
                 {
                     var blocking = await _dataContext.Tasks
                         .Where(t => taskDto.Blocking.Contains(t.TaskId))
@@ -440,7 +440,7 @@ namespace project_api.Repository
                     }
                 }
 
-              
+
 
                 var addedTaskDto = _mapper.Map<AddTaskToProjectDto>(task);
                 return addedTaskDto;
@@ -496,7 +496,7 @@ namespace project_api.Repository
                                                 .Include(lt => lt.ToTask)
                                                 .Select(y => y.FromTask);
 
-            if(tasks == null)
+            if (tasks == null)
             {
                 return null;
             }
@@ -523,7 +523,7 @@ namespace project_api.Repository
         {
             var blocked = _dataContext.BlockedTasks.FirstOrDefault(t => t.FromTaskId == blockedTask.FromTaskId && t.ToTaskId == blockedTask.ToTaskId);
 
-            if(blocked != null)
+            if (blocked != null)
             {
                 _dataContext.BlockedTasks.Remove(blocked);
                 _dataContext.SaveChanges();
@@ -535,7 +535,7 @@ namespace project_api.Repository
 
             var existingProject = await _dataContext.Project.FirstOrDefaultAsync(t => t.Id == id);
 
-            if(existingProject == null)
+            if (existingProject == null)
             {
                 return null;
             }
@@ -558,6 +558,22 @@ namespace project_api.Repository
             .ToListAsync();
 
             return tasks;
+        }
+
+        public async Task<bool> updateDateOfTask(long taskId, long start, long end)
+        {
+            var task = _dataContext.Tasks.FirstOrDefault(t => t.TaskId == taskId);
+
+            if (task == null)
+            {
+                return false;
+            }
+
+            task.StartTime = DateTimeOffset.FromUnixTimeSeconds(start).DateTime;
+            task.EndTime = DateTimeOffset.FromUnixTimeSeconds(end).DateTime;
+
+            await _dataContext.SaveChangesAsync();
+            return true;
         }
     }
 }

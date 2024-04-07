@@ -536,8 +536,11 @@ export class TaskDetailsComponent implements OnInit{
           return "";
             
     }
-}
+  }
 
-
+  openTaskToANewTab(taskId : number)
+  {
+    window.open(`/home/tasks/task/${taskId}/details`, '_blank');
+  }
 
 }
