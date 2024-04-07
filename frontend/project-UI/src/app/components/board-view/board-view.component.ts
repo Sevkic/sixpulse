@@ -24,6 +24,8 @@ export class BoardViewComponent implements OnInit{
     {taskId:5,parentId:2,taskName:"task 5",deadline:new Date(),status:'Closed'}
   ]
 
+  currentBox!: Task;
+
 
   ngOnInit(){
     
@@ -41,13 +43,30 @@ export class BoardViewComponent implements OnInit{
     console.log("drag end");
   }
 
-  move(task: Task,toList: Task[],status: string) {
+  move(task: Task,status: string) {
     remove(task,this.pastDue);
     remove(task,this.inProgress);
     remove(task,this.onHold);
     remove(task,this.closed);
     task.status=status;
-    toList.push(task);
+    switch (status) {
+      case "Past due":
+        this.pastDue.push(task);
+        break;
+      case "In progress":
+        this.inProgress.push(task);
+        break;
+      case "On hold":
+        this.onHold.push(task);
+        break;
+      case "Closed":
+        this.closed.push(task);
+        break;
+
+      default:
+        break;
+    }
+    //console.log(`pomeren task ${task.taskName} u listu ${status}`)
   }
 }
 function remove(task: Task, list: { taskId: number; parentId: number; taskName: string; deadline: Date; status: string; }[]) {

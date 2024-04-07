@@ -6,14 +6,14 @@
     </div>
     <div class="row horizontal-scrollable">
         <div class="outer">
-            <div *ngFor="let s of statusi" class="board" appDropzone>
+            <div *ngFor="let s of statusi" class="board" appDropzone (drop)="move(currentBox,s)" >
                 <h3 style="margin-top: 15px;text-align: center;">{{s}}</h3>
                 <hr>
                 <!-- Staticki sam dodelio klase za css, smisliti neku ideju kako to da se odradi dinamicki za svaki moguci status, sto ugradjeni, sto custom -->
                 <div *ngFor="let t of pastDue">
                     <!---->
                     <div *ngIf="t.status==s && s=='Past due'" class="row align-items-center" [ngClass]="'past-due'"
-                    appDraggable appDroppable>
+                    appDraggable appDroppable (dragStart)="currentBox = t">
                         <div class="col-9">
                             <h5 class="taskname">{{t.taskName}}</h5>
                         </div>
@@ -48,7 +48,7 @@
                 <div *ngFor="let t of inProgress">
                     <!---->
                     <div *ngIf="t.status==s && s=='In progress'" class="row align-items-center" [ngClass]="'in-progress'"
-                    appDraggable appDroppable>
+                    appDraggable appDroppable (dragStart)="currentBox = t">
                         <div class="col-9">
                             <h5 class="taskname">{{t.taskName}}</h5>
                         </div>
@@ -83,7 +83,7 @@
                 <div *ngFor="let t of onHold">
                     <!---->
                     <div *ngIf="t.status==s && s=='On hold'" class="row align-items-center" [ngClass]="'on-hold'"
-                    appDraggable appDroppable>
+                    appDraggable appDroppable (dragStart)="currentBox = t">
                         <div class="col-9">
                             <h5 class="taskname">{{t.taskName}}</h5>
                         </div>
@@ -118,7 +118,7 @@
                 <div *ngFor="let t of closed">
                     <!---->
                     <div *ngIf="t.status==s && s=='Closed'" class="row align-items-center" [ngClass]="'closed'"
-                    appDraggable appDroppable>
+                    appDraggable appDroppable (dragStart)="currentBox = t">
                         <div class="col-9">
                             <h5 class="taskname">{{t.taskName}}</h5>
                         </div>
