@@ -4,6 +4,7 @@
     {
         Project,
         Task,
-        Comment
+        Comment,
+        User
     }
 }

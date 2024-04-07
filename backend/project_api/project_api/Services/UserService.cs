@@ -14,13 +14,15 @@ namespace project_api.Services
         private readonly IMapper mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly ILogger<UserService> _logger;
+        private readonly IAttachmentService _attachmentService;
 
         public UserService(
             IUserRepository userRepository,
             IGlobalRoleRepository globalRoleRepository,
             IMapper mapper,
             IHttpContextAccessor httpContextAccessor,
-            ILogger<UserService> logger
+            ILogger<UserService> logger,
+            IAttachmentService attachmentService
             )
         {
             _userRepository = userRepository;
@@ -28,6 +30,7 @@ namespace project_api.Services
             this.mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
             _logger = logger;
+            _attachmentService = attachmentService;
         }
 
         public async Task<User> Authenticate(string username, string password)
@@ -89,7 +92,15 @@ namespace project_api.Services
             User? user = _userRepository.GetByUsername(username).Result;
             if (user != null)
             {
-                return mapper.Map<UserDetailsDTO>(user);
+                UserDetailsDTO userDTO = mapper.Map<UserDetailsDTO>(user);
+                string globalRole = _globalRoleRepository.GetById(user.GlobalRoleId).Result.Name;
+                userDTO.GlobalRole = globalRole;
+                Attachment userAttachment = _attachmentService.GetAttachmentsForEntity(user.UserId, EntityAttachmentType.User).FirstOrDefault();
+                if (userAttachment != null)
+                {
+                    userDTO.ProfileImage = userAttachment.Url;
+                }
+                return userDTO;
             }
             else
             {
