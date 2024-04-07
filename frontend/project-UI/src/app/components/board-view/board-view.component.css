@@ -44,6 +44,9 @@
     &.dropzone-activated{
         border: 1px solid red;
     }
+    &.dropzone-entered{
+        background-color: red;
+    }
 }
 
 .board > div{

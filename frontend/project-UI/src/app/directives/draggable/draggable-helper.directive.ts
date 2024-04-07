@@ -23,7 +23,8 @@ export class DraggableHelperDirective implements OnInit,OnDestroy {
     this.draggable.dragEnd.subscribe(() =>this.onDragEnd());
   
     this.overlayRef = this.overlay.create({
-      positionStrategy: this.positionStrategy
+      positionStrategy: this.positionStrategy,
+      panelClass: 'draggable-helper-overlay'
     });
   }
   ngOnDestroy(): void {
