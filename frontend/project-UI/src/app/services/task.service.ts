@@ -152,6 +152,11 @@ export class TaskService {
     return this.http.get<Attachment[]>(this.baseUrl + "/Task/" + taskId + "/getAllAttachments");
   }
 
+  // http://localhost:5002/api/Attachment/3
+  openAttachment(AttachmentId: number) : Observable<any>{
+    return this.http.get<any>(this.baseUrl + "/Attachment/" + AttachmentId);
+  }
+
 
   /*
   addTask(addTaskRequest: ITask) : Observable<ITask>{

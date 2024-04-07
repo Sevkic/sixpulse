@@ -552,8 +552,8 @@ export class TaskDetailsComponent implements OnInit{
     //ne postoji jos endpoint
   }
 
-  openFileInNewTab(fileUrl: string) {
-    const newTab = window.open(`file:///${fileUrl}`, '_blank');
+  openFileInNewTab(id: number) {
+    const newTab = window.open(`http://localhost:5002/api/Attachment/${id}`, '_blank');
     if (newTab) {
       newTab.focus();
     } else {

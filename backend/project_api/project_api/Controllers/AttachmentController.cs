@@ -21,6 +21,11 @@ namespace project_api.Controllers
         {
             Attachment a = _attachmentService.GetAttachment(id);
 
+            if(a == null)
+            {
+                return NotFound(new {message = "Attachment dont exists!"});
+            }
+
             var bytes = System.IO.File.ReadAllBytes(a.Url);
 
             var filename = Path.GetFileName(a.Url);

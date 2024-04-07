@@ -62,7 +62,7 @@
                             <mat-chip-option 
                                 *ngFor="let item of attachments" 
                                 style="font-size: 13px; height: 25px;"
-                                (click)="openFileInNewTab(item.url)"
+                                (click)="openFileInNewTab(item.attachmentId)"
                             >
                                 {{item.url.substring(item.url.lastIndexOf('\\') + 1)}}
                                 <button type="button"  matChipRemove>

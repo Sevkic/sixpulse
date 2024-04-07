@@ -24,9 +24,9 @@ namespace project_api.Repository
             return _context.Attachments.Where(a => a.EntityType == EntityAttachmentType.Task && a.EntityId == taskId).ToList();
         }
 
-        public Attachment GetAttachment(long id)
+        public Attachment? GetAttachment(long id)
         {
-            return _context.Attachments.First(a => a.AttachmentId == id);
+            return _context.Attachments.FirstOrDefault(a => a.AttachmentId == id);
         }
 
         public void SaveAttachment(Attachment attachment)
