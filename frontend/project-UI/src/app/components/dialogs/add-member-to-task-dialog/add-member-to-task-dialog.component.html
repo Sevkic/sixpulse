@@ -20,7 +20,7 @@
                     <tbody>
                         <tr *ngFor="let member of filtered">
                             <td>
-                                <input type="checkbox" (change)="checkMember(member.userId)">
+                                <input type="checkbox" (change)="checkMember(member.userId)" [checked]="isChecked(member.userId) ? 'checked' : ''">
                             </td>
                             <td style="width: 100px;">
                                 <img class="pic small-pic me-2" *ngIf="!member.profilePhotoPath" src="assets/images/profilepic.png" alt="Default Profile Picture">

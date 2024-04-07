@@ -20,7 +20,7 @@
                     <tbody>
                         <tr *ngFor="let task of filtered">
                             <td>
-                                <input type="checkbox" (change)="checkTask(task.taskId)">
+                                <input type="checkbox" (change)="checkTask(task.taskId)" [checked]="isChecked(task.taskId) ? 'checked' : ''">
                             </td>
                             <td>{{task.name}}</td>
                             <td matTooltip="Start: {{formatDate((task.startTime).toString())}} End:    {{formatDate((task.endTime).toString())}}">{{differenceDate((task.startTime).toString(),(task.endTime).toString())}}</td>

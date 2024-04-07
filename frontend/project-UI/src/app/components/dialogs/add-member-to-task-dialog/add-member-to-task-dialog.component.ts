@@ -37,6 +37,15 @@ export class AddMemberToTaskDialogComponent {
     }
   }
 
+  isChecked(userId: number) : boolean
+  {
+    const memberIndex = this.membersWithCheckStatus.findIndex(member => member.id === userId);
+    if (memberIndex !== -1) {
+      return this.membersWithCheckStatus[memberIndex].checked;
+    }
+    return false;
+  }
+
   hasCheckedMembers(): boolean {
     return this.membersWithCheckStatus.some(member => member.checked);
   }

@@ -43,6 +43,15 @@ export class AddLinkedTaskDialogComponent {
       return this.tasksWithCheckStatus.some(task => task.checked);
     }
 
+    isChecked(taskId: number) : boolean
+    {
+      const taskIndex = this.tasksWithCheckStatus.findIndex(task => task.id === taskId);
+      if (taskIndex !== -1) {
+        return this.tasksWithCheckStatus[taskIndex].checked;
+      }
+      return false;
+    }
+
     addLinkedTasks()
     {
        this.tasksWithCheckStatus.map((newTask) =>
