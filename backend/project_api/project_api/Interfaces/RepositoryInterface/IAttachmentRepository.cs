@@ -8,5 +8,6 @@ namespace project_api.Interfaces.RepositoryInterface
         public List<Attachment> GetAttachmentsForProject(long projectId);
         public Attachment GetAttachment(long id);
         public void SaveAttachment(Attachment attachment);
+        public List<Attachment> GetAttachmentsForEntity(long entityId, EntityAttachmentType type);
     }
 }
