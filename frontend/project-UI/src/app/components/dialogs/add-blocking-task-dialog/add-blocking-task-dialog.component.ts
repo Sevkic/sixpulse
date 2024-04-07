@@ -4,6 +4,7 @@ import { TaskService } from '../../../services/task.service';
 import { ToastrService } from 'ngx-toastr';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { formatDate } from '@angular/common';
+import { TaskDto } from '../../../models/task.model';
 
 
 interface TasksWithCheckStatus {
@@ -19,6 +20,7 @@ interface TasksWithCheckStatus {
 export class AddBlockingTaskDialogComponent {
 
   tasksWithCheckStatus: TasksWithCheckStatus[] = [];
+  filtered: TaskDto[] = [];
 
   constructor(
     public dialogRef: DialogRef<string>, 
@@ -28,6 +30,7 @@ export class AddBlockingTaskDialogComponent {
     ) 
     {
       this.tasksWithCheckStatus = data.possible_tasks.map((task: any) => ({ id: task.taskId, checked: false }));
+      this.filtered = data.possible_tasks.map((task: TaskDto) => (task));
     }
 
     checkTask(taskId: number): void {
@@ -92,4 +95,23 @@ export class AddBlockingTaskDialogComponent {
       return `${diffDays}d : ${diffHours}h`;
   }
 
+  public search(searchInput: string)
+  {
+    if(searchInput.trim() != "")
+    {
+      this.filtered = [];
+      let regex = new RegExp(searchInput.trim(), "i");
+      for(let task of this.data.possible_tasks)
+      {
+        if(regex.test(task.name))
+        {
+          this.filtered.push(task);
+        }
+      }
+    }
+    else
+    {
+      this.filtered = this.data.possible_tasks.map((task: TaskDto) => (task));
+    }
+  }
 }
