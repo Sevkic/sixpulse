@@ -316,10 +316,46 @@ namespace project_api.Repository
 
         public async Task<bool> AddTaskStatusToProjectAsync(ProjectTaskStatusDto projectTaskStatusDto)
         {
+            Models.TaskStatus newTaskStatus = null;
+
+            if (projectTaskStatusDto.TaskStatusId != null)
+            {
+                var existingTaskStatus = await dataContext.TaskStatus.FindAsync(projectTaskStatusDto.TaskStatusId);
+
+                if (existingTaskStatus != null)
+                {
+                    var newProjectTaskStatus = new ProjectTaskStatus
+                    {
+                        ProjectId = projectTaskStatusDto.ProjectId,
+                        TaskStatusId = (long)projectTaskStatusDto.TaskStatusId
+                    };
+                    dataContext.ProjectTaskStatus.Add(newProjectTaskStatus);
+                    await dataContext.SaveChangesAsync();
+
+                    return true;
+                }
+            }
+
+            if (!string.IsNullOrEmpty(projectTaskStatusDto.TaskStatusName))
+            {
+                var existingTaskStatus = await dataContext.TaskStatus.FirstOrDefaultAsync(ts => ts.Name == projectTaskStatusDto.TaskStatusName);
+
+                if (existingTaskStatus == null)
+                {
+                    newTaskStatus = new Models.TaskStatus
+                    {
+                        Name = projectTaskStatusDto.TaskStatusName
+                    };
+
+                    dataContext.TaskStatus.Add(newTaskStatus);
+                    await dataContext.SaveChangesAsync();
+                }
+            }
+
             var projectTaskStatus = new ProjectTaskStatus
             {
                 ProjectId = projectTaskStatusDto.ProjectId,
-                TaskStatusId = projectTaskStatusDto.TaskStatusId
+                TaskStatusId = (long)(newTaskStatus != null ? newTaskStatus.Id : (long?)null),
             };
 
             dataContext.ProjectTaskStatus.Add(projectTaskStatus);
@@ -327,6 +363,7 @@ namespace project_api.Repository
 
             return true;
         }
+
 
         public async Task<bool> RemoveTaskStatusFromProjectAsync(long projectId, long taskStatusId)
         {
