@@ -4,6 +4,7 @@ import { Project, ProjectEdit, ProjectStatus } from '../models/project.model';
 import { Member } from '../models/member.model';
 import { ITask, ITaskStatus, Task, TaskDto } from '../models/task.model';
 import { Observable } from 'rxjs';
+import { GanttGroup, GanttItem } from '@worktile/gantt';
 
 @Injectable({
   providedIn: 'root'
@@ -62,6 +63,16 @@ export class ProjectService {
   editProject(projectId: number, projectDetails: ProjectEdit) : Observable<any>
   {
     return this.http.put(this.url + "/Project/" + projectId, projectDetails);
+  }
+
+  getAllSubProjectsForProjectGantt(projectId : number) : Observable<GanttGroup[]>
+  {
+    return this.http.get<GanttGroup[]>(this.url + "/Gantt/Subproject/" + projectId);
+  }
+
+  getAllTasksProjectGantt(projectId : number) : Observable<GanttItem[]>
+  {
+    return this.http.get<GanttItem[]>(this.url + "/Gantt/Tasks/" + projectId);
   }
 
   /*

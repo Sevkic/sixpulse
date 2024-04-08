@@ -46,6 +46,8 @@ import { AddBlockedByTaskDialogComponent } from './components/dialogs/add-blocke
 import { AddBlockingTaskDialogComponent } from './components/dialogs/add-blocking-task-dialog/add-blocking-task-dialog.component';
 import { AddLinkedTaskDialogComponent } from './components/dialogs/add-linked-task-dialog/add-linked-task-dialog.component';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { NgxGanttModule } from '@worktile/gantt';
+import { DeleteBlockedTaskDialogComponent } from './components/dialogs/delete-blocked-task-dialog/delete-blocked-task-dialog.component';
 
 
 
@@ -75,6 +77,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
     AddBlockedByTaskDialogComponent,
     AddBlockingTaskDialogComponent,
     AddLinkedTaskDialogComponent,
+    DeleteBlockedTaskDialogComponent,
   ],
   imports: [
     CommonModule,
@@ -90,6 +93,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
     BrowserAnimationsModule,
     ToastrModule.forRoot(),
     MatTooltipModule,
+    NgxGanttModule,
     HttpClientModule,
     DraggableModule
   ],

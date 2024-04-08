@@ -113,6 +113,7 @@ namespace project_api.Repository
                 {
                     Id = group.Key,
                     Status = group.First().project.Status.Name,
+                    StatusId = group.First().project.Status.Id,
                     name = group.First().project.name,
                     deadline = group.First().project.deadline,
                     description = group.First().project.description,
@@ -275,7 +276,7 @@ namespace project_api.Repository
 
         public async Task<List<Project>> getSubprojectsForProject(long ProjectId)
         {
-            var subprojects = await dataContext.Project.Where(p => p.parent.Id == ProjectId).ToListAsync();
+            var subprojects = await dataContext.Project.Where(p => p.parent.Id == ProjectId).Include(p => p.Status).ToListAsync();
 
             if(subprojects == null)
             {

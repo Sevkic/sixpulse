@@ -1,7 +1,11 @@
 <router-outlet name="header"></router-outlet>
 <div class="body-home-page">
     <div class="main-container">
-        <div class="hello-name">Hello, John!</div>
+        <div class="wrapper">
+            <div class="typing-demo">
+              Hello John!
+            </div>
+        </div>
         <div class="your-tasks">Your Tasks</div>
         <div class="boxes">
             <div class="past-due task-boxes" [class.selected-box]="isBoxSelected('past-due')"
