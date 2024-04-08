@@ -4,19 +4,17 @@
         <form (submit)="login()" class="formContainer" [formGroup]="loginForm">
             <div class="username">
                 <label for="username" class="textUsername">Username:</label>
-                <input placeholder="john.doe" type="text" id="username" name="username" required formControlName="username">
+                <input placeholder="john.doe" type="text" id="username" name="username" required
+                    formControlName="username">
             </div>
             <div class="password">
                 <label for="password" class="textPassword">Password:</label>
-                <input placeholder="*************" type="password" id="password" name="password" required formControlName="password">
+                <input placeholder="*************" type="password" id="password" name="password" required
+                    formControlName="password">
             </div>
             <div class="buttons">
                 <a href="" class="forgotPassword">Forgot password?</a>
                 <button type="submit" mat-stroked-button class="sgnButton">Sign in</button>
-            </div>
-            <div class="register">
-                Don't have an account?
-                <a href="" routerLink="../register" class="buttonRegister">Sign up</a>
             </div>
         </form>
     </div>

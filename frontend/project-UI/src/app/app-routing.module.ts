@@ -18,48 +18,13 @@ import { TaskDetailsComponent } from './pages/task-details/task-details.componen
 
 const routes: Routes = [
   {
-    path: "",
-    component: BaseComponent,
-    children: [
-      {
-        path: "home",
-        component: HomeComponent
-      },
-      {
-        path: "projects",
-        component: ProjectsComponent
-      },
-      {
-        path: "profile",
-        component: ProfileComponent
-      },
-      {
-        path: "projects/project/:id/details",
-        component: ProjectDetailsComponent
-      },
-      {
-        path: "projects/project/:id/newTask",
-        component: NewTaskComponent
-      },
-      {
-        path: "projects/project/:id",
-        component: ProjectComponent
-      },
-      {
-        path: "projects",
-        component: ProjectsComponent,
-        title: "Projects"
-      },
-      {
-        path: "home/tasks/task/:id/details",
-        component: TaskDetailsComponent
-      },
-    ]
-  },
-  {
     path: "login",
     component: LoginComponent,
     title: "Sign in",
+  },
+  {
+    path: "register",
+    component: RegisterComponent
   },
   {
     path: "home",
@@ -74,9 +39,39 @@ const routes: Routes = [
     ]
   },
   {
-    path: "register",
-    component: RegisterComponent
-  }
+    path: "",
+    redirectTo: "/login",
+    pathMatch: "full"
+  },
+  {
+    path: "projects",
+    component: ProjectsComponent
+  },
+  {
+    path: "profile",
+    component: ProfileComponent
+  },
+  {
+    path: "projects/project/:id/details",
+    component: ProjectDetailsComponent
+  },
+  {
+    path: "projects/project/:id/newTask",
+    component: NewTaskComponent
+  },
+  {
+    path: "projects/project/:id",
+    component: ProjectComponent
+  },
+  {
+    path: "projects",
+    component: ProjectsComponent,
+    title: "Projects"
+  },
+  {
+    path: "home/tasks/task/:id/details",
+    component: TaskDetailsComponent
+  },
 ];
 
 @NgModule({
