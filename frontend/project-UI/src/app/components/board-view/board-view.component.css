@@ -3,13 +3,16 @@
 .container{
     border: 1px solid rgb(177, 172, 172);
     margin-top: 15px;
+    border-radius: 5px;
 }
 
 .row{
-    margin-top: 20px;
+    margin-top: 5px;
+    border-radius: 5px;
     &.dragging {
         background: coral;
       }
+    
 }
 
 .col{
@@ -29,24 +32,26 @@
     overflow-x: scroll;
     overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
+    margin-top: 5px;
 }
 
 .outer > .board {
-    width: 40%;
+    width: 25%;
     float: none;
     height: 400px;
-    margin: 0 20px;
+    margin: 0 10px;
     margin-bottom: 20px;
     display: inline-block;
     border: 1px solid rgb(177, 172, 172);
     justify-content: center;
     overflow: auto;
-    &.dropzone-activated{
-        /*TODO*/
-    }
-    &.dropzone-entered{
-        /*TODO*/
-    }
+    border-radius: 5px;
+    /*&.dropzone-activated{
+        TODO
+    }*/
+    /*&.dropzone-entered{
+        TODO
+    }*/
 }
 
 .board > div{

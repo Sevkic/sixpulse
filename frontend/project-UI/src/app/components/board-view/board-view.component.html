@@ -4,7 +4,7 @@
             <button type="button" class="btn btn-primary btn-sm float-end">+ Add board</button>
         </div>
     </div>
-    <div class="row horizontal-scrollable">
+    <div class="horizontal-scrollable">
         <div class="outer">
             <div *ngFor="let s of statusi" class="board" appDropzone (drop)="move(currentBox,s)" >
                 <h3 style="margin-top: 15px;text-align: center;">{{s}}</h3>
@@ -20,25 +20,25 @@
                         <div class="col-3">
                             <img class="img float-end" src="/assets/images/profilepic.png" alt="">
                         </div>
-                        <div class="col-9">
+                        <div class="col-6">
                             <p class="info">Subproject {{t.parentId}}</p>
                         </div>
-                        <div class="col-3">
+                        <div class="col-6" style="text-align: right;">
                             <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
                         </div>
                         <!-- helper -->
                         
-                        <div *appDraggableHelper class="row align-items-center past-due">
+                        <div *appDraggableHelper class="row align-items-center past-due" style="width: 300px;">
                             <div class="col-9">
                                 <h5 class="taskname">{{t.taskName}}</h5>
                             </div>
                             <div class="col-3">
                                 <img class="img float-end" src="/assets/images/profilepic.png" alt="">
                             </div>
-                            <div class="col-9">
+                            <div class="col-6">
                                 <p class="info">Subproject {{t.parentId}}</p>
                             </div>
-                            <div class="col-3">
+                            <div class="col-6" style="text-align: right;">
                                 <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
                             </div>
                         </div>    
@@ -55,25 +55,25 @@
                         <div class="col-3">
                             <img class="img float-end" src="/assets/images/profilepic.png" alt="">
                         </div>
-                        <div class="col-9">
+                        <div class="col-6">
                             <p class="info">Subproject {{t.parentId}}</p>
                         </div>
-                        <div class="col-3">
+                        <div class="col-6" style="text-align: right;">
                             <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
                         </div>
                         <!-- helper -->
                         
-                        <div *appDraggableHelper class="row align-items-center past-due">
+                        <div *appDraggableHelper class="row align-items-center in-progress" style="width: 300px;">
                             <div class="col-9">
                                 <h5 class="taskname">{{t.taskName}}</h5>
                             </div>
                             <div class="col-3">
                                 <img class="img float-end" src="/assets/images/profilepic.png" alt="">
                             </div>
-                            <div class="col-9">
+                            <div class="col-6">
                                 <p class="info">Subproject {{t.parentId}}</p>
                             </div>
-                            <div class="col-3">
+                            <div class="col-6" style="text-align: right;">
                                 <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
                             </div>
                         </div>    
@@ -90,25 +90,25 @@
                         <div class="col-3">
                             <img class="img float-end" src="/assets/images/profilepic.png" alt="">
                         </div>
-                        <div class="col-9">
+                        <div class="col-6">
                             <p class="info">Subproject {{t.parentId}}</p>
                         </div>
-                        <div class="col-3">
+                        <div class="col-6" style="text-align: right;">
                             <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
                         </div>
                         <!-- helper -->
                         
-                        <div *appDraggableHelper class="row align-items-center past-due">
+                        <div *appDraggableHelper class="row align-items-center on-hold" style="width: 300px;">
                             <div class="col-9">
                                 <h5 class="taskname">{{t.taskName}}</h5>
                             </div>
                             <div class="col-3">
                                 <img class="img float-end" src="/assets/images/profilepic.png" alt="">
                             </div>
-                            <div class="col-9">
+                            <div class="col-6">
                                 <p class="info">Subproject {{t.parentId}}</p>
                             </div>
-                            <div class="col-3">
+                            <div class="col-6" style="text-align: right;">
                                 <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
                             </div>
                         </div>    
@@ -125,25 +125,25 @@
                         <div class="col-3">
                             <img class="img float-end" src="/assets/images/profilepic.png" alt="">
                         </div>
-                        <div class="col-9">
+                        <div class="col-6">
                             <p class="info">Subproject {{t.parentId}}</p>
                         </div>
-                        <div class="col-3">
+                        <div class="col-6" style="text-align: right;">
                             <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
                         </div>
                         <!-- helper -->
                         
-                        <div *appDraggableHelper class="row align-items-center past-due">
+                        <div *appDraggableHelper class="row align-items-center closed" style="width: 300px;">
                             <div class="col-9">
                                 <h5 class="taskname">{{t.taskName}}</h5>
                             </div>
                             <div class="col-3">
                                 <img class="img float-end" src="/assets/images/profilepic.png" alt="">
                             </div>
-                            <div class="col-9">
+                            <div class="col-6">
                                 <p class="info">Subproject {{t.parentId}}</p>
                             </div>
-                            <div class="col-3">
+                            <div class="col-6" style="text-align: right;">
                                 <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
                             </div>
                         </div>    
