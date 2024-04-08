@@ -95,7 +95,7 @@ export interface ITaskStatus{
     //color: string
 }
 
-export interface TaskEdit
+export interface ITaskEdit
 {
     name: string;
     description: string;

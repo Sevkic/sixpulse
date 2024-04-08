@@ -34,9 +34,7 @@ export class EditProjectDialogComponent implements OnInit {
     this.project.description = this.data.description;
     this.project.startline = this.data.startline;
     this.project.deadline = this.data.deadline;
-    this.projectId =this.data.id;
-
-    console.log(this.data.startline);
+    this.projectId = this.data.id;
   }
 
   public editProject()
