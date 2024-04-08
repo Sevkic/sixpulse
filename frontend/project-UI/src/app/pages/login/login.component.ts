@@ -41,7 +41,7 @@ export class LoginComponent {
       )
       .subscribe({
         error: error => {
-          console.error('Greška pri prijavi:', error);
+          alert('Pogrešno korisničko ime ili lozinka.');
           // Obrada greške prilikom komunikacije sa serverom
         }
       });
