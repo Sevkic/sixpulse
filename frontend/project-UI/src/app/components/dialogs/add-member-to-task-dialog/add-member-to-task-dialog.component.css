@@ -1,0 +1,23 @@
+:host {
+    display: block;
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 30px;
+}
+
+input {
+    margin: 8px 0;
+}
+
+button + button {
+    margin-left: 8px;
+}
+
+.dropdown-menu {
+    overflow-y: auto;
+  }
+
+.small-pic {
+    max-width: 35%;
+    max-height: 35%;
+}

@@ -1,0 +1,19 @@
+<div class="container mx-0 px-0 px-3">
+    <div class="row mx-0 my-2">
+        <h6 class="mx-0 px-0">Add project task status</h6>
+    </div>
+    <div class="row">
+        <label>Status name:</label>
+    </div>
+    <div class="row">
+        <input type="text" #statusNameInput>
+    </div>
+    <div class="row">
+        <div class="col">
+            <button mat-flat-button (click)="saveStatus(statusNameInput.value)">Save</button>
+        </div>
+        <div class="col">
+            <button mat-flat-button style="float: right;" (click)="dialogRef.close()">Cancel</button>
+        </div>
+    </div>
+</div>

@@ -1,2 +1,46 @@
 <router-outlet name="header"></router-outlet>
-<p>home works!</p>
+<div class="body-home-page">
+    <div class="main-container">
+        <div class="hello-name">Hello, John!</div>
+        <div class="your-tasks">Your Tasks</div>
+        <div class="boxes">
+            <div class="past-due task-boxes" [class.selected-box]="isBoxSelected('past-due')"
+                (click)="selectTask('past-due')">
+                <div class="text-box">Past Due</div>
+                <div class="box-number">{{ countTasksByType('past-due') }}</div>
+            </div>
+            <div class="in-progress task-boxes" [class.selected-box]="isBoxSelected('in-progress')"
+                (click)="selectTask('in-progress')">
+                <div class="text-box">In progress</div>
+                <div class="box-number">{{ countTasksByType('in-progress') }}</div>
+            </div>
+            <div class="upcoming task-boxes" [class.selected-box]="isBoxSelected('upcoming')"
+                (click)="selectTask('upcoming')">
+                <div class="text-box">Upcoming</div>
+                <div class="box-number">{{ countTasksByType('upcoming') }}</div>
+            </div>
+            <div class="unscheduled task-boxes" [class.selected-box]="isBoxSelected('unscheduled')"
+                (click)="selectTask('unscheduled')">
+                <div class="text-box">Unscheduled</div>
+                <div class="box-number">{{ countTasksByType('unscheduled') }}</div>
+            </div>
+        </div>
+        <div class="task-bars">
+            <ng-container *ngFor="let task of tasks">
+                <div class="task-bar" *ngIf="isTaskVisible(task)">
+                    <div class="task-name"> <a href="home/tasks/task/{{task.taskId}}/details">{{ task.name }}</a>
+                    </div>
+                    <div class="task-subproject"><a href="home/tasks/task/{{task.taskId}}/details"> (Project {{
+                            task.projectId
+                            }} >> subproject {{task.statusId}})</a></div>
+                    <div class="task-duo">
+                        <fa-icon [icon]="['fas', 'clock']"></fa-icon>
+                        {{ calculateDaysPassed(task.startTime, task.endTime) }} days overdue
+                    </div>
+                    <div class="task-view"><button (click)="viewTask(task.taskId)"
+                            class="task-view-button">View</button></div>
+                </div>
+            </ng-container>
+        </div>
+    </div>
+</div>

@@ -35,6 +35,7 @@
               "src/assets"
             ],
             "styles": [
+              "src/css/main.min.css",
               "src/custom-theme.scss",
               "src/styles.css",
               "node_modules/bootstrap/dist/css/bootstrap.css"
@@ -110,5 +111,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": false
   }
 }

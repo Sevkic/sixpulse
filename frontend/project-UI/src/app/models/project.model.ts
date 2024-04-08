@@ -1,6 +1,32 @@
 export class Project {
+    /*
     projectId: number = 0;
-    parentId: number = 0;
+    status: string = "";
     name: string = "Test project";
-    deadline: Date = new Date();
+    startDate: Date = new Date();
+    endDate: Date = new Date();
+    description: string = "";
+    status: number = 1;
+    */
+   id: number = 0;
+   status: string = ""; //zbog strane projects, ali je na strani projectDetails uradjeno drugacije (dovlaci se posebno status)
+   name: string = "";
+   deadline: Date = new Date();
+   description: string = "";
+   startline: Date = new Date();
+    leaders = [];
+}
+
+export interface ProjectStatus
+{
+    id: number;
+    name: string;
+}
+
+export interface ProjectEdit
+{
+    name: string;
+    description: string;
+    deadline: Date;
+    startline: Date;
 }

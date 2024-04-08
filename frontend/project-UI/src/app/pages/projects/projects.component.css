@@ -1,65 +1,28 @@
-.wrapper{
-    width: 80%;
-    margin: 15px auto;
+.red{
+
+    margin-top: 50px;
+    height: 70px;
+    padding: 0 20px;
+    border: 1px solid #33658A;
 }
 
+tr{
+    border: 1px solid #33658A;
+}
+
+a{
+    text-decoration: none;
+}
 
 .header{
-    margin-top: 50px;
-    overflow: hidden;
+    margin: 25px 0;
 }
 
-.left-header{
-    margin: 0px;
-    float: left;
-}
-
-.projects-heading{
-    margin: 0px;
-    font-size: 40px;
-    font-weight: 500;
-}
-
-.right-header{
-    float: right;
-}
-
-.add-projects{
-    border-radius: 28px;
-    height: 35px;
-    background-color: cornflowerblue;
-    color: black;
-    opacity: 80%;
-    margin-top: 25px;
-}
-
-.route{
-    margin-top: 10px;
-    text-decoration: none;
-    color: blue;
-}
-
-.row{
-    border: 1px solid rgb(148, 138, 138);
-    padding: 8px 0px;
-    display: flex;
-    justify-content: space-between;
-    height: 2rem;
-    line-height: 2rem;
-}
-
-.row-el
-{
-    width: 150px;
-    text-align: center;
-    float: left;
-}
-
-
-.row img{
-    height: 35px;
+.table-responsive > .table > tbody > tr > td > img{
     width: 35px;
+    height: 35px;
 }
+
 
 .status{
     background-color: greenyellow;
@@ -78,3 +41,14 @@
     border-radius: 15px;
 }
 
+
+
+#add-projects{
+    border-radius: 28px;
+    float: right;
+}
+
+.row img{
+    height: 35px;
+    width: 35px;
+}

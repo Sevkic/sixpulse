@@ -1,0 +1,310 @@
+<form [formGroup]="newTaskForm" (submit)="addTask()">
+<div class="container-md my-4">
+    <div class="row row-cols-2">
+        <div class="col">
+            <h3 class="fw-light">New Task</h3>
+        </div>
+        <div class="col">
+            <button mat-flat-button id="createTaskBtn" type="submit" *ngIf="newTaskForm.valid">Create Task</button>
+            <button mat-flat-button id="createTaskBtn" type="submit" *ngIf="!newTaskForm.valid" disabled="true">Create Task</button>
+        </div>
+    </div>
+    <div class="row">
+        <hr>
+    </div>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="row">
+                <h6 class="fw-normal">Title:</h6>
+                <div class="row mx-auto">
+                    <input type="text" class="round-border" formControlName="title">
+                </div>
+            </div>
+            <div class="row my-3">
+                <h6 class="fw-normal">Description:</h6>
+                <div class="row mx-auto">
+                    <textarea class="round-border" formControlName="description"></textarea>
+                </div>
+            </div>
+            <div class="row my-3">
+                <h6 class="fw-normal">To-Do:</h6>
+                
+                <div class="row p-0  mx-auto">
+                    <div class="col-11">
+                        <input type="text" class="round-border" style="width: 100%; " #newTodo>
+                    </div>
+                    <div class="col-1">
+                        <button type="button" class="round-border" (click)="addToDo(newTodo, newTodo.value);" id="addTodoBtn">
+                            <mat-icon class="checkIcon">
+                                check
+                            </mat-icon>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="row p-0  mx-auto" *ngFor="let item of todos">
+                    <div class="col-11">
+                        <textarea type="text" class="round-border" id="addedTodoTextarea" #todo value="{{item}}" disabled></textarea>
+                    </div>
+                    <div class="col-1">
+                        <button type="button" class="round-border" (click)="removeToDo(todo.value)" id="removeTodoBtn">
+                            <mat-icon class="cancelIcon">close</mat-icon>
+                        </button>
+                    </div>
+                </div>
+                
+            </div>
+            <div class="row my-3">
+                <div class="row">
+                    <h6 class="fw-normal">Attachments:</h6>
+                </div>
+                <div class="row mx-auto">
+                    <ngx-file-drop 
+                    dropZoneLabel="Drop files here" (onFileDrop)="dropped($event)" 
+                    (onFileOver)="fileOver($event)" (onFileLeave)="fileLeave($event)"
+                    dropZoneClassName="myDropZone"
+                    contentClassName="myContent"
+                    style="padding-right: 0px;
+                    padding-left: 0px;">
+                        <ng-template 
+                        ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
+                        Drag and drop files or
+                        <button type="button" 
+                            (click)="openFileSelector()"
+                            class="myBrowseBtn"
+                        >
+                            Click to browse
+                        </button>
+                        </ng-template>
+                    </ngx-file-drop>
+                </div>
+                <div class="h-10  mx-auto">
+                    <div id="chips" *ngIf="files.length > 0">
+                        <mat-chip-set>
+                            <mat-chip-option 
+                                *ngFor="let item of files" 
+                                (removed)="removeFile(item)"
+                                style="font-size: 13px; height: 25px;"
+                            >
+                                {{item.relativePath}}
+                                <button type="button"  matChipRemove>
+                                    <mat-icon>cancel</mat-icon>
+                                </button>
+                            </mat-chip-option>
+                        </mat-chip-set>
+                    </div>
+                </div>
+            </div>
+            <div class="row my-3">
+                <div class="col">
+                    <div>
+                        <h6 class="fw-normal">Assignees:</h6>
+                    </div>
+                    <div class="customMultiselect round-border" (click)="showMultiselect(customMultiselectOptions)">                            
+                            &nbsp;
+                            <mat-icon class="expandIcon">expand_more</mat-icon>
+                    </div>
+                    <div class="round-border" style="display: none;" #customMultiselectOptions>
+                        <div class="option" *ngFor="let option of assigneesOptions" (click)="addAssignee(option.element)">
+                            <span>{{option.element.firstName}} {{option.element.lastName}}</span>
+                            <input type="checkbox" (mouseup)="addAssignee(option.element)" [checked]="option.checked" style="z-index: -1;">
+                        </div>
+                    </div>
+                    <div *ngIf="assigneesSelected.length > 0">
+                        <mat-chip-set>
+                            <mat-chip-option 
+                                *ngFor="let assignee of assigneesSelected" 
+                                (removed)="removeAssignee(assignee)"
+                                style="font-size: 13px; height: 25px;"
+                            >
+                                {{assignee.firstName}} {{assignee.lastName}}
+                                <button type="button" matChipRemove>
+                                    <mat-icon>cancel</mat-icon>
+                                </button>
+                            </mat-chip-option>
+                        </mat-chip-set>
+                    </div>
+                </div>
+                <div class="col">
+                    <div>
+                        <h6 class="fw-normal">Responsible:</h6>
+                    </div>
+                    <div>
+                        <select class="full-width round-border" style="height: 27.6px;" formControlName="responsible">
+                            <option value="0"></option>
+                            <option 
+                            *ngFor="let option of assigneesOptions"
+                            value="{{option.element.userId}}">{{option.element.firstName}} {{option.element.lastName}}</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="row row-cols-2 my-3 round-border">
+                <div class="col py-2">
+                    <div id="div1">
+                        <h6 class="fw-normal">Start Date:</h6>
+                    </div>
+                    <div id="div2">
+                        <input class="round-border" type="date" style="width: 100%;" formControlName="startDate">
+                    </div>
+                </div>
+                <div class="col border-left py-2">
+                    <div id="div1">
+                        <h6 class="fw-normal">End Date:</h6>
+                    </div>
+                    <div id="div2">
+                        <input class="round-border" type="date" style="width: 100%;" formControlName="endDate">
+                    </div>
+                </div>
+            </div>
+            <div class="row row-cols-2 my-3 round-border">
+                <div class="col py-2">
+                    <div id="div1">
+                        <h6 class="fw-normal">Points:</h6>
+                    </div>
+                    <div id="div2" style="display: flex; justify-content: center;">
+                        <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
+                            <input type="radio" class="btn-check" name="btnradio" id="btnradio1" autocomplete="off" checked (click)="setPoints(1)">
+                            <label class="btn btn-outline-primary" for="btnradio1">1</label>
+                        
+                            <input type="radio" class="btn-check" name="btnradio" id="btnradio2" autocomplete="off" (click)="setPoints(2)">
+                            <label class="btn btn-outline-primary" for="btnradio2">2</label>
+                        
+                            <input type="radio" class="btn-check" name="btnradio" id="btnradio3" autocomplete="off" (click)="setPoints(3)">
+                            <label class="btn btn-outline-primary" for="btnradio3">3</label>
+
+                            <input type="radio" class="btn-check" name="btnradio" id="btnradio4" autocomplete="off" (click)="setPoints(4)">
+                            <label class="btn btn-outline-primary" for="btnradio4">4</label>
+
+                            <input type="radio" class="btn-check" name="btnradio" id="btnradio5" autocomplete="off" (click)="setPoints(5)">
+                            <label class="btn btn-outline-primary" for="btnradio5">5</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col border-left py-2">
+                    <div id="div1">
+                        <h6 class="fw-normal">Priority:</h6>
+                    </div>
+                    <div id="div2">
+                        <select class="full-width round-border" style="height: 27.6px;" formControlName="priority">
+                            <option value="0"></option>
+                            <option value="1">Jedan</option>
+                            <option value="2">Dva</option>
+                            <option value="3">Tri</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row round-border mt-3">
+                <div class="col my-2">
+                    <div id="div1">
+                        <h6 class="fw-normal">Subproject:</h6>
+                    </div>
+                    <div id="div2">
+                        <select class="full-width round-border" style="height: 27.6px;" formControlName="subproject">
+                            <option value="0"></option>
+                            <option 
+                            *ngFor="let sub of subprojects"
+                            value="{{sub.id}}">{{sub.name}}</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row round-border mt-3 row-cols-1 g-4">
+                <div class="col my-2">
+                    <h6 class="fw-normal">Depends on:</h6>
+                    <div class="customMultiselect round-border" (click)="showMultiselect(dependsOn)">                            
+                        &nbsp;
+                        <mat-icon class="expandIcon">expand_more</mat-icon>
+                    </div>
+                    <div class="round-border" style="display: none;" #dependsOn>
+                        <div class="option" *ngFor="let option of dependsOnOptions" (click)="addDependsOn(option.element)">
+                            <span>{{option.element.title}}</span>
+                            <input type="checkbox" (mouseup)="addDependsOn(option.element)" [checked]="option.checked" style="z-index: -1;">
+                        </div>
+                    </div>
+                    <div *ngIf="dependsOnSelected.length > 0">
+                        <mat-chip-set>
+                            <mat-chip-option 
+                                *ngFor="let task of dependsOnSelected" 
+                                (removed)="removeDependsOn(task)"
+                                style="font-size: 13px; height: 25px;"
+                            >
+                                {{task.title}}
+                                <button type="button" matChipRemove>
+                                    <mat-icon>cancel</mat-icon>
+                                </button>
+                            </mat-chip-option>
+                        </mat-chip-set>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <h6 class="fw-normal">Dependent Tasks:</h6>
+                    <div class="customMultiselect round-border" (click)="showMultiselect(dependent)">                            
+                        &nbsp;
+                        <mat-icon class="expandIcon">expand_more</mat-icon>
+                    </div>
+                    <div class="round-border" style="display: none;" #dependent>
+                        <div class="option" *ngFor="let option of dependentTasksOptions" (click)="addDependentTasks(option.element)">
+                            <span>{{option.element.title}}</span>
+                            <input type="checkbox" (mouseup)="addDependentTasks(option.element)" [checked]="option.checked" style="z-index: -1;">
+                        </div>
+                    </div>
+                    <div *ngIf="dependentTasksSelected.length > 0">
+                        <mat-chip-set>
+                            <mat-chip-option 
+                                *ngFor="let task of dependentTasksSelected" 
+                                (removed)="removeDependentTasks(task)"
+                                style="font-size: 13px; height: 25px;"
+                            >
+                                {{task.title}}
+                                <button type="button" matChipRemove>
+                                    <mat-icon>cancel</mat-icon>
+                                </button>
+                            </mat-chip-option>
+                        </mat-chip-set>
+                    </div>
+                </div>
+
+                <div class="col mb-4">
+                    <h6 class="fw-normal">Linked tasks:</h6>
+                    <div class="customMultiselect round-border" (click)="showMultiselect(linkedTasks)">                            
+                        &nbsp;
+                        <mat-icon class="expandIcon">expand_more</mat-icon>
+                    </div>
+                    <div class="round-border" style="display: none;" #linkedTasks>
+                        <div class="option" *ngFor="let option of linkedTasksOptions" (click)="addLinkedTasks(option.element)">
+                            <span>{{option.element.title}}</span>
+                            <input type="checkbox" (mouseup)="addLinkedTasks(option.element)" [checked]="option.checked" style="z-index: -1;">
+                        </div>
+                    </div>
+                    <div *ngIf="linkedTasksSelected.length > 0">
+                        <mat-chip-set>
+                            <mat-chip-option 
+                                *ngFor="let task of linkedTasksSelected" 
+                                (removed)="removeLinkedTasks(task)"
+                                style="font-size: 13px; height: 25px;"
+                            >
+                                {{task.title}}
+                                <button type="button" matChipRemove>
+                                    <mat-icon>cancel</mat-icon>
+                                </button>
+                            </mat-chip-option>
+                        </mat-chip-set>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mb-10">
+        &nbsp;<br>
+        &nbsp;<br>
+        &nbsp;<br>
+    </div>
+</div>
+</form>

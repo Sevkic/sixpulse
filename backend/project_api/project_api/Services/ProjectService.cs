@@ -2,6 +2,8 @@
 using project_api.Interfaces.RepositoryInterface;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
+using project_api.Models.DTOs;
+using project_api.Repository;
 
 namespace project_api.Services
 {
@@ -14,19 +16,19 @@ namespace project_api.Services
             this.projectRepository = projectRepository;
         }
 
-        public async Task<Project> CreateAsync(Project project)
+        // PROJECT FUNCTIONS
+        public async Task<Project> CreateAsync(AddProjectRequestDto project)
         {
             return await projectRepository.CreateAsync(project);
         }
-
         public async Task<Project?> DeleteProjectAsync(long Id)
         {
             return await projectRepository.DeleteProjectAsync(Id);
         }
 
-        public async Task<List<Project>> GetAllProjectForUser(long Id, string filterName)
+        public async Task<List<ProjectDTO>> GetAllProjectForUser(ProjectFilterDto projectFilter)
         {
-            return await projectRepository.GetAllProjectForUser(Id,filterName);
+            return await projectRepository.GetAllProjectForUser(projectFilter);
         }
 
         public async Task<Project> GetByIdAsync(long Id)
@@ -34,9 +36,66 @@ namespace project_api.Services
             return await projectRepository.GetByIdAsync(Id);
         }
 
+        public async Task<Project>? UpdateAsync(long Id, Project project)
+        {
+            return await projectRepository.UpdateAsync(Id, project);
+        }
+
+        // PROJECT MEMBERS FUNCTIONS
+
+        public async Task<ProjectRole> AddMemberToProject(long ProjectId, long UserId, long ProjectRoleId)
+        {
+            return await projectRepository.AddMemberToProject(ProjectId, UserId, ProjectRoleId);
+        }
+
+        public async Task<ProjectRole> DeleteMemberAsync(long projectId, long UserId)
+        {
+            return await projectRepository.DeleteMemberAsync(projectId, UserId);
+        }
+
         public async Task<List<ProjectMembersInfoDto>> GetProjectMembers(long Id)
         {
             return await projectRepository.GetProjectMembers(Id);
+        }
+
+        // PROJECT STATUS FUNCTIONS
+
+        public async Task<List<ProjectStatus>> GetProjectStatuses()
+        {
+            return await projectRepository.GetProjectStatuses();
+        }
+
+        public async Task<ProjectStatus?> GetStatusForProjectById(long Id)
+        {
+            return await projectRepository.GetStatusForProjectById(Id);
+        }
+
+        public async Task<Project?> UpdateProjectStatusById(long Id, long statusId)
+        {
+            return await projectRepository.UpdateProjectStatusById(Id, statusId);
+        }
+
+        public async Task<List<Project>> GetSubprojectsForProject(long ProjectId)
+        {
+            return await projectRepository.getSubprojectsForProject(ProjectId);
+        }
+
+        public async Task<List<Models.TaskStatus>> GetTaskStatusesForProjectAsync(long projectId)
+        {
+            return await projectRepository.GetTaskStatusesForProjectAsync(projectId);
+        }
+
+        public async Task<List<Models.TaskStatus>> getProjectTaskStatuses(long projectId)
+        {
+            return await projectRepository.getProjectTaskStatuses(projectId);
+        }
+        public async Task<bool> AddTaskStatusToProjectAsync(ProjectTaskStatusDto projectTaskStatusDto)
+        {
+            return await projectRepository.AddTaskStatusToProjectAsync(projectTaskStatusDto);
+        }
+        public async Task<bool> RemoveTaskStatusFromProjectAsync(long projectId, long taskStatusId)
+        {
+            return await projectRepository.RemoveTaskStatusFromProjectAsync(projectId, taskStatusId);
         }
     }
 }

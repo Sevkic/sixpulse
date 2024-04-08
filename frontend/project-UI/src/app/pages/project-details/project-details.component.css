@@ -1,0 +1,19 @@
+#editProjectBtn
+{
+    border-radius: 50px;
+}
+
+.colorBtn
+{
+    border: none;
+    height: 15px;
+}
+
+#taskStatus
+{
+    button
+    {
+        position: relative;
+        top: 5px; 
+    }
+}

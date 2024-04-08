@@ -14,13 +14,15 @@ namespace project_api.Services
         private readonly IMapper mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly ILogger<UserService> _logger;
+        private readonly IAttachmentService _attachmentService;
 
         public UserService(
             IUserRepository userRepository,
             IGlobalRoleRepository globalRoleRepository,
             IMapper mapper,
             IHttpContextAccessor httpContextAccessor,
-            ILogger<UserService> logger
+            ILogger<UserService> logger,
+            IAttachmentService attachmentService
             )
         {
             _userRepository = userRepository;
@@ -28,11 +30,12 @@ namespace project_api.Services
             this.mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
             _logger = logger;
+            _attachmentService = attachmentService;
         }
 
         public async Task<User> Authenticate(string username, string password)
         {
-            _logger.LogInformation($"Authenticating user: {username}");
+            _logger.LogInformation($"Authenticating User: {username}");
 
             var user = await _userRepository.GetByUsername(username, password);
 
@@ -43,13 +46,13 @@ namespace project_api.Services
                 return user; 
             }
 
-            _logger.LogWarning($"Authentication failed for user: {username}");
+            _logger.LogWarning($"Authentication failed for User: {username}");
             return null;
         }
 
         public async Task<User> RegisterUserAsync(User user)
         {
-            _logger.LogInformation($"Registering user: {user.Username}");
+            _logger.LogInformation($"Registering User: {user.Username}");
 
             try
             {
@@ -59,7 +62,7 @@ namespace project_api.Services
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, $"Error registering user: {user.Username}");
+                _logger.LogError(ex, $"Error registering User: {user.Username}");
                 throw;
             }
 
@@ -89,7 +92,15 @@ namespace project_api.Services
             User? user = _userRepository.GetByUsername(username).Result;
             if (user != null)
             {
-                return mapper.Map<UserDetailsDTO>(user);
+                UserDetailsDTO userDTO = mapper.Map<UserDetailsDTO>(user);
+                string globalRole = _globalRoleRepository.GetById(user.GlobalRoleId).Result.Name;
+                userDTO.GlobalRole = globalRole;
+                Attachment userAttachment = _attachmentService.GetAttachmentsForEntity(user.UserId, EntityAttachmentType.User).FirstOrDefault();
+                if (userAttachment != null)
+                {
+                    userDTO.ProfileImage = userAttachment.Url;
+                }
+                return userDTO;
             }
             else
             {
@@ -105,7 +116,7 @@ namespace project_api.Services
         }
         public async Task<bool> ChangeUserPassword(string username, string newPassword)
         {
-            _logger.LogInformation($"Changing password for user: {username}");
+            _logger.LogInformation($"Changing password for User: {username}");
 
             var user = await _userRepository.GetByUsername(username);
 
@@ -118,9 +129,29 @@ namespace project_api.Services
             user.Password = newPassword;
             _userRepository.UpdateUser(user);
 
-            _logger.LogInformation($"Password changed successfully for user: {username}");
+            _logger.LogInformation($"Password changed successfully for User: {username}");
             return true;
         }
 
+        public User getUserByUsername(string username)
+        {
+            User user = _userRepository.GetByUsername(username).Result;
+            return user;
+        }
+
+        public List<User> GetAllUsers()
+        {
+            return _userRepository.GetAllUsers();
+        }
+
+        public List<User> GetUsersNotOnProject(long projectId)
+        {
+            return _userRepository.GetUsersNotOnProject(projectId);
+        }
+
+        public List<User> GetUsersNotOnTask(long projectId, long taskId)
+        {
+            return _userRepository.GetUsersNotOnTask(projectId,taskId);
+        }
     }
 }

@@ -1,0 +1,291 @@
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using project_api.dto;
+using project_api.Interfaces.ServiceInterface;
+using project_api.Models;
+using project_api.Models.DTOs;
+using project_api.Services;
+using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
+
+namespace project_api.Controllers
+{
+    //[Authorize]
+    [Route("api/[controller]")]
+    [ApiController]
+    public class TaskController : ControllerBase
+    {
+        private readonly ITaskService _taskService;
+        private readonly IUserService _userService;
+        private readonly FileService fileService;
+        private readonly IMapper mapper;
+        private readonly IAttachmentService attachmentService;
+
+        public TaskController(ITaskService taskService,IUserService userService,FileService fileService,IMapper _mapper, IAttachmentService attachmentService)
+        {
+            this._taskService = taskService;
+            this._userService = userService;
+            this.fileService = fileService;
+            mapper = _mapper;
+            this.attachmentService = attachmentService;
+        }
+
+        [HttpGet]
+        [Route("user/{Id:long}/tasks")]
+        [ProducesResponseType(200, Type = typeof(List<TaskDto>))]
+        public async Task<IActionResult> getAllTaskForUser(long Id, [FromQuery] string? filterName, int pageNumber = 1, int pageSize = 1000)
+        {
+            //proveriti da li User postoji,sacekati UserService
+            var domainTasks = await _taskService.GetAllTasksForUserAsync(Id, filterName,pageNumber,pageSize);
+
+            if(domainTasks == null)
+            {
+                return NotFound();
+            }
+
+            //mapirati podatke u DTO
+
+            var tasksDto = mapper.Map<List<TaskDto>>(domainTasks);
+
+            return Ok(tasksDto);
+        }
+
+        [HttpGet]
+        [Route("tasks/{Id:long}")]
+        [ProducesResponseType(200, Type = typeof(TaskDto))]
+        public async Task<IActionResult> getTaskById([FromRoute]long Id)
+        {   
+            //uzeti task model iz baze
+            var domainTask = await _taskService.GetByIdAsync(Id);
+            if(domainTask == null)
+            {
+                return NotFound();
+            }
+            //mapirati ti ga u dto
+
+            var taskDto = mapper.Map<TaskDto>(domainTask);
+
+            return Ok(taskDto);
+        }
+
+        [HttpGet]
+        [Route("projects/{Id:long}/tasks")]
+        [ProducesResponseType(200, Type = typeof(List<TaskDto>))]
+        public async Task<IActionResult> getAllTasksForProject([FromRoute] long Id, [FromQuery] TaskFilterDto filter)
+        {
+            var tasks = await _taskService.GetTasksForProject(Id, filter);
+
+            if (tasks == null)
+            {
+                return NotFound();
+            }
+
+            var taskDtos = new List<TaskDto>();
+            foreach (var task in tasks)
+            {
+                var taskDto = new TaskDto
+                {
+                    TaskId = task.TaskId,
+                    StartTime = task.StartTime,
+                    EndTime = task.EndTime,
+                    Priority = (PriorityEnum)task.Priority,
+                    Points = task.Points,
+                    Name = task.Name,
+                    ProjectId = task.Project != null ? task.Project.Id : 0, // Provera da li je Project null pre pristupa Id-u
+                    StatusId = task.Status != null ? task.Status.Id : 0, // Provera da li je Status null pre pristupa Id-u
+                    Description = task.Description,
+                    ResponsibleId = task.ResponsibleUserId ?? 0 // Korišćenje null-coalescing operatora za rukovanje null vrednostima
+                };
+                taskDtos.Add(taskDto);
+            }
+
+            return Ok(taskDtos);
+        }
+
+        [HttpPost]
+        [Route("tasks/{Id:long}/upload")]
+        public void uploadTaskFile([FromRoute] long Id, IFormFile file)
+        {
+            String path = "..\\..\\..\\..\\Files\\Task\\" + Id;
+
+            fileService.SaveFile(file, path, Id, EntityAttachmentType.Task);
+        }
+
+        [HttpDelete]
+        [Route("tasks/delete/status")]
+        public async Task<IActionResult> DeleteTaskStatus(long statusId)
+        {
+            var isDeleted = await _taskService.DeleteTaskStatus(statusId);
+            if (isDeleted)
+            {
+                return Ok("Activity successfully deleted.");
+            }
+            else
+            {
+                return NotFound("Activity not found.");
+            }
+        }
+
+        [HttpPost]
+        [Route("tasks/add")]
+        public async Task<IActionResult> AddATaskStatus(string name)
+        {
+            var isAdded = await _taskService.AddTaskStatus(name);
+            if (isAdded)
+            {
+                return Ok("Activity status successfully added.");
+            }
+            else
+            {
+                return BadRequest("Failed to add activity status.");
+            }
+        }
+
+        [HttpPost]
+        [Route("tasks/{taskId:long}/status/{statusId:long}/set")]
+        public async Task<IActionResult> SetTaskStatus(long taskId, long statusId)
+        {
+            var isUpdated = await _taskService.SetTaskStatus(taskId, statusId);
+            if (isUpdated)
+            {
+                return Ok("Activity status successfully updated.");
+            }
+            else
+            {
+                return NotFound("Activity not found.");
+            }
+        }
+
+        [HttpGet]
+        [Route("tasks/statuses")]
+        public async Task<IActionResult> GetAllTaskStatuses()
+        {
+            var activity = await _taskService.GetAllTaskStatuses();
+            if (activity != null)
+            {
+                return Ok(activity);
+            }
+            else
+            {
+                return NotFound("Activity not found.");
+            }
+        }
+
+        [HttpGet]
+        [Route("tasks/priorities")]
+        [ProducesResponseType(200, Type = typeof(List<int>))]
+        public async Task<IActionResult> GetAllPriorities()
+        {
+            var priorities = await _taskService.GetAllPriorities();
+            return Ok(priorities);
+        }
+
+        [HttpPost]
+        [Route("tasks/{taskId:long}/priority/{priority:int}/set")]
+        public async Task<IActionResult> SetTaskPriority(long taskId,int priority)
+        {
+            var isSet = await _taskService.SetTaskPriority(taskId, priority);
+            if (isSet)
+            {
+                return Ok(new { message = "Task priority successfully updated." });
+            }
+            else
+            {
+                return NotFound(new { message = "Task priority not updated." });
+            }
+        }
+
+        [HttpGet]
+        [Route("tasks/{taskId:long}/linked")]
+        public async Task<IActionResult> getAllLinkedTasks(long taskId)
+        {
+            var tasks = _taskService.getLinkedTasks(taskId);
+
+            if(tasks == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(tasks);
+        }
+
+        [HttpPost]
+        [Route("tasks/link")]
+        public void linkTask([FromBody] LinkedTaskDto linkedTaskDto)
+        {
+            _taskService.linkTasks(linkedTaskDto);
+        }
+
+        [HttpDelete]
+        [Route("tasks/link")]
+        public void deleteTaskLink([FromBody] LinkedTaskDto linkedTaskDto)
+        {
+            _taskService.deleteTaskLink(linkedTaskDto);
+        }
+
+        [HttpGet]
+        [Route("tasks/{taskId:long}/priority")]
+        public async Task<IActionResult> GetTaskPriority(long taskId)
+        {
+            var priority = await _taskService.GetTaskPriority(taskId);
+
+            return Ok(new { priority = priority });
+
+        }
+
+        [HttpGet]
+        [Route("tasks/{taskId:long}/blocked")]
+        [ProducesResponseType(200, Type = typeof(List<TaskDto>))]
+        public async Task<IActionResult> getAllBlockedTasks(long taskId)
+        {
+            var tasks = _taskService.getAllBlockedTasks(taskId);
+
+            if (tasks == null)
+            {
+                return NotFound();
+            }
+
+            var tasksDto = mapper.Map<List<TaskDto>>(tasks);
+
+            return Ok(tasksDto);
+        }
+
+        [HttpGet]
+        [Route("tasks/{taskId:long}/blockedBy")]
+        [ProducesResponseType(200, Type = typeof(List<TaskDto>))]
+        public async Task<IActionResult> getTasksBlockedBy(long taskId)
+        {
+            var tasks = _taskService.getBlockedTaskBy(taskId);
+
+            if(tasks == null)
+            {
+                return NotFound();  
+            }
+
+            var tasksDto = mapper.Map<List<TaskDto>>(tasks);
+
+            return Ok(tasksDto);
+        }
+
+        [HttpPost]
+        [Route("tasks/block")]
+        public void blockTask([FromBody] BlockedTaskDto blockedTask)
+        {
+            _taskService.blockTask(blockedTask);
+        }
+
+        [HttpPost]
+        [Route("tasks/unblock")]
+        public void unblockTask([FromBody] BlockedTaskDto blockedTask)
+        {
+            _taskService.unblockTask(blockedTask);
+        }
+
+        [HttpGet("{taskId}/getAllAttachments")]
+        public List<Attachment> getAttachments(long taskId)
+        {
+            return attachmentService.GetAttachmentsForTask(taskId);
+        }
+    }
+}

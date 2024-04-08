@@ -3,7 +3,8 @@
     public enum EntityAttachmentType
     {
         Project,
-        Activity,
-        Comment
+        Task,
+        Comment,
+        User
     }
 }

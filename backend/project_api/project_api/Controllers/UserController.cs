@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using project_api.dto;
 using project_api.Interfaces.ServiceInterface;
@@ -7,16 +8,18 @@ using project_api.Services;
 namespace project_api.Controllers
 {
     [Authorize]
-    [Route("api/user")]
+    [Route("api/User")]
     [ApiController]
     public class UserController : ControllerBase
     {
 
         private readonly IUserService userService;
+        private readonly FileService fileService;
         
-        public UserController(IUserService userService)
+        public UserController(IUserService userService, FileService fileService)
         {
             this.userService = userService;
+            this.fileService = fileService;
         }
 
         [HttpGet]
@@ -50,5 +53,50 @@ namespace project_api.Controllers
             }
         }
 
+        [HttpGet("getAllUsers")]
+        public async Task<IActionResult> getAllUsers()
+        {
+            var users = userService.GetAllUsers();
+
+            if(users == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(users);
+        }
+
+        [HttpGet("notOnProject")]
+        public async Task<IActionResult> GetUsersNotOnProject(long projectId)
+        {
+            var users = userService.GetUsersNotOnProject(projectId);
+            if(users == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(users);
+        }
+
+        [HttpGet("notOnTask")]
+        public async Task<IActionResult> GetUsersNotOnTask(long projectId,long taskId)
+        {
+            var users = userService.GetUsersNotOnTask(projectId, taskId);
+            if (users == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(users);
+        }
+
+        [HttpPost]
+        [Route("user/{Id:long}/upload")]
+        public void uploadUserFile([FromRoute] long Id, IFormFile file)
+        {
+            String path = "..\\..\\..\\..\\Files\\User\\" + Id;
+
+            fileService.SaveFile(file, path, Id, Models.EntityAttachmentType.User);
+        }
     }
 }

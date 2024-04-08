@@ -1,81 +1,131 @@
-<div class="wrapper">
-    <a class="route" href="http://localhost:4200/projects">Projects</a>
-    <div class="header">
-        <div class="left-header">
-            <h1>Projects</h1>
+<div class="container">
+    <a href="">Projects</a>
+    <div class="header d-flex justify-content-between">
+        
+        <div class="float-start">
+            <h2>Projects</h2>
         </div>
-        <div class="right-header">
-            <button class="add-projects" mat-flat-button>+ Add projects</button>
+        <div class="float-end">
+            <button mat-flat-button color="primary">+Add projects</button>
         </div>
     </div>
+    
     <div class="filter">
-        <!-- TODO !-->
         <app-detect-filter-expandable-bar></app-detect-filter-expandable-bar>
     </div>
     
-    <div class="table">
-        <div class="row">
-            <div class="row-el">
-                <span>Title</span>
+    <div *ngFor="let status of statusi; let i= index">
+        <!-- active-->
+        <div class="red align-items-center d-flex justify-content-between" *ngIf="status=='Active'" (click)="show(i)">
+            <div>
+              <span>{{status+ " ("+active.length+")"}}</span>
             </div>
-            <div class="row-el">
-                <span>Status</span>
-            </div>
-            <div class="row-el">
-                <span>Start date</span>
-            </div>
-            <div class="row-el">
-                <span>Deadline</span>
-            </div>
-            <div class="row-el">
-                <span>Owner</span>
-            </div>
-            <div class="row-el">
-                <span></span>
+            <div>
+              <span>></span>
             </div>
         </div>
-        <div class="row">
-            <div class="row-el">
-                <span>Project 1</span>
-            </div>
-            
-            <div class="row-el">
-                <div class="status">Active</div>
-            </div>
-            <div class="row-el">
-                <span>September 12,2022</span>
-            </div>
-            <div class="row-el">
-                <span>March 12,2023</span>
-            </div>
-            <div class="row-el">
-                <img src="assets/images/profilepic.png" alt="">
-            </div>
-            <div class="row-el">
-                <button class="view" mat-flat-button routerLink="project/3">View</button>
-            </div>
+        <!-- on hold-->
+        <div class="red align-items-center d-flex justify-content-between" *ngIf="status=='On hold'" (click)="show(i)">
+          <div>
+            <span>{{status+ " ("+onHold.length+")"}}</span>
+          </div>
+          <div>
+            <span>></span>
+          </div>
         </div>
-        <div class="row">
-            <div class="row-el">
-                <span>Project 2</span>
-            </div>
-            <div class="row-el">
-                <div class="status">Active</div>
-            </div>
-            <div class="row-el">
-                <span>October 10,2022</span>
-            </div>
-            <div class="row-el">
-                <span>January 10,2023</span>
-            </div>
-            <div class="row-el">
-                <img src="assets/images/profilepic.png" alt="">
-            </div>
-            <div class="row-el">
-                <button class="view" mat-flat-button routerLink="project/3">View</button>
-            </div>
+        <!-- closed-->
+        <div class="red align-items-center d-flex justify-content-between" *ngIf="status=='Closed'" (click)="show(i)">
+          <div>
+            <span>{{status+ " ("+closed.length+")"}}</span>
+          </div>
+          <div>
+            <span>></span>
+          </div>
         </div>
+
+        <div *ngIf="prikaz[i] && status=='Active'" class="table-responsive">
+            <table class="table">
+            <thead>
+              <tr>
+                <th (click)="sortTable('title')" scope="col">Title
+                  <span *ngIf="isDesc('title')" >&darr;</span>
+                  <span *ngIf="isAsc('title')">&uarr;</span>
+                </th>
+                <th (click)="sortTable('started')" scope="col">Started
+                  <span *ngIf="isDesc('started')">&darr;</span>
+                  <span *ngIf="isAsc('started')">&uarr;</span>
+                </th>
+                <th (click)="sortTable('deadline')" scope="col">Deadline
+                  <span *ngIf="isDesc('deadline')">&darr;</span>
+                  <span *ngIf="isAsc('deadline')">&uarr;</span>
+                </th>
+                <th scope="col">Owner</th>
+                <th scope="col"></th>
+              </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let a of projekti">
+                  <td *ngIf="a.status=='ACTIVE'">{{a.name}}</td>
+                  <td *ngIf="a.status=='ACTIVE'">{{a.startline}}</td>
+                  <td *ngIf="a.status=='ACTIVE'">{{a.deadline}}</td>
+                  <td *ngIf="a.status=='ACTIVE'"><img src="assets/images/profilepic.png" alt="nope"></td>
+                  <td *ngIf="a.status=='ACTIVE'"><button mat-flat-button color="primary" routerLink="project/{{a.id}}">View</button></td>
+                </tr>
+              </tbody>
+            </table>
+        </div>
+
+        <div *ngIf="prikaz[i] && status=='On hold'" class="table-responsive">
+            <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">Title</th>
+                <th scope="col">Started</th>
+                <th scope="col">Deadline</th>
+                <th scope="col">Owner</th>
+                <th scope="col"></th>
+              </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let a of projekti">
+                  <td *ngIf="a.status=='ON HOLD'">{{a.name}}</td>
+                  <td *ngIf="a.status=='ON HOLD'">{{a.startline}}</td>
+                  <td *ngIf="a.status=='ON HOLD'">{{a.deadline}}</td>
+                  <td *ngIf="a.status=='ON HOLD'"><img src="assets/images/profilepic.png" alt="nope"></td>
+                  <td *ngIf="a.status=='ON HOLD'"><button mat-flat-button color="primary" routerLink="project/{{a.id}}">View</button></td>
+                </tr>
+              </tbody>
+            </table>
+        </div>
+
+        <div *ngIf="prikaz[i] && status=='Closed'" class="table-responsive">
+            <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">Title</th>
+                <th scope="col">Started</th>
+                <th scope="col">Deadline</th>
+                <th scope="col">Owner</th>
+                <th scope="col"></th>
+              </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let a of projekti">
+                  <td *ngIf="a.status=='CLOSED'">{{a.name}}</td>
+                  <td *ngIf="a.status=='CLOSED'">{{a.startline}}</td>
+                  <td *ngIf="a.status=='CLOSED'">{{a.deadline}}</td>
+                  <td *ngIf="a.status=='CLOSED'"><img src="assets/images/profilepic.png" alt="nope"></td>
+                  <td *ngIf="a.status=='CLOSED'"><button mat-flat-button color="primary" routerLink="project/{{a.id}}">View</button></td>
+                </tr>
+              </tbody>
+            </table>
+        </div>
+
     </div>
+
+    
+
+
 </div>
 
 <!--<button mat-button routerLink="project/3">Projekat 3</button> -->

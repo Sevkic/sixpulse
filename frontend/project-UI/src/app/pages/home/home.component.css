@@ -1,4 +1,134 @@
-body
-{
-    background-color: red;
+.main-container {
+    margin: 0 auto;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: flex-start;
+    width: 80%;
+    flex-direction: column;
 }
+
+.hello-name {
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 25px;
+}
+
+.your-tasks {
+    font-size: 18px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #86BBD8 ;
+}
+
+.boxes {
+    margin: 25px 0px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-direction: row;
+    text-align: center;
+}
+
+.task-boxes {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    border-radius: 14px;
+    color: #1F2D36;
+    width: 140px;
+    height: 135px;
+    background-color: #D6E0E6;
+    justify-content: space-around;
+}
+
+.text-box {
+    font-size: 15px;
+    border-bottom: 1px solid #1F2D36;
+    padding-bottom: 15px;
+}
+
+.box-number {
+    font-size: 30px;
+    margin-bottom: 16px;
+    font-weight: 500;
+}
+
+.selected-box {
+    background-color: #F6AE2D;
+}
+
+.task-bars {
+    margin-top: 25px;
+}
+
+.task-bar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 13px;
+    color: #14213D;
+    border: 1px solid #14213D;
+    align-items: center;
+}
+
+.task-bar:nth-child(even) {
+    background-color: white;
+}
+
+.task-bar:nth-child(odd) {
+    background-color:#D6E0E6;
+}
+
+.task-name {
+    margin-left: 20px;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.task-name a {
+    text-decoration: none;
+    color: #14213D;
+}
+
+.task-duo {
+    margin-right: 200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #FF0000;
+}
+
+.task-duo fa-icon {
+    margin-right: 10px;
+    color: #FF0000;
+}
+
+.task-bar:first-child {
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    border-bottom: none;
+}
+
+.task-bar:last-child {
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+}
+
+.task-view {
+    margin-right: 15px;
+}
+
+.task-view-button {
+    border-radius: 8px;
+    background-color: #F6AE2D;
+    text-transform: uppercase;
+    border: none;
+    padding: 7px 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.task-subproject a {
+    text-decoration: none;
+    color: #14213D;
+}
+

@@ -1,36 +1,29 @@
-<mat-toolbar>
-    <span class="spacer"></span>
+<nav class="navbar bg-slate-gray text-white navbar-expand-sm py-0">
+    <div class="container">
+        <img src="/assets/images/logo3.png" alt="SixPulse" width="80px">
 
-    <div class="appLogo">
-        <img src="/assets/images/logo1.png">
-    </div>
-
-    <div class="pageRoutes">
-        <button mat-button extended routerLink="home">
-            <mat-icon>home</mat-icon>
-            Home
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
         </button>
-        <button mat-button routerLink="projects">Projects</button>
+        
+        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+            <div class="d-flex w-100" style="margin-left: 10px;">
+                <button mat-button extended routerLink="home" class="text-white">
+                    <mat-icon>home</mat-icon>
+                    Home
+                </button>
+                <button mat-button routerLink="projects" class="text-white">Projects</button>
+                <div style="margin-left: auto;">
+                    <button mat-button extended [matMenuTriggerFor]="userIconMenu" class="text-white">
+                        <span>John Doe</span>
+                        <mat-icon class="mat-icon-size">account_circle</mat-icon>
+                    </button>
+                    <mat-menu #userIconMenu="matMenu">
+                        <button mat-menu-item routerLink="profile">Account</button>
+                        <button mat-menu-item>Log out</button>
+                    </mat-menu>
+                </div>
+            </div>
+        </div>
     </div>
-
-    <span class="spacer"></span>
-    <span class="spacer"></span>
-    <span class="spacer"></span>
-    <span class="spacer"></span>
-    <span class="spacer"></span>
-    <span class="spacer"></span>
-    <span class="spacer"></span>
-
-    <div class="userDetails">
-        <button mat-button extended [matMenuTriggerFor]="userIconMenu">
-            <span>John Doe</span>
-            <mat-icon class="mat-icon-size">account_circle</mat-icon>
-        </button>
-    </div>
-
-    <mat-menu #userIconMenu="matMenu">
-        <button mat-menu-item routerLink="profile">Account</button>
-        <button mat-menu-item>Log out</button>
-    </mat-menu>
-    <span class="spacer"></span>
-</mat-toolbar>
+</nav>

@@ -1,8 +1,104 @@
-export class Task{
+export class TaskBoard
+{
     taskId: number = 0;
     parentId: number = 0;
     taskName: string = "";
     deadline: Date = new Date();
     status: string = "";
-    //owner: number = 0;
+}
+
+export class Task{
+    taskId: number = 0;
+    name: string = "taskName";
+    description: string = "taskDescription";
+    startTime : Date = new Date();
+    endTime : Date = new Date();
+
+    parentProjectId: number = 0;
+    priority: Priority = Priority.very_low;
+    status: Status = Status.past_due;
+    process: number = 0;
+    type: Type = Type.task;
+    due: number = 0;
+
+    //Assignees ?
+
+    constructor(parentProjectId: number,taskId: number,name: string,priority: Priority,status: Status, process: number,type: Type,due: number){
+        this.parentProjectId = parentProjectId;
+        this.taskId = taskId;
+        this.name=name;
+        this.priority=priority;
+        this.status=status;
+        this.process=process;
+        this.type = type;
+        this.due = due;
+    }
+}
+export enum Priority{ 
+    very_low = 'very_low',
+    low = 'low',
+    medium = 'medium',
+    high = 'high',
+    very_high = 'very_high'
+}
+export enum Status{
+    past_due = 'past_due',
+    in_progress = 'in_progress',
+    on_hold = 'on_hold',
+    done = 'done'
+}
+export enum Type{
+    task = 'task',
+    milestone = 'milestone'
+}
+
+export interface TaskDto {
+    taskId : number,
+    startTime : Date,
+    endTime : Date,
+    priority : number,
+    points: number,
+    name: string,
+    projectId: number,
+    statusId: number,
+    description : string
+    responsibleId : number
+}
+
+export interface ITask{
+    id: number;
+    title: string;
+    description: string;
+    todos: string[];
+    attachments: string[];
+    assignees: number[];
+    responsible: number;
+    startDate: string;
+    endDate: string;
+    points: number;
+    priority: number;
+    subproject: number;
+    dependsOn: number[];
+    dependentTasks: number[];
+    linkedTasks: number[];
+}
+
+export interface TaskMember{
+    userId : number,
+    firstName : string, 
+    lastName : string,
+    username : string, 
+    profilePhotoPath : string,
+}
+
+export interface ITodo{
+    id: number;
+    description: string;
+    checked: boolean;
+}
+
+export interface ITaskStatus{
+    id: number,
+    name: string,
+    color: string
 }

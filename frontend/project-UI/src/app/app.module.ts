@@ -1,10 +1,11 @@
 /* MODULES */
 import { NgModule } from '@angular/core';
 import { BrowserModule, provideClientHydration } from '@angular/platform-browser';
-import { HttpClientModule, provideHttpClient, withFetch } from '@angular/common/http';
 import { AppRoutingModule } from './app-routing.module';
 import { MaterialModule } from './material/material.module'; //<-- ovde importovati module iz Angular Material biblioteke
 import { ReactiveFormsModule} from '@angular/forms';
+import { faClock } from '@fortawesome/free-solid-svg-icons';
+import { NgxFileDropModule } from 'ngx-file-drop';
 import { DraggableModule } from './directives/draggable/draggable.module';
 import {OverlayModule} from '@angular/cdk/overlay';
 
@@ -28,6 +29,23 @@ import { NewTaskDialogComponent } from './components/new-task-dialog/new-task-di
 import { DEFAULT_DIALOG_CONFIG } from '@angular/cdk/dialog';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { DetectFilterExpandableBarComponent } from './components/detect-filter-expandable-bar/detect-filter-expandable-bar.component';
+import { FaIconLibrary, FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { HTTP_INTERCEPTORS, HttpBackend, HttpClient, HttpClientModule, provideHttpClient, withFetch } from '@angular/common/http';
+
+
+import { NewTaskComponent } from './pages/new-task/new-task.component';
+import { TaskDetailsComponent } from './pages/task-details/task-details.component';
+import { LoaderComponent } from './components/loader/loader.component';
+import { BrowserAnimationsModule, provideAnimations } from '@angular/platform-browser/animations';
+import { ToastrModule, provideToastr } from 'ngx-toastr';
+import { CommonModule } from '@angular/common';
+import { NewTodoDialogComponent } from './components/dialogs/new-todo-dialog/new-todo-dialog.component';
+import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { AddMemberToTaskDialogComponent } from './components/dialogs/add-member-to-task-dialog/add-member-to-task-dialog.component';
+import { AddBlockedByTaskDialogComponent } from './components/dialogs/add-blocked-by-task-dialog/add-blocked-by-task-dialog.component';
+import { AddBlockingTaskDialogComponent } from './components/dialogs/add-blocking-task-dialog/add-blocking-task-dialog.component';
+import { AddLinkedTaskDialogComponent } from './components/dialogs/add-linked-task-dialog/add-linked-task-dialog.component';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 
 
@@ -48,13 +66,30 @@ import { DetectFilterExpandableBarComponent } from './components/detect-filter-e
     ListViewComponent,
     BoardViewComponent,
     TimelineViewComponent,
-    DetectFilterExpandableBarComponent
+    DetectFilterExpandableBarComponent,
+    NewTaskComponent,
+    TaskDetailsComponent,
+    LoaderComponent,
+    NewTodoDialogComponent,
+    AddMemberToTaskDialogComponent,
+    AddBlockedByTaskDialogComponent,
+    AddBlockingTaskDialogComponent,
+    AddLinkedTaskDialogComponent,
   ],
   imports: [
+    CommonModule,
     BrowserModule,
     AppRoutingModule,
     MaterialModule,
     ReactiveFormsModule,
+    FontAwesomeModule,
+    HttpClientModule,
+    FontAwesomeModule,
+    HttpClientModule,
+    NgxFileDropModule,
+    BrowserAnimationsModule,
+    ToastrModule.forRoot(),
+    MatTooltipModule,
     HttpClientModule,
     DraggableModule
   ],
@@ -62,8 +97,13 @@ import { DetectFilterExpandableBarComponent } from './components/detect-filter-e
     provideClientHydration(),
     provideAnimationsAsync(),
     provideHttpClient(withFetch()),
-    {provide: DEFAULT_DIALOG_CONFIG, useValue: {hasBackdrop: true}}
+    provideAnimations(),
+    provideToastr(),
+    {provide: DEFAULT_DIALOG_CONFIG, useValue: {hasBackdrop: true}},
+    { provide: MAT_DIALOG_DATA, useValue: {} }
   ],
   bootstrap: [AppComponent]
 })
-export class AppModule { }
+export class AppModule {constructor(library: FaIconLibrary) {
+  library.addIcons(faClock);
+} }

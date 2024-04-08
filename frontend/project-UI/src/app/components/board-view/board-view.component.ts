@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { Task } from '../../models/task.model';
+import { TaskBoard } from '../../models/task.model';
 
 @Component({
   selector: 'app-board-view',
@@ -23,9 +23,9 @@ export class BoardViewComponent implements OnInit{
   closed = [
     {taskId:5,parentId:2,taskName:"task 5",deadline:new Date(),status:'Closed'}
   ]
-  medjuNiz: Task[] = [];
+  medjuNiz: TaskBoard[] = [];
 
-  currentBox!: Task;
+  currentBox!: TaskBoard;
 
 
   ngOnInit(){
@@ -44,7 +44,7 @@ export class BoardViewComponent implements OnInit{
     console.log("drag end");
   }
 
-  move(task: Task,status: string) {
+  move(task: TaskBoard,status: string) {
     this.medjuNiz.push(task);
     remove(task,this.pastDue);
     remove(task,this.inProgress);
@@ -71,7 +71,7 @@ export class BoardViewComponent implements OnInit{
     console.log(`pomeren task ${task.taskName} u listu ${status}`)
   }
 }
-function remove(task: Task, list: { taskId: number; parentId: number; taskName: string; deadline: Date; status: string; }[]) {
+function remove(task: TaskBoard, list: { taskId: number; parentId: number; taskName: string; deadline: Date; status: string; }[]) {
   if(list.indexOf(task) != -1){
     list.splice(list.indexOf(task),1)
   }
