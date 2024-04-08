@@ -10,6 +10,8 @@ export class UserLoginService {
 
   submitLogin(username: string, password: string) {
     const requestData = { username, password };
+    console.log(requestData);
     return this.http.post<any>('http://localhost:5002/Auth/login', requestData);
+  
   }
 }

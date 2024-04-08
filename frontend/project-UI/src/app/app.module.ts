@@ -94,6 +94,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
     provideToastr(),
     {provide: DEFAULT_DIALOG_CONFIG, useValue: {hasBackdrop: true}},
     { provide: MAT_DIALOG_DATA, useValue: {} }
+    
   ],
   bootstrap: [AppComponent]
 })

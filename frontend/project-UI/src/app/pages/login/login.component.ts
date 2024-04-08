@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { UserService } from '../../services/user.service';
-import { FormControl, FormGroup } from '@angular/forms';
 import { UserLoginService } from '../../services/user-login.service';
+import { AuthService } from '../../services/auth.service';
+import { FormControl, FormGroup } from '@angular/forms';
+import { tap } from 'rxjs/operators';
 
 @Component({
   selector: 'app-login',
@@ -10,7 +11,11 @@ import { UserLoginService } from '../../services/user-login.service';
   styleUrls: ['./login.component.css']
 })
 export class LoginComponent {
-  constructor(private router: Router, private userService: UserLoginService) {}
+  constructor(
+    private router: Router,
+    private userService: UserLoginService,
+    private authService: AuthService 
+  ) {}
 
   loginForm = new FormGroup({
     username: new FormControl(''),
@@ -22,21 +27,23 @@ export class LoginComponent {
     const password = this.loginForm.value.password ?? "";
 
     this.userService.submitLogin(username, password)
-      .subscribe(
-        (response) => {
-          // Proverite odgovor sa servera
-          // Ako je prijava uspešna, preusmerite korisnika na "home" stranicu
-          // Ako nije, možete prikazati odgovarajuću poruku korisniku ili preduzeti druge akcije
-          if (response.success) {
+      .pipe(
+        tap(response => {
+          if (response.token) {
+            const token = response.token;
+            // Čuvamo token u lokalnom skladištu
+            this.authService.setAuthToken(token);
             this.router.navigate(['/home']);
           } else {
-            console.log("NISTANISTA");
+            console.log("Pogrešno korisničko ime ili lozinka.");
           }
-        },
-        (error) => {
-          console.error('Error:', error);
-          // Greška prilikom komunikacije sa serverom, možete prikazati poruku ili preduzeti druge akcije
+        })
+      )
+      .subscribe({
+        error: error => {
+          console.error('Greška pri prijavi:', error);
+          // Obrada greške prilikom komunikacije sa serverom
         }
-      );
+      });
   }
 }
