@@ -143,5 +143,10 @@ namespace project_api.Services
         {
             return _taskRepository.GetTasksForProject(projectId, filter);
         }
+
+        public Task<List<TaskDto>> GetTasksByTaskStatusId(long taskStatusId)
+        {
+            return _taskRepository.GetTasksByTaskStatusId(taskStatusId);
+        }
     }
 }

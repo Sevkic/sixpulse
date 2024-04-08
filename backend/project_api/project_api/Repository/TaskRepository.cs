@@ -528,5 +528,18 @@ namespace project_api.Repository
                 _dataContext.SaveChanges();
             }
         }
+
+        public async Task<List<TaskDto>> GetTasksByTaskStatusId(long taskStatusId)
+        {
+            var tasks = await _dataContext.Tasks
+                .Include(t => t.Status) 
+                .Include(t => t.Project)
+                .Where(t => t.Status.Id == taskStatusId)
+                .ToListAsync();
+
+            var taskDtos = _mapper.Map<List<TaskDto>>(tasks);
+
+            return taskDtos;
+        }
     }
 }

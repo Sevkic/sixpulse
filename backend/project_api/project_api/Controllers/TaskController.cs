@@ -287,5 +287,12 @@ namespace project_api.Controllers
         {
             return attachmentService.GetAttachmentsForTask(taskId);
         }
+
+        [HttpGet]
+        [Route("task/getAllTasksbyTaskStatus/{taskStatusId}")]
+        public Task<List<TaskDto>> getTasksByTaskStatus(long taskStatusId) 
+        {
+            return _taskService.GetTasksByTaskStatusId(taskStatusId);
+        }
     }
 }
