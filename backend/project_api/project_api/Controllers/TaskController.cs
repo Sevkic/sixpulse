@@ -95,7 +95,9 @@ namespace project_api.Controllers
                     ProjectId = task.Project != null ? task.Project.Id : 0, // Provera da li je Project null pre pristupa Id-u
                     StatusId = task.Status != null ? task.Status.Id : 0, // Provera da li je Status null pre pristupa Id-u
                     Description = task.Description,
-                    ResponsibleId = task.ResponsibleUserId ?? 0 // Korišćenje null-coalescing operatora za rukovanje null vrednostima
+                    ResponsibleId = task.ResponsibleUserId ?? 0, // Korišćenje null-coalescing operatora za rukovanje null vrednostima
+                    DueTime = (int)(task.EndTime - DateTime.Now).TotalDays,
+                    process = task.Todos != null ? (task.Todos.ToList().Count / task.Todos.Where(t => t.Checked).ToList().Count) * 100 : 0,
                 };
                 taskDtos.Add(taskDto);
             }

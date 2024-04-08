@@ -138,7 +138,7 @@ export class TaskService {
     console.log(addTaskRequest)
   }
 
-  getProjectTasks(id: number): Observable<any[]> {
-    return this.http.get<any[]>(this.baseUrl + "/Task/projects/" + id + "/tasks");
+  getProjectTasks(id: number): Observable<TaskDto[]> {
+    return this.http.get<TaskDto[]>(this.baseUrl + "/Task/projects/" + id + "/tasks");
   }
 }

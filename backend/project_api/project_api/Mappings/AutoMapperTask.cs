@@ -13,7 +13,9 @@ namespace project_api.Mappings
                 .ForMember(dest => dest.ProjectId, opt => opt.MapFrom(src => src.Project.Id))
                 .ForMember(dest => dest.StatusId, opt => opt.MapFrom(src => src.Status.Id))
                 .ForMember(dest => dest.Priority, opt => opt.MapFrom(src => (PriorityEnum)src.Priority))
-                .ForMember(dest => dest.ResponsibleId, opt => opt.MapFrom(src => src.ResponsibleUserId));
+                .ForMember(dest => dest.ResponsibleId, opt => opt.MapFrom(src => src.ResponsibleUserId))
+                .ForMember(dest => dest.DueTime, opt => opt.Ignore())
+                .ForMember(dest => dest.process, opt => opt.Ignore());
 
             CreateMap<TaskDto, Models.Task>()
                 .ForMember(dest => dest.Project, opt => opt.MapFrom(src => new Project { Id = src.ProjectId }))

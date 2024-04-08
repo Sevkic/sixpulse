@@ -1,5 +1,16 @@
-<div class="container">
+<div class="container mt-5">
     <div class="row">
+        <div class="col">
+            <h1></h1>
+        </div>
+        <div class="col btn btn-default btn-xs rounded me-0">
+            <button style="background-color: #F6AE2D;">PROJECT DETAILS AND MEMBERS</button>
+        </div>
+    </div>
+    <div class="row mt-4">
+        <input type="text" placeholder="Filters" class="p-2">
+    </div>
+    <div class="row text-center mt-5">
         <div class="col">
             <span>Title</span>
         </div>
@@ -10,13 +21,13 @@
             <span>Status</span>
         </div>
         <div class="col">
-            <span>Points</span>
+            <span>Process</span>
         </div>
         <div class="col">
-            <span>StartTime</span>
+            <span>Type</span>
         </div>
         <div class="col">
-            <span>DueTime</span>
+            <span>Due</span>
         </div>
         <div class="col">
             <span>Assignees</span>
@@ -26,50 +37,46 @@
         </div>
     </div>
 
-    <div *ngFor="let task of tasks; index as i" class="row-wrap">
+    <div *ngFor="let task of tasks;" class=" row row-wrap text-center my-2">
 
         <div class="col">
             <span>{{task.name}}</span>
         </div>
         <div [ngSwitch]="task.priority" class="col">
-            <img *ngSwitchCase="'high'" class="priority" src="assets/images/priority-high.png">
-            <img *ngSwitchCase="'very_high'" class="priority" src="assets/images/priority-very high.png">
-            <img *ngSwitchCase="'medium'" class="priority" src="assets/images/priority-medium.png">
-            <img *ngSwitchCase="'low'" class="priority" src="assets/images/priority-low.png">
-            <img *ngSwitchCase="'very_low'" class="priority" src="assets/images/priority-very low.png">
+            <img *ngSwitchCase="5" class="priority" src="assets/images/priority-high.png">
+            <img *ngSwitchCase="4" class="priority" src="assets/images/priority-very high.png">
+            <img *ngSwitchCase="3" class="priority" src="assets/images/priority-medium.png">
+            <img *ngSwitchCase="2" class="priority" src="assets/images/priority-low.png">
+            <img *ngSwitchCase="1" class="priority" src="assets/images/priority-very low.png">
         </div>
-        <div [ngSwitch]="task.status" class="col">
-            <div *ngSwitchCase="'past_due'" class="status-wrap" style="background-color: red;">
+        <div [ngSwitch]="task.statusId" class="col d-flex justify-content-center">
+            <div *ngSwitchCase="1" class="status-wrap rounded w-75 h-75 text-center" style="background-color: red;">
                 <span class="status">Past due</span>
             </div>
-            <div *ngSwitchCase="'in_progress'" class="status-wrap" style="background-color: greenyellow;">
+            <div *ngSwitchCase="2" class="status-wrap rounded w-75 h-75" style="background-color: greenyellow;">
                 <span class="status">In progress</span>
             </div>
-            <div *ngSwitchCase="'on_hold'" class="status-wrap" style="background-color: rgb(244, 220, 10);">
+            <div *ngSwitchCase="3" class="status-wrap rounded w-75 h-75" style="background-color: rgb(244, 220, 10);">
                 <span class="status">On Hold</span>
             </div>
-            <div *ngSwitchCase="'done'" class="status-wrap" style="background-color: blue;">
+            <div *ngSwitchCase="4" class="status-wrap rounded w-75 h-75" style="background-color: blue;">
                 <span class="status">Done</span>
             </div>
         </div>
         <div class="col">
-            <span>{{task.points}}</span>
-        </div>
-        <div [ngSwitch]="task.type" class="col">
-            <span *ngSwitchCase="'task'">Task</span>
-            <span *ngSwitchCase="'milestone'">Milestone</span>
+            <span>{{task.process}} %</span>
         </div>
         <div class="col">
-            <span>{{task.startTime}}</span>
+            <span>Task</span>
         </div>
         <div class="col">
-            <span>{{task.endTime}}</span>
+            <span *ngIf="task.dueTime > 0">{{task.dueTime}}</span>
         </div>
         <div class="col">
             <img src="assets/images/profilepic-overlap.png">
         </div>
         <div class="col">
-            <button class="btn btn-default btn-xs">View</button>
+            <button class="btn btn-default btn-xs rounded" style="background-color: #F6AE2D;">View</button>
         </div>
     </div>
 
