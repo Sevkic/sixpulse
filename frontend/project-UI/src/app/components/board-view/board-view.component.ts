@@ -23,6 +23,7 @@ export class BoardViewComponent implements OnInit{
   closed = [
     {taskId:5,parentId:2,taskName:"task 5",deadline:new Date(),status:'Closed'}
   ]
+  medjuNiz: Task[] = [];
 
   currentBox!: Task;
 
@@ -44,6 +45,7 @@ export class BoardViewComponent implements OnInit{
   }
 
   move(task: Task,status: string) {
+    this.medjuNiz.push(task);
     remove(task,this.pastDue);
     remove(task,this.inProgress);
     remove(task,this.onHold);
