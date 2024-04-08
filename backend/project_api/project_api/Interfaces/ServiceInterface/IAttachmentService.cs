@@ -10,5 +10,6 @@ namespace project_api.Interfaces.ServiceInterface
 
         public Attachment GetAttachment(long attachmentId);
         public void SaveAttachment(Attachment attachment);
+        public List<Attachment> GetAttachmentsForEntity(long entityId, EntityAttachmentType type);
     }
 }
