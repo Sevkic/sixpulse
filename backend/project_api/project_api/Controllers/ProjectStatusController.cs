@@ -79,5 +79,7 @@ namespace project_api.Controllers
 
             return Ok(taskStatuses);
         }
+
+        //Endpoiont za pravljenje  i ubacivnaje taska u projekat.
     }
 }
