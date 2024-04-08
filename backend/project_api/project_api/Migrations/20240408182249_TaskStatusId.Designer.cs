@@ -12,8 +12,8 @@ using project_api.Data;
 namespace project_api.Migrations
 {
     [DbContext(typeof(DataContext))]
-    [Migration("20240325220932_PriorityEnum")]
-    partial class PriorityEnum
+    [Migration("20240408182249_TaskStatusId")]
+    partial class TaskStatusId
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -261,6 +261,29 @@ namespace project_api.Migrations
                     b.ToTable("ProjectStatus");
                 });
 
+            modelBuilder.Entity("project_api.Models.ProjectTaskStatus", b =>
+                {
+                    b.Property<long>("ProjectTaskStatusId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("ProjectTaskStatusId"));
+
+                    b.Property<long>("ProjectId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long?>("TaskStatusId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("ProjectTaskStatusId");
+
+                    b.HasIndex("ProjectId");
+
+                    b.HasIndex("TaskStatusId");
+
+                    b.ToTable("ProjectTaskStatus");
+                });
+
             modelBuilder.Entity("project_api.Models.Task", b =>
                 {
                     b.Property<long>("TaskId")
@@ -287,6 +310,9 @@ namespace project_api.Migrations
                         .HasColumnType("int");
 
                     b.Property<long>("ProjectId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long?>("ResponsibleUserId")
                         .HasColumnType("bigint");
 
                     b.Property<DateTime>("StartTime")
@@ -547,6 +573,23 @@ namespace project_api.Migrations
                     b.Navigation("user");
                 });
 
+            modelBuilder.Entity("project_api.Models.ProjectTaskStatus", b =>
+                {
+                    b.HasOne("project_api.Models.Project", "Project")
+                        .WithMany("ProjectTaskStatuses")
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("project_api.Models.TaskStatus", "TaskStatus")
+                        .WithMany("ProjectTaskStatuses")
+                        .HasForeignKey("TaskStatusId");
+
+                    b.Navigation("Project");
+
+                    b.Navigation("TaskStatus");
+                });
+
             modelBuilder.Entity("project_api.Models.Task", b =>
                 {
                     b.HasOne("project_api.Models.Project", "Project")
@@ -614,6 +657,11 @@ namespace project_api.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("project_api.Models.Project", b =>
+                {
+                    b.Navigation("ProjectTaskStatuses");
+                });
+
             modelBuilder.Entity("project_api.Models.Task", b =>
                 {
                     b.Navigation("BlockedTasks");
@@ -625,6 +673,11 @@ namespace project_api.Migrations
                     b.Navigation("Todos");
 
                     b.Navigation("UserTasks");
+                });
+
+            modelBuilder.Entity("project_api.Models.TaskStatus", b =>
+                {
+                    b.Navigation("ProjectTaskStatuses");
                 });
 
             modelBuilder.Entity("project_api.Models.User", b =>

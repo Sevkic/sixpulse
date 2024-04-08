@@ -269,7 +269,7 @@ namespace project_api.Migrations
                     b.Property<long>("ProjectId")
                         .HasColumnType("bigint");
 
-                    b.Property<long>("TaskStatusId")
+                    b.Property<long?>("TaskStatusId")
                         .HasColumnType("bigint");
 
                     b.HasKey("ProjectTaskStatusId");
@@ -321,8 +321,6 @@ namespace project_api.Migrations
                     b.HasKey("TaskId");
 
                     b.HasIndex("ProjectId");
-
-                    b.HasIndex("ResponsibleUserId");
 
                     b.HasIndex("StatusId");
 
@@ -582,9 +580,7 @@ namespace project_api.Migrations
 
                     b.HasOne("project_api.Models.TaskStatus", "TaskStatus")
                         .WithMany("ProjectTaskStatuses")
-                        .HasForeignKey("TaskStatusId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("TaskStatusId");
 
                     b.Navigation("Project");
 
@@ -599,10 +595,6 @@ namespace project_api.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("project_api.Models.User", "ResponsibleUser")
-                        .WithMany()
-                        .HasForeignKey("ResponsibleUserId");
-
                     b.HasOne("project_api.Models.TaskStatus", "Status")
                         .WithMany()
                         .HasForeignKey("StatusId")
@@ -610,8 +602,6 @@ namespace project_api.Migrations
                         .IsRequired();
 
                     b.Navigation("Project");
-
-                    b.Navigation("ResponsibleUser");
 
                     b.Navigation("Status");
                 });

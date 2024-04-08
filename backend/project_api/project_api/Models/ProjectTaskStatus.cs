@@ -7,7 +7,7 @@
         public long ProjectId { get; set; }
         public Project Project { get; set; }
 
-        public long TaskStatusId { get; set; }
+        public long? TaskStatusId { get; set; }
         public TaskStatus TaskStatus { get; set; }
     }
 }
