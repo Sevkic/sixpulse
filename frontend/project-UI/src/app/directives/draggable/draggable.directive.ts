@@ -1,11 +1,11 @@
 import { Directive, ElementRef, HostBinding, HostListener, Output,EventEmitter } from '@angular/core';
 @Directive({
-  selector: '[appDraggable]'
+  selector: '[appDraggable], [appDroppable]'
 })
 export class DraggableDirective {
 
   @HostBinding('class.draggable') draggable = true;
-  @HostBinding('attr.touch-action') touchAction = 'none';
+  //@HostBinding('attr.touch-action') touchAction = 'none';
 
   @Output() dragStart = new EventEmitter<PointerEvent>();
   @Output() dragMove = new EventEmitter<PointerEvent>();

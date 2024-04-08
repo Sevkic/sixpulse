@@ -66,7 +66,7 @@ export class BoardViewComponent implements OnInit{
       default:
         break;
     }
-    //console.log(`pomeren task ${task.taskName} u listu ${status}`)
+    console.log(`pomeren task ${task.taskName} u listu ${status}`)
   }
 }
 function remove(task: Task, list: { taskId: number; parentId: number; taskName: string; deadline: Date; status: string; }[]) {
