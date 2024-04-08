@@ -6,6 +6,8 @@ import { MaterialModule } from './material/material.module'; //<-- ovde importov
 import { ReactiveFormsModule} from '@angular/forms';
 import { faClock } from '@fortawesome/free-solid-svg-icons';
 import { NgxFileDropModule } from 'ngx-file-drop';
+import { DraggableModule } from './directives/draggable/draggable.module';
+import {OverlayModule} from '@angular/cdk/overlay';
 
 /* COMPONENTS */
 import { AppComponent } from './app.component';
@@ -46,6 +48,9 @@ import { AddLinkedTaskDialogComponent } from './components/dialogs/add-linked-ta
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { NgxGanttModule } from '@worktile/gantt';
 import { DeleteBlockedTaskDialogComponent } from './components/dialogs/delete-blocked-task-dialog/delete-blocked-task-dialog.component';
+
+
+
 
 @NgModule({
   declarations: [
@@ -89,6 +94,8 @@ import { DeleteBlockedTaskDialogComponent } from './components/dialogs/delete-bl
     ToastrModule.forRoot(),
     MatTooltipModule,
     NgxGanttModule
+    HttpClientModule,
+    DraggableModule
   ],
   providers: [
     provideClientHydration(),
