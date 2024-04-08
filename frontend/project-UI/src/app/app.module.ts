@@ -93,7 +93,7 @@ import { DeleteBlockedTaskDialogComponent } from './components/dialogs/delete-bl
     BrowserAnimationsModule,
     ToastrModule.forRoot(),
     MatTooltipModule,
-    NgxGanttModule
+    NgxGanttModule,
     HttpClientModule,
     DraggableModule
   ],
