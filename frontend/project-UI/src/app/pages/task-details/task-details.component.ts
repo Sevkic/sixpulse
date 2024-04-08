@@ -63,6 +63,12 @@ export class TaskDetailsComponent implements OnInit{
         next: (task) => {
             this.task = task;
         },
+        error: (error) => {
+          this.loadingService.hideLoader();
+          setTimeout(() => {
+            this.toastr.error('Error while fetching data');
+          },1000)
+      },
         complete: () => {
           this.loadingService.hideLoader();
       }
@@ -526,7 +532,17 @@ export class TaskDetailsComponent implements OnInit{
   {
     this.taskService.uploadTaskFile(this.taskId, file).subscribe(
       response => {
-        console.log('File succesfully uploaded', response);
+        this.taskService.getAllFilesForTask(this.taskId).subscribe(
+          {
+            next: (files) => {
+              this.attachments = files;
+            },
+            error: (response) => {
+              console.log(response);
+            }
+          }
+        );
+
         this.toastr.success('File succesfully uploaded');
       },
       error => {
@@ -548,8 +564,21 @@ export class TaskDetailsComponent implements OnInit{
 
   public removeFile(attachmentId : number)
   {
-    //brisanje
-    //ne postoji jos endpoint
+    console.log(attachmentId)
+     this.taskService.deleteAttachment(attachmentId).subscribe(
+      response => {
+        this.toastr.success('File succesfully deleted');
+        this.taskService.getAllFilesForTask(this.taskId).subscribe(
+          {
+            next: (files) => {
+              this.attachments = files;
+            },
+            error: (response) => {
+              console.log(response);
+            }
+          }
+        );
+      })
   }
 
   openFileInNewTab(id: number) {

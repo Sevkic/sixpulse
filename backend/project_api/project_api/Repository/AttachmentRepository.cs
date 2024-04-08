@@ -1,4 +1,5 @@
-﻿using project_api.Data;
+﻿using Microsoft.EntityFrameworkCore;
+using project_api.Data;
 using project_api.Interfaces.RepositoryInterface;
 using project_api.Models;
 
@@ -38,6 +39,21 @@ namespace project_api.Repository
         public List<Attachment> GetAttachmentsForEntity(long entityId, EntityAttachmentType type)
         {
             return _context.Attachments.Where(at => at.EntityId == entityId && at.EntityType == type).ToList();
+        }
+
+        public async Task<bool> Delete(long id)
+        {
+            var attachment = await _context.Attachments.FirstOrDefaultAsync(a => a.AttachmentId.Equals(id));
+
+            if(attachment == null)
+            {
+                return false;
+            }
+
+            _context.Attachments.Remove(attachment);
+            await _context.SaveChangesAsync();
+            return true;
+
         }
     }
 }

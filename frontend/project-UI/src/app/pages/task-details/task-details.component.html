@@ -65,7 +65,7 @@
                                 (click)="openFileInNewTab(item.attachmentId)"
                             >
                                 {{item.url.substring(item.url.lastIndexOf('\\') + 1)}}
-                                <button type="button"  matChipRemove>
+                                <button type="button"  matChipRemove (click)="removeFile(item.attachmentId)">
                                     <mat-icon>cancel</mat-icon>
                                 </button>
                             </mat-chip-option>

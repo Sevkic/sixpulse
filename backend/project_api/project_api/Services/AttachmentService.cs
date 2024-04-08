@@ -37,5 +37,10 @@ namespace project_api.Services
         {
             return repository.GetAttachmentsForEntity(entityId, type);
         }
+
+        public async Task<bool> Delete(long id)
+        {
+            return await repository.Delete(id);
+        }
     }
 }
