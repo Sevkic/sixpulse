@@ -1,4 +1,4 @@
-import { Component, Inject, Input, OnInit, Output, inject } from '@angular/core';
+import { Component, Inject, OnInit, inject } from '@angular/core';
 import { ProjectService } from '../../services/project.service';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { ActivatedRoute } from '@angular/router';

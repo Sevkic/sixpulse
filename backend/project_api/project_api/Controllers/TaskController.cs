@@ -287,5 +287,25 @@ namespace project_api.Controllers
         {
             return attachmentService.GetAttachmentsForTask(taskId);
         }
+
+
+        [HttpPut]
+        [Route("{Id:long}")]
+        public async Task<IActionResult> Update([FromRoute] long Id, [FromBody] UpdateTaskDto updateRequest)
+        {
+            var TaskDomainModel = mapper.Map<Models.Task>(updateRequest);
+
+            TaskDomainModel = await _taskService.UpdateAsync(Id, TaskDomainModel);
+
+            if (TaskDomainModel == null)
+            {
+                return NotFound();
+            }
+
+            //convert Domain Model to DTO
+            var taskDto = mapper.Map<UpdateTaskDto>(TaskDomainModel);
+
+            return Ok(taskDto);
+        }
     }
 }

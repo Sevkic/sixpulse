@@ -143,5 +143,10 @@ namespace project_api.Services
         {
             return _taskRepository.GetTasksForProject(projectId, filter);
         }
+
+        public async Task<Models.Task>? UpdateAsync(long Id, Models.Task task)
+        {
+            return await _taskRepository.UpdateAsync(Id, task);
+        }
     }
 }

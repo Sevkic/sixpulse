@@ -528,5 +528,25 @@ namespace project_api.Repository
                 _dataContext.SaveChanges();
             }
         }
+
+        public async Task<Models.Task>? UpdateAsync(long Id, Models.Task task)
+        {
+            var existingTask = await _dataContext.Tasks
+                .Include(t => t.Status)
+                .FirstOrDefaultAsync(t => t.TaskId == Id);
+
+            if (existingTask == null)
+            {
+                return null;
+            }
+
+            existingTask.Name = task.Name;
+            existingTask.StartTime = task.StartTime;
+            existingTask.EndTime = task.EndTime;
+            existingTask.Description = task.Description;
+            await _dataContext.SaveChangesAsync();
+
+            return existingTask;
+        }
     }
 }

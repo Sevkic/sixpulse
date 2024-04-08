@@ -6,6 +6,7 @@ import { MaterialModule } from './material/material.module'; //<-- ovde importov
 import { ReactiveFormsModule} from '@angular/forms';
 import { faClock } from '@fortawesome/free-solid-svg-icons';
 import { NgxFileDropModule } from 'ngx-file-drop';
+import { FormsModule } from '@angular/forms';
 
 /* COMPONENTS */
 import { AppComponent } from './app.component';
@@ -44,6 +45,7 @@ import { AddBlockedByTaskDialogComponent } from './components/dialogs/add-blocke
 import { AddBlockingTaskDialogComponent } from './components/dialogs/add-blocking-task-dialog/add-blocking-task-dialog.component';
 import { AddLinkedTaskDialogComponent } from './components/dialogs/add-linked-task-dialog/add-linked-task-dialog.component';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { EditTaskDialogComponent } from './components/dialogs/edit-task-dialog/edit-task-dialog.component';
 
 @NgModule({
   declarations: [
@@ -70,6 +72,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
     AddBlockedByTaskDialogComponent,
     AddBlockingTaskDialogComponent,
     AddLinkedTaskDialogComponent,
+    EditTaskDialogComponent,
   ],
   imports: [
     CommonModule,
@@ -85,6 +88,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
     BrowserAnimationsModule,
     ToastrModule.forRoot(),
     MatTooltipModule,
+    FormsModule
   ],
   providers: [
     provideClientHydration(),

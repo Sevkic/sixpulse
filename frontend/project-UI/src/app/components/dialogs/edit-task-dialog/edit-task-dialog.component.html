@@ -1,0 +1,43 @@
+<div class="container mx-0 px-0 px-2">
+    <div class="row mx-0 my-2 w-100">
+        <h6 class="mx-0 px-0">Edit task details</h6>
+    </div>
+    <div class="row row-cols-1 w-100">
+        <form>
+            <div class="col">
+                <label>Title:</label>
+            </div>
+            <div class="col">
+                <input type="text" class="form-control" name="name" [(ngModel)]="task!.name">
+            </div>
+            <div class="col">
+                <label>Description:</label>
+            </div>
+            <div class="col">
+                <input type="text" class="form-control" name="description" [(ngModel)]="task!.description">
+            </div>
+
+            <div class="col">
+                <label>Start Date:</label>
+            </div>
+            <div class="col">
+                <input type="date" class="form-control" name="startline" [(ngModel)]="task!.startTime">
+            </div>
+
+            <div class="col">
+                <label>End Date:</label>
+            </div>
+            <div class="col">
+                <input type="date" class="form-control" name="deadline" [(ngModel)]="task!.endTime">
+            </div>
+            <div class="row">
+                <div class="col">
+                    <button mat-flat-button (click)="editTask()">Save</button>
+                </div>
+                <div class="col pl-0">
+                    <button mat-flat-button style="float: right;" (click)="dialogRef.close()">Cancel</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

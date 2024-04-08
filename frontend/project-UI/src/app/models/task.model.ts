@@ -94,3 +94,11 @@ export interface ITaskStatus{
     name: string,
     //color: string
 }
+
+export interface TaskEdit
+{
+    name: string;
+    description: string;
+    deadline: Date;
+    startline: Date;
+}

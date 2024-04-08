@@ -1,6 +1,6 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Task, Priority,Status,Type, ITask, ITodo, TaskMember, TaskDto } from '../models/task.model';
+import { Task, Priority,Status,Type, ITask, ITodo, TaskMember, TaskDto, TaskEdit } from '../models/task.model';
 import { Observable } from 'rxjs';
 import { first, map } from 'rxjs/operators';
 
@@ -146,4 +146,10 @@ export class TaskService {
   addTask(addTaskRequest: ITask){
     console.log(addTaskRequest)
   }
+/*
+  editTask(taskId: number, taskDetails: TaskEdit) : Observable<any>
+  {
+    return this.http.post<any>();
+  }
+  */
 }

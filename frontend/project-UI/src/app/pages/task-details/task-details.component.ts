@@ -14,6 +14,7 @@ import { AddMemberToTaskDialogComponent } from '../../components/dialogs/add-mem
 import { AddBlockedByTaskDialogComponent } from '../../components/dialogs/add-blocked-by-task-dialog/add-blocked-by-task-dialog.component';
 import { AddBlockingTaskDialogComponent } from '../../components/dialogs/add-blocking-task-dialog/add-blocking-task-dialog.component';
 import { AddLinkedTaskDialogComponent } from '../../components/dialogs/add-linked-task-dialog/add-linked-task-dialog.component';
+import { EditTaskDialogComponent } from '../../components/dialogs/edit-task-dialog/edit-task-dialog.component';
 
 
 interface Assignee {
@@ -571,6 +572,22 @@ export class TaskDetailsComponent implements OnInit{
     }
 }
 
+openEditTaskDialog(): void {
+  const dialogRef = this.dialog.open(EditTaskDialogComponent, {
+    data: { task: this.task }
+  });
 
+  dialogRef.afterClosed().subscribe(result => {
+    this.taskService.getTaskById(this.taskId).subscribe(
+    {
+      next: (task) => {
+        this.task = task;
+      },
+      error: (response) => {
+        console.log(response);
+      },
+    });
+  });
+}
 
 }
