@@ -214,8 +214,8 @@
                     <div class="col">
                         <div class="list-group">
                             <ng-container *ngFor="let task of BlockingBy">
-                                <div class="list-group-item mb-2 d-flex justify-content-between align-items-center" (click)="openTaskToANewTab(task.taskId)" style="cursor: pointer;">
-                                    {{ task.name}}
+                                <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
+                                    <span  (click)="openTaskToANewTab(task.taskId)" style="cursor: pointer;">{{ task.name}}</span>
                                     <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteTaskFromBlockingBy(task.taskId)" >delete</mat-icon>
                                 </div>
                             </ng-container>
@@ -234,8 +234,8 @@
                     <div class="col">
                         <div class="list-group">
                             <ng-container *ngFor="let task of BlockingTasks">
-                                <div class="list-group-item mb-2 d-flex justify-content-between align-items-center" (click)="openTaskToANewTab(task.taskId)" style="cursor: pointer;">
-                                    {{ task.name}}
+                                <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
+                                    <span (click)="openTaskToANewTab(task.taskId)" style="cursor: pointer;">{{ task.name}}</span>
                                     <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteTaskFromBlocking(task.taskId)" >delete</mat-icon>
                                 </div>
                             </ng-container>
@@ -254,8 +254,8 @@
                     <div class="col">
                         <div class="list-group">
                             <ng-container *ngFor="let task of LinkedTasks">
-                                <div class="list-group-item mb-2 d-flex justify-content-between align-items-center" (click)="openTaskToANewTab(task.taskId)" style="cursor: pointer;">
-                                    {{ task.name}}
+                                <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
+                                    <span (click)="openTaskToANewTab(task.taskId)" style="cursor: pointer;">{{ task.name}}</span>
                                     <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteTaskFromLinked(task.taskId)" >delete</mat-icon>
                                 </div>
                             </ng-container>
