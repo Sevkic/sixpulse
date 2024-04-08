@@ -529,12 +529,12 @@ namespace project_api.Repository
             }
         }
 
-        public async Task<List<TaskDto>> GetTasksByTaskStatusId(long taskStatusId)
+        public async Task<List<TaskDto>> GetTasksByTaskStatusId(long taskStatusId,long projectId)
         {
             var tasks = await _dataContext.Tasks
                 .Include(t => t.Status) 
                 .Include(t => t.Project)
-                .Where(t => t.Status.Id == taskStatusId)
+                .Where(t => t.Status.Id == taskStatusId && t.Project.Id == projectId)
                 .ToListAsync();
 
             var taskDtos = _mapper.Map<List<TaskDto>>(tasks);
