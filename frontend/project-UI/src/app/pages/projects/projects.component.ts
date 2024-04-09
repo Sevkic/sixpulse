@@ -20,6 +20,7 @@ export class ProjectsComponent implements OnInit {
   }
 
   projekti: Project[] = [];
+  projektiPom: Project[] = this.projekti;
 
   constructor(private projectService: ProjectService){}
 
@@ -30,6 +31,7 @@ export class ProjectsComponent implements OnInit {
   fetchData(){
     this.projectService.getAllProjects().subscribe(data => {
       this.projekti = data
+      this.projektiPom = data
       this.popuniNizove();
     });
   }
