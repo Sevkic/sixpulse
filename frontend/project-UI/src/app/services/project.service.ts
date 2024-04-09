@@ -76,7 +76,7 @@ export class ProjectService {
   */
 
   removeProjectTaskStatus(projectId: number, statusId: number) : Observable<any>
-  { //trenutno daje gresku zbog tokena? ali prolazi
+  {
     return this.http.delete(this.url + "/ProjectTask/project/" + projectId + "/status/" + statusId + "/delete");
   }
 

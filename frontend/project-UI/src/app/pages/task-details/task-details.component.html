@@ -207,6 +207,22 @@
                         </div>
                     </div>
                 </div>
+                <div class="row">
+                    <div class="col">
+                        <button class="btn my-2" type="button" id="respBtn" data-bs-toggle="collapse" data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+                            <i style="font-size: 0.9em">Set who is responsible</i>
+                        </button>
+                    </div>
+                    <div class="collapse" id="collapseExample">
+                        <div class="card card-body border-0">
+                            <select #resMem (change)="setResponsibleMember(resMem.value)">
+                                <option *ngFor="let member of members" value="{{member.userId}}" [selected]="isResponsible(member.userId) ? 'selected' : ''">
+                                    {{member.firstName}} {{member.lastName}}
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
             </div>
             <div class="row my-3 round-border bg-white">
                 <div class="col">

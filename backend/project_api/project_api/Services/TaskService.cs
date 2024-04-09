@@ -4,6 +4,7 @@ using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
 using project_api.Models.DTOs;
 using project_api.Repository;
+using System.Threading.Tasks;
 
 namespace project_api.Services
 {
@@ -65,7 +66,13 @@ namespace project_api.Services
         {
             return await _taskRepository.DeleteMemberAsync(UserId, TaskId);
         }
-     
+
+        public async Task<bool> UpdateResponsible(long taskId, long userId)
+        {
+            return await _taskRepository.UpdateResponsible(taskId, userId);
+        }
+
+
         public async Task<List<Models.TaskStatus>> GetAllTaskStatuses()
         {
             return await _taskRepository.GetAllTaskStatuses();

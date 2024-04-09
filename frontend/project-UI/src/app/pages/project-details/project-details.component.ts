@@ -273,7 +273,6 @@ export class ProjectDetailsComponent implements OnInit {
       },
       error: (response) => {
         console.log(response);
-        this.getProjectTaskStatus();
       }
     });
   }

@@ -185,4 +185,15 @@ export class TaskService {
     return this.http.put<any>(this.baseUrl + '/Task/' + taskId, taskDetails);
   }
 
+  // http://localhost:5002/api/TaskMember/updateResponsibleAssignee
+  updateResponsibleAssignee(taskId: number, userId: number) : Observable<any>
+  {
+    const update = {
+      userId: userId,
+      taskId: taskId
+    }
+
+    return this.http.post<any>(this.baseUrl + "/TaskMember/updateResponsibleAssignee", update)
+  }
+
 }

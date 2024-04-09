@@ -25,8 +25,7 @@ namespace project_api.Interfaces.ServiceInterface
         public Task<List<User>> GiveAllMembersOfTask(long Id);
         public Task<User> AddMemberToTask(long UserId, long TaskId);
         public Task<User> DeleteMemberAsync(long UserId, long TaskId);
-
-
+        public Task<bool> UpdateResponsible(long taskId, long userId);
 
 
         Task<List<Models.TaskStatus>> GetAllTaskStatuses();

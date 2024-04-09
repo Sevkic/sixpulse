@@ -614,5 +614,21 @@ namespace project_api.Repository
 
             return existingTask;
         }
+
+        public async Task<bool> UpdateResponsible(long taskId, long userId)
+        {
+            var task = _dataContext.Tasks.FirstOrDefault(t => t.TaskId == taskId);
+            var user = _dataContext.User.FirstOrDefault(u => u.UserId == userId);
+
+            if (task == null || user == null)
+            {
+                return false;
+            }
+
+            task.ResponsibleUserId = user.UserId;
+
+            await _dataContext.SaveChangesAsync();
+            return true;
+        }
     }
 }

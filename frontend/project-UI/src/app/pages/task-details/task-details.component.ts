@@ -698,4 +698,21 @@ export class TaskDetailsComponent implements OnInit{
       });
     });
   }
+
+  public setResponsibleMember(userIdString: string)
+  {
+    let userId = parseInt(userIdString);
+
+    this.taskService.updateResponsibleAssignee(this.taskId, userId).subscribe(
+      {
+        next: (response) => {
+          console.log("Successful update of responsible assignee!!!");
+          this.task!.responsibleId = userId;
+        },
+        error: (response) => {
+          console.log("Unsuccessful update of responsible assignee.");
+        }
+      }
+    );
+  }
 }
