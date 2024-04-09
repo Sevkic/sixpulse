@@ -5,38 +5,46 @@
                 <h3 class="fw-light">People</h3>
             </div>
             <div class="col" style="text-align: right;">
-                <button mat-flat-button class="rounded-pill bg-light-blue  custom-btn" type="button">Add</button>
+                <button mat-flat-button class="rounded-pill bg-light-blue  custom-btn" type="button">+Add</button>
             </div>
+        </div>
+    </div>
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <input type="text" class="form-control" style="width: 50%; border: 1px solid bla;" placeholder="Search...">
         </div>
     </div>
     <div class="row mx-auto mt-4">
         <div class="table-responsive">
-        <table class="table table-bordered table-hover">
-            <thead>
-            <tr>
-                <th></th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Permission level</th>
-                <th></th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td width="5%" class="text-center">
-                    <img class="pic small-pic me-2" src="assets/images/profilepic.png" alt="Default Profile Picture">
-                </td>
-                <td class="align-middle">Julie Sanders</td>
-                <td class="align-middle">julie.thomson.gmail.com</td>
-                <td class="align-middle">Project Manager</td>
-                <td class="text-center align-middle" width="10%">
-                    <button id="projectDetailsButton" class="bg-yellow rounded-pill" mat-flat-button routerLink="details">
-                        VIEW
-                    </button>
-                </td>
-            </tr>
-            </tbody>
-        </table>
+            <table class="table table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Permission level</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let user of users">
+                        <td width="5%" class="text-center">
+                            <img class="pic small-pic me-2" src="assets/images/profilepic.png" alt="Default Profile Picture">
+                        </td>
+                        <td class="align-middle">
+                            {{user.firstName + " " + user.lastName}}
+                            <div style="font-size: 12px; color: darkblue;">{{"@" + user.username | lowercase}}</div>
+                        </td>
+                        <td class="align-middle">{{user.email}}</td>
+                        <td class="align-middle">{{globalRoleName(user.globalRoleId)}}</td>
+                        <td class="text-center align-middle" width="10%">
+                            <button id="projectDetailsButton" class="bg-yellow rounded-pill" mat-flat-button routerLink="details">
+                                VIEW
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
     </div>
-  </div>
+</div>
