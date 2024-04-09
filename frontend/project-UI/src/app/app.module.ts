@@ -48,6 +48,7 @@ import { AddLinkedTaskDialogComponent } from './components/dialogs/add-linked-ta
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { NgxGanttModule } from '@worktile/gantt';
 import { DeleteBlockedTaskDialogComponent } from './components/dialogs/delete-blocked-task-dialog/delete-blocked-task-dialog.component';
+import { PeopleComponent } from './pages/people/people.component';
 
 
 
@@ -78,6 +79,7 @@ import { DeleteBlockedTaskDialogComponent } from './components/dialogs/delete-bl
     AddBlockingTaskDialogComponent,
     AddLinkedTaskDialogComponent,
     DeleteBlockedTaskDialogComponent,
+    PeopleComponent,
   ],
   imports: [
     CommonModule,

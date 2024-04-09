@@ -1,0 +1,42 @@
+<div class="container-md my-4 pb-2">
+    <div class="container-md" style="border-bottom: 1px solid grey;">
+        <div class="row row-cols-2">
+            <div class="col">
+                <h3 class="fw-light">People</h3>
+            </div>
+            <div class="col" style="text-align: right;">
+                <button mat-flat-button class="rounded-pill bg-light-blue  custom-btn" type="button">Add</button>
+            </div>
+        </div>
+    </div>
+    <div class="row mx-auto mt-4">
+        <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead>
+            <tr>
+                <th></th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Permission level</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td width="5%" class="text-center">
+                    <img class="pic small-pic me-2" src="assets/images/profilepic.png" alt="Default Profile Picture">
+                </td>
+                <td class="align-middle">Julie Sanders</td>
+                <td class="align-middle">julie.thomson.gmail.com</td>
+                <td class="align-middle">Project Manager</td>
+                <td class="text-center align-middle" width="10%">
+                    <button id="projectDetailsButton" class="bg-yellow rounded-pill" mat-flat-button routerLink="details">
+                        VIEW
+                    </button>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        </div>
+    </div>
+  </div>
