@@ -7,6 +7,7 @@ import { ReactiveFormsModule} from '@angular/forms';
 import { faClock } from '@fortawesome/free-solid-svg-icons';
 import { NgxFileDropModule } from 'ngx-file-drop';
 
+
 /* COMPONENTS */
 import { AppComponent } from './app.component';
 import { NavbarComponent } from './components/navbar/navbar.component';
@@ -85,6 +86,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
     BrowserAnimationsModule,
     ToastrModule.forRoot(),
     MatTooltipModule,
+    
   ],
   providers: [
     provideClientHydration(),

@@ -1,12 +1,9 @@
-
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { HomeService } from '../../services/home.service';
 import { AuthService } from '../../services/auth.service';
 import { TaskDto } from '../../models/task.model';
-import { log } from 'console';
-
 
 @Component({
   selector: 'app-home',
@@ -17,29 +14,45 @@ export class HomeComponent implements OnInit {
   viewTask(taskId: number) {
     this.router.navigate(['/home/tasks/task', taskId, 'details']);
   }
-  
-
+  userName: string | undefined;
   selectedBox: string | null = null;
   tasks: TaskDto[] = [];
   taskSubscription: Subscription | undefined;
   selectedTaskType: string = 'past-due';
 
-  constructor(private homeService: HomeService, private router: Router,  private authService: AuthService,) {}
+  constructor(
+    private homeService: HomeService, 
+    private router: Router,  
+    private authService: AuthService
+  ) {}
 
   ngOnInit(): void {
     this.fetchTasks();
+    this.getUserNameFromToken();
+  }
+
+  getUserNameFromToken(): void {
+    const token = this.authService.getAuthToken();
+    if (token) {
+      const decodedToken: any = this.authService.decodeToken(token);
+      this.userName = decodedToken?.unique_name;
+    }
   }
 
   fetchTasks() {
     const token = this.authService.getAuthToken(); // Dobijanje tokena
-    console.log("OVO JE TOKEN: " +token);
     if (token) {
       const decodedToken = this.authService.decodeToken(token);
-      if (decodedToken && decodedToken.userId) {
-        const userId = decodedToken.userId;
+      if (decodedToken && decodedToken.nameid) {
+        const userId = decodedToken.nameid;
         this.taskSubscription = this.homeService.fetchTasks(userId).subscribe({
           next: (data) => {
-            this.tasks = data;
+            // Parsiranje stringova u objekte tipa Date
+            this.tasks = data.map(task => ({
+              ...task,
+              startTime: new Date(task.startTime),
+              endTime: new Date(task.endTime)
+            }));
           },
           error: (error) => {
             console.error('Error fetching tasks:', error);
@@ -52,28 +65,72 @@ export class HomeComponent implements OnInit {
       console.error('Token not found.');
     }
   }
+
+  getTaskStatus(task: TaskDto): { status: string; color: string } {
+    const today = new Date();
+    const startTime = new Date(task.startTime);
+    const endTime = new Date(task.endTime);
   
-
-  calculateDaysPassed(startTime: Date, endTime: Date): number {
-    const timeDiff = endTime.getTime() - startTime.getTime();
-    const daysPassed = Math.ceil(timeDiff / (1000 * 3600 * 24));
-    return Math.abs(daysPassed);
+    // Ako task nema start date i end date, ga unscheduled
+    if (!startTime && !endTime) {
+      return { status: 'Unscheduled', color: 'gray' };
+    }
+  
+    // Ako task nema start date, izračunaj koliko dana ostaje do end date
+    if (!startTime) {
+      const daysUntilStart = Math.ceil((endTime.getTime() - today.getTime()) / (1000 * 3600 * 24));
+      return { status: `Upcoming in ${daysUntilStart} days`, color: 'orange' };
+    }
+  
+    // Ako task nema end date, izračunaj koliko dana je prošlo od start date
+    if (!endTime) {
+      const daysSinceStart = Math.floor((today.getTime() - startTime.getTime()) / (1000 * 3600 * 24));
+      return { status: `In progress (${daysSinceStart} days)`, color: 'green' };
+    }
+  
+    // Ako je danas nakon end date, task overdue
+    if (today > endTime) {
+      const daysOverdue = Math.floor((today.getTime() - endTime.getTime()) / (1000 * 3600 * 24));
+      return { status: `${daysOverdue} days overdue`, color: 'red' };
+    }
+  
+    // Ako je danas između start date i end date, task u toku
+    const daysLeft = Math.floor((endTime.getTime() - today.getTime()) / (1000 * 3600 * 24));
+    return { status: `In progress (${daysLeft} days left)`, color: 'green' };
   }
 
+  
   countTasksByType(taskType: string): number {
-    return this.tasks.filter(task => {
-      if (taskType === 'past-due') {
-        return this.calculateDaysPassed(task.startTime, task.endTime) > 0;
-      } else if (taskType === 'in-progress') {
-        return this.calculateDaysPassed(task.startTime, task.endTime) <= 0;
-      } else if (taskType === 'upcoming') {
-        return this.calculateDaysPassed(task.startTime, task.endTime) <= 0;
-      } else if (taskType === 'unscheduled') {
-        return this.calculateDaysPassed(task.startTime, task.endTime) <= 0;
-      } 
-      return true;
-    }).length;
+    let filteredTasks: TaskDto[] = [];
+
+    if (taskType === 'past-due') {
+        filteredTasks = this.tasks.filter(task => this.getTaskStatus(task).status.includes('overdue'));
+    } else if (taskType === 'in-progress') {
+        filteredTasks = this.tasks.filter(task => this.getTaskStatus(task).status.includes('In progress'));
+    } else if (taskType === 'upcoming') {
+        filteredTasks = this.tasks.filter(task => this.getTaskStatus(task).status.includes('Upcoming'));
+    } else if (taskType === 'unscheduled') {
+        filteredTasks = this.tasks.filter(task => this.getTaskStatus(task).status.includes('Unscheduled'));
+    } else {
+        filteredTasks = this.tasks;
+    }
+
+    return filteredTasks.length;
+}
+
+getTaskColorIcon(task: TaskDto): string {
+  const status = this.getTaskStatus(task).status;
+  if (status.includes('overdue')) {
+      return 'red';
+  } else if (status.includes('in progress')) {
+      return 'green';
+  } else if (status.includes('upcoming')) {
+      return 'orange';
+  } else {
+      return 'gray';
   }
+}
+
 
   isBoxSelected(boxName: string): boolean {
     return this.selectedBox === boxName;
@@ -89,19 +146,22 @@ export class HomeComponent implements OnInit {
 
   isTaskVisible(task: TaskDto): boolean {
     if (!this.selectedBox) {
-      return true;
-    } else if (this.selectedBox === 'past-due') {
-      return this.calculateDaysPassed(task.startTime, task.endTime) > 0;
-    } else if (this.selectedBox === 'in-progress') {
-      return this.calculateDaysPassed(task.startTime, task.endTime) <= 0;
-    } else if (this.selectedBox === 'upcoming') {
-      // Add your logic for 'upcoming'
-      return this.calculateDaysPassed(task.startTime, task.endTime) <= 0;
-    } else if (this.selectedBox === 'unscheduled') {
-      // Add your logic for 'unscheduled'
-      return this.calculateDaysPassed(task.startTime, task.endTime) <= 0;
+        return true;
+    }
+
+    const { status } = this.getTaskStatus(task);
+
+    if (this.selectedBox === 'past-due' && status.includes('overdue')) {
+        return true;
+    } else if (this.selectedBox === 'in-progress' && status.includes('In progress')) {
+        return true;
+    } else if (this.selectedBox === 'upcoming' && status.includes('Upcoming')) {
+        return true;
+    } else if (this.selectedBox === 'unscheduled' && status.includes('Unscheduled')) {
+        return true;
     } 
-    return true;
-  }
+
+    return false;
+}
 
 }

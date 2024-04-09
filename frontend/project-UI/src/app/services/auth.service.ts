@@ -1,5 +1,4 @@
 import { Injectable } from "@angular/core";
-import * as jwt_decode from "jwt-decode";
 
 @Injectable({
   providedIn: 'root'
@@ -45,7 +44,9 @@ export class AuthService {
 
   decodeToken(token: string): any {
     try {
-      return jwt_decode(token);
+      const payloadBase64 = token.split('.')[1];
+      const payloadJson = atob(payloadBase64);
+      return JSON.parse(payloadJson);
     } catch (error) {
       console.error('Error decoding token:', error);
       return null;
