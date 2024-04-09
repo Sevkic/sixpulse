@@ -1,4 +1,5 @@
 import { Injectable } from "@angular/core";
+import * as jwt_decode from "jwt-decode";
 
 @Injectable({
   providedIn: 'root'
@@ -39,6 +40,15 @@ export class AuthService {
     } else {
       console.error('localStorage is not available. logged');
       return false;
+    }
+  }
+
+  decodeToken(token: string): any {
+    try {
+      return jwt_decode(token);
+    } catch (error) {
+      console.error('Error decoding token:', error);
+      return null;
     }
   }
 }

@@ -12,6 +12,7 @@
                 <input placeholder="*************" type="password" id="password" name="password" required
                     formControlName="password">
             </div>
+            <div class="wrong-password" *ngIf="loginForm.hasError('invalidLogin')">Wrong password or username!</div>
             <div class="buttons">
                 <a href="" class="forgotPassword">Forgot password?</a>
                 <button type="submit" mat-stroked-button class="sgnButton">Sign in</button>

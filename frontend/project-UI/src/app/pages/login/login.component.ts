@@ -35,13 +35,13 @@ export class LoginComponent {
             this.authService.setAuthToken(token);
             this.router.navigate(['/home']);
           } else {
-            console.log("Pogrešno korisničko ime ili lozinka.");
+            this.loginForm.setErrors({invalidLogin: true});
           }
         })
       )
       .subscribe({
         error: error => {
-          alert('Pogrešno korisničko ime ili lozinka.');
+          this.loginForm.setErrors({invalidLogin: true});
           // Obrada greške prilikom komunikacije sa serverom
         }
       });

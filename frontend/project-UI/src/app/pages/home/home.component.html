@@ -30,9 +30,9 @@
                 <div class="task-bar" *ngIf="isTaskVisible(task)">
                     <div class="task-name"> <a href="home/tasks/task/{{task.taskId}}/details">{{ task.name }}</a>
                     </div>
-                    <div class="task-subproject"><a href="home/tasks/task/{{task.taskId}}/details"> (Project {{
+                    <div class="task-subproject"><a href="home/tasks/task/{{task.taskId}}/details"> Project {{
                             task.projectId
-                            }} >> subproject {{task.statusId}})</a></div>
+                            }} </a></div>
                     <div class="task-duo">
                         <fa-icon [icon]="['fas', 'clock']"></fa-icon>
                         {{ calculateDaysPassed(task.startTime, task.endTime) }} days overdue

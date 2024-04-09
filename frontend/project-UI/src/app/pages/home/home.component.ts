@@ -1,19 +1,12 @@
-import { HttpClient } from '@angular/common/http';
+
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
+import { HomeService } from '../../services/home.service';
+import { AuthService } from '../../services/auth.service';
+import { TaskDto } from '../../models/task.model';
+import { log } from 'console';
 
-interface Task {
-  projectId: number;
-  taskId: number;
-  startTime: string;
-  endTime: string;
-  priority: number;
-  name: string;
-  project: string;
-  status: string;
-  statusId: number;
-}
 
 @Component({
   selector: 'app-home',
@@ -27,32 +20,42 @@ export class HomeComponent implements OnInit {
   
 
   selectedBox: string | null = null;
-  tasks: Task[] = [];
+  tasks: TaskDto[] = [];
   taskSubscription: Subscription | undefined;
   selectedTaskType: string = 'past-due';
 
-  constructor(private http: HttpClient, private router: Router) {}
+  constructor(private homeService: HomeService, private router: Router,  private authService: AuthService,) {}
 
   ngOnInit(): void {
     this.fetchTasks();
   }
 
-  // https://localhost:7276/api/Task/user/3/tasks?pageNumber=1&pageSize=1000
   fetchTasks() {
-    this.taskSubscription = this.http.get<Task[]>('http://localhost:5002/api/Task/User/3/tasks').subscribe({
-      next: (data) => {
-        this.tasks = data;
-      },
-      error: (error) => {
-        console.error('Error fetching tasks:', error);
+    const token = this.authService.getAuthToken(); // Dobijanje tokena
+    console.log("OVO JE TOKEN: " +token);
+    if (token) {
+      const decodedToken = this.authService.decodeToken(token);
+      if (decodedToken && decodedToken.userId) {
+        const userId = decodedToken.userId;
+        this.taskSubscription = this.homeService.fetchTasks(userId).subscribe({
+          next: (data) => {
+            this.tasks = data;
+          },
+          error: (error) => {
+            console.error('Error fetching tasks:', error);
+          }
+        });
+      } else {
+        console.error('User ID not found in token.');
       }
-    });
+    } else {
+      console.error('Token not found.');
+    }
   }
+  
 
-  calculateDaysPassed(startTime: string, endTime: string): number {
-    const startDateTime = new Date(startTime);
-    const endDateTime = new Date(endTime);
-    const timeDiff = endDateTime.getTime() - startDateTime.getTime();
+  calculateDaysPassed(startTime: Date, endTime: Date): number {
+    const timeDiff = endTime.getTime() - startTime.getTime();
     const daysPassed = Math.ceil(timeDiff / (1000 * 3600 * 24));
     return Math.abs(daysPassed);
   }
@@ -67,9 +70,7 @@ export class HomeComponent implements OnInit {
         return this.calculateDaysPassed(task.startTime, task.endTime) <= 0;
       } else if (taskType === 'unscheduled') {
         return this.calculateDaysPassed(task.startTime, task.endTime) <= 0;
-      } else if (taskType === 'closed') {
-        return this.calculateDaysPassed(task.startTime, task.endTime) <= 0;
-      }
+      } 
       return true;
     }).length;
   }
@@ -86,7 +87,7 @@ export class HomeComponent implements OnInit {
     }
   }
 
-  isTaskVisible(task: Task): boolean {
+  isTaskVisible(task: TaskDto): boolean {
     if (!this.selectedBox) {
       return true;
     } else if (this.selectedBox === 'past-due') {
@@ -99,10 +100,7 @@ export class HomeComponent implements OnInit {
     } else if (this.selectedBox === 'unscheduled') {
       // Add your logic for 'unscheduled'
       return this.calculateDaysPassed(task.startTime, task.endTime) <= 0;
-    } else if (this.selectedBox === 'closed') {
-      // Add your logic for 'closed'
-      return this.calculateDaysPassed(task.startTime, task.endTime) <= 0;
-    }
+    } 
     return true;
   }
 
