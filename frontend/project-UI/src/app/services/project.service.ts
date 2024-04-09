@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Project, ProjectEdit, ProjectStatus } from '../models/project.model';
 import { Member } from '../models/member.model';
-import { ITask, ITaskStatus, Task, TaskDto } from '../models/task.model';
+import { Attachment, ITask, ITaskStatus, Task, TaskDto } from '../models/task.model';
 import { Observable } from 'rxjs';
 import { GanttGroup, GanttItem } from '@worktile/gantt';
 
@@ -194,5 +194,28 @@ export class ProjectService {
     return this.http.get<ITaskStatus[]>(this.url + "/ProjectStatus/projectstatus/" + projectId + "/taskstatuses");
   }
 
+  // http://localhost:5002/api/Project/File/1
+  uploadProjectFile(projectId: number, file: File) : Observable<any> {
+    const formData = new FormData();
+    formData.append('file', file);
 
+    return this.http.post(this.baseUrl + "/Project/File/" + projectId, formData);
+  }
+
+  // http://localhost:5002/api/Project/1/getAllAttachments
+  getAllFilesForProject(projectId: number) : Observable<Attachment[]>{
+    return this.http.get<Attachment[]>(this.baseUrl + "/Project/" + projectId + "/getAllAttachments");
+  }
+
+  //open i delete su isti kao u task.service
+
+  // http://localhost:5002/api/Attachment/3
+  openAttachment(AttachmentId: number) : Observable<any>{
+    return this.http.get<any>(this.baseUrl + "/Attachment/" + AttachmentId);
+  }
+
+  // http://localhost:5002/api/Attachment/3
+  deleteAttachment(AttachmentId: number) : Observable<any>{
+    return this.http.delete<any>(this.baseUrl + "/Attachment/" + AttachmentId);
+  }
 }
