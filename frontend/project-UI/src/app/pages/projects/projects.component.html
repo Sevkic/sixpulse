@@ -5,7 +5,7 @@
         <div class="float-start">
             <h2>Projects</h2>
         </div>
-        <input type="text"  placeholder="Search projects by name" id="search">
+        <input type="text" (keyup)="filter($event)" placeholder="Search projects by name" id="search">
         <div class="float-end">
             <button mat-flat-button color="primary">+Add projects</button>
         </div>

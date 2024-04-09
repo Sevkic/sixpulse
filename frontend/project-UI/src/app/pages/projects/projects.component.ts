@@ -118,6 +118,9 @@ export class ProjectsComponent implements OnInit {
   }
 
   popuniNizove(){
+    this.active = [];
+    this.onHold = [];
+    this.closed = [];
     for (let i = 0; i < this.projekti.length; i++) {
       if(this.projekti[i].status ==="ACTIVE" && !(this.active.includes(this.projekti[i])))
       {
@@ -136,5 +139,21 @@ export class ProjectsComponent implements OnInit {
   }
 
 
+
+  filter(event: any){
+    var input: string = event.target.value;
+    let projekti2: Project[] = [];
+
+    this.projektiPom.forEach(element => {
+      if(element.name.includes(event.target.value))
+        projekti2.push(element)
+      if(event.target.value === "")
+        this.projekti = this.projektiPom;
+      else{
+        this.projekti = projekti2; 
+      }
+      this.popuniNizove();
+    });
+  }
 
 }
