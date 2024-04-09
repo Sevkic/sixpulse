@@ -19,17 +19,17 @@ export class EditTaskDialogComponent implements OnInit {
   constructor(
     public dialogRef: DialogRef<string>, 
     private taskService: TaskService,  
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    @Inject(MAT_DIALOG_DATA) public data: TaskDto,
     private toastr: ToastrService // Dodaj ToastrService u konstruktoru
   ) {}
 
   ngOnInit(): void {
-    this.taskId = this.data.task.taskId;
+    this.taskId = this.data.taskId;
 
-    this.update.name = this.data.task.name;
-    this.update.description = this.data.task.description;
-    this.update.startline = this.data.task.startline;
-    this.update.deadline = this.data.task.deadline;
+    this.update.name = this.data.name;
+    this.update.description = this.data.description;
+    this.update.startline = this.data.startTime;
+    this.update.deadline = this.data.endTime;
   }
 
   public editTask()

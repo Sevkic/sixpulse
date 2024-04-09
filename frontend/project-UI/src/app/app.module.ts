@@ -6,6 +6,8 @@ import { MaterialModule } from './material/material.module'; //<-- ovde importov
 import { ReactiveFormsModule} from '@angular/forms';
 import { faClock } from '@fortawesome/free-solid-svg-icons';
 import { NgxFileDropModule } from 'ngx-file-drop';
+import { DraggableModule } from './directives/draggable/draggable.module';
+import {OverlayModule} from '@angular/cdk/overlay';
 import { FormsModule } from '@angular/forms';
 
 /* COMPONENTS */
@@ -45,6 +47,8 @@ import { AddBlockedByTaskDialogComponent } from './components/dialogs/add-blocke
 import { AddBlockingTaskDialogComponent } from './components/dialogs/add-blocking-task-dialog/add-blocking-task-dialog.component';
 import { AddLinkedTaskDialogComponent } from './components/dialogs/add-linked-task-dialog/add-linked-task-dialog.component';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { NgxGanttModule } from '@worktile/gantt';
+import { DeleteBlockedTaskDialogComponent } from './components/dialogs/delete-blocked-task-dialog/delete-blocked-task-dialog.component';
 import { EditTaskDialogComponent } from './components/dialogs/edit-task-dialog/edit-task-dialog.component';
 
 @NgModule({
@@ -72,7 +76,8 @@ import { EditTaskDialogComponent } from './components/dialogs/edit-task-dialog/e
     AddBlockedByTaskDialogComponent,
     AddBlockingTaskDialogComponent,
     AddLinkedTaskDialogComponent,
-    EditTaskDialogComponent,
+    DeleteBlockedTaskDialogComponent,
+    EditTaskDialogComponent
   ],
   imports: [
     CommonModule,
@@ -88,6 +93,9 @@ import { EditTaskDialogComponent } from './components/dialogs/edit-task-dialog/e
     BrowserAnimationsModule,
     ToastrModule.forRoot(),
     MatTooltipModule,
+    NgxGanttModule,
+    HttpClientModule,
+    DraggableModule,
     FormsModule
   ],
   providers: [

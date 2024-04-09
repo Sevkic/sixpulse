@@ -1,6 +1,6 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Task, Priority,Status,Type, ITask, ITodo, TaskMember, TaskDto, ITaskEdit } from '../models/task.model';
+import { Task, Priority,Status,Type, ITask, ITodo, TaskMember, TaskDto, Attachment, ITaskEdit } from '../models/task.model';
 import { Observable } from 'rxjs';
 import { first, map } from 'rxjs/operators';
 
@@ -126,6 +126,7 @@ export class TaskService {
     return this.http.post<any>(this.baseUrl + "/Task/tasks/link",body)
   }
 
+  // https://localhost:5002/api/Task/tasks/unlink
   unlinkTask(firstTaskId : number, secondTaskid : number) : Observable<any>{
 
     const body = {
@@ -134,6 +135,37 @@ export class TaskService {
     }
 
     return this.http.delete<any>(this.baseUrl + "/Task/tasks/link",{body : body})
+  }
+
+  // https://localhost:5002/api/Gantt/Date/Task/{id}
+  updateTaskDatGantt(taskId : number,start : number,end : number) : Observable<any>
+  {
+    const body = { start : start, end : end};
+
+    return this.http.put<any>(this.baseUrl + "/Gantt/Date/Task/" + taskId,body);    
+  }
+
+  // http://localhost:5002/api/tasks/${taskId}/upload
+  uploadTaskFile(taskId: number, file: File) {
+    const formData = new FormData();
+    formData.append('file', file);
+
+    return this.http.post(this.baseUrl + "/Task/tasks/" + taskId + "/upload", formData);
+  }
+
+  // http://localhost:5002/api/Task/2/getAllAttachments
+  getAllFilesForTask(taskId: number) : Observable<Attachment[]>{
+    return this.http.get<Attachment[]>(this.baseUrl + "/Task/" + taskId + "/getAllAttachments");
+  }
+
+  // http://localhost:5002/api/Attachment/3
+  openAttachment(AttachmentId: number) : Observable<any>{
+    return this.http.get<any>(this.baseUrl + "/Attachment/" + AttachmentId);
+  }
+
+   // http://localhost:5002/api/Attachment/3
+    deleteAttachment(AttachmentId: number) : Observable<any>{
+    return this.http.delete<any>(this.baseUrl + "/Attachment/" + AttachmentId);
   }
 
 
