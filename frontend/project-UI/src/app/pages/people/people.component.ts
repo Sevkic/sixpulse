@@ -1,6 +1,9 @@
 import { Component, Inject, OnInit, inject } from '@angular/core';
 import { UserService } from '../../services/user.service';
 import { error } from 'console';
+import { MatDialog } from '@angular/material/dialog';
+import { ToastrService } from 'ngx-toastr';
+import { AddUserDialogComponent } from '../../components/dialogs/add-user-dialog/add-user-dialog.component';
 
 interface User{
   userId : number,
@@ -22,15 +25,20 @@ interface User{
 export class PeopleComponent implements OnInit{
 
   users : User[] = [] 
+  FilteredUsers : User[] = [] 
+  searchQuery : string = ""
 
   private userService : UserService = inject(UserService)
 
+  constructor(public dialog : MatDialog,public tostr : ToastrService)
+  {}
 
   ngOnInit(): void {
 
     this.userService.getAllUsers().subscribe({
       next : (users) =>{
         this.users = users;
+        this.FilteredUsers = users
       },
       error : (error) =>{
         console.log("Error while fetching all users from database: " + error)
@@ -48,6 +56,21 @@ export class PeopleComponent implements OnInit{
       default:
         return "Basic user"
     }
+  }
+
+  onSearchQueryChange()
+  {
+    if(this.searchQuery == "")
+    {
+      this.FilteredUsers = this.users
+    }
+
+    this.FilteredUsers = this.users.filter((user) => (user.firstName + " " + user.lastName).toLowerCase().includes(this.searchQuery.toLowerCase()))
+  }
+
+  openDialog()
+  {
+    this.dialog.open(AddUserDialogComponent)
   }
 
 }

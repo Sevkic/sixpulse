@@ -3,7 +3,7 @@ import { NgModule } from '@angular/core';
 import { BrowserModule, provideClientHydration } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { MaterialModule } from './material/material.module'; //<-- ovde importovati module iz Angular Material biblioteke
-import { ReactiveFormsModule} from '@angular/forms';
+import { FormsModule, ReactiveFormsModule} from '@angular/forms';
 import { faClock } from '@fortawesome/free-solid-svg-icons';
 import { NgxFileDropModule } from 'ngx-file-drop';
 import { DraggableModule } from './directives/draggable/draggable.module';
@@ -49,6 +49,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { NgxGanttModule } from '@worktile/gantt';
 import { DeleteBlockedTaskDialogComponent } from './components/dialogs/delete-blocked-task-dialog/delete-blocked-task-dialog.component';
 import { PeopleComponent } from './pages/people/people.component';
+import { AddUserDialogComponent } from './components/dialogs/add-user-dialog/add-user-dialog.component';
 
 
 
@@ -80,6 +81,7 @@ import { PeopleComponent } from './pages/people/people.component';
     AddLinkedTaskDialogComponent,
     DeleteBlockedTaskDialogComponent,
     PeopleComponent,
+    AddUserDialogComponent,
   ],
   imports: [
     CommonModule,
@@ -87,6 +89,7 @@ import { PeopleComponent } from './pages/people/people.component';
     AppRoutingModule,
     MaterialModule,
     ReactiveFormsModule,
+    FormsModule,
     FontAwesomeModule,
     HttpClientModule,
     FontAwesomeModule,
