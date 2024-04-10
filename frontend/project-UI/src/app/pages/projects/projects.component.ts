@@ -141,13 +141,15 @@ export class ProjectsComponent implements OnInit {
 
 
   filter(event: any){
-    var input: string = event.target.value;
     let projekti2: Project[] = [];
 
     this.projektiPom.forEach(element => {
-      if(element.name.includes(event.target.value))
+      var pom = element.name.replaceAll(" ","")
+      var input = event.target.value.replaceAll(" ","")
+      
+      if(pom.toLowerCase().includes(input.toLowerCase()))
         projekti2.push(element)
-      if(event.target.value === "")
+      if(input === "")
         this.projekti = this.projektiPom;
       else{
         this.projekti = projekti2; 
