@@ -8,6 +8,7 @@ import { Member } from '../../models/member.model';
 import { Project } from '../../models/project.model';
 import { ActivatedRoute } from '@angular/router';
 import { AddTaskToProjectDto } from '../../models/addTaskToProjectDto';
+import { link } from 'fs';
 
 
 @Component({
@@ -26,7 +27,7 @@ export class NewTaskComponent implements OnInit{
     priority: 0,
     subproject: 0,
     projectId: null,
-    statusId: null,
+    statusId: 1,
     assignees: [],
     toDos: [],
     urls: [],
@@ -50,7 +51,7 @@ export class NewTaskComponent implements OnInit{
     blocking: new FormControl([]),
     linked: new FormControl([]),
     projectId: new FormControl(0),
-    statusId: new FormControl(0)
+    statusId: new FormControl(1)
   })
 
    public assigneesSelected: Member[] = [];
@@ -65,10 +66,7 @@ export class NewTaskComponent implements OnInit{
   public linkedTasksSelected: ITask[] = [];
   public linkedTasksOptions: MultiselectOptions<ITask>[] = [];
 
-  blockedBySelected: any[] = [];
-  blockingSelected: any[] = [];
-  linkedSelected: any[] = [];
-  
+
   public allTaskPriorities: ITaskPriority[] = [];
 
   public subprojects: Project[] = [];
@@ -137,30 +135,48 @@ export class NewTaskComponent implements OnInit{
     );
 
 
-    this.subprojects = this.projectService.getAllSubprojects(1);
+    this.projectService.getAllSubprojects(projectId).subscribe(
+      (response: Project[]) => {
+        this.subprojects = response;
+      },
+      (error) => {
+        console.error('Greška prilikom dobijanja podataka:', error);
+      }
+    );
   }
   
  
   addTask() {
+    console.log("Tu sam");
     this.addTaskRequest.title = this.newTaskForm.value.title ?? "";
     this.addTaskRequest.description = this.newTaskForm.value.description ?? "";
     this.addTaskRequest.toDos = this.newTaskForm.value.toDos ?? [];
     this.addTaskRequest.urls = this.newTaskForm.value.urls ?? [];
-    this.addTaskRequest.blockedBy = this.blockedBySelected?.map((task: any) => task.id) ?? [];
-    this.addTaskRequest.blocking = this.blockingSelected?.map((task: any) => task.id) ?? [];
-    this.addTaskRequest.linked = this.linkedSelected?.map((task: any) => task.id) ?? [];   
+    this.addTaskRequest.blockedBy = this.dependsOnSelected.map(task => task.taskId);
+    this.addTaskRequest.blocking = this.dependentTasksSelected.map(task => task.taskId);
+    this.addTaskRequest.linked = this.linkedTasksSelected?.map((task: any) => task.taskId) ?? [];   
     this.addTaskRequest.assignees = this.assigneesSelected?.map(assignee => assignee.userId) ?? [];
     this.addTaskRequest.responsibleId = this.newTaskForm.value.responsible ?? 0;
     this.addTaskRequest.startTime = this.newTaskForm.value.startDate ? new Date(this.newTaskForm.value.startDate) : null;
     this.addTaskRequest.endTime = this.newTaskForm.value.endDate ? new Date(this.newTaskForm.value.endDate) : null;
 
-    this.addTaskRequest.priority = this.newTaskForm.value.priority ?? 0;
+    const priority = typeof this.newTaskForm.value.priority === 'string' ? parseInt(this.newTaskForm.value.priority, 10) : this.newTaskForm.value.priority;
+    this.addTaskRequest.priority = priority;
     this.addTaskRequest.projectId = this.newTaskForm.value.projectId ?? 0;
     this.addTaskRequest.statusId = this.newTaskForm.value.statusId ?? null;
-    this.addTaskRequest.subproject = this.newTaskForm.value.subproject ?? 0;
+    this.addTaskRequest.subproject = this.newTaskForm.value.subproject ?? null;
+
+    console.log(this.addTaskRequest);
     
-    this.taskService.addTaskToProject(this.addTaskRequest);
-  }
+    this.taskService.addTaskToProject(this.addTaskRequest).subscribe(
+      (response) => {
+        console.log('Odgovor od servera:', response);
+        // Ovde možete manipulisati odgovorom kako želite
+      },
+      (error) => {
+        console.error('Greška prilikom dodavanja zadatka:', error);
+      }
+    );  }
   
   
   setPoints(point: number)

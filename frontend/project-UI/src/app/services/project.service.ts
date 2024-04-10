@@ -93,44 +93,7 @@ export class ProjectService {
 
   /* Ako se uopste budu potprojekti dovlacili zasebno */
   getAllSubprojects(parentProjectId: number){
-    return [
-      {
-        id: 1,
-        name: "Subproject 1",
-        startline: new Date(),
-        deadline: new Date(),
-        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
-        status: "ACTIVE",
-        leaders: []
-      },
-      {
-        id: 2,
-        name: "Subproject 2",
-        startline: new Date(),
-        deadline: new Date(),
-        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
-        status: "ACTIVE",
-        leaders: []
-      },
-      {
-        id: 3,
-        name: "Subproject 3",
-        startline: new Date(),
-        deadline: new Date(),
-        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
-        status: "ACTIVE",
-        leaders: []
-      },
-      {
-        id: 4,
-        name: "Subproject 4",
-        startline: new Date(),
-        deadline: new Date(),
-        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
-        status: "ACTIVE",
-        leaders: []
-      },
-    ];
+   return this.http.get<Project[]>(this.baseUrl + `/Project/Subproject/${parentProjectId}`)
   }
 
   /* Proslediti id projekta */

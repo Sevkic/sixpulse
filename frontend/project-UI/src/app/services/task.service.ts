@@ -21,7 +21,8 @@ export class TaskService {
 
   addTaskToProject(taskDto : AddTaskToProjectDto)
   {
-    return this.http.post<any>(this.baseUrl + "ProjectTask/add",taskDto);
+    console.log("Evo mee");
+    return this.http.post<any>(this.baseUrl + "/ProjectTask/add",taskDto);
   }
   
   // https://localhost:5002/api/TaskMember/3
