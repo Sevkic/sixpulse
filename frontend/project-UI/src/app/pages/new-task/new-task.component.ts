@@ -1,12 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from 'ngx-file-drop';
-import { ITask, Task } from '../../models/task.model';
+import { ITask, ITaskPriority, Task } from '../../models/task.model';
 import { TaskService } from '../../services/task.service';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ProjectService } from '../../services/project.service';
 import { Member } from '../../models/member.model';
 import { Project } from '../../models/project.model';
 import { ActivatedRoute } from '@angular/router';
+import { AddTaskToProjectDto } from '../../models/addTaskToProjectDto';
+
 
 @Component({
   selector: 'app-new-task',
@@ -15,23 +17,23 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class NewTaskComponent implements OnInit{
 
-  addTaskRequest: ITask = {
-    id: 0,
+  addTaskRequest: AddTaskToProjectDto = {
     title: "",
     description: "",
-    todos: [],
-    attachments: [],
-    assignees: [],
-    responsible: 0,
-    startDate: "",
-    endDate: "",
-    points: 0,
+    responsibleId: 0,
+    startTime: null,
+    endTime: null,
     priority: 0,
     subproject: 0,
-    dependsOn: [],
-    dependentTasks: [],
-    linkedTasks: []
-  }
+    projectId: null,
+    statusId: null,
+    assignees: [],
+    toDos: [],
+    urls: [],
+    blockedBy: [],
+    blocking: [],
+    linked: []
+  };
 
   newTaskForm = new FormGroup({
     title: new FormControl('', [Validators.required]),
@@ -41,9 +43,17 @@ export class NewTaskComponent implements OnInit{
     endDate: new FormControl(''),
     priority: new FormControl(0),
     subproject: new FormControl(0),
-  });
+    assignees: new FormControl([]),
+    toDos: new FormControl([]),
+    urls: new FormControl([]),
+    blockedBy: new FormControl([]),
+    blocking: new FormControl([]),
+    linked: new FormControl([]),
+    projectId: new FormControl(0),
+    statusId: new FormControl(0)
+  })
 
-  public assigneesSelected: Member[] = [];
+   public assigneesSelected: Member[] = [];
   public assigneesOptions: MultiselectOptions<Member>[] = [];
 
   public dependsOnSelected: ITask[] = [];
@@ -54,6 +64,12 @@ export class NewTaskComponent implements OnInit{
 
   public linkedTasksSelected: ITask[] = [];
   public linkedTasksOptions: MultiselectOptions<ITask>[] = [];
+
+  blockedBySelected: any[] = [];
+  blockingSelected: any[] = [];
+  linkedSelected: any[] = [];
+  
+  public allTaskPriorities: ITaskPriority[] = [];
 
   public subprojects: Project[] = [];
 
@@ -79,60 +95,74 @@ export class NewTaskComponent implements OnInit{
       }
     );
 
+    this.taskService.getAllTaskPriorities().subscribe(
+      (priorities: ITaskPriority[]) => {
+        this.allTaskPriorities = priorities;
+      },
+      (error) => {
+        console.error('Greška prilikom dobijanja prioriteta:', error);
+      }
+    );
+
+
+    this.route.paramMap.subscribe(params => {
+      const projectId = Number(params.get('id'));
+      this.newTaskForm.patchValue({
+        projectId: projectId
+      });
+    });
+
     for(let member of allProjectMemebers)
     {
       this.assigneesOptions.push({element: member, checked: false});
     }
 
     /* Inicijalizacija Depends On, Dependent Tasks i Linked Tasks multiselect polja */
-    let allProjectTasks = this.projectService.getAllProjectTasks(1);
+    let allProjectTasks = this.projectService.getAllProjectTasks(projectId);
 
-    for(let task of allProjectTasks)
-    {
-      this.dependsOnOptions.push({element: task, checked: false});
-      this.dependentTasksOptions.push({element: task, checked: false});
-      this.linkedTasksOptions.push({element: task, checked: false});
-    }
+
+    allProjectTasks.subscribe(
+      (tasks) => {
+        for(let task of tasks)
+        {
+          console.log(task);
+          this.dependsOnOptions.push({element: task, checked: false});
+          this.dependentTasksOptions.push({element: task, checked: false});
+          this.linkedTasksOptions.push({element: task, checked: false});
+        }
+      },
+      (error) => {
+        console.error('Greška prilikom dohvatanja zadataka:', error);
+      }
+    );
+
 
     this.subprojects = this.projectService.getAllSubprojects(1);
   }
-
-  addTask()
-  {
+  
+ 
+  addTask() {
     this.addTaskRequest.title = this.newTaskForm.value.title ?? "";
     this.addTaskRequest.description = this.newTaskForm.value.description ?? "";
-    this.addTaskRequest.todos = this.todos;
-    this.addTaskRequest.attachments = this.relativePaths();
+    this.addTaskRequest.toDos = this.newTaskForm.value.toDos ?? [];
+    this.addTaskRequest.urls = this.newTaskForm.value.urls ?? [];
+    this.addTaskRequest.blockedBy = this.blockedBySelected?.map((task: any) => task.id) ?? [];
+    this.addTaskRequest.blocking = this.blockingSelected?.map((task: any) => task.id) ?? [];
+    this.addTaskRequest.linked = this.linkedSelected?.map((task: any) => task.id) ?? [];   
+    this.addTaskRequest.assignees = this.assigneesSelected?.map(assignee => assignee.userId) ?? [];
+    this.addTaskRequest.responsibleId = this.newTaskForm.value.responsible ?? 0;
+    this.addTaskRequest.startTime = this.newTaskForm.value.startDate ? new Date(this.newTaskForm.value.startDate) : null;
+    this.addTaskRequest.endTime = this.newTaskForm.value.endDate ? new Date(this.newTaskForm.value.endDate) : null;
 
-    for(let assignee of this.assigneesSelected)
-    {
-      this.addTaskRequest.assignees.push(assignee.userId);
-    }
-
-    this.addTaskRequest.responsible = this.newTaskForm.value.responsible ?? 0;
-    this.addTaskRequest.startDate = this.newTaskForm.value.startDate ?? "";
-    this.addTaskRequest.endDate = this.newTaskForm.value.endDate ?? "";
     this.addTaskRequest.priority = this.newTaskForm.value.priority ?? 0;
+    this.addTaskRequest.projectId = this.newTaskForm.value.projectId ?? 0;
+    this.addTaskRequest.statusId = this.newTaskForm.value.statusId ?? null;
     this.addTaskRequest.subproject = this.newTaskForm.value.subproject ?? 0;
-
-    for(let task of this.dependsOnSelected)
-    {
-      this.addTaskRequest.dependsOn.push(task.id);
-    }
-
-    for(let task of this.dependentTasksSelected)
-    {
-      this.addTaskRequest.dependentTasks.push(task.id);
-    }
-
-    for(let task of this.linkedTasksSelected)
-    {
-      this.addTaskRequest.linkedTasks.push(task.id);
-    }
-
-    this.taskService.addTask(this.addTaskRequest);
+    
+    this.taskService.addTaskToProject(this.addTaskRequest);
   }
-
+  
+  
   setPoints(point: number)
   {
     this.addTaskRequest.points = point;
@@ -258,7 +288,7 @@ export class NewTaskComponent implements OnInit{
 
   public addDependsOn(task: ITask){
     for(let option of this.dependsOnOptions){
-      if(option.element.id == task.id)
+      if(option.element.taskId == task.taskId)
       {
         option.checked = !option.checked
 
@@ -278,7 +308,7 @@ export class NewTaskComponent implements OnInit{
   {
     for(let i = 0; i < this.dependsOnSelected.length; i++)
     {
-      if(task.id == this.dependsOnSelected[i].id)
+      if(task.taskId == this.dependsOnSelected[i].taskId)
       {
         this.dependsOnSelected.splice(i, 1);
         break;
@@ -287,14 +317,14 @@ export class NewTaskComponent implements OnInit{
 
     for(let option of this.dependsOnOptions)
     {
-      if(option.element.id == task.id)
+      if(option.element.taskId == task.taskId)
         option.checked = false;
     }
   }
 
   public addDependentTasks(task: ITask){
     for(let option of this.dependentTasksOptions){
-      if(option.element.id == task.id)
+      if(option.element.taskId == task.taskId)
       {
         option.checked = !option.checked
 
@@ -314,7 +344,7 @@ export class NewTaskComponent implements OnInit{
   {
     for(let i = 0; i < this.dependentTasksSelected.length; i++)
     {
-      if(task.id == this.dependentTasksSelected[i].id)
+      if(task.taskId == this.dependentTasksSelected[i].taskId)
       {
         this.dependentTasksSelected.splice(i, 1);
         break;
@@ -323,14 +353,14 @@ export class NewTaskComponent implements OnInit{
 
     for(let option of this.dependentTasksOptions)
     {
-      if(option.element.id == task.id)
+      if(option.element.taskId == task.taskId)
         option.checked = false;
     }
   }
 
   public addLinkedTasks(task: ITask){
     for(let option of this.linkedTasksOptions){
-      if(option.element.id == task.id)
+      if(option.element.taskId == task.taskId)
       {
         option.checked = !option.checked
 
@@ -350,7 +380,7 @@ export class NewTaskComponent implements OnInit{
   {
     for(let i = 0; i < this.linkedTasksSelected.length; i++)
     {
-      if(task.id == this.linkedTasksSelected[i].id)
+      if(task.taskId == this.linkedTasksSelected[i].taskId)
       {
         this.linkedTasksSelected.splice(i, 1);
         break;
@@ -359,7 +389,7 @@ export class NewTaskComponent implements OnInit{
 
     for(let option of this.linkedTasksOptions)
     {
-      if(option.element.id == task.id)
+      if(option.element.taskId == task.taskId)
         option.checked = false;
     }
   }

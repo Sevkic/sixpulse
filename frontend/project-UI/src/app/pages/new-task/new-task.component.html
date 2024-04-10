@@ -189,10 +189,7 @@
                     </div>
                     <div id="div2">
                         <select class="full-width round-border" style="height: 27.6px;" formControlName="priority">
-                            <option value="0"></option>
-                            <option value="1">Jedan</option>
-                            <option value="2">Dva</option>
-                            <option value="3">Tri</option>
+                            <option *ngFor="let priority of allTaskPriorities" [value]="priority.id">{{ priority.name }}</option>
                         </select>
                     </div>
                 </div>
@@ -223,7 +220,7 @@
                     </div>
                     <div class="round-border" style="display: none;" #dependsOn>
                         <div class="option" *ngFor="let option of dependsOnOptions" (click)="addDependsOn(option.element)">
-                            <span>{{option.element.title}}</span>
+                            <span>{{option.element.name}}</span>
                             <input type="checkbox" (mouseup)="addDependsOn(option.element)" [checked]="option.checked" style="z-index: -1;">
                         </div>
                     </div>
@@ -234,7 +231,7 @@
                                 (removed)="removeDependsOn(task)"
                                 style="font-size: 13px; height: 25px;"
                             >
-                                {{task.title}}
+                                {{task.name}}
                                 <button type="button" matChipRemove>
                                     <mat-icon>cancel</mat-icon>
                                 </button>
@@ -251,7 +248,7 @@
                     </div>
                     <div class="round-border" style="display: none;" #dependent>
                         <div class="option" *ngFor="let option of dependentTasksOptions" (click)="addDependentTasks(option.element)">
-                            <span>{{option.element.title}}</span>
+                            <span>{{option.element.name}}</span>
                             <input type="checkbox" (mouseup)="addDependentTasks(option.element)" [checked]="option.checked" style="z-index: -1;">
                         </div>
                     </div>
@@ -262,7 +259,7 @@
                                 (removed)="removeDependentTasks(task)"
                                 style="font-size: 13px; height: 25px;"
                             >
-                                {{task.title}}
+                                {{task.name}}
                                 <button type="button" matChipRemove>
                                     <mat-icon>cancel</mat-icon>
                                 </button>
@@ -279,7 +276,7 @@
                     </div>
                     <div class="round-border" style="display: none;" #linkedTasks>
                         <div class="option" *ngFor="let option of linkedTasksOptions" (click)="addLinkedTasks(option.element)">
-                            <span>{{option.element.title}}</span>
+                            <span>{{option.element.name}}</span>
                             <input type="checkbox" (mouseup)="addLinkedTasks(option.element)" [checked]="option.checked" style="z-index: -1;">
                         </div>
                     </div>
@@ -290,7 +287,7 @@
                                 (removed)="removeLinkedTasks(task)"
                                 style="font-size: 13px; height: 25px;"
                             >
-                                {{task.title}}
+                                {{task.name}}
                                 <button type="button" matChipRemove>
                                     <mat-icon>cancel</mat-icon>
                                 </button>
@@ -307,4 +304,6 @@
         &nbsp;<br>
     </div>
 </div>
+<input type="hidden" formControlName="projectId">
+
 </form>

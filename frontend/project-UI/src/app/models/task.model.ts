@@ -66,8 +66,8 @@ export interface TaskDto {
 }
 
 export interface ITask{
-    id: number;
-    title: string;
+    taskId: number;
+    name: string;
     description: string;
     todos: string[];
     attachments: string[];
@@ -107,4 +107,10 @@ export interface ITaskStatus{
     id: number,
     name: string,
     color: string
+}
+
+export interface ITaskPriority {
+    id: number;
+    name: string;
+    color:string;
 }

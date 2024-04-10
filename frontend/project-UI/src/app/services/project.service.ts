@@ -5,6 +5,7 @@ import { Member } from '../models/member.model';
 import { ITask, ITaskStatus, Task, TaskDto } from '../models/task.model';
 import { Observable } from 'rxjs';
 import { GanttGroup, GanttItem } from '@worktile/gantt';
+import { map } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
@@ -175,60 +176,11 @@ export class ProjectService {
   }
 
   /* Ovo je za odabir povezanih taskova pri kreiranju taska, mozda treba novi interfejs ili tako nesto? */
-  getAllProjectTasks(projectId: number) : ITask[]{
-    return [
-      {
-        id: 1,
-        title: "Task 2",
-        description: "Opis taska",
-        todos: ["Todo1", "Todo2"],
-        attachments: ["pdf"],
-        assignees: [1, 3],
-        responsible: 1,
-        startDate: "23/3/2024",
-        endDate: "24/3/2024",
-        points: 3,
-        priority: 2,
-        subproject: 2,
-        dependsOn: [],
-        dependentTasks: [],
-        linkedTasks: []
-      },
-      {
-        id: 2,
-        title: "Task 4",
-        description: "Opis taska",
-        todos: ["Todo1", "Todo2"],
-        attachments: ["pdf"],
-        assignees: [1, 3],
-        responsible: 1,
-        startDate: "23/3/2024",
-        endDate: "24/3/2024",
-        points: 3,
-        priority: 2,
-        subproject: 2,
-        dependsOn: [],
-        dependentTasks: [],
-        linkedTasks: []
-      },
-      {
-        id: 3,
-        title: "Task 6",
-        description: "Opis taska",
-        todos: ["Todo1", "Todo2"],
-        attachments: ["pdf"],
-        assignees: [1, 3],
-        responsible: 1,
-        startDate: "23/3/2024",
-        endDate: "24/3/2024",
-        points: 3,
-        priority: 2,
-        subproject: 2,
-        dependsOn: [],
-        dependentTasks: [],
-        linkedTasks: []
-      }
-    ];
+  getAllProjectTasks(projectId: number): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseUrl}/Task/projects/${projectId}/tasks`)
+      .pipe(
+        map((response: any) => response) 
+      );
   }
 
   getProjectTaskStatus(projectId: number) : ITaskStatus[]{

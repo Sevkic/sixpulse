@@ -1,8 +1,9 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Task, Priority,Status,Type, ITask, ITodo, TaskMember, TaskDto, Attachment } from '../models/task.model';
+import { Task, Priority,Status,Type, ITask, ITodo, TaskMember, TaskDto, Attachment, ITaskPriority } from '../models/task.model';
 import { Observable } from 'rxjs';
 import { first, map } from 'rxjs/operators';
+import { AddTaskToProjectDto } from '../models/addTaskToProjectDto';
 
 
 @Injectable({
@@ -16,6 +17,11 @@ export class TaskService {
   getTaskById(id: number) : Observable<TaskDto>
   {
     return this.http.get<TaskDto>(this.baseUrl + "/Task/tasks/" + id)
+  }
+
+  addTaskToProject(taskDto : AddTaskToProjectDto)
+  {
+    return this.http.post<any>(this.baseUrl + "ProjectTask/add",taskDto);
   }
   
   // https://localhost:5002/api/TaskMember/3
@@ -67,6 +73,11 @@ export class TaskService {
     return this.http.delete<any>(this.baseUrl + "/Todos/" + todoId + "/todos/" + taskId);
   }
   
+  getAllTaskPriorities(): Observable<ITaskPriority[]> {
+    return this.http.get<number[]>(this.baseUrl + "/Task/tasks/priorities").pipe(
+      map((priorities: number[]) => this.mapPriorities(priorities))
+    );
+  }
   // https://localhost:5002/api/Task/tasks/3/priority
   getTaskPriority(id: number): Observable<number> {
     return this.http.get<{ priority: number }>(this.baseUrl + "/Task/tasks/" + id + "/priority")
@@ -169,7 +180,21 @@ export class TaskService {
   }
   */
 
-  addTask(addTaskRequest: ITask){
-    console.log(addTaskRequest)
+  mapPriorities(priorities: number[]): ITaskPriority[] {
+    return priorities.map(priority => {
+      switch (priority) {
+        case 1:
+          return { id: priority, name: 'Low', color: '#00FF00' };
+        case 2:
+          return { id: priority, name: 'Medium', color: '#FFFF00' };
+        case 3:
+          return { id: priority, name: 'High', color: '#FFA500' };
+        case 4:
+          return { id: priority, name: 'Urgent', color: '#FF0000' };
+        default:
+          return { id: priority, name: 'Unknown', color: '#000000' };
+      }
+    });
   }
+
 }
