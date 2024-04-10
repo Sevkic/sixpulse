@@ -29,7 +29,8 @@
                 <tbody>
                     <tr *ngFor="let user of FilteredUsers">
                         <td width="5%" class="text-center">
-                            <img class="pic small-pic me-2" src="assets/images/profilepic.png" alt="Default Profile Picture">
+                            <img class="pic small-pic me-2" *ngIf="!user.profilePhotoPath" src="assets/images/profilepic.png" alt="Default Profile Picture">
+                            <img class="pic small-pic me-2" *ngIf="user.profilePhotoPath" [src]="user.profilePhotoPath" alt="Profile Picture">
                         </td>
                         <td class="align-middle">
                             {{user.firstName + " " + user.lastName}}
