@@ -1,3 +1,11 @@
+export class TaskBoard
+{
+    taskId: number = 0;
+    parentId: number = 0;
+    taskName: string = "";
+    deadline: Date = new Date();
+    status: string = "";
+}
 
 export class Task{
     taskId: number = 0;
@@ -73,6 +81,12 @@ export interface ITask{
     dependsOn: number[];
     dependentTasks: number[];
     linkedTasks: number[];
+}
+
+export interface Attachment
+{
+    attachmentId: number,
+    url: string
 }
 
 export interface TaskMember{
