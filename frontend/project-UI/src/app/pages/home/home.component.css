@@ -63,6 +63,11 @@
     justify-content: space-around;
 }
 
+.task-boxes:hover
+{
+    box-shadow: rgba(0, 0, 0, 0.19) 0px 10px 20px, rgba(0, 0, 0, 0.23) 0px 6px 6px;
+}
+
 .text-box {
     font-size: 15px;
     border-bottom: 1px solid #1F2D36;
@@ -87,9 +92,8 @@
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-    padding: 13px;
+    padding: 7px;
     color: #14213D;
-    border: 1px solid #14213D;
     align-items: center;
 }
 
@@ -103,7 +107,7 @@
 
 .task-name {
     margin-left: 20px;
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 400;
 }
 
@@ -141,12 +145,10 @@
 }
 
 .task-view-button {
-    border-radius: 8px;
     background-color: #F6AE2D;
     text-transform: uppercase;
+    font-size: 13px;
     border: none;
-    padding: 7px 10px;
-    font-weight: 600;
     cursor: pointer;
 }
 
