@@ -10,10 +10,12 @@ namespace project_api.Services
     public class ProjectService : IProjectService
     {
         private readonly IProjectRepository projectRepository;
+        private readonly IGlobalRolesService globalRolesService;
 
-        public ProjectService(IProjectRepository projectRepository)
+        public ProjectService(IProjectRepository projectRepository, IGlobalRolesService globalRolesService)
         {
             this.projectRepository = projectRepository;
+            this.globalRolesService = globalRolesService;   
         }
 
         // PROJECT FUNCTIONS
@@ -96,6 +98,11 @@ namespace project_api.Services
         public async Task<bool> RemoveTaskStatusFromProjectAsync(long projectId, long taskStatusId)
         {
             return await projectRepository.RemoveTaskStatusFromProjectAsync(projectId, taskStatusId);
+        }
+
+        public async Task<List<GlobalRole>> GetAllGlobalRoles()
+        {
+            return await globalRolesService.GetAllGlobalRoles();
         }
     }
 }

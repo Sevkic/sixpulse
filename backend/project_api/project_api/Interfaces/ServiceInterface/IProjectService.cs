@@ -12,6 +12,7 @@ namespace project_api.Interfaces.ServiceInterface
         Task<Project> CreateAsync(AddProjectRequestDto project);
         Task<Project?> DeleteProjectAsync(long Id);
         Task<Project>? UpdateAsync(long Id, Project project);
+        Task<List<GlobalRole>> GetAllGlobalRoles();
 
         // PROJECT MEMBERS FUNCTIONS
 
