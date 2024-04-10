@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
-import { User } from '../models/user.model';
+import { GlobalRole, User } from '../models/user.model';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, last } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -30,6 +30,34 @@ export class UserService {
   getAllUsers() : Observable<any>
   {
     return this.http.get<any>(this.baseUrl + "/User/getAllUsers");
+  }
+
+  // http://localhost:5002/api/UserRole/globalRoles
+  GetAllGlobalRoles() : Observable<GlobalRole[]>
+  {
+    return this.http.get<GlobalRole[]>(this.baseUrl + "/UserRole/globalRoles");
+  }
+
+  // http://localhost:5002/Auth/register
+  registerNewUser(firstName : string,lastName : string, username : string, password : string, email :string,roleId : number) : Observable<any>
+  {
+    console.log(firstName)
+    console.log(lastName)
+    console.log(username)
+    console.log(password)
+    console.log(email)
+    console.log(roleId)
+
+    const body = {
+      firstName: firstName,
+      lastName : lastName,
+      username : username,
+      password: password,
+      email: email,
+      roleId : roleId
+    }
+
+    return this.http.post<any>("http://localhost:5002/Auth/register",body);
   }
 
 }

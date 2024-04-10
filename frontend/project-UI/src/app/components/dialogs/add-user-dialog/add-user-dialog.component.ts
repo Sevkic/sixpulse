@@ -1,39 +1,67 @@
 import { DialogRef } from '@angular/cdk/dialog';
-import { Component, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, inject } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
+import { UserService } from '../../../services/user.service';
+import { GlobalRole } from '../../../models/user.model';
 
 @Component({
   selector: 'app-add-user-dialog',
   templateUrl: './add-user-dialog.component.html',
   styleUrl: './add-user-dialog.component.css'
 })
-export class AddUserDialogComponent {
+export class AddUserDialogComponent implements OnInit{
   @ViewChild('userForm') userForm!: NgForm;
+
   firstName: string = '';
   lastName: string = '';
   username: string = '';
   email: string = '';
   password: string = '';
   confirmPassword: string = '';
-  selectedOption: string = 'option1';
+  selectedRole: number = 3;
+
+  public roles: GlobalRole[] = [];
+
+  private userService: UserService = inject(UserService);
 
   constructor(public dialogRef: DialogRef,public toastr : ToastrService)
   {
 
   }
+  ngOnInit(): void {
+    this.userService.GetAllGlobalRoles().subscribe({
+      next : (roles) =>{
+        this.roles = roles
+      },
+      error : (error) =>{
+        console.log("Error while fetching roles: " + error)
+      }
+    })
+  }
 
   submitForm() {
     if (this.userForm.valid) {
-      // Ovde možete dodati logiku za obradu podataka koji su uneti u formu
-      console.log('Form submitted');
-      console.log('First Name:', this.firstName);
-      console.log('Last Name:', this.lastName);
-      console.log('Username:', this.username);
-      console.log('Username:', this.email);
-      console.log('Password:', this.password);
-      console.log('Confirm Password:', this.confirmPassword);
-      console.log('Selected Option:', this.selectedOption);
+
+      if(this.password !== this.confirmPassword){
+        this.toastr.error("Password not matching!")
+        return
+      }
+
+      if(this.selectedRole !== undefined)
+      {
+        this.userService.registerNewUser(this.firstName,this.lastName,this.username,this.password,this.email,this.selectedRole).subscribe({
+          next: (response: any) => {
+            this.toastr.success('User successfully added');
+            this.dialogRef.close();
+          },
+          error: (error) => {
+            this.toastr.error('Failed to add user');
+            console.error('Error occurred while adding user:', error);
+          }
+        });
+      }
+
     } else {
       this.toastr.error("Bad input")
     }

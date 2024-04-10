@@ -70,7 +70,20 @@ export class PeopleComponent implements OnInit{
 
   openDialog()
   {
-    this.dialog.open(AddUserDialogComponent)
+    const dialogRef = this.dialog.open(AddUserDialogComponent)
+    
+    dialogRef.afterClosed().subscribe(result => {
+      this.userService.getAllUsers().subscribe(
+        {
+          next: (users) => {
+            this.FilteredUsers = users;
+          },
+          error: (response) => {
+            console.log(response);
+          }
+        }
+      );
+    });
   }
 
 }
