@@ -25,7 +25,7 @@ export class ProjectsComponent implements OnInit {
   constructor(private projectService: ProjectService){}
 
   ngOnInit(): void {
-    this.fetchData();    
+    this.fetchData();
   }
 
   fetchData(){
@@ -36,12 +36,12 @@ export class ProjectsComponent implements OnInit {
     });
   }
 
-  sortTable(col: string){
+  sortTable(col: string, niz: Project[]){
     switch (col) {
       case 'title':
         if(this.sorting.order==='asc')
           {
-            this.projekti.sort((a,b)=>a.name < b.name ? 1 : -1);
+            niz.sort((a,b)=>a.name < b.name ? 1 : -1);
             this.sorting ={
               column: col,
               order: 'desc',
@@ -49,7 +49,7 @@ export class ProjectsComponent implements OnInit {
           }
         else
           {
-            this.projekti.reverse();
+            niz.reverse();
             this.sorting ={
               column: col,
               order: 'asc',
@@ -59,7 +59,7 @@ export class ProjectsComponent implements OnInit {
       case 'started':
         if(this.sorting.order==='asc')
           {
-            this.projekti.sort((a,b)=>a.startline < b.startline ? 1 : -1);
+            niz.sort((a,b)=>a.startline < b.startline ? 1 : -1);
             this.sorting ={
               column: col,
               order: 'desc',
@@ -67,7 +67,7 @@ export class ProjectsComponent implements OnInit {
           }
         else
           {
-            this.projekti.reverse();
+            niz.reverse();
             this.sorting ={
               column: col,
               order: 'asc',
@@ -77,7 +77,7 @@ export class ProjectsComponent implements OnInit {
       case 'deadline':
         if(this.sorting.order==='asc')
           {
-            this.projekti.sort((a,b)=>a.deadline < b.deadline ? 1 : -1);
+            niz.sort((a,b)=>a.deadline < b.deadline ? 1 : -1);
             this.sorting ={
               column: col,
               order: 'desc',
@@ -85,7 +85,7 @@ export class ProjectsComponent implements OnInit {
           }
         else
           {
-            this.projekti.reverse();
+            niz.reverse();
             this.sorting ={
               column: col,
               order: 'asc',
