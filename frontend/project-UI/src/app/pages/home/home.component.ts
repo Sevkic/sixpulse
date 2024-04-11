@@ -163,5 +163,8 @@ getTaskColorIcon(task: TaskDto): string {
 
     return false;
 }
+isNoTasksVisible(): boolean {
+  return this.tasks.length === 0 || !this.tasks.some(task => this.isTaskVisible(task));
+}
 
 }

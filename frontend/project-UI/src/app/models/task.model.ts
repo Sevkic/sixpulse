@@ -45,6 +45,7 @@ export enum Type{
 }
 
 export interface TaskDto {
+    isVisible?: boolean;
     taskId : number,
     startTime : Date,
     endTime : Date,
