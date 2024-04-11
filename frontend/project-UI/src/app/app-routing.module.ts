@@ -15,10 +15,54 @@ import { BoardViewComponent } from './components/board-view/board-view.component
 import { TimelineViewComponent } from './components/timeline-view/timeline-view.component';
 import { NewTaskComponent } from './pages/new-task/new-task.component';
 import { TaskDetailsComponent } from './pages/task-details/task-details.component';
+import { PeopleComponent } from './pages/people/people.component';
 import { AuthGuard } from './pages/protected/auth.guard';
 
 
 const routes: Routes = [
+  {
+    path: "",
+    component: BaseComponent,
+    children: [
+      {
+        path: "home",
+        component: HomeComponent
+      },
+      {
+        path: "projects",
+        component: ProjectsComponent
+      },
+      {
+        path: "profile",
+        component: ProfileComponent
+      },
+      {
+        path: "people",
+        component: PeopleComponent
+      },
+      {
+        path: "projects/project/:id/details",
+        component: ProjectDetailsComponent
+      },
+      {
+        path: "projects/project/:id/newTask",
+        component: NewTaskComponent
+      },
+      {
+        path: "projects/project/:id",
+        component: ProjectComponent
+      },
+      {
+        path: "projects",
+        component: ProjectsComponent,
+        title: "Projects"
+      },
+      {
+        path: "home/tasks/task/:id/details",
+        component: TaskDetailsComponent
+      },
+    ]
+  },
   {
     path: "login",
     component: LoginComponent,

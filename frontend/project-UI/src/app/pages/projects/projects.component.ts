@@ -20,26 +20,28 @@ export class ProjectsComponent implements OnInit {
   }
 
   projekti: Project[] = [];
+  projektiPom: Project[] = this.projekti;
 
   constructor(private projectService: ProjectService){}
 
   ngOnInit(): void {
-    this.fetchData();    
+    this.fetchData();
   }
 
   fetchData(){
     this.projectService.getAllProjects().subscribe(data => {
       this.projekti = data
+      this.projektiPom = data
       this.popuniNizove();
     });
   }
 
-  sortTable(col: string){
+  sortTable(col: string, niz: Project[]){
     switch (col) {
       case 'title':
         if(this.sorting.order==='asc')
           {
-            this.projekti.sort((a,b)=>a.name < b.name ? 1 : -1);
+            niz.sort((a,b)=>a.name < b.name ? 1 : -1);
             this.sorting ={
               column: col,
               order: 'desc',
@@ -47,7 +49,7 @@ export class ProjectsComponent implements OnInit {
           }
         else
           {
-            this.projekti.reverse();
+            niz.reverse();
             this.sorting ={
               column: col,
               order: 'asc',
@@ -57,7 +59,7 @@ export class ProjectsComponent implements OnInit {
       case 'started':
         if(this.sorting.order==='asc')
           {
-            this.projekti.sort((a,b)=>a.startline < b.startline ? 1 : -1);
+            niz.sort((a,b)=>a.startline < b.startline ? 1 : -1);
             this.sorting ={
               column: col,
               order: 'desc',
@@ -65,7 +67,7 @@ export class ProjectsComponent implements OnInit {
           }
         else
           {
-            this.projekti.reverse();
+            niz.reverse();
             this.sorting ={
               column: col,
               order: 'asc',
@@ -75,7 +77,7 @@ export class ProjectsComponent implements OnInit {
       case 'deadline':
         if(this.sorting.order==='asc')
           {
-            this.projekti.sort((a,b)=>a.deadline < b.deadline ? 1 : -1);
+            niz.sort((a,b)=>a.deadline < b.deadline ? 1 : -1);
             this.sorting ={
               column: col,
               order: 'desc',
@@ -83,7 +85,7 @@ export class ProjectsComponent implements OnInit {
           }
         else
           {
-            this.projekti.reverse();
+            niz.reverse();
             this.sorting ={
               column: col,
               order: 'asc',
@@ -116,6 +118,9 @@ export class ProjectsComponent implements OnInit {
   }
 
   popuniNizove(){
+    this.active = [];
+    this.onHold = [];
+    this.closed = [];
     for (let i = 0; i < this.projekti.length; i++) {
       if(this.projekti[i].status ==="ACTIVE" && !(this.active.includes(this.projekti[i])))
       {
@@ -134,5 +139,23 @@ export class ProjectsComponent implements OnInit {
   }
 
 
+
+  filter(event: any){
+    let projekti2: Project[] = [];
+
+    this.projektiPom.forEach(element => {
+      var pom = element.name.replaceAll(" ","")
+      var input = event.target.value.replaceAll(" ","")
+      
+      if(pom.toLowerCase().includes(input.toLowerCase()))
+        projekti2.push(element)
+      if(input === "")
+        this.projekti = this.projektiPom;
+      else{
+        this.projekti = projekti2; 
+      }
+      this.popuniNizove();
+    });
+  }
 
 }

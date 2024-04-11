@@ -1,4 +1,4 @@
-<app-navbar></app-navbar>
+
 <app-loader></app-loader>
 <div class="container-md my-4">
     <div class="row row-cols-2">
@@ -61,30 +61,30 @@
                     <h6 class="fw-normal">Attachments:</h6>
                 </div>
                 <div class="h-10  mx-auto">
-                    <!-- <div id="chips" *ngIf="files.length > 0">
+                    <div id="chips" *ngIf="attachments.length > 0">
                         <mat-chip-set>
                             <mat-chip-option 
-                                *ngFor="let item of files" 
-                                (removed)="removeFile(item)"
+                                *ngFor="let item of attachments" 
                                 style="font-size: 13px; height: 25px;"
+                                (click)="openFileInNewTab(item.attachmentId)"
                             >
-                                {{item.relativePath}}
-                                <button type="button"  matChipRemove>
+                                {{item.url.substring(item.url.lastIndexOf('\\') + 1)}}
+                                <button type="button"  matChipRemove (click)="removeFile(item.attachmentId)">
                                     <mat-icon>cancel</mat-icon>
                                 </button>
                             </mat-chip-option>
                         </mat-chip-set>
                     </div>
-                    <div *ngIf="files.length == 0">
+                    <div *ngIf="attachments.length == 0">
                         <p style="color: rgb(179, 179, 179);">No attached files yet :(</p>
-                    </div> -->
+                    </div>
                 </div>
             </div>
             <div class="row my-3">
                 <div class="row">
                     <h6 class="fw-normal">Attach file:</h6>
                 </div>
-                <!-- <div class="row mx-auto">
+                <div class="row mx-auto">
                     <ngx-file-drop 
                     dropZoneLabel="Drop files here" (onFileDrop)="dropped($event)" 
                     (onFileOver)="fileOver($event)" (onFileLeave)="fileLeave($event)"
@@ -103,7 +103,7 @@
                         </button>
                         </ng-template>
                     </ngx-file-drop>
-                </div> -->
+                </div>
             </div>
         </div>
         <div class="col-md-4">
@@ -228,9 +228,8 @@
                         <div class="list-group">
                             <ng-container *ngFor="let task of BlockingBy">
                                 <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
-                                    {{ task.name}}
-                                    <mat-icon class="text-end" style="text-align: center; cursor: pointer;"
-                                        (click)="deleteTaskFromBlockingBy(task.taskId)">delete</mat-icon>
+                                    <span  (click)="openTaskToANewTab(task.taskId)" style="cursor: pointer;">{{ task.name}}</span>
+                                    <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteTaskFromBlockingBy(task.taskId)" >delete</mat-icon>
                                 </div>
                             </ng-container>
                         </div>
@@ -250,9 +249,8 @@
                         <div class="list-group">
                             <ng-container *ngFor="let task of BlockingTasks">
                                 <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
-                                    {{ task.name}}
-                                    <mat-icon class="text-end" style="text-align: center; cursor: pointer;"
-                                        (click)="deleteTaskFromBlocking(task.taskId)">delete</mat-icon>
+                                    <span (click)="openTaskToANewTab(task.taskId)" style="cursor: pointer;">{{ task.name}}</span>
+                                    <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteTaskFromBlocking(task.taskId)" >delete</mat-icon>
                                 </div>
                             </ng-container>
                         </div>
@@ -272,9 +270,8 @@
                         <div class="list-group">
                             <ng-container *ngFor="let task of LinkedTasks">
                                 <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
-                                    {{ task.name}}
-                                    <mat-icon class="text-end" style="text-align: center; cursor: pointer;"
-                                        (click)="deleteTaskFromLinked(task.taskId)">delete</mat-icon>
+                                    <span (click)="openTaskToANewTab(task.taskId)" style="cursor: pointer;">{{ task.name}}</span>
+                                    <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteTaskFromLinked(task.taskId)" >delete</mat-icon>
                                 </div>
                             </ng-container>
                         </div>
@@ -282,9 +279,5 @@
                 </div>
             </div>
         </div>
-    </div>
-    <div class="ocean">
-        <div class="wave"></div>
-        <div class="wave"></div>
     </div>
 </div>

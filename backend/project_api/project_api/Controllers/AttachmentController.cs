@@ -1,6 +1,9 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
+using project_api.dto;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
+using project_api.Services;
 
 namespace project_api.Controllers
 {
@@ -16,10 +19,29 @@ namespace project_api.Controllers
             _attachmentService = attachmentService;
         }
 
+        [HttpDelete]
+        [Route("{Id:long}")]
+        public async Task<IActionResult> Delete([FromRoute] long Id)
+        {
+            bool response = await _attachmentService.Delete(Id);
+
+            if (!response)
+            {
+                return NotFound(new {message = "Not found"});
+            }
+
+            return Ok(new {message = "Attachment deleted"});
+        }
+
         [HttpGet("{id}")]
         public IActionResult GetAttachment(long id)
         {
             Attachment a = _attachmentService.GetAttachment(id);
+
+            if(a == null)
+            {
+                return NotFound(new {message = "Attachment dont exists!"});
+            }
 
             var bytes = System.IO.File.ReadAllBytes(a.Url);
 
