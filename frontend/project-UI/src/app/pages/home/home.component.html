@@ -1,12 +1,13 @@
-
 <div class="body-home-page">
     <div class="main-container">
         <div class="wrapper">
             <div class="typing-demo">
-              Hello John!
+                Hello John!
             </div>
         </div>
-        <div class="your-tasks"><h5 class="fw-light">Your Tasks</h5></div>
+        <div class="your-tasks">
+            <h5 class="fw-light">Your Tasks</h5>
+        </div>
         <div class="boxes">
             <div class="past-due task-boxes throw-shade" [class.selected-box]="isBoxSelected('past-due')"
                 (click)="selectTask('past-due')">

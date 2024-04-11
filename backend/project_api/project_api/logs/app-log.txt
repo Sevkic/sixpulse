@@ -6089,3 +6089,331 @@ LIMIT 1
 SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
 FROM `Attachments` AS `a`
 WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-11T20:48:04.7789099Z [Information] Executed DbCommand (4ms) [Parameters=[@__UserId_0='?' (DbType = Int64), @__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`ResponsibleUserId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM (
+    SELECT `u`.`TaskId`
+    FROM `UserTasks` AS `u`
+    WHERE `u`.`UserId` = @__UserId_0
+    LIMIT @__p_2 OFFSET @__p_1
+) AS `t`
+INNER JOIN `Tasks` AS `t0` ON `t`.`TaskId` = `t0`.`TaskId`
+INNER JOIN `TaskStatus` AS `t1` ON `t0`.`StatusId` = `t1`.`Id`
+INNER JOIN `Project` AS `p` ON `t0`.`ProjectId` = `p`.`Id`
+2024-04-11T20:48:07.5146369Z [Information] Executed DbCommand (1ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityType` = 1) AND (`a`.`EntityId` = @__taskId_0)
+2024-04-11T20:48:07.5232823Z [Information] Executed DbCommand (8ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`, `t0`.`Id`, `t0`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Tasks` AS `t`
+INNER JOIN `TaskStatus` AS `t0` ON `t`.`StatusId` = `t0`.`Id`
+INNER JOIN `Project` AS `p` ON `t`.`ProjectId` = `p`.`Id`
+WHERE `t`.`TaskId` = @__Id_0
+LIMIT 1
+2024-04-11T20:48:07.5262789Z [Information] Executed DbCommand (5ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `Tasks` AS `t`
+WHERE `t`.`TaskId` = @__p_0
+LIMIT 1
+2024-04-11T20:48:07.5278046Z [Information] Executed DbCommand (2ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `BlockedTasks` AS `b`
+INNER JOIN `Tasks` AS `t` ON `b`.`FromTaskId` = `t`.`TaskId`
+WHERE `b`.`ToTaskId` = @__taskId_0
+2024-04-11T20:48:07.5280782Z [Information] Executed DbCommand (3ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `Tasks` AS `t`
+WHERE `t`.`TaskId` = @__Id_0
+LIMIT 1
+2024-04-11T20:48:07.5545883Z [Information] Executed DbCommand (1ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `BlockedTasks` AS `b`
+INNER JOIN `Tasks` AS `t` ON `b`.`ToTaskId` = `t`.`TaskId`
+WHERE `b`.`FromTaskId` = @__taskId_0
+2024-04-11T20:48:07.5557508Z [Information] Executed DbCommand (5ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `u0`.`UserId`, `u0`.`Email`, `u0`.`FirstName`, `u0`.`GlobalRoleId`, `u0`.`LastName`, `u0`.`Password`, `u0`.`ProfilePhotoPath`, `u0`.`Username`
+FROM `UserTasks` AS `u`
+INNER JOIN `Tasks` AS `t` ON `u`.`TaskId` = `t`.`TaskId`
+INNER JOIN `User` AS `u0` ON `u`.`UserId` = `u0`.`UserId`
+WHERE `t`.`TaskId` = @__Id_0
+2024-04-11T20:48:07.5759944Z [Information] Executed DbCommand (2ms) [Parameters=[@__projectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`ProjectTaskStatusId`, `p`.`ProjectId`, `p`.`TaskStatusId`, `t`.`Id`, `t`.`Name`
+FROM `ProjectTaskStatus` AS `p`
+INNER JOIN `TaskStatus` AS `t` ON `p`.`TaskStatusId` = `t`.`Id`
+WHERE `p`.`ProjectId` = @__projectId_0
+2024-04-11T20:48:21.0242435Z [Information] Executed DbCommand (1ms) [Parameters=[@__UserId_0='?' (DbType = Int64), @__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`ResponsibleUserId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM (
+    SELECT `u`.`TaskId`
+    FROM `UserTasks` AS `u`
+    WHERE `u`.`UserId` = @__UserId_0
+    LIMIT @__p_2 OFFSET @__p_1
+) AS `t`
+INNER JOIN `Tasks` AS `t0` ON `t`.`TaskId` = `t0`.`TaskId`
+INNER JOIN `TaskStatus` AS `t1` ON `t0`.`StatusId` = `t1`.`Id`
+INNER JOIN `Project` AS `p` ON `t0`.`ProjectId` = `p`.`Id`
+2024-04-11T20:48:43.7206760Z [Information] Executed DbCommand (2ms) [Parameters=[@__UserId_0='?' (DbType = Int64), @__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`ResponsibleUserId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM (
+    SELECT `u`.`TaskId`
+    FROM `UserTasks` AS `u`
+    WHERE `u`.`UserId` = @__UserId_0
+    LIMIT @__p_2 OFFSET @__p_1
+) AS `t`
+INNER JOIN `Tasks` AS `t0` ON `t`.`TaskId` = `t0`.`TaskId`
+INNER JOIN `TaskStatus` AS `t1` ON `t0`.`StatusId` = `t1`.`Id`
+INNER JOIN `Project` AS `p` ON `t0`.`ProjectId` = `p`.`Id`
+2024-04-11T20:48:46.0058056Z [Information] Executed DbCommand (1ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityType` = 1) AND (`a`.`EntityId` = @__taskId_0)
+2024-04-11T20:48:46.0088685Z [Information] Executed DbCommand (6ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`ResponsibleUserId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Checked`, `t1`.`Description`, `t1`.`TaskId`
+FROM (
+    SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+    FROM `Tasks` AS `t`
+    WHERE `t`.`TaskId` = @__taskId_0
+    LIMIT 1
+) AS `t0`
+LEFT JOIN `Todos` AS `t1` ON `t0`.`TaskId` = `t1`.`TaskId`
+ORDER BY `t0`.`TaskId`
+2024-04-11T20:48:46.0106041Z [Information] Executed DbCommand (2ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`, `t0`.`Id`, `t0`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Tasks` AS `t`
+INNER JOIN `TaskStatus` AS `t0` ON `t`.`StatusId` = `t0`.`Id`
+INNER JOIN `Project` AS `p` ON `t`.`ProjectId` = `p`.`Id`
+WHERE `t`.`TaskId` = @__Id_0
+LIMIT 1
+2024-04-11T20:48:46.0110331Z [Information] Executed DbCommand (1ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `Tasks` AS `t`
+WHERE `t`.`TaskId` = @__Id_0
+LIMIT 1
+2024-04-11T20:48:46.0213171Z [Information] Executed DbCommand (8ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `u0`.`UserId`, `u0`.`Email`, `u0`.`FirstName`, `u0`.`GlobalRoleId`, `u0`.`LastName`, `u0`.`Password`, `u0`.`ProfilePhotoPath`, `u0`.`Username`
+FROM `UserTasks` AS `u`
+INNER JOIN `Tasks` AS `t` ON `u`.`TaskId` = `t`.`TaskId`
+INNER JOIN `User` AS `u0` ON `u`.`UserId` = `u0`.`UserId`
+WHERE `t`.`TaskId` = @__Id_0
+2024-04-11T20:48:46.0231980Z [Information] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `Tasks` AS `t`
+WHERE `t`.`TaskId` = @__p_0
+LIMIT 1
+2024-04-11T20:48:46.0252241Z [Information] Executed DbCommand (1ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `BlockedTasks` AS `b`
+INNER JOIN `Tasks` AS `t` ON `b`.`ToTaskId` = `t`.`TaskId`
+WHERE `b`.`FromTaskId` = @__taskId_0
+2024-04-11T20:48:46.0266558Z [Information] Executed DbCommand (1ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `LinkedTasks` AS `l`
+INNER JOIN `Tasks` AS `t` ON `l`.`SecondTaskId` = `t`.`TaskId`
+WHERE `l`.`FirstTaskId` = @__taskId_0
+2024-04-11T20:48:46.0524199Z [Information] Executed DbCommand (2ms) [Parameters=[@__projectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`ProjectTaskStatusId`, `p`.`ProjectId`, `p`.`TaskStatusId`, `t`.`Id`, `t`.`Name`
+FROM `ProjectTaskStatus` AS `p`
+INNER JOIN `TaskStatus` AS `t` ON `p`.`TaskStatusId` = `t`.`Id`
+WHERE `p`.`ProjectId` = @__projectId_0
+2024-04-11T20:48:49.3384102Z [Information] Executed DbCommand (1ms) [Parameters=[@__UserId_0='?' (DbType = Int64), @__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`ResponsibleUserId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM (
+    SELECT `u`.`TaskId`
+    FROM `UserTasks` AS `u`
+    WHERE `u`.`UserId` = @__UserId_0
+    LIMIT @__p_2 OFFSET @__p_1
+) AS `t`
+INNER JOIN `Tasks` AS `t0` ON `t`.`TaskId` = `t0`.`TaskId`
+INNER JOIN `TaskStatus` AS `t1` ON `t0`.`StatusId` = `t1`.`Id`
+INNER JOIN `Project` AS `p` ON `t0`.`ProjectId` = `p`.`Id`
+2024-04-11T20:48:52.7949799Z [Information] Executed DbCommand (2ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityType` = 1) AND (`a`.`EntityId` = @__taskId_0)
+2024-04-11T20:48:52.7980291Z [Information] Executed DbCommand (2ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`ResponsibleUserId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Checked`, `t1`.`Description`, `t1`.`TaskId`
+FROM (
+    SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+    FROM `Tasks` AS `t`
+    WHERE `t`.`TaskId` = @__taskId_0
+    LIMIT 1
+) AS `t0`
+LEFT JOIN `Todos` AS `t1` ON `t0`.`TaskId` = `t1`.`TaskId`
+ORDER BY `t0`.`TaskId`
+2024-04-11T20:48:52.8039732Z [Information] Executed DbCommand (2ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `Tasks` AS `t`
+WHERE `t`.`TaskId` = @__Id_0
+LIMIT 1
+2024-04-11T20:48:52.8401035Z [Information] Executed DbCommand (18ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `LinkedTasks` AS `l`
+INNER JOIN `Tasks` AS `t` ON `l`.`SecondTaskId` = `t`.`TaskId`
+WHERE `l`.`FirstTaskId` = @__taskId_0
+2024-04-11T20:48:52.8423613Z [Information] Executed DbCommand (2ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `u0`.`UserId`, `u0`.`Email`, `u0`.`FirstName`, `u0`.`GlobalRoleId`, `u0`.`LastName`, `u0`.`Password`, `u0`.`ProfilePhotoPath`, `u0`.`Username`
+FROM `UserTasks` AS `u`
+INNER JOIN `Tasks` AS `t` ON `u`.`TaskId` = `t`.`TaskId`
+INNER JOIN `User` AS `u0` ON `u`.`UserId` = `u0`.`UserId`
+WHERE `t`.`TaskId` = @__Id_0
+2024-04-11T20:48:52.8678497Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`ProjectTaskStatusId`, `p`.`ProjectId`, `p`.`TaskStatusId`, `t`.`Id`, `t`.`Name`
+FROM `ProjectTaskStatus` AS `p`
+INNER JOIN `TaskStatus` AS `t` ON `p`.`TaskStatusId` = `t`.`Id`
+WHERE `p`.`ProjectId` = @__projectId_0
+2024-04-11T20:50:03.2745446Z [Information] Executed DbCommand (2ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`, `t0`.`Id`, `t0`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Tasks` AS `t`
+INNER JOIN `TaskStatus` AS `t0` ON `t`.`StatusId` = `t0`.`Id`
+INNER JOIN `Project` AS `p` ON `t`.`ProjectId` = `p`.`Id`
+WHERE `t`.`TaskId` = @__Id_0
+LIMIT 1
+2024-04-11T20:50:03.2875585Z [Information] Executed DbCommand (2ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityType` = 1) AND (`a`.`EntityId` = @__taskId_0)
+2024-04-11T20:50:03.2961288Z [Information] Executed DbCommand (11ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`ResponsibleUserId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Checked`, `t1`.`Description`, `t1`.`TaskId`
+FROM (
+    SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+    FROM `Tasks` AS `t`
+    WHERE `t`.`TaskId` = @__taskId_0
+    LIMIT 1
+) AS `t0`
+LEFT JOIN `Todos` AS `t1` ON `t0`.`TaskId` = `t1`.`TaskId`
+ORDER BY `t0`.`TaskId`
+2024-04-11T20:50:03.2994842Z [Information] Executed DbCommand (1ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `Tasks` AS `t`
+WHERE `t`.`TaskId` = @__Id_0
+LIMIT 1
+2024-04-11T20:50:03.3063535Z [Information] Executed DbCommand (5ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `BlockedTasks` AS `b`
+INNER JOIN `Tasks` AS `t` ON `b`.`ToTaskId` = `t`.`TaskId`
+WHERE `b`.`FromTaskId` = @__taskId_0
+2024-04-11T20:50:03.3335671Z [Information] Executed DbCommand (2ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `LinkedTasks` AS `l`
+INNER JOIN `Tasks` AS `t` ON `l`.`SecondTaskId` = `t`.`TaskId`
+WHERE `l`.`FirstTaskId` = @__taskId_0
+2024-04-11T20:50:03.3359384Z [Information] Executed DbCommand (7ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `u0`.`UserId`, `u0`.`Email`, `u0`.`FirstName`, `u0`.`GlobalRoleId`, `u0`.`LastName`, `u0`.`Password`, `u0`.`ProfilePhotoPath`, `u0`.`Username`
+FROM `UserTasks` AS `u`
+INNER JOIN `Tasks` AS `t` ON `u`.`TaskId` = `t`.`TaskId`
+INNER JOIN `User` AS `u0` ON `u`.`UserId` = `u0`.`UserId`
+WHERE `t`.`TaskId` = @__Id_0
+2024-04-11T20:50:03.3612960Z [Information] Executed DbCommand (2ms) [Parameters=[@__projectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`ProjectTaskStatusId`, `p`.`ProjectId`, `p`.`TaskStatusId`, `t`.`Id`, `t`.`Name`
+FROM `ProjectTaskStatus` AS `p`
+INNER JOIN `TaskStatus` AS `t` ON `p`.`TaskStatusId` = `t`.`Id`
+WHERE `p`.`ProjectId` = @__projectId_0
+2024-04-11T20:50:04.6813895Z [Information] Executed DbCommand (2ms) [Parameters=[@__UserId_0='?' (DbType = Int64), @__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`ResponsibleUserId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM (
+    SELECT `u`.`TaskId`
+    FROM `UserTasks` AS `u`
+    WHERE `u`.`UserId` = @__UserId_0
+    LIMIT @__p_2 OFFSET @__p_1
+) AS `t`
+INNER JOIN `Tasks` AS `t0` ON `t`.`TaskId` = `t0`.`TaskId`
+INNER JOIN `TaskStatus` AS `t1` ON `t0`.`StatusId` = `t1`.`Id`
+INNER JOIN `Project` AS `p` ON `t0`.`ProjectId` = `p`.`Id`
+2024-04-11T20:50:06.3106661Z [Information] Executed DbCommand (1ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `BlockedTasks` AS `b`
+INNER JOIN `Tasks` AS `t` ON `b`.`FromTaskId` = `t`.`TaskId`
+WHERE `b`.`ToTaskId` = @__taskId_0
+2024-04-11T20:50:06.3111855Z [Information] Executed DbCommand (1ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityType` = 1) AND (`a`.`EntityId` = @__taskId_0)
+2024-04-11T20:50:06.3114481Z [Information] Executed DbCommand (4ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`ResponsibleUserId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Checked`, `t1`.`Description`, `t1`.`TaskId`
+FROM (
+    SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+    FROM `Tasks` AS `t`
+    WHERE `t`.`TaskId` = @__taskId_0
+    LIMIT 1
+) AS `t0`
+LEFT JOIN `Todos` AS `t1` ON `t0`.`TaskId` = `t1`.`TaskId`
+ORDER BY `t0`.`TaskId`
+2024-04-11T20:50:06.3578977Z [Information] Executed DbCommand (33ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `Tasks` AS `t`
+WHERE `t`.`TaskId` = @__p_0
+LIMIT 1
+2024-04-11T20:50:06.3585815Z [Information] Executed DbCommand (12ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `Tasks` AS `t`
+WHERE `t`.`TaskId` = @__Id_0
+LIMIT 1
+2024-04-11T20:50:06.3612128Z [Information] Executed DbCommand (1ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `LinkedTasks` AS `l`
+INNER JOIN `Tasks` AS `t` ON `l`.`SecondTaskId` = `t`.`TaskId`
+WHERE `l`.`FirstTaskId` = @__taskId_0
+2024-04-11T20:50:06.3614387Z [Information] Executed DbCommand (1ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `u0`.`UserId`, `u0`.`Email`, `u0`.`FirstName`, `u0`.`GlobalRoleId`, `u0`.`LastName`, `u0`.`Password`, `u0`.`ProfilePhotoPath`, `u0`.`Username`
+FROM `UserTasks` AS `u`
+INNER JOIN `Tasks` AS `t` ON `u`.`TaskId` = `t`.`TaskId`
+INNER JOIN `User` AS `u0` ON `u`.`UserId` = `u0`.`UserId`
+WHERE `t`.`TaskId` = @__Id_0
+2024-04-11T20:50:06.3742360Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`ProjectTaskStatusId`, `p`.`ProjectId`, `p`.`TaskStatusId`, `t`.`Id`, `t`.`Name`
+FROM `ProjectTaskStatus` AS `p`
+INNER JOIN `TaskStatus` AS `t` ON `p`.`TaskStatusId` = `t`.`Id`
+WHERE `p`.`ProjectId` = @__projectId_0
+2024-04-11T20:51:34.3849044Z [Information] Executed DbCommand (6ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`, `t0`.`Id`, `t0`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Tasks` AS `t`
+INNER JOIN `TaskStatus` AS `t0` ON `t`.`StatusId` = `t0`.`Id`
+INNER JOIN `Project` AS `p` ON `t`.`ProjectId` = `p`.`Id`
+WHERE `t`.`TaskId` = @__Id_0
+LIMIT 1
+2024-04-11T20:51:34.3875943Z [Information] Executed DbCommand (1ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityType` = 1) AND (`a`.`EntityId` = @__taskId_0)
+2024-04-11T20:51:34.3881275Z [Information] Executed DbCommand (1ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`ResponsibleUserId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Checked`, `t1`.`Description`, `t1`.`TaskId`
+FROM (
+    SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+    FROM `Tasks` AS `t`
+    WHERE `t`.`TaskId` = @__taskId_0
+    LIMIT 1
+) AS `t0`
+LEFT JOIN `Todos` AS `t1` ON `t0`.`TaskId` = `t1`.`TaskId`
+ORDER BY `t0`.`TaskId`
+2024-04-11T20:51:34.4000937Z [Information] Executed DbCommand (1ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `BlockedTasks` AS `b`
+INNER JOIN `Tasks` AS `t` ON `b`.`ToTaskId` = `t`.`TaskId`
+WHERE `b`.`FromTaskId` = @__taskId_0
+2024-04-11T20:51:34.4015670Z [Information] Executed DbCommand (2ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `BlockedTasks` AS `b`
+INNER JOIN `Tasks` AS `t` ON `b`.`FromTaskId` = `t`.`TaskId`
+WHERE `b`.`ToTaskId` = @__taskId_0
+2024-04-11T20:51:34.4198930Z [Information] Executed DbCommand (18ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `Tasks` AS `t`
+WHERE `t`.`TaskId` = @__p_0
+LIMIT 1
+2024-04-11T20:51:34.4210476Z [Information] Executed DbCommand (1ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `LinkedTasks` AS `l`
+INNER JOIN `Tasks` AS `t` ON `l`.`SecondTaskId` = `t`.`TaskId`
+WHERE `l`.`FirstTaskId` = @__taskId_0
+2024-04-11T20:51:34.4229942Z [Information] Executed DbCommand (2ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `u0`.`UserId`, `u0`.`Email`, `u0`.`FirstName`, `u0`.`GlobalRoleId`, `u0`.`LastName`, `u0`.`Password`, `u0`.`ProfilePhotoPath`, `u0`.`Username`
+FROM `UserTasks` AS `u`
+INNER JOIN `Tasks` AS `t` ON `u`.`TaskId` = `t`.`TaskId`
+INNER JOIN `User` AS `u0` ON `u`.`UserId` = `u0`.`UserId`
+WHERE `t`.`TaskId` = @__Id_0
+2024-04-11T20:51:34.4302356Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`ProjectTaskStatusId`, `p`.`ProjectId`, `p`.`TaskStatusId`, `t`.`Id`, `t`.`Name`
+FROM `ProjectTaskStatus` AS `p`
+INNER JOIN `TaskStatus` AS `t` ON `p`.`TaskStatusId` = `t`.`Id`
+WHERE `p`.`ProjectId` = @__projectId_0

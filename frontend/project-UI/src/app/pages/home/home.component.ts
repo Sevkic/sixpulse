@@ -76,10 +76,14 @@ export class HomeComponent implements OnInit {
       return { status: 'Unscheduled', color: 'gray' };
     }
   
-    // Ako task nema start date, izračunaj koliko dana ostaje do end date
-    if (!startTime) {
-      const daysUntilStart = Math.ceil((endTime.getTime() - today.getTime()) / (1000 * 3600 * 24));
-      return { status: `Upcoming in ${daysUntilStart} days`, color: 'orange' };
+    // Ako task ima start date nakon danasnjeg dana
+    if (startTime && endTime) {
+      const today = new Date();
+      const daysUntilStart = Math.ceil((startTime.getTime() - today.getTime()) / (1000 * 3600 * 24));
+  
+      if (startTime > today) {
+        return { status: `Upcoming in ${daysUntilStart} days`, color: 'orange' };
+      }
     }
   
     // Ako task nema end date, izračunaj koliko dana je prošlo od start date
