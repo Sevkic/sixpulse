@@ -40,7 +40,7 @@ import { BrowserAnimationsModule, provideAnimations } from '@angular/platform-br
 import { ToastrModule, provideToastr } from 'ngx-toastr';
 import { CommonModule } from '@angular/common';
 import { NewTodoDialogComponent } from './components/dialogs/new-todo-dialog/new-todo-dialog.component';
-import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { AddMemberToTaskDialogComponent } from './components/dialogs/add-member-to-task-dialog/add-member-to-task-dialog.component';
 import { AddBlockedByTaskDialogComponent } from './components/dialogs/add-blocked-by-task-dialog/add-blocked-by-task-dialog.component';
 import { AddBlockingTaskDialogComponent } from './components/dialogs/add-blocking-task-dialog/add-blocking-task-dialog.component';
@@ -48,6 +48,8 @@ import { AddLinkedTaskDialogComponent } from './components/dialogs/add-linked-ta
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { NgxGanttModule } from '@worktile/gantt';
 import { DeleteBlockedTaskDialogComponent } from './components/dialogs/delete-blocked-task-dialog/delete-blocked-task-dialog.component';
+import { TaskAddedDialogComponent } from './components/task-added-dialog/task-added-dialog.component'; 
+import { AddSubprojectDialogComponent } from './components/add-subproject-dialog/add-subproject-dialog.component';
 
 
 
@@ -78,6 +80,8 @@ import { DeleteBlockedTaskDialogComponent } from './components/dialogs/delete-bl
     AddBlockingTaskDialogComponent,
     AddLinkedTaskDialogComponent,
     DeleteBlockedTaskDialogComponent,
+    TaskAddedDialogComponent,
+    AddSubprojectDialogComponent,
   ],
   imports: [
     CommonModule,
@@ -95,7 +99,8 @@ import { DeleteBlockedTaskDialogComponent } from './components/dialogs/delete-bl
     MatTooltipModule,
     NgxGanttModule,
     HttpClientModule,
-    DraggableModule
+    DraggableModule,
+    MatDialogModule,
   ],
   providers: [
     provideClientHydration(),
@@ -104,7 +109,9 @@ import { DeleteBlockedTaskDialogComponent } from './components/dialogs/delete-bl
     provideAnimations(),
     provideToastr(),
     {provide: DEFAULT_DIALOG_CONFIG, useValue: {hasBackdrop: true}},
-    { provide: MAT_DIALOG_DATA, useValue: {} }
+    { provide: MAT_DIALOG_DATA, useValue: {} },
+    AddSubprojectDialogComponent,
+    { provide: MatDialogRef, useValue: {} }
   ],
   bootstrap: [AppComponent]
 })

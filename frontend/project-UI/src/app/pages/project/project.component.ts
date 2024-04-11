@@ -4,6 +4,7 @@ import { Project } from '../../models/project.model';
 import { ProjectService } from '../../services/project.service';
 import { Dialog } from '@angular/cdk/dialog';
 import { NewTaskDialogComponent } from '../../components/new-task-dialog/new-task-dialog.component';
+import { AddSubprojectDialogComponent } from '../../components/add-subproject-dialog/add-subproject-dialog.component';
 
 @Component({
   selector: 'app-project',
@@ -15,7 +16,7 @@ export class ProjectComponent implements OnInit{
   project?: Project | undefined;
   projectId: number = 0;
 
-  constructor(private route: ActivatedRoute, public dialog: Dialog){
+  constructor(private route: ActivatedRoute, public dialog: Dialog,public addSubDialog: AddSubprojectDialogComponent){
   }
 
   ngOnInit(){
@@ -34,6 +35,12 @@ export class ProjectComponent implements OnInit{
     );
 
     console.log(this.route.toString());
+  }
+
+
+  addSubProject()
+  {
+    this.addSubDialog.addSubproject();
   }
   
   selected: number = 1;

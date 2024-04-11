@@ -322,8 +322,6 @@ namespace project_api.Migrations
 
                     b.HasIndex("ProjectId");
 
-                    b.HasIndex("ResponsibleUserId");
-
                     b.HasIndex("StatusId");
 
                     b.ToTable("Tasks");
@@ -599,10 +597,6 @@ namespace project_api.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("project_api.Models.User", "ResponsibleUser")
-                        .WithMany()
-                        .HasForeignKey("ResponsibleUserId");
-
                     b.HasOne("project_api.Models.TaskStatus", "Status")
                         .WithMany()
                         .HasForeignKey("StatusId")
@@ -610,8 +604,6 @@ namespace project_api.Migrations
                         .IsRequired();
 
                     b.Navigation("Project");
-
-                    b.Navigation("ResponsibleUser");
 
                     b.Navigation("Status");
                 });

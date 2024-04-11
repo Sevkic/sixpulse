@@ -9,6 +9,11 @@ import { Project } from '../../models/project.model';
 import { ActivatedRoute } from '@angular/router';
 import { AddTaskToProjectDto } from '../../models/addTaskToProjectDto';
 import { link } from 'fs';
+import { NewTaskDialogComponent } from '../../components/new-task-dialog/new-task-dialog.component';
+import { Dialog } from '@angular/cdk/dialog';
+import { TaskAddedDialogComponent } from '../../components/task-added-dialog/task-added-dialog.component';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { ToastrModule, ToastrService } from 'ngx-toastr';
 
 
 @Component({
@@ -54,7 +59,9 @@ export class NewTaskComponent implements OnInit{
     statusId: new FormControl(1)
   })
 
-   public assigneesSelected: Member[] = [];
+  taskCreated: boolean = false;
+
+  public assigneesSelected: Member[] = [];
   public assigneesOptions: MultiselectOptions<Member>[] = [];
 
   public dependsOnSelected: ITask[] = [];
@@ -71,7 +78,7 @@ export class NewTaskComponent implements OnInit{
 
   public subprojects: Project[] = [];
 
-  constructor(private taskService: TaskService, private projectService: ProjectService, private route: ActivatedRoute){
+  constructor(private taskService: TaskService, private projectService: ProjectService, private route: ActivatedRoute,public dialog: Dialog,private toastr: ToastrService){
   }
 
   ngOnInit(): void 
@@ -110,6 +117,7 @@ export class NewTaskComponent implements OnInit{
       });
     });
 
+    console.log(allProjectMemebers)
     for(let member of allProjectMemebers)
     {
       this.assigneesOptions.push({element: member, checked: false});
@@ -123,7 +131,6 @@ export class NewTaskComponent implements OnInit{
       (tasks) => {
         for(let task of tasks)
         {
-          console.log(task);
           this.dependsOnOptions.push({element: task, checked: false});
           this.dependentTasksOptions.push({element: task, checked: false});
           this.linkedTasksOptions.push({element: task, checked: false});
@@ -147,10 +154,9 @@ export class NewTaskComponent implements OnInit{
   
  
   addTask() {
-    console.log("Tu sam");
     this.addTaskRequest.title = this.newTaskForm.value.title ?? "";
     this.addTaskRequest.description = this.newTaskForm.value.description ?? "";
-    this.addTaskRequest.toDos = this.newTaskForm.value.toDos ?? [];
+    this.addTaskRequest.toDos = this.todos ?? [];
     this.addTaskRequest.urls = this.newTaskForm.value.urls ?? [];
     this.addTaskRequest.blockedBy = this.dependsOnSelected.map(task => task.taskId);
     this.addTaskRequest.blocking = this.dependentTasksSelected.map(task => task.taskId);
@@ -166,12 +172,12 @@ export class NewTaskComponent implements OnInit{
     this.addTaskRequest.statusId = this.newTaskForm.value.statusId ?? null;
     this.addTaskRequest.subproject = this.newTaskForm.value.subproject ?? null;
 
-    console.log(this.addTaskRequest);
     
     this.taskService.addTaskToProject(this.addTaskRequest).subscribe(
       (response) => {
         console.log('Odgovor od servera:', response);
-        // Ovde možete manipulisati odgovorom kako želite
+        this.taskCreated = true;
+        this.toastr.success('New task added successfully!', 'Success');
       },
       (error) => {
         console.error('Greška prilikom dodavanja zadatka:', error);
@@ -183,6 +189,15 @@ export class NewTaskComponent implements OnInit{
   {
     this.addTaskRequest.points = point;
   }
+
+  openTaskAddedDialog() {
+    const dialogRef = this.dialog.open(TaskAddedDialogComponent);
+  
+    dialogRef.closed.subscribe(result => {
+      console.log('The dialog was closed');
+    });
+  }
+  
 
   /* TODOS */
   public todos: string[] = [];

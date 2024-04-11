@@ -4,6 +4,7 @@ import { Task, Priority,Status,Type, ITask, ITodo, TaskMember, TaskDto, Attachme
 import { Observable } from 'rxjs';
 import { first, map } from 'rxjs/operators';
 import { AddTaskToProjectDto } from '../models/addTaskToProjectDto';
+import { Project } from '../models/project.model';
 
 
 @Injectable({
@@ -13,6 +14,11 @@ export class TaskService {
   private baseUrl = "http://localhost:5002/api";
 
   constructor(private http: HttpClient) { }
+
+
+  addSubproject(subprojectData: any): Observable<any>{
+    return this.http.post<Project>(this.baseUrl + "/Project/project/create", subprojectData)
+  }
 
   getTaskById(id: number) : Observable<TaskDto>
   {

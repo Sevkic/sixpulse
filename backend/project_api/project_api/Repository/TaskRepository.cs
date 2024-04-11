@@ -427,6 +427,14 @@ namespace project_api.Repository
                     }
                 }
 
+                if (taskDto.Assignees != null && taskDto.Assignees.Any())
+                {
+                    foreach (var userId in taskDto.Assignees)
+                    {
+                        _dataContext.UserTasks.Add(new UserTask { UserId = userId, Task = task });
+                    }
+                }
+
                 _dataContext.Tasks.Add(task);
 
                 await _dataContext.SaveChangesAsync();
