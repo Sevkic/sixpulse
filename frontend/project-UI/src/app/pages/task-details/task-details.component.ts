@@ -625,11 +625,11 @@ export class TaskDetailsComponent implements OnInit{
 
 
   formatStartDate(date: Date | undefined): string {
-    return date ? formatDate(date, 'yyyy-MM-dd HH:mm', 'en-US') : '';
+    return date ? formatDate(date, 'yyyy-MM-dd', 'en-US') : '';
   }
 
   formatEndDate(date: Date | undefined): string {
-    return date ? formatDate(date, 'yyyy-MM-dd HH:mm', 'en-US') : '';
+    return date ? formatDate(date, 'yyyy-MM-dd', 'en-US') : '';
   }
 
   getCompletionPercentage(): string {

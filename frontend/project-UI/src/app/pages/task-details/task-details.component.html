@@ -33,9 +33,9 @@
                         <table class="table table-bordered table-hover throw-shade">
                           <thead>
                             <tr>
-                              <th style="width: 5%">Completed</th>
-                              <th>Description</th>
-                              <th style="width: 5%;">Actions</th>
+                              <th style="width: 5%" class="fw-normal">Completed</th>
+                              <th class="fw-normal">Description</th>
+                              <th style="width: 5%;" class="fw-normal">Actions</th>
                             </tr>
                           </thead>
                           <tbody>
@@ -45,6 +45,9 @@
                               </td>
                               <td>{{ todo.description }}</td>
                               <td style="text-align: center; cursor: pointer;" (click)="deleteTodo(todo.id,task?.taskId)" ><mat-icon>delete</mat-icon></td>
+                            </tr>
+                            <tr *ngIf="todos.length == 0">
+                                <td colspan="4" style="color: rgb(179, 179, 179); text-align: center;">No todos to show :(</td>
                             </tr>
                           </tbody>
                         </table>
@@ -216,7 +219,7 @@
                     </div>
                     <div class="collapse" id="collapseExample">
                         <div class="card card-body border-0">
-                            <select #resMem (change)="setResponsibleMember(resMem.value)">
+                            <select class="full-width round-border" style="height: 27.6px;" #resMem (change)="setResponsibleMember(resMem.value)">
                                 <option *ngFor="let member of members" value="{{member.userId}}" [selected]="isResponsible(member.userId) ? 'selected' : ''">
                                     {{member.firstName}} {{member.lastName}}
                                 </option>
@@ -241,6 +244,9 @@
                                     <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteTaskFromBlockingBy(task.taskId)" >delete</mat-icon>
                                 </div>
                             </ng-container>
+                            <div *ngIf="BlockingBy.length == 0" class="pb-3">
+                                <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to show!</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -261,6 +267,9 @@
                                     <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteTaskFromBlocking(task.taskId)" >delete</mat-icon>
                                 </div>
                             </ng-container>
+                            <div *ngIf="BlockingTasks.length == 0" class="pb-3">
+                                <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to show!</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -281,6 +290,9 @@
                                     <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteTaskFromLinked(task.taskId)" >delete</mat-icon>
                                 </div>
                             </ng-container>
+                            <div *ngIf="LinkedTasks.length == 0" class="pb-3">
+                                <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to show!</span>
+                            </div>
                         </div>
                     </div>
                 </div>
