@@ -1,4 +1,4 @@
-<router-outlet name="header"></router-outlet>
+
 <div class="body-home-page">
     <div class="main-container">
         <div class="wrapper">
@@ -30,21 +30,31 @@
             </div>
         </div>
         <div class="task-bars">
-            <ng-container *ngFor="let task of tasks">
-                <div class="task-bar" *ngIf="isTaskVisible(task)">
-                    <div class="task-name"> <a href="home/tasks/task/{{task.taskId}}/details">{{ task.name }}</a>
+            <ng-container *ngIf="tasks.length > 0; else noTasks">
+                <ng-container *ngFor="let task of tasks">
+                    <div class="task-bar" [style.color]="getTaskStatus(task).color" *ngIf="isTaskVisible(task)">
+                        <div class="task-name">
+                            <a href="home/tasks/task/{{task.taskId}}/details">{{ task.name }}</a>
+                        </div>
+                        <div class="task-subproject">
+                            <a href="home/tasks/task/{{task.taskId}}/details"> Project {{ task.projectId }}</a>
+                        </div>
+                        <div class="task-duo" [style.color]="getTaskStatus(task).color">
+                            <fa-icon [icon]="['fas', 'clock']"></fa-icon>
+                            {{ getTaskStatus(task).status }}
+                        </div>
+                        <div class="task-view">
+                            <button (click)="viewTask(task.taskId)" class="task-view-button">View</button>
+                        </div>
                     </div>
-                    <div class="task-subproject"><a href="home/tasks/task/{{task.taskId}}/details"> (Project {{
-                            task.projectId
-                            }} >> subproject {{task.statusId}})</a></div>
-                    <div class="task-duo">
-                        <fa-icon [icon]="['fas', 'clock']"></fa-icon>
-                        {{ calculateDaysPassed(task.startTime, task.endTime) }} days overdue
-                    </div>
-                    <div class="task-view"><button (click)="viewTask(task.taskId)"
-                            class="task-view-button">View</button></div>
-                </div>
+                </ng-container>
             </ng-container>
+            <ng-template #noTasks>
+                <div class="no-tasks-message">
+                    There are no tasks available!
+                </div>
+            </ng-template>
         </div>
+
     </div>
 </div>

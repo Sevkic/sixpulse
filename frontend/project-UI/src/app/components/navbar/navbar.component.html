@@ -2,13 +2,14 @@
     <div class="container">
         <img src="/assets/images/logo3.png" alt="SixPulse" width="80px">
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+            aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
-        
+
         <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
             <div class="d-flex w-100" style="margin-left: 10px;">
-                <button mat-button extended routerLink="home" class="text-white">
+                <button mat-button extended routerLink="/home" class="text-white">
                     <mat-icon>home</mat-icon>
                     Home
                 </button>
@@ -20,8 +21,8 @@
                         <mat-icon class="mat-icon-size">account_circle</mat-icon>
                     </button>
                     <mat-menu #userIconMenu="matMenu">
-                        <button mat-menu-item routerLink="profile">Account</button>
-                        <button mat-menu-item>Log out</button>
+                        <button mat-menu-item routerLink="/profile">Account</button>
+                        <button mat-menu-item (click)="logout()">Log out</button>
                     </mat-menu>
                 </div>
             </div>

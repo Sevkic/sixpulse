@@ -110,6 +110,7 @@ import { AddUserDialogComponent } from './components/dialogs/add-user-dialog/add
     provideToastr(),
     {provide: DEFAULT_DIALOG_CONFIG, useValue: {hasBackdrop: true}},
     { provide: MAT_DIALOG_DATA, useValue: {} }
+    
   ],
   bootstrap: [AppComponent]
 })

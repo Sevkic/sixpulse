@@ -16,6 +16,8 @@ import { TimelineViewComponent } from './components/timeline-view/timeline-view.
 import { NewTaskComponent } from './pages/new-task/new-task.component';
 import { TaskDetailsComponent } from './pages/task-details/task-details.component';
 import { PeopleComponent } from './pages/people/people.component';
+import { AuthGuard } from './pages/protected/auth.guard';
+
 
 const routes: Routes = [
   {
@@ -64,24 +66,61 @@ const routes: Routes = [
   {
     path: "login",
     component: LoginComponent,
-    title: "Sign in",
+    data: { title: "Sign in" }
+  },
+  {
+    path: "register",
+    component: RegisterComponent,
+    data: { title: "Register" }
+  },
+  {
+    path: "",
+    redirectTo: "/login",
+    pathMatch: "full"
   },
   {
     path: "home",
-    component: HomeComponent, 
-    title: "Home page",
+    component: HomeComponent,
+    canActivate: [AuthGuard],
     children: [
       {
-        path: "", 
+        path: "",
         component: NavbarComponent,
         outlet: "header"
       }
     ]
   },
   {
-    path: "register",
-    component: RegisterComponent
-  }
+    path: "projects",
+    component: ProjectsComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path: "profile",
+    component: ProfileComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path: "projects/project/:id/details",
+    component: ProjectDetailsComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path: "projects/project/:id/newTask",
+    component: NewTaskComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path: "projects/project/:id",
+    component: ProjectComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path: "home/tasks/task/:id/details",
+    component: TaskDetailsComponent,
+    canActivate: [AuthGuard]
+  },
+  // Dodajte ovde druge rute po potrebi
 ];
 
 @NgModule({
