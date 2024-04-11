@@ -1,3 +1,4 @@
+
 <app-loader></app-loader>
 <div class="container-md my-4">
     <div class="row row-cols-2">
@@ -51,8 +52,8 @@
                             </tr>
                           </tbody>
                         </table>
-                      </div>
-                      
+                    </div>
+
                 </div>
             </div>
             <div class="row my-3">
@@ -113,7 +114,8 @@
                         <h6 class="fw-normal">Start Date:</h6>
                     </div>
                     <div id="div2">
-                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">{{formatStartDate(task?.startTime)}}</p>
+                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">
+                            {{formatStartDate(task?.startTime)}}</p>
                     </div>
                 </div>
                 <div class="col py-2" style="border-left: 1px solid rgb(174, 174, 174);">
@@ -121,9 +123,10 @@
                         <h6 class="fw-normal">End Date:</h6>
                     </div>
                     <div id="div2">
-                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">{{ formatEndDate(task?.endTime) }}</p>
+                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">{{
+                            formatEndDate(task?.endTime) }}</p>
                     </div>
-                </div> 
+                </div>
             </div>
             <div class="row my-3 bg-white">
                 <div class="col p-3">
@@ -145,7 +148,7 @@
                             data-bs-toggle="dropdown">
                             {{status.name}}
                         </button>
-                        
+
                         <ul class="dropdown-menu">
                             <li *ngFor="let status of taskStatus">
                                 <a class="dropdown-item" 
@@ -169,7 +172,7 @@
                                 <img [src]="getImageUrl(priority)" alt="Priority Image">
                             </ng-container>
                         </button>
-                        
+
                         <ul class="dropdown-menu">
                             <li *ngFor="let new_priority of priorities;">
                                 <a *ngIf="new_priority!=priority" class="dropdown-item" (click)="ChangeTaskPriority(task?.taskId,new_priority)">
@@ -198,14 +201,20 @@
                     <div class="col">
                         <div class="list-group">
                             <ng-container *ngFor="let assignee of members">
-                                <div class="list-group-item mb-2 d-flex align-items-end" [ngClass]="{'responsible': isResponsible(assignee.userId)}">
+                                <div class="list-group-item mb-2 d-flex align-items-end"
+                                    [ngClass]="{'responsible': isResponsible(assignee.userId)}">
                                     <div class="me-auto">
-                                        <img class="pic small-pic me-2" *ngIf="!assignee.profilePhotoPath" src="assets/images/profilepic.png" alt="Default Profile Picture">
-                                        <img class="pic small-pic me-2" *ngIf="assignee.profilePhotoPath" [src]="assignee.profilePhotoPath" alt="Profile Picture">
+                                        <img class="pic small-pic me-2" *ngIf="!assignee.profilePhotoPath"
+                                            src="assets/images/profilepic.png" alt="Default Profile Picture">
+                                        <img class="pic small-pic me-2" *ngIf="assignee.profilePhotoPath"
+                                            [src]="assignee.profilePhotoPath" alt="Profile Picture">
                                         {{ assignee.firstName }} {{ assignee.lastName }}
-                                        <span class="responsible-text mx-5" *ngIf="assignee.userId === task?.responsibleId" >responsible</span>
+                                        <span class="responsible-text mx-5"
+                                            *ngIf="assignee.userId === task?.responsibleId">responsible</span>
                                     </div>
-                                    <div style="text-align: center; cursor: pointer;" (click)="deleteMemberFromTask(assignee.userId)"><mat-icon>delete</mat-icon></div>
+                                    <div style="text-align: center; cursor: pointer;"
+                                        (click)="deleteMemberFromTask(assignee.userId)"><mat-icon>delete</mat-icon>
+                                    </div>
                                 </div>
                             </ng-container>
                         </div>

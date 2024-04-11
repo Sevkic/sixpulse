@@ -3,12 +3,11 @@ import { NgModule } from '@angular/core';
 import { BrowserModule, provideClientHydration } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { MaterialModule } from './material/material.module'; //<-- ovde importovati module iz Angular Material biblioteke
-import { ReactiveFormsModule} from '@angular/forms';
+import { FormsModule, ReactiveFormsModule} from '@angular/forms';
 import { faClock } from '@fortawesome/free-solid-svg-icons';
 import { NgxFileDropModule } from 'ngx-file-drop';
 import { DraggableModule } from './directives/draggable/draggable.module';
 import {OverlayModule} from '@angular/cdk/overlay';
-import { FormsModule } from '@angular/forms';
 
 /* COMPONENTS */
 import { AppComponent } from './app.component';
@@ -49,6 +48,11 @@ import { AddLinkedTaskDialogComponent } from './components/dialogs/add-linked-ta
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { NgxGanttModule } from '@worktile/gantt';
 import { DeleteBlockedTaskDialogComponent } from './components/dialogs/delete-blocked-task-dialog/delete-blocked-task-dialog.component';
+import { PeopleComponent } from './pages/people/people.component';
+import { AddUserDialogComponent } from './components/dialogs/add-user-dialog/add-user-dialog.component';
+
+
+
 import { EditTaskDialogComponent } from './components/dialogs/edit-task-dialog/edit-task-dialog.component';
 
 @NgModule({
@@ -77,6 +81,8 @@ import { EditTaskDialogComponent } from './components/dialogs/edit-task-dialog/e
     AddBlockingTaskDialogComponent,
     AddLinkedTaskDialogComponent,
     DeleteBlockedTaskDialogComponent,
+    PeopleComponent,
+    AddUserDialogComponent,
     EditTaskDialogComponent
   ],
   imports: [
@@ -85,6 +91,7 @@ import { EditTaskDialogComponent } from './components/dialogs/edit-task-dialog/e
     AppRoutingModule,
     MaterialModule,
     ReactiveFormsModule,
+    FormsModule,
     FontAwesomeModule,
     HttpClientModule,
     FontAwesomeModule,
@@ -106,6 +113,7 @@ import { EditTaskDialogComponent } from './components/dialogs/edit-task-dialog/e
     provideToastr(),
     {provide: DEFAULT_DIALOG_CONFIG, useValue: {hasBackdrop: true}},
     { provide: MAT_DIALOG_DATA, useValue: {} }
+    
   ],
   bootstrap: [AppComponent]
 })

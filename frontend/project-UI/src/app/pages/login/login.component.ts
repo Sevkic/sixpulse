@@ -1,28 +1,49 @@
-import { Component, inject } from '@angular/core';
-import { User } from '../../models/user.model';
-import { UserService } from '../../services/user.service';
+import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { UserLoginService } from '../../services/user-login.service';
+import { AuthService } from '../../services/auth.service';
 import { FormControl, FormGroup } from '@angular/forms';
+import { tap } from 'rxjs/operators';
 
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
-  styleUrl: 'login.component.css'
+  styleUrls: ['./login.component.css']
 })
 export class LoginComponent {
-  userService: UserService = inject(UserService);
-  user: User | undefined;
+  constructor(
+    private router: Router,
+    private userService: UserLoginService,
+    private authService: AuthService 
+  ) {}
+
   loginForm = new FormGroup({
     username: new FormControl(''),
     password: new FormControl('')
   });
 
-  constructor() {}
-
   login() {
-    this.userService.submitLogin(
-      this.loginForm.value.username ?? '',
-      this.loginForm.value.password ?? ''
-    )
-  }
+    const username = this.loginForm.value.username ?? "";
+    const password = this.loginForm.value.password ?? "";
 
+    this.userService.submitLogin(username, password)
+      .pipe(
+        tap(response => {
+          if (response.token) {
+            const token = response.token;
+            // Čuvamo token u lokalnom skladištu
+            this.authService.setAuthToken(token);
+            this.router.navigate(['/home']);
+          } else {
+            this.loginForm.setErrors({invalidLogin: true});
+          }
+        })
+      )
+      .subscribe({
+        error: error => {
+          this.loginForm.setErrors({invalidLogin: true});
+          // Obrada greške prilikom komunikacije sa serverom
+        }
+      });
+  }
 }

@@ -1,3 +1,4 @@
+
 <div class="container-md my-4">
     <div class="row row-cols-2">
         <div class="col">
@@ -74,22 +75,15 @@
                     <h6 class="fw-normal">Attach file:</h6>
                 </div>
                 <div class="row mx-auto">
-                    <ngx-file-drop 
-                    dropZoneLabel="Drop files here" (onFileDrop)="dropped($event)" 
-                    (onFileOver)="fileOver($event)" (onFileLeave)="fileLeave($event)"
-                    dropZoneClassName="myDropZone"
-                    contentClassName="myContent"
-                    style="padding-right: 0px;
+                    <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="dropped($event)"
+                        (onFileOver)="fileOver($event)" (onFileLeave)="fileLeave($event)" dropZoneClassName="myDropZone"
+                        contentClassName="myContent" style="padding-right: 0px;
                     padding-left: 0px;">
-                        <ng-template 
-                        ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
-                        Drag and drop files or
-                        <button type="button" 
-                            (click)="openFileSelector()"
-                            class="myBrowseBtn"
-                        >
-                            Click to browse
-                        </button>
+                        <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
+                            Drag and drop files or
+                            <button type="button" (click)="openFileSelector()" class="myBrowseBtn">
+                                Click to browse
+                            </button>
                         </ng-template>
                     </ngx-file-drop>
                 </div>
@@ -102,7 +96,8 @@
                         <h6 class="fw-normal">Start Date:</h6>
                     </div>
                     <div id="div2">
-                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">{{project?.startline | date: "shortDate"}}</p>
+                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">
+                            {{project?.startline | date: "shortDate"}}</p>
                     </div>
                 </div>
                 <div class="col py-2" style="border-left: 1px solid gray;">
@@ -110,7 +105,8 @@
                         <h6 class="fw-normal">End Date:</h6>
                     </div>
                     <div id="div2">
-                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">{{project?.deadline  | date: "shortDate"}}</p>
+                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">
+                            {{project?.deadline | date: "shortDate"}}</p>
                     </div>
                 </div>
             </div>
@@ -118,23 +114,21 @@
                 <div class="col py-2 rounded throw-shade">
                     <div id="div1">
                         <h6 class="fw-normal d-inline" style="margin-right: 15%;">Status:</h6>
-                    
+
                         <div class="btn-group dropdown">
-                            <button type="button" 
-                                class="btn btn-secondary dropdown-toggle rounded-pill border-0 text-dark-slate-gray" 
-                                data-bs-toggle="dropdown" #statusBtn
-                                (load)="styleStatus()"
+                            <button type="button"
+                                class="btn btn-secondary dropdown-toggle rounded-pill border-0 text-dark-slate-gray"
+                                data-bs-toggle="dropdown" #statusBtn (load)="styleStatus()"
                                 [ngStyle]="{'background-color': projectStatusColor}">
                                 <span #statusSpan>
                                     {{status.name}}
                                 </span>
                             </button>
-                            
+
                             <ul class="dropdown-menu" #drop>
                                 <li *ngFor="let projectStatus of allProjectStatus">
-                                    <a class="dropdown-item" 
-                                    *ngIf="status.id != projectStatus.id" 
-                                    (click)="changeProjectStatus(projectStatus.id)">
+                                    <a class="dropdown-item" *ngIf="status.id != projectStatus.id"
+                                        (click)="changeProjectStatus(projectStatus.id)">
                                         {{projectStatus.name}}
                                     </a>
                                 </li>
