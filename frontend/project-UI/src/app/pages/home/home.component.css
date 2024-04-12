@@ -12,37 +12,36 @@
     display: grid;
     margin-top: 15px;
     place-items: left;
-  }
-  
-  .typing-demo {
-    width: 11ch;
+}
+
+.typing-demo {
+    width: 17ch;
     animation: typing 2s steps(11), blink .6s step-end infinite alternate;
     white-space: nowrap;
     overflow: hidden;
     border-right: 3px solid;
     font-family: monospace;
     font-size: 2em;
-  }
-  
-  @keyframes typing {
+}
+
+@keyframes typing {
     from {
-      width: 0
+        width: 0
     }
-  }
-      
-  @keyframes blink {
+}
+
+@keyframes blink {
     50% {
-      border-color: transparent
+        border-color: transparent
     }
-  }
+}
 
 .your-tasks {
     font-size: 18px;
-    padding-bottom: 20px;
 }
 
 .boxes {
-    margin: 25px 0px;
+    margin: 10px 0px 25px;
     display: flex;
     align-items: center;
     justify-content: space-around;
@@ -64,8 +63,7 @@
     justify-content: space-around;
 }
 
-.task-boxes:hover
-{
+.task-boxes:hover {
     box-shadow: rgba(0, 0, 0, 0.19) 0px 10px 20px, rgba(0, 0, 0, 0.23) 0px 6px 6px;
 }
 
@@ -100,14 +98,14 @@
 }
 
 .task-bar:first-child {
-    border-top-left-radius: 5px; 
-    border-top-right-radius: 5px; 
-    border-bottom: none; 
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    border-bottom: none;
 }
 
 .task-bar:last-child {
-    border-bottom-left-radius: 5px; 
-    border-bottom-right-radius: 5px; 
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
 }
 
 .task-bar:nth-child(even) {
@@ -122,7 +120,7 @@
     margin-left: 20px;
     font-size: 16px;
     font-weight: 400;
-    width: 80px;
+    width: 150px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis; /* Dodano za prikazivanje elipse ako je tekst predugačak */
@@ -160,12 +158,67 @@
     color: #14213D;
 }
 
-
 .no-tasks-message {
     font-size: 20px;
     font-weight: bold;
-    color: #FF0000; 
+    color: #FF0000;
     padding-top: 20px;
     border-top: 1px solid #86BBD8;
     margin-top: 20px;
+}
+
+.your-task-and-search-bar {
+    margin-top: 50px;
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.form-control {
+    width: 300px;
+}
+
+/* Media Queries for Responsive Design */
+
+@media only screen and (max-width: 768px) {
+    .main-container {
+        width: 90%;
+    }
+    .boxes {
+        flex-wrap: wrap;
+    }
+    
+    .your-task-and-search-bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .searchbar {
+        margin-top: 20px;
+    }
+    
+    .task-boxes {
+        width: 120px;
+        height: 115px;
+        margin: 5px;
+    }
+    
+    .task-name {
+        width: 50px;
+        margin: 0px
+    }
+
+    .task-bar {
+        flex-direction: column;
+    }
+    
+    .task-duo {
+        width: 180px;
+        justify-content: center;
+    }
+
+    .form-control {
+        width: 100%;
+    }
 }

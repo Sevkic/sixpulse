@@ -11,9 +11,8 @@ import { TaskDto } from '../../models/task.model';
   styleUrls: ['./home.component.css']
 })
 export class HomeComponent implements OnInit {
-  viewTask(taskId: number) {
-    this.router.navigate(['/home/tasks/task', taskId, 'details']);
-  }
+
+  searchTerm: string = '';
   userName: string | undefined;
   selectedBox: string | null = null;
   tasks: TaskDto[] = [];
@@ -38,6 +37,7 @@ export class HomeComponent implements OnInit {
       this.userName = decodedToken?.unique_name;
     }
   }
+
 
   fetchTasks() {
     const token = this.authService.getAuthToken(); // Dobijanje tokena
@@ -64,6 +64,23 @@ export class HomeComponent implements OnInit {
     } else {
       console.error('Token not found.');
     }
+  }
+
+  filterTasks(): void {
+    if (!this.searchTerm.trim()) {
+        // Ako je polje pretrage prazno, prikaži sve zadatke
+        this.fetchTasks();
+        return;
+    }
+
+    // Filtriraj zadatke prema imenu zadatka
+    this.tasks = this.tasks.filter(task =>
+        task.name.toLowerCase().includes(this.searchTerm.toLowerCase())
+    );
+  }
+  
+  viewTask(taskId: number) {
+    this.router.navigate(['/home/tasks/task', taskId, 'details']);
   }
 
   getTaskStatus(task: TaskDto): { status: string; color: string } {

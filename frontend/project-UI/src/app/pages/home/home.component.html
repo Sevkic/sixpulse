@@ -2,11 +2,20 @@
     <div class="main-container">
         <div class="wrapper">
             <div class="typing-demo">
-                Hello John!
+                Welcome {{userName}} !
             </div>
         </div>
-        <div class="your-tasks">
-            <h5 class="fw-light">Your Tasks</h5>
+        <div class="your-task-and-search-bar">
+            <div class="your-tasks">
+                <h5 class="fw-light">Your Tasks</h5>
+            </div>
+            <div class="searchbar">
+                <form class="d-flex" #searchForm="ngForm">
+                    <input class="form-control me-2" type="search" placeholder="Search task by title"
+                        aria-label="Search" [(ngModel)]="searchTerm" name="searchTerm" (input)="filterTasks()">
+                </form>
+            </div>
+
         </div>
         <div class="boxes">
             <div class="past-due task-boxes throw-shade" [class.selected-box]="isBoxSelected('past-due')"
