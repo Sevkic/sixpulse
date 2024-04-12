@@ -3,7 +3,7 @@ import { NgModule } from '@angular/core';
 import { BrowserModule, provideClientHydration } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { MaterialModule } from './material/material.module'; //<-- ovde importovati module iz Angular Material biblioteke
-import { ReactiveFormsModule} from '@angular/forms';
+import { FormsModule, ReactiveFormsModule} from '@angular/forms';
 import { faClock } from '@fortawesome/free-solid-svg-icons';
 import { NgxFileDropModule } from 'ngx-file-drop';
 
@@ -87,6 +87,7 @@ import { TaskListViewComponent } from './components/task-list-view/task-list-vie
     BrowserAnimationsModule,
     ToastrModule.forRoot(),
     MatTooltipModule,
+    FormsModule
   ],
   providers: [
     provideClientHydration(),

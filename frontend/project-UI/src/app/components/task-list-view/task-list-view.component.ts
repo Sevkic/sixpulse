@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { TaskService } from '../../services/task.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { TaskDto } from '../../models/task.model';
 import { ProjectService } from '../../services/project.service';
 import { Project } from '../../models/project.model';
@@ -17,9 +17,14 @@ export class TaskListViewComponent {
   projectId: number;
   project: Project;
 
-  constructor(private taskService: TaskService, private projectService: ProjectService, private route: ActivatedRoute) {
-
+  constructor(
+    private taskService: TaskService, 
+    private projectService: ProjectService, 
+    private route: ActivatedRoute,
+    private router : Router) {
   }
+
+  filterName : string = "";
 
   ngOnInit() {
     this.projectId = this.route.snapshot.params['id'];
@@ -37,6 +42,18 @@ export class TaskListViewComponent {
         this.project = res;
       }
     });
+  }
+
+  viewTask(id : any){
+    this.router.navigate(['home/tasks/task/' + id + '/details'])
+  }
+
+  projectView(id : any){
+    this.router.navigate(['projects/project/' + id + '/details'])
+  }
+
+  getFilteredTasks(){
+    return this.tasks.filter(task => task.name.toLowerCase().includes(this.filterName.toLowerCase()));
   }
 
 }

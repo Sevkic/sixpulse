@@ -1,0 +1,25 @@
+#project-details-btn {
+    border: none;
+    padding: 0.7% 2%;
+    border-radius: 30px;
+    background-color: #F6AE2D;
+    font-size: 13px;
+    font-weight: 600;
+    font-stretch: ultra-expanded;
+}
+
+#project-details-btn:active {
+    background-color: #cf8d12;
+}
+
+#tbRow {
+    border: 1px solid black;
+    justify-content: space-between;
+    text-align: center;
+    height: auto;
+    border-radius: 7px;
+}
+
+#active-button{
+    background-color: #fa6807;
+}

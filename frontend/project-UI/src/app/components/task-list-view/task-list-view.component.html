@@ -1,84 +1,98 @@
 <div class="container mt-5">
     <div class="row">
         <div class="col">
-            <h1></h1>
+            <h1 *ngIf="project">{{project.name}}</h1>
         </div>
-        <div class="col btn btn-default btn-xs rounded me-0">
-            <button style="background-color: #F6AE2D;">PROJECT DETAILS AND MEMBERS</button>
+        <div class="col">
+            <button (click)="projectView(project.id)" class="btn p-3 float-end" id="project-details-btn">PROJECT DETAILS AND
+                MEMBERS</button>
         </div>
     </div>
     <div class="row mt-4">
-        <input type="text" placeholder="Filters" class="p-2">
+        <input type="text" [(ngModel)]="filterName" placeholder="Search" class="p-2">
     </div>
-    <div class="row text-center mt-5">
+    <div class="row mt-4">
         <div class="col">
-            <span>Title</span>
-        </div>
-        <div class="col">
-            <span>Priority</span>
-        </div>
-        <div class="col">
-            <span>Status</span>
-        </div>
-        <div class="col">
-            <span>Process</span>
-        </div>
-        <div class="col">
-            <span>Type</span>
-        </div>
-        <div class="col">
-            <span>Due</span>
-        </div>
-        <div class="col">
-            <span>Assignees</span>
-        </div>
-        <div class="col">
-            <span> </span>
-        </div>
-    </div>
-
-    <div *ngFor="let task of tasks;" class=" row row-wrap text-center my-2">
-
-        <div class="col">
-            <span>{{task.name}}</span>
-        </div>
-        <div [ngSwitch]="task.priority" class="col">
-            <img *ngSwitchCase="5" class="priority" src="assets/images/priority-high.png">
-            <img *ngSwitchCase="4" class="priority" src="assets/images/priority-very high.png">
-            <img *ngSwitchCase="3" class="priority" src="assets/images/priority-medium.png">
-            <img *ngSwitchCase="2" class="priority" src="assets/images/priority-low.png">
-            <img *ngSwitchCase="1" class="priority" src="assets/images/priority-very low.png">
-        </div>
-        <div [ngSwitch]="task.statusId" class="col d-flex justify-content-center">
-            <div *ngSwitchCase="1" class="status-wrap rounded w-75 h-75 text-center" style="background-color: red;">
-                <span class="status">Past due</span>
-            </div>
-            <div *ngSwitchCase="2" class="status-wrap rounded w-75 h-75" style="background-color: greenyellow;">
-                <span class="status">In progress</span>
-            </div>
-            <div *ngSwitchCase="3" class="status-wrap rounded w-75 h-75" style="background-color: rgb(244, 220, 10);">
-                <span class="status">On Hold</span>
-            </div>
-            <div *ngSwitchCase="4" class="status-wrap rounded w-75 h-75" style="background-color: blue;">
-                <span class="status">Done</span>
+            <div class="row w-50">
+                <div class="col">
+                    <button id="active-button" class="btn text white rounded-pill">List</button>
+                </div>
+                <div class="col">
+                    <button class="btn btn-secondary text white rounded-pill">Board</button>
+                </div>
+                <div class="col">
+                    <button class="btn btn-secondary text white rounded-pill">Timeline</button>
+                </div>
             </div>
         </div>
         <div class="col">
-            <span>{{task.process}} %</span>
-        </div>
-        <div class="col">
-            <span>Task</span>
-        </div>
-        <div class="col">
-            <span *ngIf="task.dueTime > 0">{{task.dueTime}}</span>
-        </div>
-        <div class="col">
-            <img src="assets/images/profilepic-overlap.png">
-        </div>
-        <div class="col">
-            <button class="btn btn-default btn-xs rounded" style="background-color: #F6AE2D;">View</button>
+            <div class="btn-group float-end">
+                <button class="btn btn-secondary rounded-pill dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                    +ADD
+                </button>
+                <ul class="dropdown-menu">
+                    <li><button class="dropdown-item">Task</button></li>
+                    <li><button class="dropdown-item">Milestone</button></li>
+                    <li><button class="dropdown-item">Subproject</button></li>
+                </ul>
+            </div>
         </div>
     </div>
+    <table class="table table-striped mt-5 justify-content-center border-dark">
+        <thead>
+            <tr class="text-center">
+                <th scope="col">Title</th>
+                <th scope="col">Priority</th>
+                <th scope="col">Status</th>
+                <th scope="col">Process</th>
+                <th scope="col">Type</th>
+                <th scope="col">Due</th>
+                <th scope="col">Assignees</th>
+                <th scope="col"></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let task of getFilteredTasks()" class="text-center">
+                <td>{{task.name}}</td>
+                <td>
+                    <div [ngSwitch]="task.priority" class="mt-1">
+                        <img *ngSwitchCase="5" class="priority" src="assets/images/priority-high.png">
+                        <img *ngSwitchCase="4" class="priority" src="assets/images/priority-very high.png">
+                        <img *ngSwitchCase="3" class="priority" src="assets/images/priority-medium.png">
+                        <img *ngSwitchCase="2" class="priority" src="assets/images/priority-low.png">
+                        <img *ngSwitchCase="1" class="priority" src="assets/images/priority-very low.png">
+                    </div>
+                </td>
+                <td>
+                    <div [ngSwitch]="task.statusId" class="d-flex justify-content-center mt-2">
+                        <div *ngSwitchCase="1" class="status-wrap rounded w-50 h-50 text-center" style="background-color: red;">
+                            <span class="status">Past due</span>
+                        </div>
+                        <div *ngSwitchCase="2" class="status-wrap rounded w-50 h-50 text-center" style="background-color: greenyellow;">
+                            <span class="status">In progress</span>
+                        </div>
+                        <div *ngSwitchCase="3" class="status-wrap rounded w-75 h-75 text-center" style="background-color: rgb(244, 220, 10);">
+                            <span class="status">On Hold</span>
+                        </div>
+                        <div *ngSwitchCase="4" class="status-wrap rounded w-75 h-75 text-center" style="background-color: blue;">
+                            <span class="status">Done</span>
+                        </div>
+                    </div>
+                </td>
+                <td>{{task.process}} %</td>
+                <td>Task</td>
+                <td>
+                    <span *ngIf="task.dueTime > 0">{{task.dueTime}}</span>
+                </td>
+                <td>
+                    <img src="assets/images/profilepic-overlap.png">
+                </td>
+                <td>
+                    <button (click)="viewTask(task.taskId)" class="btn btn-default btn-xs rounded" style="background-color: #F6AE2D;">View</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
 
 
 </div>
