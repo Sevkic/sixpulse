@@ -1,0 +1,8 @@
+2024-04-12T10:19:04.9820567Z [Information] Now listening on: http://localhost:5002
+2024-04-12T10:19:05.0258900Z [Information] Application started. Press Ctrl+C to shut down.
+2024-04-12T10:19:05.0263848Z [Information] Hosting environment: Development
+2024-04-12T10:19:05.0265578Z [Information] Content root path: D:\Workspace\faks\si\sixpulse\backend\project_api\project_api
+2024-04-12T10:19:11.5218150Z [Warning] Failed to determine the https port for redirect.
+2024-04-12T10:19:15.6829316Z [Error] An unhandled exception has occurred while executing the request.
+2024-04-12T10:19:20.0349200Z [Error] An unhandled exception has occurred while executing the request.
+2024-04-12T10:19:20.0364515Z [Error] An unhandled exception has occurred while executing the request.
