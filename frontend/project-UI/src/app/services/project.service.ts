@@ -194,6 +194,12 @@ export class ProjectService {
     return this.http.get<ITaskStatus[]>(this.url + "/ProjectStatus/projectstatus/" + projectId + "/taskstatuses");
   }
 
+  // http://localhost:5002/api/ProjectStatus/projectstatus/get/allstatuses
+  getAllProjectStatuses() : Observable<any[]>
+  {
+    return this.http.get<any[]>(this.url + "/ProjectStatus/projectstatus/get/allstatuses");
+  }
+
   // http://localhost:5002/api/Project/File/1
   uploadProjectFile(projectId: number, file: File) : Observable<any> {
     const formData = new FormData();

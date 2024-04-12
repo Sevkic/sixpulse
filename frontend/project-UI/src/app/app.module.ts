@@ -54,6 +54,8 @@ import { AddUserDialogComponent } from './components/dialogs/add-user-dialog/add
 
 
 import { EditTaskDialogComponent } from './components/dialogs/edit-task-dialog/edit-task-dialog.component';
+import { AccordionModule } from 'primeng/accordion';
+import { TableModule } from 'primeng/table';
 
 @NgModule({
   declarations: [
@@ -103,7 +105,9 @@ import { EditTaskDialogComponent } from './components/dialogs/edit-task-dialog/e
     NgxGanttModule,
     HttpClientModule,
     DraggableModule,
-    FormsModule
+    FormsModule,
+    AccordionModule,
+    TableModule
   ],
   providers: [
     provideClientHydration(),

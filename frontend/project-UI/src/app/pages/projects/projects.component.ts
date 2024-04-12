@@ -1,10 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { Project } from '../../models/project.model';
 import { ProjectService } from '../../services/project.service';
+import { AccordionModule } from 'primeng/accordion';
+import { TableModule } from 'primeng/table';
 
-export interface SortingInterface{
-  column: string;
-  order: 'asc' | 'desc';
+
+interface Status{
+  id : number,
+  name : string
 }
 
 @Component({
@@ -14,148 +17,55 @@ export interface SortingInterface{
 })
 export class ProjectsComponent implements OnInit {
   
-  sorting: SortingInterface={
-    column: 'title',
-    order: 'asc'
-  }
 
-  projekti: Project[] = [];
-  projektiPom: Project[] = this.projekti;
+  projects: Project[] = [];
+  statuses : Status[] = []
 
   constructor(private projectService: ProjectService){}
 
   ngOnInit(): void {
-    this.fetchData();
+
+    this.projectService.getAllProjects().subscribe(
+      {
+        next: (projects) => {
+          this.projects = projects;
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
+
+    this.projectService.getAllProjectStatuses().subscribe(
+      {
+        next: (statuses) => {
+          this.statuses = statuses;
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
+
   }
 
-  fetchData(){
-    this.projectService.getAllProjects().subscribe(data => {
-      this.projekti = data
-      this.projektiPom = data
-      this.popuniNizove();
-    });
-  }
-
-  sortTable(col: string, niz: Project[]){
-    switch (col) {
-      case 'title':
-        if(this.sorting.order==='asc')
-          {
-            niz.sort((a,b)=>a.name < b.name ? 1 : -1);
-            this.sorting ={
-              column: col,
-              order: 'desc',
-            };
-          }
-        else
-          {
-            niz.reverse();
-            this.sorting ={
-              column: col,
-              order: 'asc',
-            };
-          }
-        break;
-      case 'started':
-        if(this.sorting.order==='asc')
-          {
-            niz.sort((a,b)=>a.startline < b.startline ? 1 : -1);
-            this.sorting ={
-              column: col,
-              order: 'desc',
-            };
-          }
-        else
-          {
-            niz.reverse();
-            this.sorting ={
-              column: col,
-              order: 'asc',
-            };
-          }
-        break;
-      case 'deadline':
-        if(this.sorting.order==='asc')
-          {
-            niz.sort((a,b)=>a.deadline < b.deadline ? 1 : -1);
-            this.sorting ={
-              column: col,
-              order: 'desc',
-            };
-          }
-        else
-          {
-            niz.reverse();
-            this.sorting ={
-              column: col,
-              order: 'asc',
-            };
-          }
-        break;
-    
-      default:
-        break;
+  getStatusProjectsCount(status: string): number {
+    const normalizedStatus = status.toLowerCase();
+    switch (normalizedStatus) {
+        case 'active':
+            return this.projects.filter(project => project.status.toUpperCase() === 'ACTIVE').length;
+        case 'on hold':
+            return this.projects.filter(project => project.status.toUpperCase() === 'ON HOLD').length;
+        case 'closed':
+            return this.projects.filter(project => project.status.toUpperCase() === 'CLOSED').length;
+        default:
+            return 0;
     }
+}
+
+
+  getProjectsByStatus(status: string): any[] {
+    return this.projects.filter(project => project.status === status);
   }
-
-  statusi = ["Active","On hold","Closed"];
-  prikaz =[false,false,false];
-
-  active: Project[] = [];
-  onHold: Project[] = [];
-  closed: Project[] = [];
-
-  show(id:number)
-  {
-    this.prikaz[id] = !this.prikaz[id];
-  }
-
-  isDesc(str: string) : boolean{
-    return this.sorting.column === str && this.sorting.order === 'desc';
-  }
-  isAsc(str: string) : boolean{
-    return this.sorting.column === str && this.sorting.order === 'asc';
-  }
-
-  popuniNizove(){
-    this.active = [];
-    this.onHold = [];
-    this.closed = [];
-    for (let i = 0; i < this.projekti.length; i++) {
-      if(this.projekti[i].status ==="ACTIVE" && !(this.active.includes(this.projekti[i])))
-      {
-        this.active.push(this.projekti[i]);
-      }
-      else if(this.projekti[i].status ==="ON HOLD" && !(this.onHold.includes(this.projekti[i])))
-      {
-        this.onHold.push(this.projekti[i]);
-      }
-      else if(this.projekti[i].status ==="CLOSED" && !(this.closed.includes(this.projekti[i])))
-      {
-        this.closed.push(this.projekti[i]);
-      }
-      
-    }
-  }
-
-
-
-  filter(event: any){
-    let projekti2: Project[] = [];
-
-    this.projektiPom.forEach(element => {
-      var pom = element.name.replaceAll(" ","")
-      var input = event.target.value.replaceAll(" ","")
-      
-      if(pom.toLowerCase().includes(input.toLowerCase()))
-        projekti2.push(element)
-      if(input === "")
-        this.projekti = this.projektiPom;
-      else{
-        this.projekti = projekti2; 
-      }
-      this.popuniNizove();
-    });
-  }
-
+  
 }
