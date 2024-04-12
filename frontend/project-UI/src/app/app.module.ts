@@ -48,10 +48,13 @@ import { AddLinkedTaskDialogComponent } from './components/dialogs/add-linked-ta
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { NgxGanttModule } from '@worktile/gantt';
 import { DeleteBlockedTaskDialogComponent } from './components/dialogs/delete-blocked-task-dialog/delete-blocked-task-dialog.component';
+import { PeopleComponent } from './pages/people/people.component';
+import { AddUserDialogComponent } from './components/dialogs/add-user-dialog/add-user-dialog.component';
 import { TaskListViewComponent } from './components/task-list-view/task-list-view.component';
 
 
 
+import { EditTaskDialogComponent } from './components/dialogs/edit-task-dialog/edit-task-dialog.component';
 
 @NgModule({
   declarations: [
@@ -79,6 +82,9 @@ import { TaskListViewComponent } from './components/task-list-view/task-list-vie
     AddBlockingTaskDialogComponent,
     AddLinkedTaskDialogComponent,
     DeleteBlockedTaskDialogComponent,
+    PeopleComponent,
+    AddUserDialogComponent,
+    EditTaskDialogComponent,
     TaskListViewComponent
   ],
   imports: [
@@ -87,6 +93,7 @@ import { TaskListViewComponent } from './components/task-list-view/task-list-vie
     AppRoutingModule,
     MaterialModule,
     ReactiveFormsModule,
+    FormsModule,
     FontAwesomeModule,
     HttpClientModule,
     FontAwesomeModule,
@@ -108,6 +115,7 @@ import { TaskListViewComponent } from './components/task-list-view/task-list-vie
     provideToastr(),
     { provide: DEFAULT_DIALOG_CONFIG, useValue: { hasBackdrop: true } },
     { provide: MAT_DIALOG_DATA, useValue: {} }
+    
   ],
   bootstrap: [AppComponent]
 })

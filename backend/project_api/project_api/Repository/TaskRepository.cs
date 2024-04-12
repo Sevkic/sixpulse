@@ -595,6 +595,40 @@ namespace project_api.Repository
             return progress;
         }
 
-    }
+        public async Task<Models.Task>? UpdateAsync(long Id, Models.Task task)
+        {
+            var existingTask = await _dataContext.Tasks
+                .Include(t => t.Status)
+                .FirstOrDefaultAsync(t => t.TaskId == Id);
 
+            if (existingTask == null)
+            {
+                return null;
+            }
+
+            existingTask.Name = task.Name;
+            existingTask.StartTime = task.StartTime;
+            existingTask.EndTime = task.EndTime;
+            existingTask.Description = task.Description;
+            await _dataContext.SaveChangesAsync();
+
+            return existingTask;
+        }
+
+        public async Task<bool> UpdateResponsible(long taskId, long userId)
+        {
+            var task = _dataContext.Tasks.FirstOrDefault(t => t.TaskId == taskId);
+            var user = _dataContext.User.FirstOrDefault(u => u.UserId == userId);
+
+            if (task == null || user == null)
+            {
+                return false;
+            }
+
+            task.ResponsibleUserId = user.UserId;
+
+            await _dataContext.SaveChangesAsync();
+            return true;
+        }
+    }
 }

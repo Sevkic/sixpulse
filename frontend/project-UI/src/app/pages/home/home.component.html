@@ -1,4 +1,4 @@
-<router-outlet name="header"></router-outlet>
+
 <div class="body-home-page">
     <div class="main-container">
         <div class="wrapper">
@@ -6,45 +6,55 @@
               Hello John!
             </div>
         </div>
-        <div class="your-tasks">Your Tasks</div>
+        <div class="your-tasks"><h5 class="fw-light">Your Tasks</h5></div>
         <div class="boxes">
-            <div class="past-due task-boxes" [class.selected-box]="isBoxSelected('past-due')"
+            <div class="past-due task-boxes throw-shade" [class.selected-box]="isBoxSelected('past-due')"
                 (click)="selectTask('past-due')">
                 <div class="text-box">Past Due</div>
                 <div class="box-number">{{ countTasksByType('past-due') }}</div>
             </div>
-            <div class="in-progress task-boxes" [class.selected-box]="isBoxSelected('in-progress')"
+            <div class="in-progress task-boxes throw-shade" [class.selected-box]="isBoxSelected('in-progress')"
                 (click)="selectTask('in-progress')">
                 <div class="text-box">In progress</div>
                 <div class="box-number">{{ countTasksByType('in-progress') }}</div>
             </div>
-            <div class="upcoming task-boxes" [class.selected-box]="isBoxSelected('upcoming')"
+            <div class="upcoming task-boxes throw-shade" [class.selected-box]="isBoxSelected('upcoming')"
                 (click)="selectTask('upcoming')">
                 <div class="text-box">Upcoming</div>
                 <div class="box-number">{{ countTasksByType('upcoming') }}</div>
             </div>
-            <div class="unscheduled task-boxes" [class.selected-box]="isBoxSelected('unscheduled')"
+            <div class="unscheduled task-boxes throw-shade" [class.selected-box]="isBoxSelected('unscheduled')"
                 (click)="selectTask('unscheduled')">
                 <div class="text-box">Unscheduled</div>
                 <div class="box-number">{{ countTasksByType('unscheduled') }}</div>
             </div>
         </div>
         <div class="task-bars">
-            <ng-container *ngFor="let task of tasks">
-                <div class="task-bar" *ngIf="isTaskVisible(task)">
-                    <div class="task-name"> <a href="home/tasks/task/{{task.taskId}}/details">{{ task.name }}</a>
+            <ng-container *ngIf="tasks.length > 0; else noTasks">
+                <ng-container *ngFor="let task of tasks">
+                    <div class="task-bar" [style.color]="getTaskStatus(task).color" *ngIf="isTaskVisible(task)">
+                        <div class="task-name">
+                            <a href="home/tasks/task/{{task.taskId}}/details">{{ task.name }}</a>
+                        </div>
+                        <div class="task-subproject">
+                            <a href="home/tasks/task/{{task.taskId}}/details"> Project {{ task.projectId }}</a>
+                        </div>
+                        <div class="task-duo" [style.color]="getTaskStatus(task).color">
+                            <fa-icon [icon]="['fas', 'clock']"></fa-icon>
+                            {{ getTaskStatus(task).status }}
+                        </div>
+                        <div class="task-view">
+                            <button (click)="viewTask(task.taskId)" class="task-view-button">View</button>
+                        </div>
                     </div>
-                    <div class="task-subproject"><a href="home/tasks/task/{{task.taskId}}/details"> (Project {{
-                            task.projectId
-                            }} >> subproject {{task.statusId}})</a></div>
-                    <div class="task-duo">
-                        <fa-icon [icon]="['fas', 'clock']"></fa-icon>
-                        {{ calculateDaysPassed(task.startTime, task.endTime) }} days overdue
-                    </div>
-                    <div class="task-view"><button (click)="viewTask(task.taskId)"
-                            class="task-view-button">View</button></div>
-                </div>
+                </ng-container>
             </ng-container>
+            <ng-template #noTasks>
+                <div class="no-tasks-message">
+                    There are no tasks available!
+                </div>
+            </ng-template>
         </div>
+
     </div>
 </div>

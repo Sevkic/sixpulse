@@ -64,5 +64,20 @@ namespace project_api.Controllers
             return Ok(mapper.Map<TaskMembersInfoDto>(UserDomainModel));
         }
 
+        [HttpPost]
+        [Route("updateResponsibleAssignee")]
+        public async Task<IActionResult> UpdateResponsible([FromBody] MemberTask requestDto)
+        {
+            var isUpdated = await taskService.UpdateResponsible(requestDto.TaskId, requestDto.UserId);
+
+            if (isUpdated)
+            {
+                return Ok(new { message = "Responsible assignee successfully updated." });
+            }
+            else
+            {
+                return NotFound(new { message = "Unsuccessful update od responsible assignee." });
+            }
+        }
     }
 }

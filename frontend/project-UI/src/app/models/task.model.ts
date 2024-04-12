@@ -53,10 +53,11 @@ export enum Type {
 }
 
 export interface TaskDto {
-    taskId: number,
-    startTime: Date,
-    endTime: Date,
-    priority: number,
+    isVisible?: boolean;
+    taskId : number,
+    startTime : Date,
+    endTime : Date,
+    priority : number,
     points: number,
     name: string,
     projectId: number,
@@ -108,5 +109,13 @@ export interface ITodo {
 export interface ITaskStatus {
     id: number,
     name: string,
-    color: string
+    //color: string
+}
+
+export interface ITaskEdit
+{
+    name: string;
+    description: string;
+    deadline: Date;
+    startline: Date;
 }

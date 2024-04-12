@@ -1,10 +1,12 @@
+
 <div class="container">
     <a href="">Projects</a>
-    <div class="header d-flex justify-content-between">
+    <div class="header d-flex justify-content-between align-items-center">
         
         <div class="float-start">
-            <h2>Projects</h2>
+            <h3 class="fw-light">Projects</h3>
         </div>
+        <input type="text" (keyup)="filter($event)" placeholder="Search projects by name" id="search">
         <div class="float-end">
             <button mat-flat-button color="primary">+Add projects</button>
         </div>
@@ -47,15 +49,15 @@
             <table class="table">
             <thead>
               <tr>
-                <th (click)="sortTable('title')" scope="col">Title
+                <th (click)="sortTable('title',active)" scope="col">Title
                   <span *ngIf="isDesc('title')" >&darr;</span>
                   <span *ngIf="isAsc('title')">&uarr;</span>
                 </th>
-                <th (click)="sortTable('started')" scope="col">Started
+                <th (click)="sortTable('started',active)" scope="col">Started
                   <span *ngIf="isDesc('started')">&darr;</span>
                   <span *ngIf="isAsc('started')">&uarr;</span>
                 </th>
-                <th (click)="sortTable('deadline')" scope="col">Deadline
+                <th (click)="sortTable('deadline',active)" scope="col">Deadline
                   <span *ngIf="isDesc('deadline')">&darr;</span>
                   <span *ngIf="isAsc('deadline')">&uarr;</span>
                 </th>
@@ -64,12 +66,12 @@
               </tr>
               </thead>
               <tbody>
-                <tr *ngFor="let a of projekti">
-                  <td *ngIf="a.status=='ACTIVE'">{{a.name}}</td>
-                  <td *ngIf="a.status=='ACTIVE'">{{a.startline}}</td>
-                  <td *ngIf="a.status=='ACTIVE'">{{a.deadline}}</td>
-                  <td *ngIf="a.status=='ACTIVE'"><img src="assets/images/profilepic.png" alt="nope"></td>
-                  <td *ngIf="a.status=='ACTIVE'"><button mat-flat-button color="primary" routerLink="project/{{a.id}}">View</button></td>
+                <tr *ngFor="let a of active">
+                  <td>{{a.name}}</td>
+                  <td>{{a.startline | date: 'MMMM/dd/yyyy'}}</td>
+                  <td>{{a.deadline | date: 'MMMM/dd/yyyy'}}</td>
+                  <td><img src="assets/images/profilepic.png" alt="nope"></td>
+                  <td><button mat-flat-button color="primary" routerLink="project/{{a.id}}">View</button></td>
                 </tr>
               </tbody>
             </table>
@@ -79,20 +81,29 @@
             <table class="table">
             <thead>
               <tr>
-                <th scope="col">Title</th>
-                <th scope="col">Started</th>
-                <th scope="col">Deadline</th>
+                <th (click)="sortTable('title',onHold)" scope="col">Title
+                  <span *ngIf="isDesc('title')" >&darr;</span>
+                  <span *ngIf="isAsc('title')">&uarr;</span>
+                </th>
+                <th (click)="sortTable('started',onHold)" scope="col">Started
+                  <span *ngIf="isDesc('started')">&darr;</span>
+                  <span *ngIf="isAsc('started')">&uarr;</span>
+                </th>
+                <th (click)="sortTable('deadline',onHold)" scope="col">Deadline
+                  <span *ngIf="isDesc('deadline')">&darr;</span>
+                  <span *ngIf="isAsc('deadline')">&uarr;</span>
+                </th>
                 <th scope="col">Owner</th>
                 <th scope="col"></th>
               </tr>
               </thead>
               <tbody>
-                <tr *ngFor="let a of projekti">
-                  <td *ngIf="a.status=='ON HOLD'">{{a.name}}</td>
-                  <td *ngIf="a.status=='ON HOLD'">{{a.startline}}</td>
-                  <td *ngIf="a.status=='ON HOLD'">{{a.deadline}}</td>
-                  <td *ngIf="a.status=='ON HOLD'"><img src="assets/images/profilepic.png" alt="nope"></td>
-                  <td *ngIf="a.status=='ON HOLD'"><button mat-flat-button color="primary" routerLink="project/{{a.id}}">View</button></td>
+                <tr *ngFor="let a of onHold">
+                  <td>{{a.name}}</td>
+                  <td>{{a.startline | date: 'MMMM/dd/yyyy'}}</td>
+                  <td>{{a.deadline | date: 'MMMM/dd/yyyy'}}</td>
+                  <td><img src="assets/images/profilepic.png" alt="nope"></td>
+                  <td><button mat-flat-button color="primary" routerLink="project/{{a.id}}">View</button></td>
                 </tr>
               </tbody>
             </table>
@@ -102,28 +113,37 @@
             <table class="table">
             <thead>
               <tr>
-                <th scope="col">Title</th>
-                <th scope="col">Started</th>
-                <th scope="col">Deadline</th>
+                <th (click)="sortTable('title',closed)" scope="col">Title
+                  <span *ngIf="isDesc('title')" >&darr;</span>
+                  <span *ngIf="isAsc('title')">&uarr;</span>
+                </th>
+                <th (click)="sortTable('started',closed)" scope="col">Started
+                  <span *ngIf="isDesc('started')">&darr;</span>
+                  <span *ngIf="isAsc('started')">&uarr;</span>
+                </th>
+                <th (click)="sortTable('deadline',closed)" scope="col">Deadline
+                  <span *ngIf="isDesc('deadline')">&darr;</span>
+                  <span *ngIf="isAsc('deadline')">&uarr;</span>
+                </th>
                 <th scope="col">Owner</th>
                 <th scope="col"></th>
               </tr>
               </thead>
               <tbody>
-                <tr *ngFor="let a of projekti">
-                  <td *ngIf="a.status=='CLOSED'">{{a.name}}</td>
-                  <td *ngIf="a.status=='CLOSED'">{{a.startline}}</td>
-                  <td *ngIf="a.status=='CLOSED'">{{a.deadline}}</td>
-                  <td *ngIf="a.status=='CLOSED'"><img src="assets/images/profilepic.png" alt="nope"></td>
-                  <td *ngIf="a.status=='CLOSED'"><button mat-flat-button color="primary" routerLink="project/{{a.id}}">View</button></td>
+                <tr *ngFor="let a of closed">
+                  <td>{{a.name}}</td>
+                  <td>{{a.startline | date: 'MMMM/dd/yyyy'}}</td>
+                  <td>{{a.deadline | date: 'MMMM/dd/yyyy'}}</td>
+                  <td><img src="assets/images/profilepic.png" alt="nope"></td>
+                  <td><button mat-flat-button color="primary" routerLink="project/{{a.id}}">View</button></td>
                 </tr>
               </tbody>
             </table>
         </div>
 
-    </div>
+  </div>
 
-    
+
 
 
 </div>

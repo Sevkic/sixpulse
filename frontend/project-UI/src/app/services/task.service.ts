@@ -1,6 +1,6 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Task, Priority,Status,Type, ITask, ITodo, TaskMember, TaskDto, Attachment } from '../models/task.model';
+import { Task, Priority,Status,Type, ITask, ITodo, TaskMember, TaskDto, Attachment, ITaskEdit } from '../models/task.model';
 import { Observable } from 'rxjs';
 import { first, map } from 'rxjs/operators';
 
@@ -75,6 +75,12 @@ export class TaskService {
   // https://localhost:5002/api/Task/tasks/3/priority/2/set
   setTaskPriority(taskId: number, priority: number): Observable<any> {
     return this.http.post<any>(this.baseUrl + "/Task/tasks/" + taskId + "/priority/" + priority + "/set", null,);
+  }
+
+  // http://localhost:5002/api/Task/tasks/1/status/2/set
+  setTaskStatus(taskId: number, new_status: number) : Observable<any>
+  {
+    return this.http.post<any>(this.baseUrl + "/Task/tasks/" + taskId + "/status/" + new_status + "/set", null);
   }
 
   // https://localhost:5002/api/Task/tasks/3/blockedBy
@@ -168,6 +174,24 @@ export class TaskService {
   addTask(addTaskRequest: ITask) {
     console.log(addTaskRequest)
   }
+
+  //http://localhost:5002/api/Task/1
+  editTask(taskId: number, taskDetails: ITaskEdit) : Observable<any>
+  {
+    return this.http.put<any>(this.baseUrl + '/Task/' + taskId, taskDetails);
+  }
+
+  // http://localhost:5002/api/TaskMember/updateResponsibleAssignee
+  updateResponsibleAssignee(taskId: number, userId: number) : Observable<any>
+  {
+    const update = {
+      userId: userId,
+      taskId: taskId
+    }
+
+    return this.http.post<any>(this.baseUrl + "/TaskMember/updateResponsibleAssignee", update)
+  }
+
 
   getProjectTasks(id: number): Observable<TaskDto[]> {
     return this.http.get<TaskDto[]>(this.baseUrl + "/Task/projects/" + id + "/tasks");

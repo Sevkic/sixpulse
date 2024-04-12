@@ -3,6 +3,7 @@ import { Component, Inject } from '@angular/core';
 import { TaskService } from '../../../services/task.service';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { ToastrService } from 'ngx-toastr';
+import { TaskMember } from '../../../models/task.model';
 
 interface MemberWithCheckStatus {
   id: number;
@@ -17,6 +18,7 @@ interface MemberWithCheckStatus {
 export class AddMemberToTaskDialogComponent {
 
   membersWithCheckStatus: MemberWithCheckStatus[] = [];
+  filtered: TaskMember[] = [];
 
   constructor(
     public dialogRef: DialogRef<string>, 
@@ -25,6 +27,7 @@ export class AddMemberToTaskDialogComponent {
     private toastr: ToastrService
   ) { 
     this.membersWithCheckStatus = data.members.map((member: any) => ({ id: member.userId, checked: false }));
+    this.filtered = data.members.map((member: TaskMember) => (member));
   }
   
   checkMember(userId: number): void {
@@ -32,6 +35,15 @@ export class AddMemberToTaskDialogComponent {
     if (memberIndex !== -1) {
       this.membersWithCheckStatus[memberIndex].checked = !this.membersWithCheckStatus[memberIndex].checked;
     }
+  }
+
+  isChecked(userId: number) : boolean
+  {
+    const memberIndex = this.membersWithCheckStatus.findIndex(member => member.id === userId);
+    if (memberIndex !== -1) {
+      return this.membersWithCheckStatus[memberIndex].checked;
+    }
+    return false;
   }
 
   hasCheckedMembers(): boolean {
@@ -62,4 +74,23 @@ export class AddMemberToTaskDialogComponent {
      })
   }
 
+  public search(searchInput: string)
+  {
+    if(searchInput.trim() != "")
+    {
+      this.filtered = [];
+      let regex = new RegExp(searchInput.trim(), "i");
+      for(let member of this.data.members)
+      {
+        if(regex.test(member.firstName + " " + member.lastName))
+        {
+          this.filtered.push(member);
+        }
+      }
+    }
+    else
+    {
+      this.filtered = this.data.members.map((member: TaskMember) => (member));
+    }
+  }
 }
