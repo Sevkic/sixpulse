@@ -6,6 +6,8 @@ import { MaterialModule } from './material/material.module'; //<-- ovde importov
 import { FormsModule, ReactiveFormsModule} from '@angular/forms';
 import { faClock } from '@fortawesome/free-solid-svg-icons';
 import { NgxFileDropModule } from 'ngx-file-drop';
+import { DraggableModule } from './directives/draggable/draggable.module';
+import {OverlayModule} from '@angular/cdk/overlay';
 
 /* COMPONENTS */
 import { AppComponent } from './app.component';
@@ -44,7 +46,11 @@ import { AddBlockedByTaskDialogComponent } from './components/dialogs/add-blocke
 import { AddBlockingTaskDialogComponent } from './components/dialogs/add-blocking-task-dialog/add-blocking-task-dialog.component';
 import { AddLinkedTaskDialogComponent } from './components/dialogs/add-linked-task-dialog/add-linked-task-dialog.component';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { TaskListViewComponent } from './components/task-list-view/task-list-view.component';
+import { NgxGanttModule } from '@worktile/gantt';
+import { DeleteBlockedTaskDialogComponent } from './components/dialogs/delete-blocked-task-dialog/delete-blocked-task-dialog.component';
+
+
+
 
 @NgModule({
   declarations: [
@@ -71,7 +77,8 @@ import { TaskListViewComponent } from './components/task-list-view/task-list-vie
     AddBlockedByTaskDialogComponent,
     AddBlockingTaskDialogComponent,
     AddLinkedTaskDialogComponent,
-    TaskListViewComponent,
+    DeleteBlockedTaskDialogComponent,
+    TaskListViewComponent
   ],
   imports: [
     CommonModule,
@@ -87,6 +94,9 @@ import { TaskListViewComponent } from './components/task-list-view/task-list-vie
     BrowserAnimationsModule,
     ToastrModule.forRoot(),
     MatTooltipModule,
+    NgxGanttModule,
+    HttpClientModule,
+    DraggableModule,
     FormsModule
   ],
   providers: [
