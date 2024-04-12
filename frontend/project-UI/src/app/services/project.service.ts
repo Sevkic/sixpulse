@@ -81,7 +81,7 @@ export class ProjectService {
   }
 
   getAllProjects() : Observable<Project[]>{
-    return this.http.get<Project[]>(this._url + "?UserId=3");
+    return this.http.get<Project[]>(this._url + "?UserId=1");
   }
 
   /* Ako se uopste budu potprojekti dovlacili zasebno */

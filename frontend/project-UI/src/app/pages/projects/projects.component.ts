@@ -3,6 +3,7 @@ import { Project } from '../../models/project.model';
 import { ProjectService } from '../../services/project.service';
 import { AccordionModule } from 'primeng/accordion';
 import { TableModule } from 'primeng/table';
+import { InputTextModule } from 'primeng/inputtext';
 
 
 interface Status{
@@ -20,6 +21,10 @@ export class ProjectsComponent implements OnInit {
 
   projects: Project[] = [];
   statuses : Status[] = []
+  sortField: string = ''; // polje po kojem se vrši sortiranje
+  sortOrder: number = 1; // redosled sortiranja (1 - rastući, -1 - opadajući)
+  searchTerm: string = ''; // Tekst pretrage
+  activeIndex: number[] = [];
 
   constructor(private projectService: ProjectService){}
 
@@ -67,5 +72,58 @@ export class ProjectsComponent implements OnInit {
   getProjectsByStatus(status: string): any[] {
     return this.projects.filter(project => project.status === status);
   }
+
+  sortTable(field: string): void {
+    if (this.sortField === field) {
+      this.sortOrder = -this.sortOrder; // promeni redosled sortiranja
+    } else {
+      this.sortField = field;
+      this.sortOrder = 1; // vraćamo se na podrazumevani redosled sortiranja
+    }
+
+    // Sortiranje projekata
+    this.projects.sort((a : any, b : any) => {
+      const valueA = a[field];
+      const valueB = b[field];
+
+      if (typeof valueA === 'string' && typeof valueB === 'string') {
+        return valueA.localeCompare(valueB) * this.sortOrder;
+      } else {
+        return (valueA - valueB) * this.sortOrder;
+      }
+    });
+  }
+
+  openAccordionTab(searchTerm: string): void {
+    const activeProjectIndex = this.projects.findIndex(project => project.status === "ACTIVE" && project.name.toLowerCase().includes(searchTerm.toLowerCase()));
+    const holdProjectIndex = this.projects.findIndex(project => project.status === "ON HOLD" && project.name.toLowerCase().includes(searchTerm.toLowerCase()));
+    const closedProjectIndex = this.projects.findIndex(project => project.status === "CLOSED" && project.name.toLowerCase().includes(searchTerm.toLowerCase()));
+  
+    this.activeIndex = [];
+  
+    if (activeProjectIndex !== -1) {
+      this.activeIndex.push(activeProjectIndex);
+    } 
+    if (holdProjectIndex !== -1) {
+      this.activeIndex.push(holdProjectIndex);
+    } 
+    if (closedProjectIndex !== -1) {
+      this.activeIndex.push(closedProjectIndex);
+    } 
+  }
+
+  resetAccordion(): void {
+    this.activeIndex = [];
+  }
+
+  formateDate(dateString: string): string {
+    const date = new Date(dateString); // Parsiranje stringa u Date objekat
+    const month = new Intl.DateTimeFormat('en', { month: 'long' }).format(date);
+    const year = date.getFullYear();
+    const day = date.getDay();
+    const formatiranString = `${day} ${month} ${year}`;
+    return formatiranString;
+  }
+  
   
 }
