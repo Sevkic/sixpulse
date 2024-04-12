@@ -6,3 +6,36 @@
 2024-04-12T10:19:15.6829316Z [Error] An unhandled exception has occurred while executing the request.
 2024-04-12T10:19:20.0349200Z [Error] An unhandled exception has occurred while executing the request.
 2024-04-12T10:19:20.0364515Z [Error] An unhandled exception has occurred while executing the request.
+2024-04-12T10:20:10.8343196Z [Information] Now listening on: http://localhost:5002
+2024-04-12T10:20:10.8791839Z [Information] Application started. Press Ctrl+C to shut down.
+2024-04-12T10:20:10.8796529Z [Information] Hosting environment: Development
+2024-04-12T10:20:10.8797883Z [Information] Content root path: D:\Workspace\faks\si\sixpulse\backend\project_api\project_api
+2024-04-12T10:20:18.4621771Z [Warning] Failed to determine the https port for redirect.
+2024-04-12T10:20:22.6010858Z [Error] An unhandled exception has occurred while executing the request.
+2024-04-12T10:20:26.9267103Z [Error] An unhandled exception has occurred while executing the request.
+2024-04-12T10:20:26.9574414Z [Error] An unhandled exception has occurred while executing the request.
+2024-04-12T10:21:30.4833104Z [Information] Now listening on: http://localhost:5002
+2024-04-12T10:21:30.4861232Z [Information] Application started. Press Ctrl+C to shut down.
+2024-04-12T10:21:30.4863932Z [Information] Hosting environment: Development
+2024-04-12T10:21:30.4864742Z [Information] Content root path: D:\Workspace\faks\si\sixpulse\backend\project_api\project_api
+2024-04-12T10:22:24.4736893Z [Warning] Failed to determine the https port for redirect.
+2024-04-12T10:22:28.6412296Z [Error] An unhandled exception has occurred while executing the request.
+2024-04-12T10:22:28.6421793Z [Error] An unhandled exception has occurred while executing the request.
+2024-04-12T10:22:33.3482420Z [Error] An unhandled exception has occurred while executing the request.
+2024-04-12T10:22:43.5195570Z [Error] An unhandled exception has occurred while executing the request.
+2024-04-12T10:23:49.6766269Z [Information] Now listening on: http://localhost:5002
+2024-04-12T10:23:49.7454491Z [Information] Application started. Press Ctrl+C to shut down.
+2024-04-12T10:23:49.7458824Z [Information] Hosting environment: Development
+2024-04-12T10:23:49.7459859Z [Information] Content root path: D:\Workspace\faks\si\sixpulse\backend\project_api\project_api
+2024-04-12T10:24:26.7297467Z [Warning] Failed to determine the https port for redirect.
+2024-04-12T10:25:06.2204701Z [Information] Now listening on: http://localhost:5002
+2024-04-12T10:25:06.2888492Z [Information] Application started. Press Ctrl+C to shut down.
+2024-04-12T10:25:06.2897537Z [Information] Hosting environment: Development
+2024-04-12T10:25:06.2899643Z [Information] Content root path: D:\Workspace\faks\si\sixpulse\backend\project_api\project_api
+2024-04-12T10:25:20.3948078Z [Warning] Failed to determine the https port for redirect.
+2024-04-12T10:25:29.4056497Z [Information] Executed DbCommand (33ms) [Parameters=[@__projectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`, `t0`.`Id`, `t0`.`Name`
+FROM `Tasks` AS `t`
+INNER JOIN `Project` AS `p` ON `t`.`ProjectId` = `p`.`Id`
+INNER JOIN `TaskStatus` AS `t0` ON `t`.`StatusId` = `t0`.`Id`
+WHERE `p`.`Id` = @__projectId_0
