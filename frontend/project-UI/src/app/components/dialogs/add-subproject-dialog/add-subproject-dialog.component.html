@@ -8,27 +8,27 @@
                 <label for="name">Name:</label>
                 <input type="text" class="form-control" id="name" [(ngModel)]="projectDetails.name" name="name">
             </div>
-            <div class="form-group">
+            <div class="form-group" *ngIf="false">
                 <label for="status">Status:</label>
                 <select class="form-control" id="status" [(ngModel)]="projectDetails.statusId" name="statusId">
                     <option *ngFor="let status of statuses" [value]="status.id">{{ status.name }}</option>
                 </select>
             </div>
-            <div class="form-group">
+            <div class="form-group" *ngIf="false">
                 <label for="description">Description:</label>
                 <input type="text" class="form-control" id="description" [(ngModel)]="projectDetails.description" name="description">
             </div>
-            <div class="form-group">
+            <div class="form-group" *ngIf="false">
                 <label for="parentId">Parent Task ID:</label>
                 <select class="form-control" id="parentId" [(ngModel)]="projectDetails.parentId" name="parentId">
                     <option *ngFor="let project of projects" [value]="project.id">{{ project.name }}</option>
                 </select>
             </div>
-            <div class="form-group">
+            <div class="form-group" *ngIf="false">
                 <label for="startDate">Start Date:</label>
                 <input type="date" class="form-control" id="startDate" [(ngModel)]="projectDetails.startline" name="startDate">
             </div>
-            <div class="form-group">
+            <div class="form-group" *ngIf="false">
                 <label for="endDate">End Date:</label>
                 <input type="date" class="form-control" id="endDate" [(ngModel)]="projectDetails.deadline" name="endDate">
             </div>

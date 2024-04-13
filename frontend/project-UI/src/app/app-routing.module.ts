@@ -15,6 +15,7 @@ import { BoardViewComponent } from './components/board-view/board-view.component
 import { TimelineViewComponent } from './components/timeline-view/timeline-view.component';
 import { NewTaskComponent } from './pages/new-task/new-task.component';
 import { TaskDetailsComponent } from './pages/task-details/task-details.component';
+import { AddSubprojectDialogComponent } from './components/dialogs/add-subproject-dialog/add-subproject-dialog.component';
 
 const routes: Routes = [
   {
@@ -54,6 +55,14 @@ const routes: Routes = [
         path: "home/tasks/task/:id/details",
         component: TaskDetailsComponent
       },
+      {
+        path: "projects/project/:id",
+        component: AddSubprojectDialogComponent
+      },
+      {
+        path: "projects/project/:id/add-subproject",
+        component: AddSubprojectDialogComponent
+      }
     ]
   },
   {

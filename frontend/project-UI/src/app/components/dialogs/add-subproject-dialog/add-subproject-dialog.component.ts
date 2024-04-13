@@ -6,6 +6,10 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { FormsModule } from '@angular/forms';
 import { Dialog } from '@angular/cdk/dialog';
 import { Subproject } from '../../../models/subproject.model';
+import { Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
+
+
 
 
 @Component({
@@ -19,10 +23,10 @@ export class AddSubprojectDialogComponent {
   projects: Project[] = [];
   
   projectDetails: Subproject = {
-    statusId: 0,
+    statusId: 1,
     name: '',
     deadline: new Date(),
-    description: '',
+    description: 'subproject',
     startline: new Date(),
     parentId: -1
   };
@@ -30,22 +34,23 @@ export class AddSubprojectDialogComponent {
   constructor(
     public dialogRef: Dialog,
     private projectService: ProjectService,
+    private router: Router,
+    private route: ActivatedRoute,
     @Inject(MAT_DIALOG_DATA) public data: any,
   ) {}
 
   ngOnInit(): void {
     this.getAllProjectStatuses();
     this.getAllProjects();
+    this.getParentId();
   }
 
   addSubProject(): void {
+    console.log(this.projectDetails);
     this.projectService.addSubProject(this.projectDetails).subscribe(
       (response) => {
         console.log('Novi podprojekat uspešno dodat:', response);
         this.dialogRef.afterAllClosed;
-      },
-      (error) => {
-        console.error('Greška prilikom dodavanja podprojekta:', error);
       }
     );
   }
@@ -59,4 +64,20 @@ export class AddSubprojectDialogComponent {
     this.projectService.getAllProjects().subscribe(projects => this.projects = projects);
   }
 
+  getParentId(): void
+  {
+    const currentUrl = this.router.url;
+
+    if (currentUrl) {
+        const segments = currentUrl.split('/');
+        const parentIdSegment = segments.pop();
+        
+        if (parentIdSegment) {
+            const parentId = parseInt(parentIdSegment, 10); 
+            console.log('parentId:', parentId);
+            
+            this.projectDetails.parentId = parentId;
+        }
+    } 
+  }
 }
