@@ -50,10 +50,8 @@ import { NgxGanttModule } from '@worktile/gantt';
 import { DeleteBlockedTaskDialogComponent } from './components/dialogs/delete-blocked-task-dialog/delete-blocked-task-dialog.component';
 import { PeopleComponent } from './pages/people/people.component';
 import { AddUserDialogComponent } from './components/dialogs/add-user-dialog/add-user-dialog.component';
-
-
-
 import { EditTaskDialogComponent } from './components/dialogs/edit-task-dialog/edit-task-dialog.component';
+import { InviteMemberDialogComponent } from './components/invite-member-dialog/invite-member-dialog.component';
 
 @NgModule({
   declarations: [
@@ -83,7 +81,8 @@ import { EditTaskDialogComponent } from './components/dialogs/edit-task-dialog/e
     DeleteBlockedTaskDialogComponent,
     PeopleComponent,
     AddUserDialogComponent,
-    EditTaskDialogComponent
+    EditTaskDialogComponent,
+    InviteMemberDialogComponent
   ],
   imports: [
     CommonModule,

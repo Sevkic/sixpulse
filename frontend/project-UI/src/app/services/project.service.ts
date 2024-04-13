@@ -218,4 +218,10 @@ export class ProjectService {
   deleteAttachment(AttachmentId: number) : Observable<any>{
     return this.http.delete<any>(this.baseUrl + "/Attachment/" + AttachmentId);
   }
+
+  // http://localhost:5002/api/Project/File/1
+  AddProjectMember(projectId: number, userId: number, projectRole: number) : Observable<any> 
+  {
+    return this.http.post(this.baseUrl + "/ProjectMember", {projectId: projectId, userId: userId, projectRoleId: projectRole});
+  }
 }
