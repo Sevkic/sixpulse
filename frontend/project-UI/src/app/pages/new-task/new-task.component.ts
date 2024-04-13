@@ -170,9 +170,12 @@ export class NewTaskComponent implements OnInit{
     this.addTaskRequest.priority = priority;
     this.addTaskRequest.projectId = this.newTaskForm.value.projectId ?? 0;
     this.addTaskRequest.statusId = this.newTaskForm.value.statusId ?? null;
-    this.addTaskRequest.subproject = this.newTaskForm.value.subproject ?? null;
+    this.addTaskRequest.subproject = this.newTaskForm.value.subproject;
+    if(this.addTaskRequest.subproject)
+      {
+        this.addTaskRequest.projectId = this.addTaskRequest.subproject;
+      }
 
-    
     this.taskService.addTaskToProject(this.addTaskRequest).subscribe(
       (response) => {
         console.log('Odgovor od servera:', response);

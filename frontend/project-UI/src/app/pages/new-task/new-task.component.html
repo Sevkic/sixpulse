@@ -202,10 +202,11 @@
                     </div>
                     <div id="div2">
                         <select class="full-width round-border" style="height: 27.6px;" formControlName="subproject">
-                            <option value="0"></option>
+                            <option [ngValue]="0"></option>
                             <option 
-                            *ngFor="let sub of subprojects"
-                            value="{{sub.id}}">{{sub.name}}</option>
+                                *ngFor="let sub of subprojects"
+                                [ngValue]="sub.id">{{sub.name}}
+                            </option>
                         </select>
                     </div>
                 </div>
