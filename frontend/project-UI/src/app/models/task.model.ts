@@ -1,3 +1,5 @@
+import { ISubproject } from "./project.model";
+
 export class TaskBoard
 {
     taskId: number = 0;
@@ -118,4 +120,10 @@ export interface ITaskEdit
     description: string;
     deadline: Date;
     startline: Date;
+}
+
+export interface ISubprojectTasks
+{
+    subproject: ISubproject;
+    tasks: TaskDto[];
 }

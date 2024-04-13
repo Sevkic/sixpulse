@@ -62,3 +62,9 @@ tr.hide-table-padding td {
         transition: none;
         display: none;
     }
+
+.subTasks{
+    border-left: 1px solid rgb(180, 180, 255);
+    border-right: 1px solid rgb(180, 180, 255);
+}
+
