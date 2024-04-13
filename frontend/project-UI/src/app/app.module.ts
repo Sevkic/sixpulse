@@ -56,6 +56,7 @@ import { AddUserDialogComponent } from './components/dialogs/add-user-dialog/add
 import { EditTaskDialogComponent } from './components/dialogs/edit-task-dialog/edit-task-dialog.component';
 import { AccordionModule } from 'primeng/accordion';
 import { TableModule } from 'primeng/table';
+import { DetectFilterExpandableBarProjectsComponent } from './components/detect-filter-expandable-bar-projects/detect-filter-expandable-bar-projects.component';
 
 @NgModule({
   declarations: [
@@ -85,7 +86,8 @@ import { TableModule } from 'primeng/table';
     DeleteBlockedTaskDialogComponent,
     PeopleComponent,
     AddUserDialogComponent,
-    EditTaskDialogComponent
+    EditTaskDialogComponent,
+    DetectFilterExpandableBarProjectsComponent
   ],
   imports: [
     CommonModule,

@@ -1,0 +1,54 @@
+<p-accordion [activeIndex]="expanded ? 0 : -1" (onTabChange)="toggleExpand($event)">
+    <p-accordionTab header="Filter" [headerStyle]="{'text-decoration' : 'none','color' : 'black', 'border' : '1px solid grey'}" [selected]="expanded">
+        <div class="bar-content">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="input-group mb-3">
+                        <span class="input-group-text">Title</span>
+                        <input type="text" class="form-control" placeholder="Enter title" aria-label="title">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="input-group mb-3">
+                        <span class="input-group-text">Start Date</span>
+                        <input type="date" class="form-control" aria-label="startDate" aria-describedby="basic-addon2">
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="input-group mb-3">
+                        <span class="input-group-text">Status</span>
+                        <select class="form-select" aria-label="status" aria-describedby="basic-addon4">
+                            <option selected>-- Select Status --</option>
+                            <option value="status1">Status 1</option>
+                            <option value="status2">Status 2</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="input-group mb-3">
+                        <span class="input-group-text">End Date</span>
+                        <input type="date" class="form-control" aria-label="endDate" aria-describedby="basic-addon3">
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="input-group mb-3">
+                        <span class="input-group-text">Owner</span>
+                        <select class="form-select" aria-label="owner">
+                            <option selected>-- Select Owner --</option>
+                            <option value="owner1">Owner 1</option>
+                            <option value="owner2">Owner 2</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="button-group d-flex justify-content-end">
+                <a class="btn btn-secondary me-2" (click)="clearFilters()">CLEAR</a>
+                <a class="btn btn-primary" (click)="applyFilters()">APPLY FILTERS</a>
+            </div>
+        </div>
+    </p-accordionTab>
+</p-accordion>
