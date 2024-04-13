@@ -16,6 +16,7 @@ export class TaskListViewComponent {
   taskDueDate: number[] = [];
   projectId: number;
   project: Project;
+  subprojects: [1, 2, 3, 4];
 
   constructor(
     private taskService: TaskService, 
@@ -30,6 +31,7 @@ export class TaskListViewComponent {
     this.projectId = this.route.snapshot.params['id'];
     this.getProjectInfo();
     this.getTasks();
+    this.subprojects = [1, 2, 3, 4];
   }
 
   getTasks() {
@@ -54,6 +56,13 @@ export class TaskListViewComponent {
 
   getFilteredTasks(){
     return this.tasks.filter(task => task.name.toLowerCase().includes(this.filterName.toLowerCase()));
+  }
+
+  showHide(data: HTMLTableRowElement){
+    if(data.style.display == 'none')
+      data.style.display = ''
+    else
+      data.style.display = 'none'
   }
 
 }

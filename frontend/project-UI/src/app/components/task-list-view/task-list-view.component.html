@@ -1,98 +1,67 @@
-<div class="container mt-5">
-    <div class="row">
-        <div class="col">
-            <h1 *ngIf="project">{{project.name}}</h1>
-        </div>
-        <div class="col">
-            <button (click)="projectView(project.id)" class="btn p-3 float-end" id="project-details-btn">PROJECT DETAILS AND
-                MEMBERS</button>
-        </div>
-    </div>
+<div class="container mt-5  px-0">
+    <!--
     <div class="row mt-4">
         <input type="text" [(ngModel)]="filterName" placeholder="Search" class="p-2">
-    </div>
-    <div class="row mt-4">
-        <div class="col">
-            <div class="row w-50">
-                <div class="col">
-                    <button id="active-button" class="btn text white rounded-pill">List</button>
-                </div>
-                <div class="col">
-                    <button class="btn btn-secondary text white rounded-pill">Board</button>
-                </div>
-                <div class="col">
-                    <button class="btn btn-secondary text white rounded-pill">Timeline</button>
-                </div>
-            </div>
-        </div>
-        <div class="col">
-            <div class="btn-group float-end">
-                <button class="btn btn-secondary rounded-pill dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                    +ADD
-                </button>
-                <ul class="dropdown-menu">
-                    <li><button class="dropdown-item">Task</button></li>
-                    <li><button class="dropdown-item">Milestone</button></li>
-                    <li><button class="dropdown-item">Subproject</button></li>
-                </ul>
-            </div>
-        </div>
-    </div>
-    <table class="table table-striped mt-5 justify-content-center border-dark">
+    </div>-->
+    <table class="table table-hover table-sm table-bordered throw-shade">
         <thead>
             <tr class="text-center">
-                <th scope="col">Title</th>
-                <th scope="col">Priority</th>
-                <th scope="col">Status</th>
-                <th scope="col">Process</th>
-                <th scope="col">Type</th>
-                <th scope="col">Due</th>
-                <th scope="col">Assignees</th>
-                <th scope="col"></th>
+                <th scope="col" style="width: 35%; font-weight: normal;">Title</th>
+                <th scope="col" style="width: 10%; font-weight: normal;">Priority</th>
+                <th scope="col" style="width: 10%; font-weight: normal;">Status</th>
+                <th scope="col" style="width: 10%; font-weight: normal;">Process</th>
+                <th scope="col" style="width: 10%; font-weight: normal;">Due</th>
+                <th scope="col" style="width: 15%; font-weight: normal;">Assignees</th>
+                <th scope="col" style="width: 10%; font-weight: normal;"></th>
             </tr>
         </thead>
         <tbody>
-            <tr *ngFor="let task of getFilteredTasks()" class="text-center">
-                <td>{{task.name}}</td>
-                <td>
-                    <div [ngSwitch]="task.priority" class="mt-1">
-                        <img *ngSwitchCase="5" class="priority" src="assets/images/priority-high.png">
-                        <img *ngSwitchCase="4" class="priority" src="assets/images/priority-very high.png">
-                        <img *ngSwitchCase="3" class="priority" src="assets/images/priority-medium.png">
-                        <img *ngSwitchCase="2" class="priority" src="assets/images/priority-low.png">
-                        <img *ngSwitchCase="1" class="priority" src="assets/images/priority-very low.png">
-                    </div>
-                </td>
-                <td>
-                    <div [ngSwitch]="task.statusId" class="d-flex justify-content-center mt-2">
-                        <div *ngSwitchCase="1" class="status-wrap rounded w-50 h-50 text-center" style="background-color: red;">
-                            <span class="status">Past due</span>
+            <ng-container *ngFor="let sub of subprojects">
+                <tr>
+                    <td colspan="10" style="padding-left: 1%;" #btn data-bs-toggle="collapse" [attr.data-bs-target]="'#collapseExample'+sub" aria-expanded="false" aria-controls="collapseExample">
+                        Subproj
+                    </td>
+                </tr>
+                <tr *ngFor="let task of getFilteredTasks()" class="text-center collapse" id="collapseExample{{sub}}">
+                    <td class="text-start" style="padding-left: 1%;">{{task.name}}</td>
+                    <td>
+                        <div [ngSwitch]="task.priority">
+                            <img *ngSwitchCase="3" class="priority" src="assets/images/low-priority.svg">
+                            <img *ngSwitchCase="2" class="priority" src="assets/images/medium-priority.svg">
+                            <img *ngSwitchCase="1" class="priority" src="assets/images/high-priority.svg">
                         </div>
-                        <div *ngSwitchCase="2" class="status-wrap rounded w-50 h-50 text-center" style="background-color: greenyellow;">
-                            <span class="status">In progress</span>
+                    </td>
+                    <td>
+                        <div [ngSwitch]="task.statusId" class="d-flex justify-content-center mt-1">
+                            <div *ngSwitchCase="1" class="status-wrap rounded w-100 h-50 text-center" style="background-color: rgb(255, 128, 128);">
+                                <span class="status">Past due</span>
+                            </div>
+                            <div *ngSwitchCase="2" class="status-wrap rounded w-100 h-50 text-center" style="background-color: rgb(220, 255, 168);">
+                                <span class="status">In progress</span>
+                            </div>
+                            <div *ngSwitchCase="3" class="status-wrap rounded w-100 h-75 text-center" style="background-color: rgb(255, 245, 154);">
+                                <span class="status">On Hold</span>
+                            </div>
+                            <div *ngSwitchCase="4" class="status-wrap rounded w-100 h-75 text-center" style="background-color: rgb(152, 152, 255);">
+                                <span class="status">Done</span>
+                            </div>
                         </div>
-                        <div *ngSwitchCase="3" class="status-wrap rounded w-75 h-75 text-center" style="background-color: rgb(244, 220, 10);">
-                            <span class="status">On Hold</span>
-                        </div>
-                        <div *ngSwitchCase="4" class="status-wrap rounded w-75 h-75 text-center" style="background-color: blue;">
-                            <span class="status">Done</span>
-                        </div>
-                    </div>
-                </td>
-                <td>{{task.process}} %</td>
-                <td>Task</td>
-                <td>
-                    <span *ngIf="task.dueTime > 0">{{task.dueTime}}</span>
-                </td>
-                <td>
-                    <img src="assets/images/profilepic-overlap.png">
-                </td>
-                <td>
-                    <button (click)="viewTask(task.taskId)" class="btn btn-default btn-xs rounded" style="background-color: #F6AE2D;">View</button>
-                </td>
-            </tr>
+                    </td>
+                    <td>{{task.process}} %</td>
+                    <td>
+                        <span *ngIf="task.dueTime > 0">{{task.dueTime}}</span>
+                    </td>
+                    <td>
+                        <img class="image" src="assets/images/profilepic-overlap.png">
+                    </td>
+                    <td>
+                        <button mat-raised-button (click)="viewTask(task.taskId)" class="rounded-pill btnHeight" style="background-color: #F6AE2D;">View</button>
+                    </td>
+                </tr>
+                <tr *ngIf="getFilteredTasks().length == 0">
+                    <td colspan="7" class="text-center" style="color: rgb(179, 179, 179);">Nothing came up :(</td>
+                </tr>
+            </ng-container>
         </tbody>
     </table>
-
-
 </div>
