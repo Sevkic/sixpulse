@@ -1,28 +1,23 @@
-<div [ngClass]="{'expandable-bar': true, 'expandable-bar-bottom': !expanded}" (click)="toggleExpand($event)">
-    <div class="bar-header">
-        Filter
-        <i class="arrow-icon" [ngClass]="expanded ? 'arrow-up' : 'arrow-down'"></i>
-    </div>
-</div>
-<div [ngClass]="{'expandable-bar': true, 'expandable-bar-bottom': expanded}" *ngIf="expanded"
-    (click)="toggleExpand($event)">
-    <div class="bar-content">
-        <div class="input-group" *ngFor="let input of config?.inputs; let i = index" [class]="'item-' + i">
-            <label [for]="input.label">{{ input.label }}:</label>
-            <ng-container *ngIf="input.type !== 'select'; else selectDropdown">
-                <input [type]="input.type" [id]="input.label" (click)="$event.stopPropagation()">
-            </ng-container>
-            <ng-template #selectDropdown>
-                <select [id]="input.label" (click)="$event.stopPropagation()">
-                    <option *ngFor="let option of input.options" [value]="option.value">{{ option.label }}</option>
-                </select>
-            </ng-template>
+<p-accordion [activeIndex]="expanded ? 0 : -1" (onTabChange)="toggleExpand($event)">
+    <p-accordionTab header="Filter" [headerStyle]="{'text-decoration' : 'none','color' : 'black', 'border' : '1px solid grey'}" [selected]="expanded">
+        <div class="bar-content">
+            <div class="input-group" *ngFor="let input of config?.inputs; let i = index" [class]="'item-' + i">
+                <label [for]="input.label">{{ input.label }}:</label>
+                <ng-container *ngIf="input.type !== 'select'; else selectDropdown">
+                    <input [type]="input.type" [id]="input.label" (click)="$event.stopPropagation()">
+                </ng-container>
+                <ng-template #selectDropdown>
+                    <select [id]="input.label" (click)="$event.stopPropagation()">
+                        <option *ngFor="let option of input.options" [value]="option.value">{{ option.label }}</option>
+                    </select>
+                </ng-template>
+            </div>
+            <div class="button-group">
+                <a *ngFor="let button of config?.buttons; let i = index" href="javascript:void(0);" [class]="'a-item-' + i"
+                    (click)="button.action()">
+                    {{ button.text }}
+                </a>
+            </div>
         </div>
-        <div class="button-group">
-            <a *ngFor="let button of config?.buttons; let i = index" href="javascript:void(0);" [class]="'a-item-' + i"
-                (click)="button.action()">
-                {{ button.text }}
-            </a>
-        </div>
-    </div>
-</div>
+    </p-accordionTab>
+</p-accordion>
