@@ -127,6 +127,7 @@ export class AddLinkedTaskDialogComponent {
     {
       this.filtered = this.data.possible_tasks.map((task: TaskDto) => (task));
     }
+    this.loadPage(this.currentPage);
   }
 
   loadPage(page: number) {

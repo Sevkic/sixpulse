@@ -90,6 +90,7 @@ export class AddMemberToTaskDialogComponent {
     else {
       this.filtered = this.data.members.map((member: TaskMember) => (member));
     }
+    this.loadPage(this.currentPage);
   }
 
   loadPage(page: number) {
