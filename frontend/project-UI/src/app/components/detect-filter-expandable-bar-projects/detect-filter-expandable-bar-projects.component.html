@@ -5,13 +5,13 @@
                 <div class="col-md-6">
                     <div class="input-group mb-3">
                         <span class="input-group-text">Title</span>
-                        <input type="text" class="form-control" placeholder="Enter title" aria-label="title">
+                        <input type="text" class="form-control" placeholder="Enter title" aria-label="title" [(ngModel)]="title">
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="input-group mb-3">
                         <span class="input-group-text">Start Date</span>
-                        <input type="date" class="form-control" aria-label="startDate" aria-describedby="basic-addon2">
+                        <input type="date" class="form-control" aria-label="startDate" [(ngModel)]="startdate">
                     </div>
                 </div>
             </div>
@@ -19,29 +19,16 @@
                 <div class="col-md-6">
                     <div class="input-group mb-3">
                         <span class="input-group-text">Status</span>
-                        <select class="form-select" aria-label="status" aria-describedby="basic-addon4">
-                            <option selected>-- Select Status --</option>
-                            <option value="status1">Status 1</option>
-                            <option value="status2">Status 2</option>
+                        <select class="form-select" aria-label="status" [(ngModel)]="status">
+                            <option value="-1" >All</option>
+                            <option value="{{status.id}}" *ngFor="let status of statuses">{{status.name}}</option>
                         </select>
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="input-group mb-3">
                         <span class="input-group-text">End Date</span>
-                        <input type="date" class="form-control" aria-label="endDate" aria-describedby="basic-addon3">
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="input-group mb-3">
-                        <span class="input-group-text">Owner</span>
-                        <select class="form-select" aria-label="owner">
-                            <option selected>-- Select Owner --</option>
-                            <option value="owner1">Owner 1</option>
-                            <option value="owner2">Owner 2</option>
-                        </select>
+                        <input type="date" class="form-control" aria-label="endDate" [(ngModel)]="enddate">
                     </div>
                 </div>
             </div>

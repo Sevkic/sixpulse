@@ -4,6 +4,8 @@ import { ProjectService } from '../../services/project.service';
 import { AccordionModule } from 'primeng/accordion';
 import { TableModule } from 'primeng/table';
 import { InputTextModule } from 'primeng/inputtext';
+import { error } from 'console';
+
 
 
 interface Status{
@@ -123,6 +125,23 @@ export class ProjectsComponent implements OnInit {
     const day = date.getDay();
     const formatiranString = `${day} ${month} ${year}`;
     return formatiranString;
+  }
+
+  receiveDataFromFilter(data : any)
+  {
+    console.log(data)
+    this.projectService.getAllProjects(
+      data.title,
+      data.startdate,
+      data.enddate,
+      data.status).subscribe({
+      next : (projects) => {
+        this.projects = projects
+      },
+      error : (error) => {
+        console.log(error)
+      }
+    })
   }
   
   
