@@ -24,3 +24,8 @@ button + button {
 ::ng-deep .mat-tooltip {
   white-space: pre-line; /* Ovo će omogućiti da se tekst prelomi na novi red tamo gde ima '\n' */
 }
+
+.disabled-btn {
+    border: none;
+    cursor: not-allowed;
+}

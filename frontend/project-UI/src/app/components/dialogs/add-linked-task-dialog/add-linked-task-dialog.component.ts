@@ -20,6 +20,10 @@ export class AddLinkedTaskDialogComponent {
 
   tasksWithCheckStatus: TasksWithCheckStatus[] = [];
   filtered: TaskDto[] = [];
+  linked: TaskDto[];
+  pageSize: number = 5;
+  currentPage: number = 1;
+  totalPages: number;
 
   constructor(
     public dialogRef: DialogRef<string>, 
@@ -30,6 +34,8 @@ export class AddLinkedTaskDialogComponent {
     {
       this.tasksWithCheckStatus = data.possible_tasks.map((task: any) => ({ id: task.taskId, checked: false }));
       this.filtered = data.possible_tasks.map((task: TaskDto) => (task));
+      this.totalPages = Math.ceil(this.filtered.length / this.pageSize);
+      this.loadPage(this.currentPage);
     }
 
     checkTask(taskId: number): void {
@@ -120,6 +126,26 @@ export class AddLinkedTaskDialogComponent {
     else
     {
       this.filtered = this.data.possible_tasks.map((task: TaskDto) => (task));
+    }
+  }
+
+  loadPage(page: number) {
+    const startIndex = (page - 1) * this.pageSize;
+    const endIndex = startIndex + this.pageSize;
+    this.linked = this.filtered.slice(startIndex, endIndex);
+  }
+
+  nextPage() {
+    if (this.currentPage < Math.ceil(this.filtered.length / this.pageSize)) {
+        this.currentPage++;
+        this.loadPage(this.currentPage);
+    }
+  }
+
+  prevPage() {
+    if (this.currentPage > 1) {
+        this.currentPage--;
+        this.loadPage(this.currentPage);
     }
   }
 }
