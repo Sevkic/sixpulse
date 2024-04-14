@@ -84,7 +84,7 @@ namespace project_api.Repository
                 projectsQuery = projectsQuery.Where(p => p.project.name.Contains(projectFilter.Title));
             }
 
-            if (projectFilter.ProjectStatusId.HasValue)
+            if (projectFilter.ProjectStatusId.HasValue && projectFilter.ProjectStatusId != 0)
             {
                 projectsQuery = projectsQuery.Where(p => p.project.Status.Id == projectFilter.ProjectStatusId.Value);
             }
@@ -121,6 +121,7 @@ namespace project_api.Repository
                     Leaders = group.Where(p => p.RoleType.Id == 2)
                         .Select(p => new UserProfile
                         {
+                            username = p.user.Username,
                             CreatorId = p.user.UserId,
                             profilePicture = p.user.ProfilePhotoPath
                         })

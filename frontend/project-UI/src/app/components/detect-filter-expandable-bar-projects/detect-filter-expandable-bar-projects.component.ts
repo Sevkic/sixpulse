@@ -23,7 +23,7 @@ export class DetectFilterExpandableBarProjectsComponent implements OnInit{
   title: string = '';
   startdate: string = '';
   enddate: string = '';
-  status : number | undefined;
+  status : number = 0;
 
   constructor() { }
 

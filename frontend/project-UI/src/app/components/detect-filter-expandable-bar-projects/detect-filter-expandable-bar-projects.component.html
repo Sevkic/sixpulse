@@ -20,7 +20,7 @@
                     <div class="input-group mb-3">
                         <span class="input-group-text">Status</span>
                         <select class="form-select" aria-label="status" [(ngModel)]="status">
-                            <option value="-1" >All</option>
+                            <option value="0" >All</option>
                             <option value="{{status.id}}" *ngFor="let status of statuses">{{status.name}}</option>
                         </select>
                     </div>
