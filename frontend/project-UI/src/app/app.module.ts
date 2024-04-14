@@ -3,11 +3,11 @@ import { NgModule } from '@angular/core';
 import { BrowserModule, provideClientHydration } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { MaterialModule } from './material/material.module'; //<-- ovde importovati module iz Angular Material biblioteke
-import { FormsModule, ReactiveFormsModule} from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { faClock } from '@fortawesome/free-solid-svg-icons';
 import { NgxFileDropModule } from 'ngx-file-drop';
 import { DraggableModule } from './directives/draggable/draggable.module';
-import {OverlayModule} from '@angular/cdk/overlay';
+import { OverlayModule } from '@angular/cdk/overlay';
 
 /* COMPONENTS */
 import { AppComponent } from './app.component';
@@ -50,6 +50,7 @@ import { NgxGanttModule } from '@worktile/gantt';
 import { DeleteBlockedTaskDialogComponent } from './components/dialogs/delete-blocked-task-dialog/delete-blocked-task-dialog.component';
 import { PeopleComponent } from './pages/people/people.component';
 import { AddUserDialogComponent } from './components/dialogs/add-user-dialog/add-user-dialog.component';
+import { TaskListViewComponent } from './components/task-list-view/task-list-view.component';
 
 
 
@@ -83,7 +84,8 @@ import { EditTaskDialogComponent } from './components/dialogs/edit-task-dialog/e
     DeleteBlockedTaskDialogComponent,
     PeopleComponent,
     AddUserDialogComponent,
-    EditTaskDialogComponent
+    EditTaskDialogComponent,
+    TaskListViewComponent
   ],
   imports: [
     CommonModule,
@@ -111,12 +113,14 @@ import { EditTaskDialogComponent } from './components/dialogs/edit-task-dialog/e
     provideHttpClient(withFetch()),
     provideAnimations(),
     provideToastr(),
-    {provide: DEFAULT_DIALOG_CONFIG, useValue: {hasBackdrop: true}},
+    { provide: DEFAULT_DIALOG_CONFIG, useValue: { hasBackdrop: true } },
     { provide: MAT_DIALOG_DATA, useValue: {} }
     
   ],
   bootstrap: [AppComponent]
 })
-export class AppModule {constructor(library: FaIconLibrary) {
-  library.addIcons(faClock);
-} }
+export class AppModule {
+    constructor(library: FaIconLibrary) {
+      library.addIcons(faClock);
+    }
+}
