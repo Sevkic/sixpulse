@@ -153,5 +153,10 @@ namespace project_api.Services
         {
             return _userRepository.GetUsersNotOnTask(projectId,taskId);
         }
+
+        public List<User> getAllProjectManagers()
+        {
+            return _userRepository.getAllProjectManagers();
+        }
     }
 }
