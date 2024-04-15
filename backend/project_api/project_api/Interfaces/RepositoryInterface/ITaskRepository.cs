@@ -13,6 +13,7 @@ namespace project_api.Interfaces.RepositoryInterface
         public Task<Models.Task> GetByIdAsync(long Id);
         public Task<Models.Task>? UpdateAsync(long Id, Models.Task task);
 
+        Task <List<TaskDto>> GetTasksByTaskStatusId(long taskStatusId, long projectId);
         // TODOS FUNCTIONS
 
         public Task<List<Todos>> GetTodosForTask(long TaskId);

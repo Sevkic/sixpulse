@@ -40,7 +40,8 @@ namespace project_api.Controllers
 
         }
 
-        [HttpPost("add")]
+        [HttpPost]
+        [Route("add")]
         public async Task<IActionResult> AddTaskStatusToProject([FromBody] ProjectTaskStatusDto projectTaskStatusDto)
         {
             try

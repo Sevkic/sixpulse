@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using project_api.Data;
 using project_api.dto;
 using project_api.Interfaces.RepositoryInterface;
+using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
 using project_api.Models.DTOs;
 using System.Diagnostics;
@@ -14,11 +15,13 @@ namespace project_api.Repository
     {
         private readonly DataContext _dataContext;
         private readonly IMapper _mapper;
+        private readonly IProjectService _projectService;
 
-        public TaskRepository(DataContext dataContext, IMapper mapper)
+        public TaskRepository(DataContext dataContext, IMapper mapper,IProjectService projectService)
         {
             _dataContext = dataContext;
             _mapper = mapper;
+            _projectService = projectService;
         }
 
         // TASK FUNCTIONS
@@ -220,10 +223,15 @@ namespace project_api.Repository
 
         public async Task<List<Models.Task>> GetTasksForProject(long projectId, TaskFilterDto filter)
         {
+            var subProjects = await this._projectService.GetSubprojectsForProject(projectId);
+
+            List<long> subProjectIds = subProjects.Select(sp => sp.Id).ToList();
+            subProjectIds.Add(projectId);
+
             var tasksQuery = _dataContext.Tasks
-                                .Include(t => t.Project)
-                                .Include(t => t.Status)
-                                .Where(t => t.Project.Id == projectId);
+                                .Include(t => t.Project) 
+                                .Include(t => t.Status) 
+                                .Where(t => subProjectIds.Contains(t.Project.Id));
 
             if (filter != null)
             {
@@ -629,6 +637,18 @@ namespace project_api.Repository
 
             await _dataContext.SaveChangesAsync();
             return true;
+        }
+        public async Task<List<TaskDto>> GetTasksByTaskStatusId(long taskStatusId, long projectId)
+        {
+            var tasks = await _dataContext.Tasks
+                .Include(t => t.Status)
+                .Include(t => t.Project)
+                .Where(t => t.Status.Id == taskStatusId && t.Project.Id == projectId)
+                .ToListAsync();
+
+            var taskDtos = _mapper.Map<List<TaskDto>>(tasks);
+
+            return taskDtos;
         }
     }
 }
