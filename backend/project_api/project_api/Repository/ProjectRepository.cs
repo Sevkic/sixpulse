@@ -67,7 +67,7 @@ namespace project_api.Repository
             }
 
             var ownerRoleId = await dataContext.ProjectRoleType
-               .Where(rt => rt.Name == "Owner")
+               .Where(rt => rt.Id == 2)
                .Select(rt => rt.Id)
                .FirstOrDefaultAsync();
 
@@ -93,12 +93,12 @@ namespace project_api.Repository
                 projectsQuery = projectsQuery.Where(p => p.project.name.Contains(projectFilter.Title));
             }
 
-            if (projectFilter.ProjectStatusId.HasValue)
+            if (projectFilter.ProjectStatusId.HasValue && projectFilter.ProjectStatusId != 0)
             {
                 projectsQuery = projectsQuery.Where(p => p.project.Status.Id == projectFilter.ProjectStatusId.Value);
             }
 
-            if (projectFilter.OwnerId.HasValue)
+            if (projectFilter.OwnerId.HasValue && projectFilter.OwnerId != 0)
             {
                 projectsQuery = projectsQuery.Where(p => p.RoleType.Id == ownerRoleId && p.user.UserId == projectFilter.OwnerId.Value);
             }
@@ -130,6 +130,7 @@ namespace project_api.Repository
                     Leaders = group.Where(p => p.RoleType.Id == 2)
                         .Select(p => new UserProfile
                         {
+                            username = p.user.Username,
                             CreatorId = p.user.UserId,
                             profilePicture = p.user.ProfilePhotoPath
                         })

@@ -32,6 +32,12 @@ export class UserService {
     return this.http.get<any>(this.baseUrl + "/User/getAllUsers");
   }
 
+  // http://localhost:5002/api/User/ProjectManagers
+  getAllManagers() : Observable<any>
+  {
+    return this.http.get<any>(this.baseUrl + "/User/ProjectManagers");
+  }
+
   // http://localhost:5002/api/UserRole/globalRoles
   GetAllGlobalRoles() : Observable<GlobalRole[]>
   {
