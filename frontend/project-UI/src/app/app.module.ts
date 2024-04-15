@@ -26,7 +26,7 @@ import { ListViewComponent } from './components/list-view/list-view.component';
 import { BoardViewComponent } from './components/board-view/board-view.component';
 import { TimelineViewComponent } from './components/timeline-view/timeline-view.component';
 import { NewTaskDialogComponent } from './components/new-task-dialog/new-task-dialog.component'
-import { DEFAULT_DIALOG_CONFIG } from '@angular/cdk/dialog';
+import { DEFAULT_DIALOG_CONFIG, DialogRef } from '@angular/cdk/dialog';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { DetectFilterExpandableBarComponent } from './components/detect-filter-expandable-bar/detect-filter-expandable-bar.component';
 import { FaIconLibrary, FontAwesomeModule } from '@fortawesome/angular-fontawesome';
@@ -55,6 +55,7 @@ import { TaskListViewComponent } from './components/task-list-view/task-list-vie
 
 
 import { EditTaskDialogComponent } from './components/dialogs/edit-task-dialog/edit-task-dialog.component';
+import { AddSubprojectDialogComponent } from './components/dialogs/add-subproject-dialog/add-subproject-dialog.component';
 
 @NgModule({
   declarations: [
@@ -85,7 +86,8 @@ import { EditTaskDialogComponent } from './components/dialogs/edit-task-dialog/e
     PeopleComponent,
     AddUserDialogComponent,
     EditTaskDialogComponent,
-    TaskListViewComponent
+    TaskListViewComponent,
+    AddSubprojectDialogComponent
   ],
   imports: [
     CommonModule,
@@ -114,8 +116,10 @@ import { EditTaskDialogComponent } from './components/dialogs/edit-task-dialog/e
     provideAnimations(),
     provideToastr(),
     { provide: DEFAULT_DIALOG_CONFIG, useValue: { hasBackdrop: true } },
-    { provide: MAT_DIALOG_DATA, useValue: {} }
-    
+    { provide: MAT_DIALOG_DATA, useValue: {} },
+    { provide: DialogRef, useValue: {} },
+
+    AddSubprojectDialogComponent,
   ],
   bootstrap: [AppComponent]
 })

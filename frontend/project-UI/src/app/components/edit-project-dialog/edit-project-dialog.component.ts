@@ -20,7 +20,8 @@ export class EditProjectDialogComponent implements OnInit {
     name: "",
     description: "",
     startline: new Date(),
-    deadline: new Date()
+    deadline: new Date(),
+    parentId: 0,
   };
   public projectId: number = 0;
 

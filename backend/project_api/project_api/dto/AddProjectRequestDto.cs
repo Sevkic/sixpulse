@@ -16,5 +16,6 @@ namespace project_api.dto
         [Required]
         public DateTime startline { get; set; }
         public long? parentId { get; set; }
+        public long? statusId { get; set; }
     }
 }

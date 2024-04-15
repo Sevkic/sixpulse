@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnChanges, OnInit, SimpleChanges, Input } from '@angular/core';
 import { TaskService } from '../../services/task.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ISubprojectTasks, ITaskStatus, TaskDto } from '../../models/task.model';
@@ -11,13 +11,15 @@ import { response } from 'express';
   templateUrl: './task-list-view.component.html',
   styleUrl: './task-list-view.component.css'
 })
-export class TaskListViewComponent implements OnInit{
+export class TaskListViewComponent implements OnInit, OnChanges{
 
   taskDueDate: number[] = [];
   projectId: number;
   project: Project | undefined;
   taskStatuses: ITaskStatus[] = [];
   subprojectTaskList: ISubprojectTasks[] = [];
+
+  @Input() refresh: boolean = false;
 
   constructor(
     private taskService: TaskService, 
@@ -29,49 +31,7 @@ export class TaskListViewComponent implements OnInit{
   filterName : string = "";
 
   ngOnInit() {
-    this.projectId = this.route.snapshot.params['id'];
-
-    this.projectService.getProjectById(this.projectId).subscribe(
-      {
-        next: (response) => {
-          this.project = response;
-          this.subprojectTaskList.push({subproject: {id: this.projectId, name: this.project!.name}, tasks: []});
-
-          this.projectService.getAllSubprojectsForProject(this.projectId).subscribe(
-            {
-              next: (subprojects) => {
-                for(let sub of subprojects)
-                {
-                  this.subprojectTaskList.push({subproject: {id: sub.id, name: sub.name}, tasks: []});
-                }
-
-                if(this.subprojectTaskList.length != 0)
-                {
-                  this.getTasks();
-                }
-              },
-              error: (response) => {
-                console.log(response);
-              }
-            }
-          ); 
-
-          this.projectService.getProjectTaskStatus(this.projectId).subscribe(
-            {
-              next: (statuses) => {
-                this.taskStatuses = statuses;
-              },
-              error: (response) => {
-                console.log(response);
-              }
-            }
-          )
-        },
-        error: (response) => {
-          console.log(response);
-        }
-      }
-    );
+    //this.loadData();
   }
 
   getTasks(){
@@ -123,5 +83,60 @@ export class TaskListViewComponent implements OnInit{
       return num * -1;
 
     return num;
+  }
+
+  loadData()
+  {
+    this.projectId = this.route.snapshot.params['id'];
+
+    this.projectService.getProjectById(this.projectId).subscribe(
+      {
+        next: (response) => {
+          this.project = response;
+          this.subprojectTaskList = [];
+          this.subprojectTaskList.push({subproject: {id: this.projectId, name: this.project!.name}, tasks: []});
+
+          this.projectService.getAllSubprojectsForProject(this.projectId).subscribe(
+            {
+              next: (subprojects) => {
+                for(let sub of subprojects)
+                {
+                  this.subprojectTaskList.push({subproject: {id: sub.id, name: sub.name}, tasks: []});
+                }
+
+                if(this.subprojectTaskList.length != 0)
+                {
+                  this.subprojectTaskList.sort((s1, s2) => s1.subproject.id < s2.subproject.id? -1 : 1);
+                  this.getTasks();
+                }
+              },
+              error: (response) => {
+                console.log(response);
+              }
+            }
+          ); 
+
+          this.projectService.getProjectTaskStatus(this.projectId).subscribe(
+            {
+              next: (statuses) => {
+                this.taskStatuses = statuses;
+              },
+              error: (response) => {
+                console.log(response);
+              }
+            }
+          )
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
+    
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    console.log("NGONCHANGES: ", this.refresh);
+    this.loadData();
   }
 }

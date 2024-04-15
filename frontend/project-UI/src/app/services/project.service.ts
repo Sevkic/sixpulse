@@ -5,6 +5,7 @@ import { Member } from '../models/member.model';
 import { Attachment, ITask, ITaskStatus, Task, TaskDto } from '../models/task.model';
 import { Observable, map } from 'rxjs';
 import { GanttGroup, GanttItem } from '@worktile/gantt';
+import { Subproject } from '../models/subproject.model';
 
 @Injectable({
   providedIn: 'root'
@@ -63,6 +64,10 @@ export class ProjectService {
     return this.http.get<GanttItem[]>(this.url + "/Gantt/Tasks/" + projectId);
   }
 
+  addSubProject(projectDetails: Subproject) 
+  {
+    return this.http.post(this.url + "/Project/project/create",projectDetails);
+  }
   /*
   addTaskStatus(projectId: number, statusName: string) : Observable<any>
   {
@@ -94,7 +99,8 @@ export class ProjectService {
         deadline: new Date(),
         description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
         status: "ACTIVE",
-        leaders: []
+        leaders: [],
+        parentId: 1
       },
       {
         id: 2,
@@ -103,7 +109,8 @@ export class ProjectService {
         deadline: new Date(),
         description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
         status: "ACTIVE",
-        leaders: []
+        leaders: [],
+        parentId: 1
       },
       {
         id: 3,
@@ -112,7 +119,9 @@ export class ProjectService {
         deadline: new Date(),
         description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
         status: "ACTIVE",
-        leaders: []
+        leaders: [],
+        parentId: 1
+
       },
       {
         id: 4,
@@ -121,7 +130,8 @@ export class ProjectService {
         deadline: new Date(),
         description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
         status: "ACTIVE",
-        leaders: []
+        leaders: [],
+        parentId: 1
       },
     ];
   }
@@ -195,6 +205,8 @@ export class ProjectService {
     ];
   }
 
+
+
   getProjectTaskStatus(projectId: number) : Observable<ITaskStatus[]>
   {
     return this.http.get<ITaskStatus[]>(this.url + "/ProjectStatus/projectstatus/" + projectId + "/taskstatuses");
@@ -224,4 +236,7 @@ export class ProjectService {
   deleteAttachment(AttachmentId: number) : Observable<any>{
     return this.http.delete<any>(this.baseUrl + "/Attachment/" + AttachmentId);
   }
+
+
+
 }

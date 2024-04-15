@@ -34,7 +34,7 @@
             <mat-menu #addButton="matMenu" xPosition="before">
                 <button mat-menu-item routerLink="newTask">Task</button>
                 <button mat-menu-item>Milestone</button>
-                <button mat-menu-item>Subproject</button>
+                <button mat-menu-item (click)="openAddSubprojectDialog()">Subproject</button>
             </mat-menu>
         </div>
 
@@ -42,7 +42,7 @@
     </div>
     <div class="row">
         <div [ngStyle]="{'display': selected == 1 ? 'block' :'none'}">
-            <app-task-list-view></app-task-list-view>
+            <app-task-list-view [refresh]="childRefresh"></app-task-list-view>
         </div>
 
         <div [ngStyle]="{'display': selected == 2 ? 'block' :'none'}">
