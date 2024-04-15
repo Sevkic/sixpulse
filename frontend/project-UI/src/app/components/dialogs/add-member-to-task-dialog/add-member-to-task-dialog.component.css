@@ -21,3 +21,8 @@ button + button {
     max-width: 35%;
     max-height: 35%;
 }
+
+.disabled-btn {
+    border: none;
+    cursor: not-allowed;
+}

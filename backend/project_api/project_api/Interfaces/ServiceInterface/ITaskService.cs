@@ -13,6 +13,7 @@ namespace project_api.Interfaces.ServiceInterface
         Task<List<Models.Task>> GetTasksForProject(long Id, TaskFilterDto filter);
         Task<AddTaskToProjectDto> AddTaskToProjectAsync(AddTaskToProjectDto taskDTO);
         public Task<Models.Task>? UpdateAsync(long Id, Models.Task task);
+        Task<List<TaskDto>> GetTasksByTaskStatusId(long taskStatusId, long projectId);
 
 
         // TASK TODOS FUNCTIONS

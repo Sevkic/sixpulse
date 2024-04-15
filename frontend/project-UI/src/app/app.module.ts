@@ -3,11 +3,11 @@ import { NgModule } from '@angular/core';
 import { BrowserModule, provideClientHydration } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { MaterialModule } from './material/material.module'; //<-- ovde importovati module iz Angular Material biblioteke
-import { FormsModule, ReactiveFormsModule} from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { faClock } from '@fortawesome/free-solid-svg-icons';
 import { NgxFileDropModule } from 'ngx-file-drop';
 import { DraggableModule } from './directives/draggable/draggable.module';
-import {OverlayModule} from '@angular/cdk/overlay';
+import { OverlayModule } from '@angular/cdk/overlay';
 
 /* COMPONENTS */
 import { AppComponent } from './app.component';
@@ -26,7 +26,7 @@ import { ListViewComponent } from './components/list-view/list-view.component';
 import { BoardViewComponent } from './components/board-view/board-view.component';
 import { TimelineViewComponent } from './components/timeline-view/timeline-view.component';
 import { NewTaskDialogComponent } from './components/new-task-dialog/new-task-dialog.component'
-import { DEFAULT_DIALOG_CONFIG } from '@angular/cdk/dialog';
+import { DEFAULT_DIALOG_CONFIG, DialogRef } from '@angular/cdk/dialog';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { DetectFilterExpandableBarComponent } from './components/detect-filter-expandable-bar/detect-filter-expandable-bar.component';
 import { FaIconLibrary, FontAwesomeModule } from '@fortawesome/angular-fontawesome';
@@ -50,7 +50,12 @@ import { NgxGanttModule } from '@worktile/gantt';
 import { DeleteBlockedTaskDialogComponent } from './components/dialogs/delete-blocked-task-dialog/delete-blocked-task-dialog.component';
 import { PeopleComponent } from './pages/people/people.component';
 import { AddUserDialogComponent } from './components/dialogs/add-user-dialog/add-user-dialog.component';
+import { TaskListViewComponent } from './components/task-list-view/task-list-view.component';
+
+
+
 import { EditTaskDialogComponent } from './components/dialogs/edit-task-dialog/edit-task-dialog.component';
+import { AddSubprojectDialogComponent } from './components/dialogs/add-subproject-dialog/add-subproject-dialog.component';
 import { InviteMemberDialogComponent } from './components/invite-member-dialog/invite-member-dialog.component';
 
 @NgModule({
@@ -82,6 +87,8 @@ import { InviteMemberDialogComponent } from './components/invite-member-dialog/i
     PeopleComponent,
     AddUserDialogComponent,
     EditTaskDialogComponent,
+    TaskListViewComponent,
+    AddSubprojectDialogComponent,
     InviteMemberDialogComponent
   ],
   imports: [
@@ -110,12 +117,16 @@ import { InviteMemberDialogComponent } from './components/invite-member-dialog/i
     provideHttpClient(withFetch()),
     provideAnimations(),
     provideToastr(),
-    {provide: DEFAULT_DIALOG_CONFIG, useValue: {hasBackdrop: true}},
-    { provide: MAT_DIALOG_DATA, useValue: {} }
-    
+    { provide: DEFAULT_DIALOG_CONFIG, useValue: { hasBackdrop: true } },
+    { provide: MAT_DIALOG_DATA, useValue: {} },
+    { provide: DialogRef, useValue: {} },
+
+    AddSubprojectDialogComponent,
   ],
   bootstrap: [AppComponent]
 })
-export class AppModule {constructor(library: FaIconLibrary) {
-  library.addIcons(faClock);
-} }
+export class AppModule {
+    constructor(library: FaIconLibrary) {
+      library.addIcons(faClock);
+    }
+}

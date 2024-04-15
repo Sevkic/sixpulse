@@ -79,5 +79,11 @@ namespace project_api.Controllers
 
             return Ok(taskStatuses);
         }
+
+        //Endpoiont za pravljenje  i ubacivnaje task statusa u projekat.
+
+
+
+        //Endpoint za dovlacenje svih taskStatusa izTaskStatusTabele koji nisu na tom projektu.
     }
 }

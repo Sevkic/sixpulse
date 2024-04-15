@@ -33,7 +33,16 @@ namespace project_api.Repository
 
             var project = mapper.Map<Project>(projectDto);
 
-            project.Status = await dataContext.ProjectStatus.FirstOrDefaultAsync(a => a.Id == 1);
+            var statusId = projectDto.statusId;
+            if (statusId.HasValue)
+            {
+                project.Status = await dataContext.ProjectStatus.FirstOrDefaultAsync(a => a.Id == statusId);
+            }
+            else
+            {
+                project.Status = await dataContext.ProjectStatus.FirstOrDefaultAsync(a => a.Id == 1);
+            }
+
 
             if (projectDto.parentId.HasValue)
             {
@@ -317,17 +326,80 @@ namespace project_api.Repository
 
         public async Task<bool> AddTaskStatusToProjectAsync(ProjectTaskStatusDto projectTaskStatusDto)
         {
-            var projectTaskStatus = new ProjectTaskStatus
+            Models.TaskStatus newTaskStatus = null;
+
+            if (projectTaskStatusDto.TaskStatusId != null)
+            {
+                var existingTaskStatus = await dataContext.TaskStatus.FindAsync(projectTaskStatusDto.TaskStatusId);
+
+                if(existingTaskStatus !=null)
+                {
+                    var ProjectTaskStatus = new ProjectTaskStatus
+                    {
+                        ProjectId = projectTaskStatusDto.ProjectId,
+                        TaskStatusId = (long)projectTaskStatusDto.TaskStatusId
+                    };
+                    dataContext.ProjectTaskStatus.Add(ProjectTaskStatus);
+                    await dataContext.SaveChangesAsync();
+
+                    return true;
+                }
+
+                if (existingTaskStatus == null && !string.IsNullOrEmpty(projectTaskStatusDto.TaskStatusName))
+                {
+                    newTaskStatus = new Models.TaskStatus
+                    {
+                        Name = projectTaskStatusDto.TaskStatusName
+                    };
+
+                    dataContext.TaskStatus.Add(newTaskStatus);
+                    await dataContext.SaveChangesAsync();
+                }
+            }
+            else if (!string.IsNullOrEmpty(projectTaskStatusDto.TaskStatusName)) 
+            {
+                var existingTaskStatus = await dataContext.TaskStatus.FirstOrDefaultAsync(ts => ts.Name == projectTaskStatusDto.TaskStatusName);
+
+                if (existingTaskStatus == null)
+                {
+                    newTaskStatus = new Models.TaskStatus
+                    {
+                        Name = projectTaskStatusDto.TaskStatusName
+                    };
+
+                    dataContext.TaskStatus.Add(newTaskStatus);
+                    await dataContext.SaveChangesAsync();
+                }else if (existingTaskStatus != null)
+                {
+                    var projectTaskStatus = new ProjectTaskStatus
+                    {
+                        ProjectId = projectTaskStatusDto.ProjectId,
+                        TaskStatusId = existingTaskStatus.Id,
+                    };
+
+                    dataContext.ProjectTaskStatus.Add(projectTaskStatus);
+                    await dataContext.SaveChangesAsync();
+
+                    return true;
+                }
+            }
+
+
+            var newProjectTaskStatus = new ProjectTaskStatus
             {
                 ProjectId = projectTaskStatusDto.ProjectId,
-                TaskStatusId = projectTaskStatusDto.TaskStatusId
+                TaskStatusId = newTaskStatus.Id,
             };
 
-            dataContext.ProjectTaskStatus.Add(projectTaskStatus);
+            dataContext.ProjectTaskStatus.Add(newProjectTaskStatus);
             await dataContext.SaveChangesAsync();
+            
+
+           
 
             return true;
         }
+
 
         public async Task<bool> RemoveTaskStatusFromProjectAsync(long projectId, long taskStatusId)
         {

@@ -1,10 +1,11 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Project, ProjectEdit, ProjectStatus } from '../models/project.model';
+import { ISubproject, Project, ProjectEdit, ProjectStatus } from '../models/project.model';
 import { Member } from '../models/member.model';
 import { Attachment, ITask, ITaskStatus, Task, TaskDto } from '../models/task.model';
-import { Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
 import { GanttGroup, GanttItem } from '@worktile/gantt';
+import { Subproject } from '../models/subproject.model';
 
 @Injectable({
   providedIn: 'root'
@@ -63,6 +64,10 @@ export class ProjectService {
     return this.http.get<GanttItem[]>(this.url + "/Gantt/Tasks/" + projectId);
   }
 
+  addSubProject(projectDetails: Subproject) 
+  {
+    return this.http.post(this.url + "/Project/project/create",projectDetails);
+  }
   /*
   addTaskStatus(projectId: number, statusName: string) : Observable<any>
   {
@@ -94,7 +99,8 @@ export class ProjectService {
         deadline: new Date(),
         description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
         status: "ACTIVE",
-        leaders: []
+        leaders: [],
+        parentId: 1
       },
       {
         id: 2,
@@ -103,7 +109,8 @@ export class ProjectService {
         deadline: new Date(),
         description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
         status: "ACTIVE",
-        leaders: []
+        leaders: [],
+        parentId: 1
       },
       {
         id: 3,
@@ -112,7 +119,9 @@ export class ProjectService {
         deadline: new Date(),
         description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
         status: "ACTIVE",
-        leaders: []
+        leaders: [],
+        parentId: 1
+
       },
       {
         id: 4,
@@ -121,9 +130,16 @@ export class ProjectService {
         deadline: new Date(),
         description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
         status: "ACTIVE",
-        leaders: []
+        leaders: [],
+        parentId: 1
       },
     ];
+  }
+
+  // http://localhost:5002/api/Project/Subproject/1
+  getAllSubprojectsForProject(parentProjectId: number) : Observable<ISubproject[]>
+  {
+    return this.http.get<ISubproject[]>(this.url + "/Project/Subproject/" + parentProjectId);
   }
 
   /* Proslediti id projekta */
@@ -188,6 +204,8 @@ export class ProjectService {
       }
     ];
   }
+
+
 
   getProjectTaskStatus(projectId: number) : Observable<ITaskStatus[]>
   {

@@ -142,12 +142,14 @@
                 <div class="col py-2">
                     <h6 class="fw-normal d-inline" style="margin-right: 3%;">Status:</h6>
                     <div class="btn-group dropdown">
+                        <ng-container *ngIf="status">
                         <button type="button" 
                             class="btn btn-secondary dropdown-toggle rounded-pill text-dark" 
                             style="background-color: white; border: 1px solid grey;" 
                             data-bs-toggle="dropdown">
                             {{status.name}}
                         </button>
+                    </ng-container>
 
                         <ul class="dropdown-menu">
                             <li *ngFor="let status of taskStatus">
@@ -200,22 +202,24 @@
                 <div class="row">
                     <div class="col">
                         <div class="list-group">
-                            <ng-container *ngFor="let assignee of members">
-                                <div class="list-group-item mb-2 d-flex align-items-end"
-                                    [ngClass]="{'responsible': isResponsible(assignee.userId)}">
-                                    <div class="me-auto">
-                                        <img class="pic small-pic me-2" *ngIf="!assignee.profilePhotoPath"
-                                            src="assets/images/profilepic.png" alt="Default Profile Picture">
-                                        <img class="pic small-pic me-2" *ngIf="assignee.profilePhotoPath"
-                                            [src]="assignee.profilePhotoPath" alt="Profile Picture">
-                                        {{ assignee.firstName }} {{ assignee.lastName }}
-                                        <span class="responsible-text mx-5"
-                                            *ngIf="assignee.userId === task?.responsibleId">responsible</span>
+                            <ng-container *ngIf="members.length != 0">
+                                <ng-container *ngFor="let assignee of members">
+                                    <div class="list-group-item mb-2 d-flex align-items-end"
+                                        [ngClass]="{'responsible': isResponsible(assignee.userId)}">
+                                        <div class="me-auto">
+                                            <img class="pic small-pic me-2" *ngIf="!assignee.profilePhotoPath"
+                                                src="assets/images/profilepic.png" alt="Default Profile Picture">
+                                            <img class="pic small-pic me-2" *ngIf="assignee.profilePhotoPath"
+                                                [src]="assignee.profilePhotoPath" alt="Profile Picture">
+                                            {{ assignee.firstName }} {{ assignee.lastName }}
+                                            <span class="responsible-text mx-5"
+                                                *ngIf="assignee.userId === task?.responsibleId">responsible</span>
+                                        </div>
+                                        <div style="text-align: center; cursor: pointer;"
+                                            (click)="deleteMemberFromTask(assignee.userId)"><mat-icon>delete</mat-icon>
+                                        </div>
                                     </div>
-                                    <div style="text-align: center; cursor: pointer;"
-                                        (click)="deleteMemberFromTask(assignee.userId)"><mat-icon>delete</mat-icon>
-                                    </div>
-                                </div>
+                                </ng-container>
                             </ng-container>
                         </div>
                     </div>

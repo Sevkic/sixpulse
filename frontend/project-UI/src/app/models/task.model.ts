@@ -1,3 +1,5 @@
+import { ISubproject } from "./project.model";
+
 export class TaskBoard
 {
     taskId: number = 0;
@@ -7,12 +9,12 @@ export class TaskBoard
     status: string = "";
 }
 
-export class Task{
+export class Task {
     taskId: number = 0;
     name: string = "taskName";
     description: string = "taskDescription";
-    startTime : Date = new Date();
-    endTime : Date = new Date();
+    startTime: Date = new Date();
+    endTime: Date = new Date();
 
     parentProjectId: number = 0;
     priority: Priority = Priority.very_low;
@@ -23,31 +25,31 @@ export class Task{
 
     //Assignees ?
 
-    constructor(parentProjectId: number,taskId: number,name: string,priority: Priority,status: Status, process: number,type: Type,due: number){
+    constructor(parentProjectId: number, taskId: number, name: string, priority: Priority, status: Status, process: number, type: Type, due: number) {
         this.parentProjectId = parentProjectId;
         this.taskId = taskId;
-        this.name=name;
-        this.priority=priority;
-        this.status=status;
-        this.process=process;
+        this.name = name;
+        this.priority = priority;
+        this.status = status;
+        this.process = process;
         this.type = type;
         this.due = due;
     }
 }
-export enum Priority{ 
+export enum Priority {
     very_low = 'very_low',
     low = 'low',
     medium = 'medium',
     high = 'high',
     very_high = 'very_high'
 }
-export enum Status{
+export enum Status {
     past_due = 'past_due',
     in_progress = 'in_progress',
     on_hold = 'on_hold',
     done = 'done'
 }
-export enum Type{
+export enum Type {
     task = 'task',
     milestone = 'milestone'
 }
@@ -62,11 +64,13 @@ export interface TaskDto {
     name: string,
     projectId: number,
     statusId: number,
-    description : string
-    responsibleId : number
+    description: string,
+    responsibleId: number,
+    dueTime: number,
+    process: number
 }
 
-export interface ITask{
+export interface ITask {
     id: number;
     title: string;
     description: string;
@@ -98,13 +102,13 @@ export interface TaskMember{
     profilePhotoPath : string,
 }
 
-export interface ITodo{
+export interface ITodo {
     id: number;
     description: string;
     checked: boolean;
 }
 
-export interface ITaskStatus{
+export interface ITaskStatus {
     id: number,
     name: string,
     //color: string
@@ -116,4 +120,10 @@ export interface ITaskEdit
     description: string;
     deadline: Date;
     startline: Date;
+}
+
+export interface ISubprojectTasks
+{
+    subproject: ISubproject;
+    tasks: TaskDto[];
 }
