@@ -18,7 +18,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr *ngFor="let member of filtered">
+                        <tr *ngFor="let member of members">
                             <td>
                                 <input type="checkbox" (change)="checkMember(member.userId)" [checked]="isChecked(member.userId) ? 'checked' : ''">
                             </td>
@@ -34,6 +34,11 @@
                         </tr>
                     </tbody>
                 </table>
+            </div>
+            <div class="col">
+                <button class="btn btn-outline-white bg-white" (click)="prevPage()" [disabled]="currentPage === 1" [ngClass]="{ 'disabled-btn': currentPage === 1 }" > << </button>
+                <span class="mx-2">{{ currentPage }}</span>
+                <button class="btn btn-outline-white bg-white" (click)="nextPage()" [disabled]="currentPage === totalPages" [ngClass]="{ 'disabled-btn': currentPage === totalPages }"> >> </button>
             </div>
         </div>
     </div>

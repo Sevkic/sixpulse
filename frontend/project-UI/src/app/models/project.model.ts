@@ -28,3 +28,9 @@ export interface ProjectEdit
     deadline: Date;
     startline: Date;
 }
+
+export interface ISubproject
+{
+    id: number;
+    name: string;
+}

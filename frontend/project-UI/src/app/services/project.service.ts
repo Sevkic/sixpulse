@@ -1,9 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Project, ProjectEdit, ProjectStatus } from '../models/project.model';
+import { ISubproject, Project, ProjectEdit, ProjectStatus } from '../models/project.model';
 import { Member } from '../models/member.model';
 import { Attachment, ITask, ITaskStatus, Task, TaskDto } from '../models/task.model';
-import { Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
 import { GanttGroup, GanttItem } from '@worktile/gantt';
 
 @Injectable({
@@ -142,6 +142,12 @@ export class ProjectService {
         leaders: []
       },
     ];
+  }
+
+  // http://localhost:5002/api/Project/Subproject/1
+  getAllSubprojectsForProject(parentProjectId: number) : Observable<ISubproject[]>
+  {
+    return this.http.get<ISubproject[]>(this.url + "/Project/Subproject/" + parentProjectId);
   }
 
   /* Proslediti id projekta */

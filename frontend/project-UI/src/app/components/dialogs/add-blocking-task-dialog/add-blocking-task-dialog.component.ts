@@ -21,6 +21,10 @@ export class AddBlockingTaskDialogComponent {
 
   tasksWithCheckStatus: TasksWithCheckStatus[] = [];
   filtered: TaskDto[] = [];
+  blocked: TaskDto[];
+  pageSize: number = 5;
+  currentPage: number = 1;
+  totalPages: number;
 
   constructor(
     public dialogRef: DialogRef<string>, 
@@ -31,6 +35,8 @@ export class AddBlockingTaskDialogComponent {
     {
       this.tasksWithCheckStatus = data.possible_tasks.map((task: any) => ({ id: task.taskId, checked: false }));
       this.filtered = data.possible_tasks.map((task: TaskDto) => (task));
+      this.totalPages = Math.ceil(this.filtered.length / this.pageSize);
+      this.loadPage(this.currentPage);
     }
 
     checkTask(taskId: number): void {
@@ -121,6 +127,27 @@ export class AddBlockingTaskDialogComponent {
     else
     {
       this.filtered = this.data.possible_tasks.map((task: TaskDto) => (task));
+    }
+    this.loadPage(this.currentPage);
+  }
+
+  loadPage(page: number) {
+    const startIndex = (page - 1) * this.pageSize;
+    const endIndex = startIndex + this.pageSize;
+    this.blocked = this.filtered.slice(startIndex, endIndex);
+  }
+
+  nextPage() {
+    if (this.currentPage < Math.ceil(this.filtered.length / this.pageSize)) {
+        this.currentPage++;
+        this.loadPage(this.currentPage);
+    }
+  }
+
+  prevPage() {
+    if (this.currentPage > 1) {
+        this.currentPage--;
+        this.loadPage(this.currentPage);
     }
   }
 }

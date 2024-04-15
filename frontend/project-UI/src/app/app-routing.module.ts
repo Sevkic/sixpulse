@@ -17,6 +17,7 @@ import { NewTaskComponent } from './pages/new-task/new-task.component';
 import { TaskDetailsComponent } from './pages/task-details/task-details.component';
 import { PeopleComponent } from './pages/people/people.component';
 import { AuthGuard } from './pages/protected/auth.guard';
+import { TaskListViewComponent } from './components/task-list-view/task-list-view.component';
 
 
 const routes: Routes = [
@@ -51,6 +52,10 @@ const routes: Routes = [
       {
         path: "projects/project/:id",
         component: ProjectComponent
+      },
+      {
+        path: "projects/project/:id/tasks",
+        component: TaskListViewComponent
       },
       {
         path: "projects",

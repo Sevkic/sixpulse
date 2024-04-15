@@ -60,7 +60,7 @@ export class TaskDetailsComponent implements OnInit{
      this.loadingService.showLoader();
 
     this.taskId = Number(this.route.snapshot.paramMap.get('id'));
-    console.log(this.taskId);
+
     this.taskService.getTaskById(this.taskId).subscribe({
         next: (task) => {
             this.task = task;
