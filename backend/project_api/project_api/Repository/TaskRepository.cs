@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 using project_api.Data;
 using project_api.dto;
@@ -151,10 +152,10 @@ namespace project_api.Repository
         //TASK MEMBERS FUNCTIONS
         public async Task<List<User>> GiveAllMembersOfTask(long Id)
         {
-            
+
             var Task = await _dataContext.Tasks.FirstOrDefaultAsync(t => t.TaskId == Id);
 
-            if(Task == null)
+            if (Task == null)
             {
                 return null;
             }
@@ -220,8 +221,8 @@ namespace project_api.Repository
         public async Task<List<Models.Task>> GetTasksForProject(long projectId, TaskFilterDto filter)
         {
             var tasksQuery = _dataContext.Tasks
-                                .Include(t => t.Project) 
-                                .Include(t => t.Status) 
+                                .Include(t => t.Project)
+                                .Include(t => t.Status)
                                 .Where(t => t.Project.Id == projectId);
 
             if (filter != null)
@@ -273,9 +274,9 @@ namespace project_api.Repository
         {
             try
             {
-                var newStatus = new Models.TaskStatus { Name = status }; 
-                _dataContext.TaskStatus.Add(newStatus); 
-                await _dataContext.SaveChangesAsync(); 
+                var newStatus = new Models.TaskStatus { Name = status };
+                _dataContext.TaskStatus.Add(newStatus);
+                await _dataContext.SaveChangesAsync();
                 return true;
             }
             catch
@@ -334,8 +335,8 @@ namespace project_api.Repository
                                                 .Include(lt => lt.FirstTask)
                                                 .Include(lt => lt.SecondTask)
                                                 .Select(y => y.SecondTask);
-                                                
-            if (tasks == null )
+
+            if (tasks == null)
             {
                 return null;
             }
@@ -415,7 +416,7 @@ namespace project_api.Repository
                     }
                 }
 
-                if(taskDto.Blocking != null && taskDto.Blocking.Any())
+                if (taskDto.Blocking != null && taskDto.Blocking.Any())
                 {
                     var blocking = await _dataContext.Tasks
                         .Where(t => taskDto.Blocking.Contains(t.TaskId))
@@ -439,7 +440,7 @@ namespace project_api.Repository
                     }
                 }
 
-              
+
 
                 var addedTaskDto = _mapper.Map<AddTaskToProjectDto>(task);
                 return addedTaskDto;
@@ -495,7 +496,7 @@ namespace project_api.Repository
                                                 .Include(lt => lt.ToTask)
                                                 .Select(y => y.FromTask);
 
-            if(tasks == null)
+            if (tasks == null)
             {
                 return null;
             }
@@ -522,11 +523,112 @@ namespace project_api.Repository
         {
             var blocked = _dataContext.BlockedTasks.FirstOrDefault(t => t.FromTaskId == blockedTask.FromTaskId && t.ToTaskId == blockedTask.ToTaskId);
 
-            if(blocked != null)
+            if (blocked != null)
             {
                 _dataContext.BlockedTasks.Remove(blocked);
                 _dataContext.SaveChanges();
             }
+        }
+
+        public async Task<List<GanntTaskDto>> getAllTasksForProjects(long id)
+        {
+
+            var existingProject = await _dataContext.Project.FirstOrDefaultAsync(t => t.Id == id);
+
+            if (existingProject == null)
+            {
+                return null;
+            }
+
+
+            var tasks = await _dataContext.Tasks
+            .Include(t => t.Project)
+            .Include(t => t.LinkedTasks)
+            .Where(t => t.Project.Id == id || t.Project.parent.Id == id)
+            .Select(t => new GanntTaskDto
+            {
+                id = t.TaskId.ToString(),
+                title = t.Name,
+                start = new DateTimeOffset(t.StartTime).ToUnixTimeSeconds(),
+                end = new DateTimeOffset(t.EndTime).ToUnixTimeSeconds(),
+                group_id = t.Project.Id.ToString(),
+                links = t.BlockedTasks.Select(lt => lt.ToTaskId.ToString()).ToArray(),
+                progress = (float?)(t.Todos.Count(todo => todo.Checked) / (float)t.Todos.Count())
+            })
+            .ToListAsync();
+
+            return tasks;
+        }
+
+        public async Task<bool> updateDateOfTask(long taskId, long start, long end)
+        {
+            var task = _dataContext.Tasks.FirstOrDefault(t => t.TaskId == taskId);
+
+            if (task == null)
+            {
+                return false;
+            }
+
+            task.StartTime = DateTimeOffset.FromUnixTimeSeconds(start).DateTime;
+            task.EndTime = DateTimeOffset.FromUnixTimeSeconds(end).DateTime;
+
+            await _dataContext.SaveChangesAsync();
+            return true;
+        }
+
+        private float CalculateProgress(ICollection<Todos> todos)
+        {
+            if (todos == null || todos.Count == 0)
+            {
+                return 0;
+            }
+
+            // Broj odrađenih to-do stavki
+            int completedTodos = todos.Count(t => t.Checked);
+
+            // Ukupan broj to-do stavki
+            int totalTodos = todos.Count;
+
+            // Izračunajte procenat završenosti
+            float progress = (float)completedTodos / totalTodos;
+
+            return progress;
+        }
+
+        public async Task<Models.Task>? UpdateAsync(long Id, Models.Task task)
+        {
+            var existingTask = await _dataContext.Tasks
+                .Include(t => t.Status)
+                .FirstOrDefaultAsync(t => t.TaskId == Id);
+
+            if (existingTask == null)
+            {
+                return null;
+            }
+
+            existingTask.Name = task.Name;
+            existingTask.StartTime = task.StartTime;
+            existingTask.EndTime = task.EndTime;
+            existingTask.Description = task.Description;
+            await _dataContext.SaveChangesAsync();
+
+            return existingTask;
+        }
+
+        public async Task<bool> UpdateResponsible(long taskId, long userId)
+        {
+            var task = _dataContext.Tasks.FirstOrDefault(t => t.TaskId == taskId);
+            var user = _dataContext.User.FirstOrDefault(u => u.UserId == userId);
+
+            if (task == null || user == null)
+            {
+                return false;
+            }
+
+            task.ResponsibleUserId = user.UserId;
+
+            await _dataContext.SaveChangesAsync();
+            return true;
         }
     }
 }

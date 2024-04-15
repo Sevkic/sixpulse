@@ -4,7 +4,7 @@ import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Project } from '../../../models/project.model';
 import { ReactiveFormsModule } from '@angular/forms';
 import { FormsModule } from '@angular/forms';
-import { Dialog } from '@angular/cdk/dialog';
+import { Dialog, DialogRef } from '@angular/cdk/dialog';
 import { Subproject } from '../../../models/subproject.model';
 import { Router } from '@angular/router';
 import { ActivatedRoute } from '@angular/router';
@@ -32,7 +32,7 @@ export class AddSubprojectDialogComponent {
   };
   
   constructor(
-    public dialogRef: Dialog,
+    public dialogRef: DialogRef,
     private projectService: ProjectService,
     private router: Router,
     private route: ActivatedRoute,
@@ -50,7 +50,7 @@ export class AddSubprojectDialogComponent {
     this.projectService.addSubProject(this.projectDetails).subscribe(
       (response) => {
         console.log('Novi podprojekat uspešno dodat:', response);
-        this.dialogRef.afterAllClosed;
+        this.dialogRef.close(true);
       }
     );
   }

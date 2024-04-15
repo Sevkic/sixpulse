@@ -16,6 +16,8 @@ namespace project_api.Models.DTOs
         public long StatusId { get; set; }
         public string Description { get; set; }
         public long ResponsibleId { get; set; }
+        public int DueTime { get; set; }
+        public int process { get; set; }
 
     }
 }

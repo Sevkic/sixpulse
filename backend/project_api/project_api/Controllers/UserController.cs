@@ -7,17 +7,19 @@ using project_api.Services;
 
 namespace project_api.Controllers
 {
-    [Authorize]
+    //[Authorize]
     [Route("api/User")]
     [ApiController]
     public class UserController : ControllerBase
     {
 
         private readonly IUserService userService;
+        private readonly FileService fileService;
         
-        public UserController(IUserService userService)
+        public UserController(IUserService userService, FileService fileService)
         {
             this.userService = userService;
+            this.fileService = fileService;
         }
 
         [HttpGet]
@@ -86,6 +88,15 @@ namespace project_api.Controllers
             }
 
             return Ok(users);
+        }
+
+        [HttpPost]
+        [Route("user/{Id:long}/upload")]
+        public void uploadUserFile([FromRoute] long Id, IFormFile file)
+        {
+            String path = "..\\..\\..\\..\\Files\\User\\" + Id;
+
+            fileService.SaveFile(file, path, Id, Models.EntityAttachmentType.User);
         }
     }
 }

@@ -12,6 +12,7 @@ namespace project_api.Interfaces.ServiceInterface
         public Task<Models.Task> GetByIdAsync(long Id);
         Task<List<Models.Task>> GetTasksForProject(long Id, TaskFilterDto filter);
         Task<AddTaskToProjectDto> AddTaskToProjectAsync(AddTaskToProjectDto taskDTO);
+        public Task<Models.Task>? UpdateAsync(long Id, Models.Task task);
 
 
         // TASK TODOS FUNCTIONS
@@ -24,8 +25,7 @@ namespace project_api.Interfaces.ServiceInterface
         public Task<List<User>> GiveAllMembersOfTask(long Id);
         public Task<User> AddMemberToTask(long UserId, long TaskId);
         public Task<User> DeleteMemberAsync(long UserId, long TaskId);
-
-
+        public Task<bool> UpdateResponsible(long taskId, long userId);
 
 
         Task<List<Models.TaskStatus>> GetAllTaskStatuses();
@@ -44,5 +44,11 @@ namespace project_api.Interfaces.ServiceInterface
         List<Models.Task> getBlockedTaskBy(long taskId);
         void blockTask(BlockedTaskDto blockedTask);
         void unblockTask(BlockedTaskDto blockedTask);
+
+        // GANTT FUNCTIONS
+        Task<List<GanntTaskDto>> getAllTasksForProjects(long id);
+        Task<bool> updateDateOfTask(long taskId, long start, long end);
+
+
     }
 }

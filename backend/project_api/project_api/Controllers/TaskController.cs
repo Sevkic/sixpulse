@@ -95,7 +95,9 @@ namespace project_api.Controllers
                     ProjectId = task.Project != null ? task.Project.Id : 0, // Provera da li je Project null pre pristupa Id-u
                     StatusId = task.Status != null ? task.Status.Id : 0, // Provera da li je Status null pre pristupa Id-u
                     Description = task.Description,
-                    ResponsibleId = task.ResponsibleUserId ?? 0 // Korišćenje null-coalescing operatora za rukovanje null vrednostima
+                    ResponsibleId = task.ResponsibleUserId ?? 0, // Korišćenje null-coalescing operatora za rukovanje null vrednostima
+                    DueTime = (int)(task.EndTime - DateTime.Now).TotalDays,
+                    process = task.Todos != null ? (task.Todos.ToList().Count / task.Todos.Where(t => t.Checked).ToList().Count) * 100 : 0,
                 };
                 taskDtos.Add(taskDto);
             }
@@ -149,11 +151,11 @@ namespace project_api.Controllers
             var isUpdated = await _taskService.SetTaskStatus(taskId, statusId);
             if (isUpdated)
             {
-                return Ok("Activity status successfully updated.");
+                return Ok(new { message = "Activity status successfully updated." });
             }
             else
             {
-                return NotFound("Activity not found.");
+                return NotFound(new { message = "Activity not found." });
             }
         }
 
@@ -286,6 +288,26 @@ namespace project_api.Controllers
         public List<Attachment> getAttachments(long taskId)
         {
             return attachmentService.GetAttachmentsForTask(taskId);
+        }
+
+
+        [HttpPut]
+        [Route("{Id:long}")]
+        public async Task<IActionResult> Update([FromRoute] long Id, [FromBody] UpdateTaskDto updateRequest)
+        {
+            var TaskDomainModel = mapper.Map<Models.Task>(updateRequest);
+
+            TaskDomainModel = await _taskService.UpdateAsync(Id, TaskDomainModel);
+
+            if (TaskDomainModel == null)
+            {
+                return NotFound();
+            }
+
+            //convert Domain Model to DTO
+            var taskDto = mapper.Map<UpdateTaskDto>(TaskDomainModel);
+
+            return Ok(taskDto);
         }
     }
 }

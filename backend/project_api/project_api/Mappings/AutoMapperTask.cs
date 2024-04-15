@@ -13,7 +13,9 @@ namespace project_api.Mappings
                 .ForMember(dest => dest.ProjectId, opt => opt.MapFrom(src => src.Project.Id))
                 .ForMember(dest => dest.StatusId, opt => opt.MapFrom(src => src.Status.Id))
                 .ForMember(dest => dest.Priority, opt => opt.MapFrom(src => (PriorityEnum)src.Priority))
-                .ForMember(dest => dest.ResponsibleId, opt => opt.MapFrom(src => src.ResponsibleUserId));
+                .ForMember(dest => dest.ResponsibleId, opt => opt.MapFrom(src => src.ResponsibleUserId))
+                .ForMember(dest => dest.DueTime, opt => opt.Ignore())
+                .ForMember(dest => dest.process, opt => opt.Ignore());
 
             CreateMap<TaskDto, Models.Task>()
                 .ForMember(dest => dest.Project, opt => opt.MapFrom(src => new Project { Id = src.ProjectId }))
@@ -22,6 +24,18 @@ namespace project_api.Mappings
                 .ForMember(dest => dest.ResponsibleUserId, opt => opt.MapFrom(src => src.ResponsibleId));
 
             CreateMap<User, TaskMembersInfoDto>().ReverseMap();
+
+            CreateMap<UpdateTaskDto, Models.Task>()
+                .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.name))
+                .ForMember(dest => dest.Description, opt => opt.MapFrom(src => src.description))
+                .ForMember(dest => dest.StartTime, opt => opt.MapFrom(src => src.startline))
+                .ForMember(dest => dest.EndTime, opt => opt.MapFrom(src => src.deadline));
+
+            CreateMap<Models.Task, UpdateTaskDto>()
+                .ForMember(dest => dest.name, opt => opt.MapFrom(src => src.Name))
+                .ForMember(dest => dest.description, opt => opt.MapFrom(src => src.Description))
+                .ForMember(dest => dest.startline, opt => opt.MapFrom(src => src.StartTime))
+                .ForMember(dest => dest.deadline, opt => opt.MapFrom(src => src.EndTime));
         }
     }
 }

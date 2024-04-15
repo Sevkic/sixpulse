@@ -11,6 +11,7 @@ namespace project_api.Interfaces.RepositoryInterface
 
         Task<List<Models.Task>> GetAllTasksForUserAsync(long UserId, string? filterName, int pageNumber = 1, int pageSize = 1000);
         public Task<Models.Task> GetByIdAsync(long Id);
+        public Task<Models.Task>? UpdateAsync(long Id, Models.Task task);
 
         // TODOS FUNCTIONS
 
@@ -24,6 +25,7 @@ namespace project_api.Interfaces.RepositoryInterface
         public Task<List<User>> GiveAllMembersOfTask(long Id);
         public Task<User> AddMemberToTask(long UserId,long TaskId);
         public Task<User> DeleteMemberAsync(long UserId,long TaskId);
+        public Task<bool> UpdateResponsible(long taskId, long userId);
 
 
         public System.Threading.Tasks.Task SaveChangesAsync();
@@ -46,5 +48,10 @@ namespace project_api.Interfaces.RepositoryInterface
         List<Models.Task> getBlockedTasksBy(long taskId);
         void blockTask(BlockedTaskDto blockedTask);
         void unblockTask(BlockedTaskDto blockedTask);
+
+        // GANTT FUNCTIONS
+
+        Task<List<GanntTaskDto>> getAllTasksForProjects(long id);
+        Task<bool> updateDateOfTask(long taskId, long start, long end);
     }
 }

@@ -15,6 +15,7 @@ export class ProjectComponent implements OnInit{
   projectService: ProjectService = inject(ProjectService);
   project?: Project | undefined;
   projectId: number = 0;
+  childRefresh: boolean = false;
 
   constructor(private route: ActivatedRoute, public dialog: Dialog, private addSubProject : AddSubprojectDialogComponent){
   }
@@ -59,7 +60,15 @@ export class ProjectComponent implements OnInit{
     });
 
     dialogRef.closed.subscribe(result => {
-      console.log('The dialog was closed');
+      if(result)
+      {
+        console.log('The dialog was closed YES');
+        this.childRefresh = !this.childRefresh; ////////////// problematicno
+      }
+      else
+      {
+        console.log('The dialog was closed NO');
+      }
     });
   }
 

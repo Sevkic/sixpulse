@@ -1,7 +1,7 @@
 .container {
     background: url('./../../components/Images/shape.png') center center/cover no-repeat;
     height: 100vh;
-    width: 100%;
+    max-width: 100%;
     
     display: flex;
     align-items: center;
@@ -11,8 +11,9 @@
 .form {
     width: 600px;
     display: flex;
-    flex-direction: column; /* Assuming the form elements stack vertically */
-    align-items: center; /* Center form items horizontally */
+    flex-direction: column; 
+    align-items: center; 
+    position: relative;
 }
 
 .logo {
@@ -21,7 +22,7 @@
     max-height: 100%;
     height: 120px;
     width: 100%;
-    align-self: center; /* Align the logo vertically in the flex container */
+    align-self: center; 
 }
 
 .formContainer {
@@ -46,7 +47,7 @@
 }
 
 #username {
-    padding: 5px 0px 5px 12px; /* Adjust padding to position placeholder text */
+    padding: 5px 0px 5px 12px;
     border-radius: 4px;
     border: none;
     background-color: #DCDCDC;
@@ -86,8 +87,19 @@
     font-size: 12px;
 }
 
+.wrong-password {
+    font-size: 13px;
+    color: red;
+    font-weight: 600;
+    position: absolute;
+    bottom: 150px;
+    padding-left: 4px;
+    display: block;
+}
+
 .buttons {
     margin-top: 20px;
+    margin-bottom: 90px;
     display: flex;
     align-items: center;
     justify-content: space-between;

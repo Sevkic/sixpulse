@@ -137,7 +137,6 @@ namespace project_api.Data
                         Email = "john@gmail.com",
                         ProfilePhotoPath = "",
                         GlobalRole = _dataContext.GlobalRole.FirstOrDefault(gr => gr.Name == "ADMIN"),
-
                     },
                     new User
                     {

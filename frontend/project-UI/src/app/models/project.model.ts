@@ -32,3 +32,9 @@ export interface ProjectEdit
     startline: Date;
     parentId: number;
 }
+
+export interface ISubproject
+{
+    id: number;
+    name: string;
+}
