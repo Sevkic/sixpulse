@@ -58,7 +58,7 @@ namespace project_api.Repository
             }
 
             var ownerRoleId = await dataContext.ProjectRoleType
-               .Where(rt => rt.Name == "Owner")
+               .Where(rt => rt.Id == 2)
                .Select(rt => rt.Id)
                .FirstOrDefaultAsync();
 
@@ -89,7 +89,7 @@ namespace project_api.Repository
                 projectsQuery = projectsQuery.Where(p => p.project.Status.Id == projectFilter.ProjectStatusId.Value);
             }
 
-            if (projectFilter.OwnerId.HasValue)
+            if (projectFilter.OwnerId.HasValue && projectFilter.OwnerId != 0)
             {
                 projectsQuery = projectsQuery.Where(p => p.RoleType.Id == ownerRoleId && p.user.UserId == projectFilter.OwnerId.Value);
             }

@@ -79,7 +79,7 @@ export class ProjectService {
   }
 
   // http://localhost:5002/api/Project/User/filter?UserId=1
-  getAllProjects(title: string = '', startDate: string = '', endDate: string = '', projectStatusId: number = 0): Observable<Project[]> {
+  getAllProjects(title: string = '', startDate: string = '', endDate: string = '', projectStatusId: number = 0,managerId : number = 0): Observable<Project[]> {
     let url = `${this.baseUrl}/Project/User/filter?UserId=1`;
 
     if (title) {
@@ -94,8 +94,11 @@ export class ProjectService {
     if (projectStatusId) {
       url += `&ProjectStatusId=${projectStatusId}`;
     }
-    console.log(url)
+    if (managerId) {
+      url += `&OwnerId=${managerId}`;
+    }
 
+    console.log(url)
     return this.http.get<Project[]>(url);
   }
 

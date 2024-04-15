@@ -1,9 +1,19 @@
 import { Component, EventEmitter, Inject, OnInit, Output, inject } from '@angular/core';
 import { ProjectService } from '../../services/project.service';
+import { UserService } from '../../services/user.service';
 
 interface Status{
   id : number,
   name : string
+}
+
+interface Manager{
+  userId : number,
+  firstName : string,
+  lastName : string,
+  username : string,
+  email : string,
+  profilePhotoPath : string,
 }
 
 
@@ -18,12 +28,15 @@ export class DetectFilterExpandableBarProjectsComponent implements OnInit{
 
   expanded = false;
   statuses : Status[] = []
+  managers : Manager[] = []
   projectService : ProjectService = inject(ProjectService)
+  userService : UserService = inject(UserService)
   
   title: string = '';
   startdate: string = '';
   enddate: string = '';
   status : number = 0;
+  managerId : number = 0;
 
   constructor() { }
 
@@ -32,6 +45,16 @@ export class DetectFilterExpandableBarProjectsComponent implements OnInit{
     this.projectService.getAllProjectStatuses().subscribe({
       next : (statuses) => {
         this.statuses = statuses
+      },
+      error : (error) => {
+        console.log(error)
+      }
+    })
+
+    this.userService.getAllManagers().subscribe({
+      next : (managers) => {
+        console.log(managers)
+        this.managers = managers
       },
       error : (error) => {
         console.log(error)
@@ -58,8 +81,10 @@ export class DetectFilterExpandableBarProjectsComponent implements OnInit{
       title: this.title,
       startdate: this.startdate,
       enddate: this.enddate,
-      status: this.status
+      status: this.status,
+      manager : this.managerId
     }
+    console.log(data)
     this.eventEmitter.emit(data);
   }
 }

@@ -134,7 +134,9 @@ export class ProjectsComponent implements OnInit {
       data.title,
       data.startdate,
       data.enddate,
-      data.status).subscribe({
+      data.status,
+      data.manager
+    ).subscribe({
       next : (projects) => {
         this.projects = projects
       },

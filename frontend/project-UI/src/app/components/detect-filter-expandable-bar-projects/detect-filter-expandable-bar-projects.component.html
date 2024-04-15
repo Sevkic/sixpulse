@@ -27,6 +27,15 @@
                 </div>
                 <div class="col-md-6">
                     <div class="input-group mb-3">
+                        <span class="input-group-text">Project Manager</span>
+                        <select class="form-select" aria-label="status" [(ngModel)]="managerId">
+                            <option value="0" >All</option>
+                            <option value="{{manager.userId}}" *ngFor="let manager of managers">{{manager.firstName + " " + manager.lastName}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="input-group mb-3">
                         <span class="input-group-text">End Date</span>
                         <input type="date" class="form-control" aria-label="endDate" [(ngModel)]="enddate">
                     </div>
