@@ -19,6 +19,7 @@ import { PeopleComponent } from './pages/people/people.component';
 import { AuthGuard } from './pages/protected/auth.guard';
 import { TaskListViewComponent } from './components/task-list-view/task-list-view.component';
 
+import { AddSubprojectDialogComponent } from './components/dialogs/add-subproject-dialog/add-subproject-dialog.component';
 
 const routes: Routes = [
   {
@@ -66,6 +67,14 @@ const routes: Routes = [
         path: "home/tasks/task/:id/details",
         component: TaskDetailsComponent
       },
+      {
+        path: "projects/project/:id",
+        component: AddSubprojectDialogComponent
+      },
+      {
+        path: "projects/project/:id/add-subproject",
+        component: AddSubprojectDialogComponent
+      }
     ]
   },
   {

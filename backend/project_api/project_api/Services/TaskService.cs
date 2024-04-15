@@ -165,5 +165,9 @@ namespace project_api.Services
         {
             return await _taskRepository.UpdateAsync(Id, task);
         }
+        public Task<List<TaskDto>> GetTasksByTaskStatusId(long taskStatusId, long projectId)
+        {
+            return _taskRepository.GetTasksByTaskStatusId(taskStatusId, projectId);
+        }
     }
 }

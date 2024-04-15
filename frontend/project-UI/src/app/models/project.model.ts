@@ -6,6 +6,7 @@ export class Project {
     description: string = "";
     startline: Date = new Date();
     leaders: Leader[] = [];
+    parentId = -1;
  }
  
  export interface Leader {
@@ -27,6 +28,7 @@ export interface ProjectEdit
     description: string;
     deadline: Date;
     startline: Date;
+    parentId: number;
 }
 
 export interface ISubproject
