@@ -97,20 +97,20 @@ export class ProjectsComponent implements OnInit {
   }
 
   openAccordionTab(searchTerm: string): void {
-    const activeProjectIndex = this.projects.findIndex(project => project.status === "ACTIVE" && project.name.toLowerCase().includes(searchTerm.toLowerCase()));
-    const holdProjectIndex = this.projects.findIndex(project => project.status === "ON HOLD" && project.name.toLowerCase().includes(searchTerm.toLowerCase()));
-    const closedProjectIndex = this.projects.findIndex(project => project.status === "CLOSED" && project.name.toLowerCase().includes(searchTerm.toLowerCase()));
+    const activeProjectIndex = this.projects.some(project => project.status === "ACTIVE" && project.name.toLowerCase().includes(searchTerm.toLowerCase()));
+    const holdProjectIndex = this.projects.some(project => project.status === "ON HOLD" && project.name.toLowerCase().includes(searchTerm.toLowerCase()));
+    const closedProjectIndex = this.projects.some(project => project.status === "CLOSED" && project.name.toLowerCase().includes(searchTerm.toLowerCase()));
   
     this.activeIndex = [];
   
-    if (activeProjectIndex !== -1) {
-      this.activeIndex.push(activeProjectIndex);
+    if (activeProjectIndex) {
+      this.activeIndex.push(0);
     } 
-    if (holdProjectIndex !== -1) {
-      this.activeIndex.push(holdProjectIndex);
+    if (holdProjectIndex) {
+      this.activeIndex.push(1);
     } 
-    if (closedProjectIndex !== -1) {
-      this.activeIndex.push(closedProjectIndex);
+    if (closedProjectIndex) {
+      this.activeIndex.push(2);
     } 
   }
 
