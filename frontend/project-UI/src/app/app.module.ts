@@ -56,6 +56,9 @@ import { TaskListViewComponent } from './components/task-list-view/task-list-vie
 
 import { EditTaskDialogComponent } from './components/dialogs/edit-task-dialog/edit-task-dialog.component';
 import { AddSubprojectDialogComponent } from './components/dialogs/add-subproject-dialog/add-subproject-dialog.component';
+import { AccordionModule } from 'primeng/accordion';
+import { TableModule } from 'primeng/table';
+import { DetectFilterExpandableBarProjectsComponent } from './components/detect-filter-expandable-bar-projects/detect-filter-expandable-bar-projects.component';
 
 @NgModule({
   declarations: [
@@ -86,6 +89,8 @@ import { AddSubprojectDialogComponent } from './components/dialogs/add-subprojec
     PeopleComponent,
     AddUserDialogComponent,
     EditTaskDialogComponent,
+    DetectFilterExpandableBarProjectsComponent,
+    EditTaskDialogComponent,
     TaskListViewComponent,
     AddSubprojectDialogComponent
   ],
@@ -107,7 +112,9 @@ import { AddSubprojectDialogComponent } from './components/dialogs/add-subprojec
     NgxGanttModule,
     HttpClientModule,
     DraggableModule,
-    FormsModule
+    FormsModule,
+    AccordionModule,
+    TableModule
   ],
   providers: [
     provideClientHydration(),

@@ -1,151 +1,78 @@
-
 <div class="container">
     <a href="">Projects</a>
     <div class="header d-flex justify-content-between align-items-center">
-        
-        <div class="float-start">
-            <h3 class="fw-light">Projects</h3>
-        </div>
-        <input type="text" (keyup)="filter($event)" placeholder="Search projects by name" id="search">
-        <div class="float-end">
-            <button mat-flat-button color="primary">+Add projects</button>
-        </div>
+      <div class="float-start">
+        <h3 class="fw-light">Projects</h3>
+      </div>
     </div>
-    
-    <div class="filter">
-        <app-detect-filter-expandable-bar></app-detect-filter-expandable-bar>
-    </div>
-    
-    <div *ngFor="let status of statusi; let i= index">
-        <!-- active-->
-        <div class="red align-items-center d-flex justify-content-between" *ngIf="status=='Active'" (click)="show(i)">
-            <div>
-              <span>{{status+ " ("+active.length+")"}}</span>
-            </div>
-            <div>
-              <span>></span>
-            </div>
-        </div>
-        <!-- on hold-->
-        <div class="red align-items-center d-flex justify-content-between" *ngIf="status=='On hold'" (click)="show(i)">
-          <div>
-            <span>{{status+ " ("+onHold.length+")"}}</span>
-          </div>
-          <div>
-            <span>></span>
-          </div>
-        </div>
-        <!-- closed-->
-        <div class="red align-items-center d-flex justify-content-between" *ngIf="status=='Closed'" (click)="show(i)">
-          <div>
-            <span>{{status+ " ("+closed.length+")"}}</span>
-          </div>
-          <div>
-            <span>></span>
-          </div>
-        </div>
 
-        <div *ngIf="prikaz[i] && status=='Active'" class="table-responsive">
-            <table class="table">
-            <thead>
-              <tr>
-                <th (click)="sortTable('title',active)" scope="col">Title
-                  <span *ngIf="isDesc('title')" >&darr;</span>
-                  <span *ngIf="isAsc('title')">&uarr;</span>
-                </th>
-                <th (click)="sortTable('started',active)" scope="col">Started
-                  <span *ngIf="isDesc('started')">&darr;</span>
-                  <span *ngIf="isAsc('started')">&uarr;</span>
-                </th>
-                <th (click)="sortTable('deadline',active)" scope="col">Deadline
-                  <span *ngIf="isDesc('deadline')">&darr;</span>
-                  <span *ngIf="isAsc('deadline')">&uarr;</span>
-                </th>
-                <th scope="col">Owner</th>
-                <th scope="col"></th>
-              </tr>
-              </thead>
-              <tbody>
-                <tr *ngFor="let a of active">
-                  <td>{{a.name}}</td>
-                  <td>{{a.startline | date: 'MMMM/dd/yyyy'}}</td>
-                  <td>{{a.deadline | date: 'MMMM/dd/yyyy'}}</td>
-                  <td><img src="assets/images/profilepic.png" alt="nope"></td>
-                  <td><button mat-flat-button color="primary" routerLink="project/{{a.id}}">View</button></td>
-                </tr>
-              </tbody>
-            </table>
-        </div>
-
-        <div *ngIf="prikaz[i] && status=='On hold'" class="table-responsive">
-            <table class="table">
-            <thead>
-              <tr>
-                <th (click)="sortTable('title',onHold)" scope="col">Title
-                  <span *ngIf="isDesc('title')" >&darr;</span>
-                  <span *ngIf="isAsc('title')">&uarr;</span>
-                </th>
-                <th (click)="sortTable('started',onHold)" scope="col">Started
-                  <span *ngIf="isDesc('started')">&darr;</span>
-                  <span *ngIf="isAsc('started')">&uarr;</span>
-                </th>
-                <th (click)="sortTable('deadline',onHold)" scope="col">Deadline
-                  <span *ngIf="isDesc('deadline')">&darr;</span>
-                  <span *ngIf="isAsc('deadline')">&uarr;</span>
-                </th>
-                <th scope="col">Owner</th>
-                <th scope="col"></th>
-              </tr>
-              </thead>
-              <tbody>
-                <tr *ngFor="let a of onHold">
-                  <td>{{a.name}}</td>
-                  <td>{{a.startline | date: 'MMMM/dd/yyyy'}}</td>
-                  <td>{{a.deadline | date: 'MMMM/dd/yyyy'}}</td>
-                  <td><img src="assets/images/profilepic.png" alt="nope"></td>
-                  <td><button mat-flat-button color="primary" routerLink="project/{{a.id}}">View</button></td>
-                </tr>
-              </tbody>
-            </table>
-        </div>
-
-        <div *ngIf="prikaz[i] && status=='Closed'" class="table-responsive">
-            <table class="table">
-            <thead>
-              <tr>
-                <th (click)="sortTable('title',closed)" scope="col">Title
-                  <span *ngIf="isDesc('title')" >&darr;</span>
-                  <span *ngIf="isAsc('title')">&uarr;</span>
-                </th>
-                <th (click)="sortTable('started',closed)" scope="col">Started
-                  <span *ngIf="isDesc('started')">&darr;</span>
-                  <span *ngIf="isAsc('started')">&uarr;</span>
-                </th>
-                <th (click)="sortTable('deadline',closed)" scope="col">Deadline
-                  <span *ngIf="isDesc('deadline')">&darr;</span>
-                  <span *ngIf="isAsc('deadline')">&uarr;</span>
-                </th>
-                <th scope="col">Owner</th>
-                <th scope="col"></th>
-              </tr>
-              </thead>
-              <tbody>
-                <tr *ngFor="let a of closed">
-                  <td>{{a.name}}</td>
-                  <td>{{a.startline | date: 'MMMM/dd/yyyy'}}</td>
-                  <td>{{a.deadline | date: 'MMMM/dd/yyyy'}}</td>
-                  <td><img src="assets/images/profilepic.png" alt="nope"></td>
-                  <td><button mat-flat-button color="primary" routerLink="project/{{a.id}}">View</button></td>
-                </tr>
-              </tbody>
-            </table>
-        </div>
-
+    <div class="header d-flex justify-content-between align-items-center">
+      <div class="filter my-3" style="width: 50%;">
+          <div class="input-group">
+              <span class="input-group-text">
+                  <mat-icon>search</mat-icon>
+              </span>
+              <input type="text" [(ngModel)]="searchTerm" (input)="searchTerm ? openAccordionTab(searchTerm) : resetAccordion()" class="form-control" placeholder="Search...">
+          </div>
+      </div>
+      <div class="float-end">
+          <button mat-flat-button color="primary">+Add projects</button>
+      </div>
   </div>
 
-
-
-
-</div>
-
-<!--<button mat-button routerLink="project/3">Projekat 3</button> -->
+    <div class="row mb-3">
+      <app-detect-filter-expandable-bar-projects (eventEmitter)="receiveDataFromFilter($event)"></app-detect-filter-expandable-bar-projects>
+    </div>
+    
+  
+    <p-accordion [multiple]="true" [activeIndex]="activeIndex">
+      <p-accordionTab [headerStyle]="{'text-decoration' : 'none','color' : 'black', 'border' : '1px solid grey'}" *ngFor="let status of statuses; let i = index" header="{{ status.name }}  ({{ getStatusProjectsCount(status.name) }})">
+        <p-table [value]="getProjectsByStatus(status.name)" [tableStyle]="{'min-width': '60rem'}">
+          <ng-template pTemplate="header">
+            <tr>
+              <th pSortableColumn="name" style="width:20%" class="py-1">
+                Name <p-sortIcon field="name" (click)="sortTable('name')"></p-sortIcon>
+              </th>
+              <th pSortableColumn="startline" style="width:20%" class="py-1">
+                Startline <p-sortIcon field="startline" (click)="sortTable('startline')"></p-sortIcon>
+              </th>
+              <th pSortableColumn="deadline" style="width:20%" class="py-1">
+                Deadline <p-sortIcon field="deadline" (click)="sortTable('deadline')"></p-sortIcon>
+              </th>
+              <th style="width:20%" class="py-1">Leaders</th>
+              <th style="width:20%" class="py-1"></th>
+            </tr>
+          </ng-template>
+          <ng-template let-project pTemplate="body">
+            <tr>
+                <td class="py-1">{{ project.name }}</td>
+                <td class="py-1">{{ formateDate(project.startline) }}</td>
+                <td class="py-1">{{ formateDate(project.deadline) }}</td>
+                <td class="py-1">
+                  <ng-container *ngIf="project.leaders && project.leaders.length > 0">
+                      <ng-container *ngFor="let leader of project.leaders">
+                          <img class="pic small-pic me-2"
+                              *ngIf="!leader.profilePicture || leader.profilePicture === ''"
+                              src="assets/images/profilepic.png"
+                              style="width: 13%; height: 13%; text-align: center;"
+                              alt="Default Profile Picture"
+                              matTooltip={{leader.username}}>
+                          <img class="pic small-pic me-2"
+                              style="width: 7%; height: 7%;"
+                              *ngIf="leader.profilePicture"
+                              [src]="leader.profilePicture"
+                              alt="Profile Picture">
+                      </ng-container>
+                  </ng-container>
+                  <ng-container *ngIf="!project.leaders || project.leaders.length === 0">
+                      No leaders
+                  </ng-container>
+              </td>
+                <td class="py-1"><button mat-flat-button color="primary" routerLink="project/{{project.id}}">View</button></td>
+            </tr>
+        </ng-template>
+        </p-table>
+      </p-accordionTab>
+    </p-accordion>
+  </div>
+  

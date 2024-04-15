@@ -13,8 +13,6 @@ import { Subproject } from '../models/subproject.model';
 export class ProjectService {
   private baseUrl = "http://localhost:5002/api";
 
-  private _url = "http://localhost:5002/api/Project/User/filter";
-
   private url = "http://localhost:5002/api";//Task/user/3/tasks
 
   constructor(protected http: HttpClient) { }
@@ -85,8 +83,28 @@ export class ProjectService {
     return this.http.delete(this.url + "/ProjectTask/project/" + projectId + "/status/" + statusId + "/delete");
   }
 
-  getAllProjects() : Observable<Project[]>{
-    return this.http.get<Project[]>(this._url + "?UserId=3");
+  // http://localhost:5002/api/Project/User/filter?UserId=1
+  getAllProjects(title: string = '', startDate: string = '', endDate: string = '', projectStatusId: number = 0,managerId : number = 0): Observable<Project[]> {
+    let url = `${this.baseUrl}/Project/User/filter?UserId=1`;
+
+    if (title) {
+      url += `&Title=${title}`;
+    }
+    if (startDate) {
+      url += `&StartDate=${startDate}`;
+    }
+    if (endDate) {
+      url += `&EndDate=${endDate}`;
+    }
+    if (projectStatusId) {
+      url += `&ProjectStatusId=${projectStatusId}`;
+    }
+    if (managerId) {
+      url += `&OwnerId=${managerId}`;
+    }
+
+    console.log(url)
+    return this.http.get<Project[]>(url);
   }
 
   /* Ako se uopste budu potprojekti dovlacili zasebno */
@@ -210,6 +228,12 @@ export class ProjectService {
   getProjectTaskStatus(projectId: number) : Observable<ITaskStatus[]>
   {
     return this.http.get<ITaskStatus[]>(this.url + "/ProjectStatus/projectstatus/" + projectId + "/taskstatuses");
+  }
+
+  // http://localhost:5002/api/ProjectStatus/projectstatus/get/allstatuses
+  getAllProjectStatuses() : Observable<any[]>
+  {
+    return this.http.get<any[]>(this.url + "/ProjectStatus/projectstatus/get/allstatuses");
   }
 
   // http://localhost:5002/api/Project/File/1

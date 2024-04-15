@@ -15,11 +15,13 @@ namespace project_api.Controllers
 
         private readonly IUserService userService;
         private readonly FileService fileService;
-        
-        public UserController(IUserService userService, FileService fileService)
+        private readonly IMapper mapper;
+
+        public UserController(IUserService userService, FileService fileService,IMapper mapper)
         {
             this.userService = userService;
             this.fileService = fileService;
+            this.mapper = mapper;
         }
 
         [HttpGet]
@@ -65,6 +67,22 @@ namespace project_api.Controllers
 
             return Ok(users);
         }
+
+        [HttpGet("ProjectManagers")]
+        public async Task<IActionResult> getAllProjectManagers()
+        {
+            var users = userService.getAllProjectManagers();
+
+            if (users == null)
+            {
+                return NotFound();
+            }
+
+            var usersDTO = mapper.Map<List<ManagerDto>>(users);
+
+            return Ok(usersDTO);
+        }
+
 
         [HttpGet("notOnProject")]
         public async Task<IActionResult> GetUsersNotOnProject(long projectId)
