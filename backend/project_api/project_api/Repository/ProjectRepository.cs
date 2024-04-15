@@ -33,7 +33,16 @@ namespace project_api.Repository
 
             var project = mapper.Map<Project>(projectDto);
 
-            project.Status = await dataContext.ProjectStatus.FirstOrDefaultAsync(a => a.Id == 1);
+            var statusId = projectDto.statusId;
+            if (statusId.HasValue)
+            {
+                project.Status = await dataContext.ProjectStatus.FirstOrDefaultAsync(a => a.Id == statusId);
+            }
+            else
+            {
+                project.Status = await dataContext.ProjectStatus.FirstOrDefaultAsync(a => a.Id == 1);
+            }
+
 
             if (projectDto.parentId.HasValue)
             {
@@ -113,6 +122,7 @@ namespace project_api.Repository
                 {
                     Id = group.Key,
                     Status = group.First().project.Status.Name,
+                    StatusId = group.First().project.Status.Id,
                     name = group.First().project.name,
                     deadline = group.First().project.deadline,
                     description = group.First().project.description,
@@ -275,7 +285,7 @@ namespace project_api.Repository
 
         public async Task<List<Project>> getSubprojectsForProject(long ProjectId)
         {
-            var subprojects = await dataContext.Project.Where(p => p.parent.Id == ProjectId).ToListAsync();
+            var subprojects = await dataContext.Project.Where(p => p.parent.Id == ProjectId).Include(p => p.Status).ToListAsync();
 
             if(subprojects == null)
             {

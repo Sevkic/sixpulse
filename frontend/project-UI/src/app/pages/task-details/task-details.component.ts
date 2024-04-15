@@ -1,6 +1,6 @@
 import { Component, OnInit, inject, numberAttribute } from '@angular/core';
 import { TaskService } from '../../services/task.service';
-import { ITodo, Task, TaskDto, TaskMember } from '../../models/task.model';
+import { Attachment, ITaskStatus, ITodo, Task, TaskDto, TaskMember } from '../../models/task.model';
 import { ActivatedRoute } from '@angular/router';
 import { formatDate } from '@angular/common';
 import { LoadingService } from '../../services/loading.service';
@@ -14,7 +14,8 @@ import { AddMemberToTaskDialogComponent } from '../../components/dialogs/add-mem
 import { AddBlockedByTaskDialogComponent } from '../../components/dialogs/add-blocked-by-task-dialog/add-blocked-by-task-dialog.component';
 import { AddBlockingTaskDialogComponent } from '../../components/dialogs/add-blocking-task-dialog/add-blocking-task-dialog.component';
 import { AddLinkedTaskDialogComponent } from '../../components/dialogs/add-linked-task-dialog/add-linked-task-dialog.component';
-
+import { FileSystemDirectoryEntry, FileSystemFileEntry, NgxFileDropEntry } from 'ngx-file-drop';
+import { EditTaskDialogComponent } from '../../components/dialogs/edit-task-dialog/edit-task-dialog.component';
 
 interface Assignee {
   userId: number;
@@ -39,9 +40,12 @@ export class TaskDetailsComponent implements OnInit{
   taskId: number = 0;
 
   public members: TaskMember[] = [];
-  public priorities : number[] = [1,2,3,4];
+  public priorities : number[] = [1,2,3];
   public todos: ITodo[] = [];
   public priority : number | undefined;
+  public attachments : Attachment[] = [];
+  public taskStatus: ITaskStatus[] = [];
+  public status: ITaskStatus = {id: 0, name: ""};
 
   public BlockingTasks: TaskDto[] = [];
   public BlockingBy: TaskDto[] = [];
@@ -56,10 +60,27 @@ export class TaskDetailsComponent implements OnInit{
      this.loadingService.showLoader();
 
     this.taskId = Number(this.route.snapshot.paramMap.get('id'));
-    console.log(this.taskId);
+
     this.taskService.getTaskById(this.taskId).subscribe({
         next: (task) => {
             this.task = task;
+            this.projectService.getProjectTaskStatus(this.task.projectId).subscribe(
+              {
+                next: (taskStatuses) => {
+                  this.taskStatus = taskStatuses;
+                  this.status = this.taskStatus[this.taskStatus.findIndex(s => s.id === this.task!.statusId)];
+                },
+                error: (response) => {
+                  console.log(response);
+                }
+              }
+            );
+        },
+        error: (error) => {
+          this.loadingService.hideLoader();
+          setTimeout(() => {
+            this.toastr.error('Error while fetching data');
+          },1000)
         },
         complete: () => {
           this.loadingService.hideLoader();
@@ -70,6 +91,17 @@ export class TaskDetailsComponent implements OnInit{
       {
         next: (todos) => {
           this.todos = todos;
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
+
+    this.taskService.getAllFilesForTask(this.taskId).subscribe(
+      {
+        next: (files) => {
+          this.attachments = files;
         },
         error: (response) => {
           console.log(response);
@@ -144,8 +176,28 @@ export class TaskDetailsComponent implements OnInit{
         },
         error: (err) => 
         {
+          // izbacuje gresku ali prolazi?
           this.toastr.error('Unsuccesfully changed priority for task');
           console.error('Error occurred while updating task priority:', err);
+        }
+      });
+    }
+  }
+
+  changeTaskStatus(newStatusId: number)
+  {
+    if(this.task !== undefined)
+    {
+      this.taskService.setTaskStatus(this.taskId, newStatusId).subscribe({
+        next: (response) => {
+          this.task!.statusId = newStatusId;
+          this.status = this.taskStatus[this.taskStatus.findIndex(s => s.id === newStatusId)];
+          this.toastr.success('Succesfully changed status for task');
+        },
+        error: (err) => 
+        {
+          this.toastr.error('Unsuccesfully changed status for task');
+          console.error('Error occurred while updating task status:', err);
         }
       });
     }
@@ -485,12 +537,99 @@ export class TaskDetailsComponent implements OnInit{
     }
   }
 
+  public dropped_files: NgxFileDropEntry[] = [];
+
+  public dropped(dropped_files: NgxFileDropEntry[]) 
+  {
+    for (const droppedFile of dropped_files) 
+    {
+      if (droppedFile.fileEntry.isFile) 
+      {
+        const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
+        fileEntry.file((file: File) => 
+        {
+          console.log(droppedFile.relativePath, file);
+          this.dropped_files.push(droppedFile);
+          this.uploadFile(file)
+        });
+      } 
+      else 
+      {
+        const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
+        console.log(droppedFile.relativePath, fileEntry);
+      }
+    }
+  }
+
+  uploadFile(file : File)
+  {
+    this.taskService.uploadTaskFile(this.taskId, file).subscribe(
+      response => {
+        this.taskService.getAllFilesForTask(this.taskId).subscribe(
+          {
+            next: (files) => {
+              this.attachments = files;
+            },
+            error: (response) => {
+              console.log(response);
+            }
+          }
+        );
+
+        this.toastr.success('File succesfully uploaded');
+      },
+      error => {
+        console.error('File succesfully uploaded', error);
+        this.toastr.error('File succesfully uploaded');
+      }
+    );
+  }
+
+  public fileOver(event: Event)
+  {
+    console.log(event);
+  }
+
+  public fileLeave(event: Event)
+  {
+    console.log(event);
+  }
+
+  public removeFile(attachmentId : number)
+  {
+    console.log(attachmentId)
+     this.taskService.deleteAttachment(attachmentId).subscribe(
+      response => {
+        this.toastr.success('File succesfully deleted');
+        this.taskService.getAllFilesForTask(this.taskId).subscribe(
+          {
+            next: (files) => {
+              this.attachments = files;
+            },
+            error: (response) => {
+              console.log(response);
+            }
+          }
+        );
+      })
+  }
+
+  openFileInNewTab(id: number) {
+    const newTab = window.open(`http://localhost:5002/api/Attachment/${id}`, '_blank');
+    if (newTab) {
+      newTab.focus();
+    } else {
+      alert('Pop-up blockers might prevent opening the file in a new tab.');
+    }
+  }
+
+
   formatStartDate(date: Date | undefined): string {
-    return date ? formatDate(date, 'yyyy-MM-dd HH:mm', 'en-US') : '';
+    return date ? formatDate(date, 'yyyy-MM-dd', 'en-US') : '';
   }
 
   formatEndDate(date: Date | undefined): string {
-    return date ? formatDate(date, 'yyyy-MM-dd HH:mm', 'en-US') : '';
+    return date ? formatDate(date, 'yyyy-MM-dd', 'en-US') : '';
   }
 
   getCompletionPercentage(): string {
@@ -525,19 +664,55 @@ export class TaskDetailsComponent implements OnInit{
   getImageUrl(priority: number): string {
     switch (priority) {
         case 1:
-            return '../../assets/images/priority-high.png';
+            return '../../assets/images/high-priority.svg';
         case 2:
-          return '../../assets/images/priority-medium.png';
+          return '../../assets/images/medium-priority.svg';
         case 3:
-          return '../../assets/images/priority-low.png';
-        case 4:
-          return '../../assets/images/priority-very low.png';
+          return '../../assets/images/low-priority.svg';
+        //case 4:
+        //  return '../../assets/images/priority-very low.png';
         default:
           return "";
             
     }
-}
+  }
+  openTaskToANewTab(taskId : number)
+  {
+    window.open(`/home/tasks/task/${taskId}/details`, '_blank');
+  }
 
+  openEditTaskDialog(): void {
+    const dialogRef = this.dialog.open(EditTaskDialogComponent, {
+      data: this.task
+    });
+  
+    dialogRef.afterClosed().subscribe(result => {
+      this.taskService.getTaskById(this.taskId).subscribe(
+      {
+        next: (task) => {
+          this.task = task;
+        },
+        error: (response) => {
+          console.log(response);
+        },
+      });
+    });
+  }
 
+  public setResponsibleMember(userIdString: string)
+  {
+    let userId = parseInt(userIdString);
 
+    this.taskService.updateResponsibleAssignee(this.taskId, userId).subscribe(
+      {
+        next: (response) => {
+          console.log("Successful update of responsible assignee!!!");
+          this.task!.responsibleId = userId;
+        },
+        error: (response) => {
+          console.log("Unsuccessful update of responsible assignee.");
+        }
+      }
+    );
+  }
 }

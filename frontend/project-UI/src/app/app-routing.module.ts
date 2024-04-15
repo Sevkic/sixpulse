@@ -15,6 +15,11 @@ import { BoardViewComponent } from './components/board-view/board-view.component
 import { TimelineViewComponent } from './components/timeline-view/timeline-view.component';
 import { NewTaskComponent } from './pages/new-task/new-task.component';
 import { TaskDetailsComponent } from './pages/task-details/task-details.component';
+import { PeopleComponent } from './pages/people/people.component';
+import { AuthGuard } from './pages/protected/auth.guard';
+import { TaskListViewComponent } from './components/task-list-view/task-list-view.component';
+
+import { AddSubprojectDialogComponent } from './components/dialogs/add-subproject-dialog/add-subproject-dialog.component';
 
 const routes: Routes = [
   {
@@ -34,6 +39,10 @@ const routes: Routes = [
         component: ProfileComponent
       },
       {
+        path: "people",
+        component: PeopleComponent
+      },
+      {
         path: "projects/project/:id/details",
         component: ProjectDetailsComponent
       },
@@ -46,6 +55,10 @@ const routes: Routes = [
         component: ProjectComponent
       },
       {
+        path: "projects/project/:id/tasks",
+        component: TaskListViewComponent
+      },
+      {
         path: "projects",
         component: ProjectsComponent,
         title: "Projects"
@@ -54,29 +67,74 @@ const routes: Routes = [
         path: "home/tasks/task/:id/details",
         component: TaskDetailsComponent
       },
+      {
+        path: "projects/project/:id",
+        component: AddSubprojectDialogComponent
+      },
+      {
+        path: "projects/project/:id/add-subproject",
+        component: AddSubprojectDialogComponent
+      }
     ]
   },
   {
     path: "login",
     component: LoginComponent,
-    title: "Sign in",
+    data: { title: "Sign in" }
+  },
+  {
+    path: "register",
+    component: RegisterComponent,
+    data: { title: "Register" }
+  },
+  {
+    path: "",
+    redirectTo: "/login",
+    pathMatch: "full"
   },
   {
     path: "home",
-    component: HomeComponent, 
-    title: "Home page",
+    component: HomeComponent,
+    canActivate: [AuthGuard],
     children: [
       {
-        path: "", 
+        path: "",
         component: NavbarComponent,
         outlet: "header"
       }
     ]
   },
   {
-    path: "register",
-    component: RegisterComponent
-  }
+    path: "projects",
+    component: ProjectsComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path: "profile",
+    component: ProfileComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path: "projects/project/:id/details",
+    component: ProjectDetailsComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path: "projects/project/:id/newTask",
+    component: NewTaskComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path: "projects/project/:id",
+    component: ProjectComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path: "home/tasks/task/:id/details",
+    component: TaskDetailsComponent,
+    canActivate: [AuthGuard]
+  },
+  // Dodajte ovde druge rute po potrebi
 ];
 
 @NgModule({

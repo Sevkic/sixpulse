@@ -4,11 +4,13 @@ import { ProjectService } from '../../services/project.service';
 import { Project, ProjectStatus } from '../../models/project.model';
 import { ActivatedRoute } from '@angular/router';
 import { Member } from '../../models/member.model';
-import { ITaskStatus } from '../../models/task.model';
+import { Attachment, ITaskStatus } from '../../models/task.model';
 import { Dialog, DialogConfig } from '@angular/cdk/dialog';
 import { InviteMemberDialogComponent } from '../../components/invite-member-dialog/invite-member-dialog.component';
 import { AddProjectTaskStatusDialogComponent } from '../../components/add-project-task-status-dialog/add-project-task-status-dialog.component';
 import { EditProjectDialogComponent } from '../../components/edit-project-dialog/edit-project-dialog.component';
+import { response } from 'express';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-project-details',
@@ -25,8 +27,9 @@ export class ProjectDetailsComponent implements OnInit {
   public allProjectStatus: ProjectStatus[] = [];
   public members: Member[] = [];
   public taskStatus: ITaskStatus[] = [];
+  public attachments : Attachment[] = [];
 
-  constructor(private route: ActivatedRoute, public dialog: Dialog)
+  constructor(private route: ActivatedRoute, public dialog: Dialog, private toastr: ToastrService)
   {}
 
   public ngOnInit()
@@ -73,7 +76,33 @@ export class ProjectDetailsComponent implements OnInit {
             }
           );
 
-          this.taskStatus = this.projectService.getProjectTaskStatus(this.projectId);
+          this.getProjectTaskStatus();
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
+  }
+
+  public getProjectTaskStatus()
+  {
+    this.projectService.getProjectTaskStatus(this.projectId).subscribe(
+      {
+        next: (taskStatuses) => {
+          console.log("GET PROJECT TASK STATUS");
+          this.taskStatus = taskStatuses;
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
+
+    this.projectService.getAllFilesForProject(this.projectId).subscribe(
+      {
+        next: (files) => {
+          this.attachments = files;
         },
         error: (response) => {
           console.log(response);
@@ -97,11 +126,11 @@ export class ProjectDetailsComponent implements OnInit {
   }
 
   /* DRAG AND DROP */
-  public files: NgxFileDropEntry[] = [];
+  public dropped_files: NgxFileDropEntry[] = [];
 
-  public dropped(files: NgxFileDropEntry[]) 
+  public dropped(dropped_files: NgxFileDropEntry[]) 
   {
-    for (const droppedFile of files) 
+    for (const droppedFile of dropped_files) 
     {
       if (droppedFile.fileEntry.isFile) 
       {
@@ -109,7 +138,8 @@ export class ProjectDetailsComponent implements OnInit {
         fileEntry.file((file: File) => 
         {
           console.log(droppedFile.relativePath, file);
-          this.files.push(droppedFile);
+          this.dropped_files.push(droppedFile);
+          this.uploadFile(file)
         });
       } 
       else 
@@ -118,6 +148,31 @@ export class ProjectDetailsComponent implements OnInit {
         console.log(droppedFile.relativePath, fileEntry);
       }
     }
+  }
+
+  uploadFile(file : File)
+  {
+    this.projectService.uploadProjectFile(this.projectId, file).subscribe(
+    {
+      next: (response) => {
+        this.projectService.getAllFilesForProject(this.projectId).subscribe(
+          {
+            next: (files) => {
+              this.attachments = files;
+            },
+            error: (response) => {
+              console.log(response);
+            }
+          }
+        );
+
+        this.toastr.success('File succesfully uploaded');
+      },
+      error: (response) => {
+        console.error('File succesfully uploaded', response);
+        this.toastr.error('File succesfully uploaded');
+      }
+    });
   }
 
   public fileOver(event: Event)
@@ -130,22 +185,34 @@ export class ProjectDetailsComponent implements OnInit {
     console.log(event);
   }
 
-  public removeFile(file: NgxFileDropEntry)
+  public removeFile(attachmentId : number)
   {
-    let index = this.files.indexOf(file);
-    this.files.splice(index, 1);
+    console.log(attachmentId)
+    this.projectService.deleteAttachment(attachmentId).subscribe(
+    {
+      next: (response) => {
+        this.toastr.success('File succesfully deleted');
+        this.projectService.getAllFilesForProject(this.projectId).subscribe(
+          {
+            next: (files) => {
+              this.attachments = files;
+            },
+            error: (response) => {
+              console.log(response);
+            }
+          }
+        );
+      }
+    });
   }
 
-  relativePaths() : string[]
-  {
-    let fileArray = [];
-
-    for(let file of this.files)
-    {
-      fileArray.push(file.relativePath);
+  openFileInNewTab(id: number) {
+    const newTab = window.open(`http://localhost:5002/api/Attachment/${id}`, '_blank');
+    if (newTab) {
+      newTab.focus();
+    } else {
+      alert('Pop-up blockers might prevent opening the file in a new tab.');
     }
-
-    return fileArray;
   }
 
   /* Project status change*/
@@ -194,6 +261,20 @@ export class ProjectDetailsComponent implements OnInit {
     }
 
     console.log("styleStatus izvrsen");
+  }
+
+  public removeProjectTaskStatus(statusId: number)
+  {
+    this.projectService.removeProjectTaskStatus(this.projectId, statusId).subscribe(
+    {
+      next: (response) => {
+        console.log(response);
+        this.getProjectTaskStatus();
+      },
+      error: (response) => {
+        console.log(response);
+      }
+    });
   }
 
   openInviteDialog(): void {

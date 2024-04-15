@@ -18,6 +18,8 @@ namespace project_api.Models.DTOs
         public long ResponsibleId { get; set; }
         public string StatusName { get; set; }
         public string ProjectTitle { get; set; }
+        public int DueTime { get; set; }
+        public int process { get; set; }
 
     }
 }

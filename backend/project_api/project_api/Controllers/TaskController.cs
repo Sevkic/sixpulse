@@ -150,11 +150,11 @@ namespace project_api.Controllers
             var isUpdated = await _taskService.SetTaskStatus(taskId, statusId);
             if (isUpdated)
             {
-                return Ok("Activity status successfully updated.");
+                return Ok(new { message = "Activity status successfully updated." });
             }
             else
             {
-                return NotFound("Activity not found.");
+                return NotFound(new { message = "Activity not found." });
             }
         }
 
@@ -289,9 +289,29 @@ namespace project_api.Controllers
             return attachmentService.GetAttachmentsForTask(taskId);
         }
 
+
+        [HttpPut]
+        [Route("{Id:long}")]
+        public async Task<IActionResult> Update([FromRoute] long Id, [FromBody] UpdateTaskDto updateRequest)
+        {
+            var TaskDomainModel = mapper.Map<Models.Task>(updateRequest);
+
+            TaskDomainModel = await _taskService.UpdateAsync(Id, TaskDomainModel);
+
+            if (TaskDomainModel == null)
+            {
+                return NotFound();
+            }
+
+            //convert Domain Model to DTO
+            var taskDto = mapper.Map<UpdateTaskDto>(TaskDomainModel);
+
+            return Ok(taskDto);
+        }
+
         [HttpGet]
         [Route("task/getAllTasksbyTaskStatus/{taskStatusId}/project/{projectId}")]
-        public Task<List<TaskDto>> getTasksByTaskStatus(long taskStatusId, long projectId) 
+        public Task<List<TaskDto>> getTasksByTaskStatus(long taskStatusId, long projectId)
         {
             return _taskService.GetTasksByTaskStatusId(taskStatusId, projectId);
         }

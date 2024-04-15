@@ -7,3 +7,9 @@ export class User {
     email: string = ""
     globalRoleId: number = 0
 }
+
+export interface GlobalRole
+{
+    id: number,
+    name: string
+}

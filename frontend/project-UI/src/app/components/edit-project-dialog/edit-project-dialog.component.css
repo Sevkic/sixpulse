@@ -7,6 +7,7 @@
 
 input {
     margin: 8px 0;
+    width: 400px;
 }
 
 button + button {

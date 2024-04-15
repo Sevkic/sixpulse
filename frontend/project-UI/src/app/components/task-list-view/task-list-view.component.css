@@ -1,0 +1,70 @@
+#project-details-btn {
+    border: none;
+    border-radius: 30px;
+    background-color: #F6AE2D;
+    font-size: 13px;
+    font-weight: 600;
+    font-stretch: ultra-expanded;
+}
+
+#project-details-btn:active {
+    background-color: #cf8d12;
+}
+
+#tbRow {
+    border: 1px solid black;
+    justify-content: space-between;
+    text-align: center;
+    height: auto;
+    border-radius: 7px;
+}
+
+#active-button{
+    background-color: #fa6807;
+}
+
+.priority{
+    width: 25px;
+}
+
+.image{
+    width: 50px;
+}
+
+.btnHeight{
+    height: 1.8em;
+}
+
+tr.hide-table-padding td {
+    padding: 0;
+    }
+  
+    .expand-button {
+      position: relative;
+    }
+  
+    .accordion-toggle .expand-button:after
+    {
+      position: absolute;
+      left:.75rem;
+      top: 50%;
+      transform: translate(0, -50%);
+      content: '-';
+    }
+    .accordion-toggle.collapsed .expand-button:after
+    {
+      content: '+';
+    }
+
+
+    .collapsing {
+        -webkit-transition: none;
+        transition: none;
+        display: none;
+    }
+
+.subTasks{
+    border-left: 1px solid rgb(180, 180, 255);
+    border-right: 1px solid rgb(180, 180, 255);
+}
+

@@ -1,3 +1,4 @@
+
 <app-loader></app-loader>
 <div class="container-md my-4">
     <div class="row row-cols-2">
@@ -5,7 +6,7 @@
             <h3 class="fw-light">{{task?.name}}</h3>
         </div>
         <div class="col">
-            <button mat-flat-button class="border float-end rounded-pill" type="button">Edit</button>
+            <button mat-raised-button class="border float-end rounded-pill throw-shade" type="button" (click)="openEditTaskDialog()">Edit</button>
         </div>
     </div>
     <div class="row">
@@ -14,7 +15,7 @@
     <div class="row">
         <div class="col-md-8">
             <div class="row my-3">
-                <h4 class="fw-normal">Description:</h4>
+                <h6 class="fw-normal">Description:</h6>
                 <div class="row mx-auto">
                     <span class="round-border pt-1 pb-3">{{task?.description}}</span>
                 </div>
@@ -22,20 +23,20 @@
             <div class="row my-3">
                 <div class="row row-cols-2 my-2">
                     <div class="col">
-                        <h4 class="fw-normal">To-Dos</h4>
+                        <h6 class="fw-normal">To-Dos</h6>
                     </div>
                     <div class="col p-0">
-                        <button mat-flat-button class="float-end rounded-pill bg-light-blue" (click)="openAddTodoDialog()" type="button">Add subtask</button>
+                        <button mat-raised-button class="float-end rounded-pill throw-shade bg-light-blue" (click)="openAddTodoDialog()" type="button">Add subtask</button>
                     </div>
                 </div>
                 <div class="row mx-auto">
                     <div class="table-responsive">
-                        <table class="table table-bordered table-hover">
+                        <table class="table table-bordered table-hover throw-shade">
                           <thead>
                             <tr>
-                              <th style="width: 5%">Completed</th>
-                              <th>Description</th>
-                              <th style="width: 5%;">Actions</th>
+                              <th style="width: 5%" class="fw-normal">Completed</th>
+                              <th class="fw-normal">Description</th>
+                              <th style="width: 5%;" class="fw-normal">Actions</th>
                             </tr>
                           </thead>
                           <tbody>
@@ -46,10 +47,13 @@
                               <td>{{ todo.description }}</td>
                               <td style="text-align: center; cursor: pointer;" (click)="deleteTodo(todo.id,task?.taskId)" ><mat-icon>delete</mat-icon></td>
                             </tr>
+                            <tr *ngIf="todos.length == 0">
+                                <td colspan="4" style="color: rgb(179, 179, 179); text-align: center;">No todos to show :(</td>
+                            </tr>
                           </tbody>
                         </table>
-                      </div>
-                      
+                    </div>
+
                 </div>
             </div>
             <div class="row my-3">
@@ -57,30 +61,31 @@
                     <h6 class="fw-normal">Attachments:</h6>
                 </div>
                 <div class="h-10  mx-auto">
-                    <!-- <div id="chips" *ngIf="files.length > 0">
+                    <div id="chips" *ngIf="attachments.length > 0">
                         <mat-chip-set>
                             <mat-chip-option 
-                                *ngFor="let item of files" 
-                                (removed)="removeFile(item)"
+                                *ngFor="let item of attachments" 
                                 style="font-size: 13px; height: 25px;"
+                                (click)="openFileInNewTab(item.attachmentId)"
+                                class="throw-shade"
                             >
-                                {{item.relativePath}}
-                                <button type="button"  matChipRemove>
+                                {{item.url.substring(item.url.lastIndexOf('\\') + 1)}}
+                                <button type="button"  matChipRemove (click)="removeFile(item.attachmentId)">
                                     <mat-icon>cancel</mat-icon>
                                 </button>
                             </mat-chip-option>
                         </mat-chip-set>
                     </div>
-                    <div *ngIf="files.length == 0">
+                    <div *ngIf="attachments.length == 0">
                         <p style="color: rgb(179, 179, 179);">No attached files yet :(</p>
-                    </div> -->
+                    </div>
                 </div>
             </div>
             <div class="row my-3">
                 <div class="row">
                     <h6 class="fw-normal">Attach file:</h6>
                 </div>
-                <!-- <div class="row mx-auto">
+                <div class="row mx-auto">
                     <ngx-file-drop 
                     dropZoneLabel="Drop files here" (onFileDrop)="dropped($event)" 
                     (onFileOver)="fileOver($event)" (onFileLeave)="fileLeave($event)"
@@ -99,63 +104,69 @@
                         </button>
                         </ng-template>
                     </ngx-file-drop>
-                </div> -->
+                </div>
             </div>
         </div>
         <div class="col-md-4">
-            <div class="row row-cols-2 my-3 round-border bg-white">
+            <div class="row row-cols-2 my-3 bg-white rounded throw-shade">
                 <div class="col py-2">
                     <div id="div1">
                         <h6 class="fw-normal">Start Date:</h6>
                     </div>
                     <div id="div2">
-                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">{{formatStartDate(task?.startTime)}}</p>
+                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">
+                            {{formatStartDate(task?.startTime)}}</p>
                     </div>
                 </div>
-                <div class="col py-2" style="border-left: 1px solid gray;">
+                <div class="col py-2" style="border-left: 1px solid rgb(174, 174, 174);">
                     <div id="div1">
                         <h6 class="fw-normal">End Date:</h6>
                     </div>
                     <div id="div2">
-                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">{{ formatEndDate(task?.endTime) }}</p>
+                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">{{
+                            formatEndDate(task?.endTime) }}</p>
                     </div>
-                </div> 
+                </div>
             </div>
-            <div class="row my-3 round-border bg-white">
+            <div class="row my-3 bg-white">
                 <div class="col p-3">
-                    <div class="status-bar">
+                    <div class="status-bar border-0 throw-shade">
                         <div class="progress" [style.--progress-width]="getCompletionPercentage()" [ngStyle]="{'background-color': getStatusBarColor()}">
                             <span class="progress-text">{{ getCompletionPercentage() }}</span>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="row row-cols-2 bg-white">
+            <div class="row row-cols-2 bg-white rounded throw-shade">
                 <!-- Status dropdown -->
-                <div class="col py-2 round-border">
-                    <h6 class="fw-normal d-inline" style="margin-right: 20%;">Status:</h6>
+                <div class="col py-2">
+                    <h6 class="fw-normal d-inline" style="margin-right: 3%;">Status:</h6>
                     <div class="btn-group dropdown">
+                        <ng-container *ngIf="status">
                         <button type="button" 
-                            class="btn btn-secondary dropdown-toggle rounded-pill text-dark" style="background-color: white; border: 1px solid grey;" 
+                            class="btn btn-secondary dropdown-toggle rounded-pill text-dark" 
+                            style="background-color: white; border: 1px solid grey;" 
                             data-bs-toggle="dropdown">
-                            Status
+                            {{status.name}}
                         </button>
-                        
+                    </ng-container>
+
                         <ul class="dropdown-menu">
-                            <li>
-                                <a class="dropdown-item" href="#">Status 1</a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item" href="#">Status 2</a>
+                            <li *ngFor="let status of taskStatus">
+                                <a class="dropdown-item" 
+                                *ngIf="status.id != task?.statusId" 
+                                (click)="changeTaskStatus(status.id)">
+                                    {{status.name}}
+                                </a>
                             </li>
                         </ul>
                     </div>
                 </div>
                 <!-- Priority dropdown -->
-                <div class="col py-2 round-border">
+                <div class="col py-2" style="border-left: 1px solid rgb(172, 172, 172);">
                     <h6 class="fw-normal d-inline" style="margin-right: 20%;">Priority:</h6>
                 
-                    <div class="btn-group dropdown">
+                    <div class="btn-group dropdown image-container">
                         <button type="button" 
                             class="btn btn-secondary dropdown-toggle rounded text-dark" style="background-color: white; border: 1px solid grey;"
                             data-bs-toggle="dropdown">
@@ -163,14 +174,17 @@
                                 <img [src]="getImageUrl(priority)" alt="Priority Image">
                             </ng-container>
                         </button>
-                        
+
                         <ul class="dropdown-menu">
-                            <li *ngFor="let new_priority of priorities">
-                                <a class="dropdown-item" (click)="ChangeTaskPriority(task?.taskId,new_priority)">
-                                    <ng-container *ngIf="new_priority!=priority">
+                            <li *ngFor="let new_priority of priorities;">
+                                <a *ngIf="new_priority!=priority" class="dropdown-item" (click)="ChangeTaskPriority(task?.taskId,new_priority)">
+                                    <ng-container>
                                         <div class="image-container">
                                             <img [src]="getImageUrl(new_priority)" alt="Priority Image">
-                                          </div>
+                                            <span style="margin-left: 10%;" *ngIf="new_priority == 3">Low</span>
+                                            <span style="margin-left: 10%;" *ngIf="new_priority == 2">Medium</span>
+                                            <span style="margin-left: 10%;" *ngIf="new_priority == 1">High</span>
+                                        </div>
                                     </ng-container>
                                 </a>
                             </li>
@@ -178,95 +192,124 @@
                     </div>
                 </div>
             </div>
-            <div class="row my-3 round-border bg-white">
+            <div class="row my-3 bg-white rounded throw-shade">
                 <div class="col">
                     <h6 class="fw-normal my-3">Assignees</h6>
                 </div>
                 <div class="col text-end">
-                    <button mat-flat-button class="rounded-pill bg-light-blue my-2 custom-btn" (click)="openAddMemberToTaskDialog()" type="button">Add</button>
+                    <button mat-raised-button class="rounded-pill custom-btn bg-light-blue my-2" (click)="openAddMemberToTaskDialog()" type="button">Add</button>
                 </div>
                 <div class="row">
                     <div class="col">
                         <div class="list-group">
-                            <ng-container *ngFor="let assignee of members">
-                                <div class="list-group-item mb-2 d-flex align-items-end" [ngClass]="{'responsible': isResponsible(assignee.userId)}">
-                                    <div class="me-auto">
-                                        <img class="pic small-pic me-2" *ngIf="!assignee.profilePhotoPath" src="assets/images/profilepic.png" alt="Default Profile Picture">
-                                        <img class="pic small-pic me-2" *ngIf="assignee.profilePhotoPath" [src]="assignee.profilePhotoPath" alt="Profile Picture">
-                                        {{ assignee.firstName }} {{ assignee.lastName }}
-                                        <span class="responsible-text mx-5" *ngIf="assignee.userId === task?.responsibleId" >responsible</span>
+                            <ng-container *ngIf="members.length != 0">
+                                <ng-container *ngFor="let assignee of members">
+                                    <div class="list-group-item mb-2 d-flex align-items-end"
+                                        [ngClass]="{'responsible': isResponsible(assignee.userId)}">
+                                        <div class="me-auto">
+                                            <img class="pic small-pic me-2" *ngIf="!assignee.profilePhotoPath"
+                                                src="assets/images/profilepic.png" alt="Default Profile Picture">
+                                            <img class="pic small-pic me-2" *ngIf="assignee.profilePhotoPath"
+                                                [src]="assignee.profilePhotoPath" alt="Profile Picture">
+                                            {{ assignee.firstName }} {{ assignee.lastName }}
+                                            <span class="responsible-text mx-5"
+                                                *ngIf="assignee.userId === task?.responsibleId">responsible</span>
+                                        </div>
+                                        <div style="text-align: center; cursor: pointer;"
+                                            (click)="deleteMemberFromTask(assignee.userId)"><mat-icon>delete</mat-icon>
+                                        </div>
                                     </div>
-                                    <div style="text-align: center; cursor: pointer;" (click)="deleteMemberFromTask(assignee.userId)"><mat-icon>delete</mat-icon></div>
-                                </div>
+                                </ng-container>
                             </ng-container>
                         </div>
                     </div>
                 </div>
+                <div class="row">
+                    <div class="col">
+                        <button class="btn my-2" type="button" id="respBtn" data-bs-toggle="collapse" data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+                            <i style="font-size: 0.9em">Set who is responsible</i>
+                        </button>
+                    </div>
+                    <div class="collapse" id="collapseExample">
+                        <div class="card card-body border-0">
+                            <select class="full-width round-border" style="height: 27.6px;" #resMem (change)="setResponsibleMember(resMem.value)">
+                                <option *ngFor="let member of members" value="{{member.userId}}" [selected]="isResponsible(member.userId) ? 'selected' : ''">
+                                    {{member.firstName}} {{member.lastName}}
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="row my-3 round-border bg-white">
+            <div class="row my-3 bg-white rounded throw-shade">
                 <div class="col">
                     <h6 class="fw-normal my-3">Blocked by:</h6>
                 </div>
                 <div class="col text-end">
-                    <button mat-flat-button class="rounded-pill bg-light-blue my-2 custom-btn" (click)="openAddTaskToBlockedByDialog()" type="button">Add</button>
+                    <button mat-raised-button class="rounded-pill bg-light-blue my-2 custom-btn" (click)="openAddTaskToBlockedByDialog()" type="button">Add</button>
                 </div>
                 <div class="row">
                     <div class="col">
                         <div class="list-group">
                             <ng-container *ngFor="let task of BlockingBy">
                                 <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
-                                    {{ task.name}}
+                                    <span  (click)="openTaskToANewTab(task.taskId)" style="cursor: pointer;">{{ task.name}}</span>
                                     <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteTaskFromBlockingBy(task.taskId)" >delete</mat-icon>
                                 </div>
                             </ng-container>
+                            <div *ngIf="BlockingBy.length == 0" class="pb-3">
+                                <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to show!</span>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="row my-3 round-border bg-white">
+            <div class="row my-3 bg-white rounded throw-shade">
                 <div class="col">
                     <h6 class="fw-normal my-3">Blocking:</h6>
                 </div>
                 <div class="col text-end">
-                    <button mat-flat-button class="rounded-pill bg-light-blue my-2 custom-btn" (click)="openAddTaskToBlockDialog()" type="button">Add</button>
+                    <button mat-raised-button class="rounded-pill bg-light-blue my-2 custom-btn" (click)="openAddTaskToBlockDialog()" type="button">Add</button>
                 </div>
                 <div class="row">
                     <div class="col">
                         <div class="list-group">
                             <ng-container *ngFor="let task of BlockingTasks">
                                 <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
-                                    {{ task.name}}
+                                    <span (click)="openTaskToANewTab(task.taskId)" style="cursor: pointer;">{{ task.name}}</span>
                                     <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteTaskFromBlocking(task.taskId)" >delete</mat-icon>
                                 </div>
                             </ng-container>
+                            <div *ngIf="BlockingTasks.length == 0" class="pb-3">
+                                <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to show!</span>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="row my-3 round-border bg-white">
+            <div class="row my-3 bg-white rounded throw-shade">
                 <div class="col">
                     <h6 class="fw-normal my-3">Linked:</h6>
                 </div>
                 <div class="col text-end">
-                    <button mat-flat-button class="rounded-pill bg-light-blue my-2 custom-btn" (click)="openAddTaskToLinkDialog()" type="button">Add</button>
+                    <button mat-raised-button class="rounded-pill bg-light-blue my-2 custom-btn" (click)="openAddTaskToLinkDialog()" type="button">Add</button>
                 </div>
                 <div class="row">
                     <div class="col">
                         <div class="list-group">
                             <ng-container *ngFor="let task of LinkedTasks">
                                 <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
-                                    {{ task.name}}
+                                    <span (click)="openTaskToANewTab(task.taskId)" style="cursor: pointer;">{{ task.name}}</span>
                                     <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteTaskFromLinked(task.taskId)" >delete</mat-icon>
                                 </div>
                             </ng-container>
+                            <div *ngIf="LinkedTasks.length == 0" class="pb-3">
+                                <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to show!</span>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    <div class="ocean">
-        <div class="wave"></div>
-        <div class="wave"></div>
-      </div>
 </div>

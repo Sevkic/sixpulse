@@ -7,7 +7,7 @@ using project_api.Services;
 
 namespace project_api.Controllers
 {
-    [Authorize]
+    //[Authorize]
     [Route("api/User")]
     [ApiController]
     public class UserController : ControllerBase
