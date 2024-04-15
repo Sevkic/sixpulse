@@ -80,6 +80,17 @@ export class ProjectDetailsComponent implements OnInit {
           );
 
           this.getProjectTaskStatus();
+
+          this.projectService.getAllFilesForProject(this.projectId).subscribe(
+            {
+              next: (files) => {
+                this.attachments = files;
+              },
+              error: (response) => {
+                console.log(response);
+              }
+            }
+          );
         },
         error: (response) => {
           console.log(response);
@@ -95,17 +106,6 @@ export class ProjectDetailsComponent implements OnInit {
         next: (taskStatuses) => {
           console.log("GET PROJECT TASK STATUS");
           this.taskStatus = taskStatuses;
-        },
-        error: (response) => {
-          console.log(response);
-        }
-      }
-    );
-
-    this.projectService.getAllFilesForProject(this.projectId).subscribe(
-      {
-        next: (files) => {
-          this.attachments = files;
         },
         error: (response) => {
           console.log(response);
@@ -323,10 +323,11 @@ export class ProjectDetailsComponent implements OnInit {
   }
 
   openStatusDialog(): void {
-    const dialogRef = this.dialog.open<string>(AddProjectTaskStatusDialogComponent);
+    const dialogRef = this.dialog.open<string>(AddProjectTaskStatusDialogComponent, {data: this.project});
 
     dialogRef.closed.subscribe(result => {
-      console.log('The status dialog was closed')
+      console.log('The status dialog was closed');
+      this.getProjectTaskStatus();
     });
   }
 

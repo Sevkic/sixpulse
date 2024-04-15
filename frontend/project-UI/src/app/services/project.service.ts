@@ -68,17 +68,11 @@ export class ProjectService {
   {
     return this.http.post(this.url + "/Project/project/create",projectDetails);
   }
-  /*
-  addTaskStatus(projectId: number, statusName: string) : Observable<any>
-  {
-    return this.http.put(this.baseUrl + "/Task", {statusName: statusName});
-  }
 
-  addTaskStatusToProject(projectId: number, statusId: number) : Observable<any>
+  addTaskStatusToProject(projectId: number, statusName: string) : Observable<any>
   {
-    return this.http.put(this.baseUrl + "/Task", {projectId: projectId, statusId: statusId});
+    return this.http.post(this.url + "/TaskStatus/add", {projectId: projectId, taskStatusId: 0, taskStatusName: statusName});
   }
-  */
 
   removeProjectTaskStatus(projectId: number, statusId: number) : Observable<any>
   {
