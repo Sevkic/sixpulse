@@ -92,10 +92,11 @@ namespace project_api.Controllers
                     Priority = (PriorityEnum)task.Priority,
                     Points = task.Points,
                     Name = task.Name,
-                    ProjectId = task.Project != null ? task.Project.Id : 0, // Provera da li je Project null pre pristupa Id-u
-                    StatusId = task.Status != null ? task.Status.Id : 0, // Provera da li je Status null pre pristupa Id-u
+                    ProjectId = task.Project != null ? task.Project.Id : 0,
+                    StatusId = task.Status != null ? task.Status.Id : 0,
                     Description = task.Description,
-                    ResponsibleId = task.ResponsibleUserId ?? 0 // Korišćenje null-coalescing operatora za rukovanje null vrednostima
+                    ResponsibleId = task.ResponsibleUserId ?? 0,
+                    ProjectTitle = task.Project.name
                 };
                 taskDtos.Add(taskDto);
             }
