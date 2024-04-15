@@ -59,6 +59,7 @@ import { AddSubprojectDialogComponent } from './components/dialogs/add-subprojec
 import { AccordionModule } from 'primeng/accordion';
 import { TableModule } from 'primeng/table';
 import { DetectFilterExpandableBarProjectsComponent } from './components/detect-filter-expandable-bar-projects/detect-filter-expandable-bar-projects.component';
+import { InviteMemberDialogComponent } from './components/invite-member-dialog/invite-member-dialog.component';
 
 @NgModule({
   declarations: [
@@ -92,7 +93,8 @@ import { DetectFilterExpandableBarProjectsComponent } from './components/detect-
     DetectFilterExpandableBarProjectsComponent,
     EditTaskDialogComponent,
     TaskListViewComponent,
-    AddSubprojectDialogComponent
+    AddSubprojectDialogComponent,
+    InviteMemberDialogComponent
   ],
   imports: [
     CommonModule,

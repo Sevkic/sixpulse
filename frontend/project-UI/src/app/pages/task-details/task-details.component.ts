@@ -64,11 +64,14 @@ export class TaskDetailsComponent implements OnInit{
     this.taskService.getTaskById(this.taskId).subscribe({
         next: (task) => {
             this.task = task;
+            console.log("task: ", this.task);
             this.projectService.getProjectTaskStatus(this.task.projectId).subscribe(
               {
                 next: (taskStatuses) => {
                   this.taskStatus = taskStatuses;
                   this.status = this.taskStatus[this.taskStatus.findIndex(s => s.id === this.task!.statusId)];
+                  console.log("taskStatus: ", taskStatuses);
+                  console.log("status: ", this.status);
                 },
                 error: (response) => {
                   console.log(response);
