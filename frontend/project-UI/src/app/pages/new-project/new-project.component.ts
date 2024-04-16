@@ -190,13 +190,26 @@ export class NewProjectComponent implements OnInit{
     this.filteredMembers.splice(index, 1);
   }
 
+  validStatus: boolean = true;
   public addTaskStatus(element: HTMLInputElement)
   {
+    this.validStatus = true;
     if(element.value.trim() != "")
     {
-      this.taskStatuses.push(element.value);
+      if(this.taskStatuses.findIndex(status => status.toLowerCase() == element.value.trim().toLowerCase()) == -1)
+      {
+        this.taskStatuses.push(element.value);
+        element.value = "";
+      }
+      else
+      {
+        this.validStatus = false;
+      }
     }
-    element.value = "";
+    else
+    {
+      element.value = "";
+    }
   }
 
   public removeTaskStatus(index: number)

@@ -119,16 +119,20 @@
                     <div class="col">
                         <h6 class="fw-normal">Task statuses:</h6>
                     </div>
-                    <div class="col p-0">
-                        <div class="d-flex justify-content-center">
-                            <input type="text" class="round-border" style="width: 80%; margin-right: 2%;" #newTaskStatus>
-                        
-                            <button type="button" class="round-border"
-                                id="addTodoBtn" (click)="addTaskStatus(newTaskStatus)">
-                                <mat-icon class="checkIcon">
-                                    check
-                                </mat-icon>
-                            </button>
+                    <div class="col">
+                        <div class="row row-cols-2">
+                            <div class="col-8">
+                                <input type="text" class="rounded" style="width: 100%; border: 1px solid rgb(171, 171, 171);" #newTaskStatus>
+                            </div>
+                            <div class="col-1">
+                                <button mat-raised-button type="button" class="rounded bg-yellow" (click)="addTaskStatus(newTaskStatus)"
+                                    style="height: 1.9em; font-size: 0.9em;">
+                                    Add
+                                </button>
+                            </div>
+                        </div>
+                        <div class="row" *ngIf="!validStatus">
+                            <span style="color: red; font-size: 0.8em;"><i>That task status already exists!</i></span>
                         </div>
                     </div>
                     <div class="col" *ngIf="defaultStatuses.length > 0">
