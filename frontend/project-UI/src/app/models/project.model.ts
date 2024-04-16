@@ -36,3 +36,20 @@ export interface ISubproject
     id: number;
     name: string;
 }
+
+export interface IAddProject
+{
+    title: string,
+    description: string,
+    attachments: [],
+    members: [],
+    startDate: Date,
+    endDate: Date,
+    subprojects: [],
+    taskStatuses: []
+}
+
+export interface InvitedMember {
+    id: number,
+    projectRole: number
+}
