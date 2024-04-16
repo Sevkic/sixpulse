@@ -1,60 +1,63 @@
 <div class="container-md my-4">
     <div class="row">
         <div class="col">
-            <h3 class="fw-light">Account information</h3>
+            <h3 class="fw-normal">Account information</h3>
         </div>
     </div>
     <div class="row">
         <hr>
     </div>
     <div class="row">
-        <div class="row">
-        </div>
         <div class="d-flex flex-row justify-content-sm-start align-items-center mb-4">
             <div class="profile_slika">
-                <img class="pic" src="assets/images/profilepic.png" alt="ne radi">
+                <img class="pic" src="assets/images/profilepic.png" alt="Profile Picture">
             </div>
             <div class="profile_username_name">
-                <div class="profle_name"> fullName </div>
-                <div class="profile_username"> username </div>
+                <div class="profle_name">{{ user.firstName }} {{ user.lastName }}</div>
+                <div class="profile_username">{{ user.username }}</div>
             </div>
         </div>
     </div>
     <div class="row mb-3">
         <div class="col-3">
-            <label for="First">First name</label>
-            <input type="text" class="form-control" aria-label="Sizing example input"
-                aria-describedby="inputGroup-sizing-sm">
+            <label for="First">First name:</label>
+            <input type="text" class="form-control" [(ngModel)]="user.firstName">
         </div>
         <div class="col-3">
-            <label for="Last">Last name</label>
-            <input type="text" class="form-control" aria-label="Sizing example input"
-                aria-describedby="inputGroup-sizing-sm">
+            <label for="Last">Last name:</label>
+            <input type="text" class="form-control" [(ngModel)]="user.lastName">
         </div>
     </div>
     <div class="row mb-3">
         <div class="col-3">
-            <label for="User">Username</label>
-            <input type="text" class="form-control" aria-label="Sizing example input"
-                aria-describedby="inputGroup-sizing-sm">
+            <label for="User">Username:</label>
+            <input type="text" class="form-control" [(ngModel)]="user.username">
         </div>
         <div class="col-3">
-            <label for="Role">E-mail</label>
-            <input type="text" class="form-control" aria-label="Sizing example input"
-                aria-describedby="inputGroup-sizing-sm">
+            <label for="Email">E-mail:</label>
+            <input type="text" class="form-control" [(ngModel)]="user.email">
         </div>
     </div>
     <div class="row d-flex mb-5">
         <div class="col-3">
-            <label for="Role">Role</label>
-            <input type="text" class="form-control" aria-label="Sizing example input"
-                aria-describedby="inputGroup-sizing-sm">
+            <label for="Role">Role:</label>
+            <input type="text" class="form-control" [(ngModel)]="user.role" disabled>
         </div>
         <div class="save_button col-3">
-            <button class="save btn btn-primary" type="submit">SAVE</button>
+            <button class="save btn btn-primary" (click)="saveChanges()">SAVE</button>
         </div>
     </div>
     <div class="row">
-        <div class="col-2"> <button class="change_password btn btn-primary" type="submit">CHANGE PASSWORD</button></div>
+        <div class="col-3">
+            <button class="change_password btn btn-primary" (click)="changePassword()">CHANGE PASSWORD</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            <h3 class="fw-normal">Activity</h3>
+        </div>
+    </div>
+    <div class="row">
+        <hr>
     </div>
 </div>

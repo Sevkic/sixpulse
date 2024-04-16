@@ -1,21 +1,35 @@
-import { Component } from '@angular/core';
-
+import { Component, OnInit } from '@angular/core';
+import { AuthService } from '../../services/auth.service';
 @Component({
   selector: 'app-profile',
   templateUrl: './profile.component.html',
-  styleUrl: './profile.component.css'
+  styleUrls: ['./profile.component.css']
 })
-export class ProfileComponent {
-  edit = false;
-  
-  enableEdit()
-  {
-    this.edit = true;
+export class ProfileComponent implements OnInit {
+  user: any = {}; // Objekat za čuvanje korisničkih informacija
+
+  constructor(private authService: AuthService) {} // Injektujte AuthService
+
+  ngOnInit() {
+    // Prikaz korisničkih informacija prilikom inicijalizacije komponente
+    this.getUserProfile();
   }
 
-  disableEdit()
-  {
-    this.edit = false;
+  getUserProfile() {
+    // Dobijanje korisničkih informacija iz tokena korišćenjem AuthService
+    const token = this.authService.getAuthToken();
+    console.log("TO JE OVO??????" +token);
+    if (token) {
+      this.user = this.authService.decodeToken(token);
+      console.log(this.user);
+    }
   }
 
+  saveChanges() {
+    // Implementirajte logiku za čuvanje ažuriranih podataka korisnika
+  }
+
+  changePassword() {
+    // Implementirajte logiku za promenu šifre
+  }
 }
