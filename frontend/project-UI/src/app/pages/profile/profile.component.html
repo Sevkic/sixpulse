@@ -10,8 +10,8 @@
     <div class="row">
         <div class="row">
         </div>
-        <div class="row d-flex flex-column">
-            <div class="slika">
+        <div class="d-flex flex-row justify-content-sm-start align-items-center mb-4">
+            <div class="profile_slika">
                 <img class="pic" src="assets/images/profilepic.png" alt="ne radi">
             </div>
             <div class="profile_username_name">
@@ -20,39 +20,41 @@
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-2">
+    <div class="row mb-3">
+        <div class="col-3">
             <label for="First">First name</label>
-            <input class="polje" type="text" name="" id="First" [disabled]="!edit" placeholder="John">
+            <input type="text" class="form-control" aria-label="Sizing example input"
+                aria-describedby="inputGroup-sizing-sm">
         </div>
-        <div class="col-2">
+        <div class="col-3">
             <label for="Last">Last name</label>
-            <input class="polje" type="text" name="" id="Last" [disabled]="!edit" placeholder="Doe">
+            <input type="text" class="form-control" aria-label="Sizing example input"
+                aria-describedby="inputGroup-sizing-sm">
         </div>
     </div>
-    <div class="row">
-        <div class="col-2">
+    <div class="row mb-3">
+        <div class="col-3">
             <label for="User">Username</label>
-            <input class="polje" type="text" name="" id="User" [disabled]="!edit" placeholder="john.doe">
+            <input type="text" class="form-control" aria-label="Sizing example input"
+                aria-describedby="inputGroup-sizing-sm">
         </div>
-        <div class="col-2">
-            <label for="Role">Account role</label>
-            <input class="polje" type="text" id="Role" disabled placeholder="Developer">
+        <div class="col-3">
+            <label for="Role">E-mail</label>
+            <input type="text" class="form-control" aria-label="Sizing example input"
+                aria-describedby="inputGroup-sizing-sm">
+        </div>
+    </div>
+    <div class="row d-flex mb-5">
+        <div class="col-3">
+            <label for="Role">Role</label>
+            <input type="text" class="form-control" aria-label="Sizing example input"
+                aria-describedby="inputGroup-sizing-sm">
+        </div>
+        <div class="save_button col-3">
+            <button class="save btn btn-primary" type="submit">SAVE</button>
         </div>
     </div>
     <div class="row">
-        <div class="col-2">
-            <div class="edit-div">
-                <button (click)="enableEdit()" mat-raised-button color="primary" [hidden]="edit">Edit</button>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-2">
-            <button [hidden]="!edit" (click)="disableEdit()">Cancel</button>
-        </div>
-        <div class="col-2">
-            <button mat-raised-button color="primary" [hidden]="!edit">Confirm</button>
-        </div>
+        <div class="col-2"> <button class="change_password btn btn-primary" type="submit">CHANGE PASSWORD</button></div>
     </div>
 </div>
