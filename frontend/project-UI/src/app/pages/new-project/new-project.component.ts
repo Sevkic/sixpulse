@@ -31,13 +31,15 @@ export class NewProjectComponent implements OnInit{
   newProjectForm = new FormGroup({
     title: new FormControl('', [Validators.required]),
     description: new FormControl(''),
-    startDate: new FormControl(new Date),
-    endDate: new FormControl(new Date)
+    startDate: new FormControl(),
+    endDate: new FormControl()
   });
 
   //members: Member[] = [];
   filteredMembers: MemberRole[] = [];
   projectRoles: ProjectRole[] = [];
+  taskStatuses: string[] = [];
+  defaultStatuses: string[] = ['In progress', 'On hold', 'Closed'];
 
   /*
   public assigneesSelected: Member[] = [];
@@ -50,26 +52,6 @@ export class NewProjectComponent implements OnInit{
 
   public ngOnInit()
   { 
-    /* Inicijalizacija Assignees multiselect polja 
-    this.projectService.getAllProjectMembers(projectId);
-
-    let allProjectMemebers: Member[] = [];
-    this.projectService.getAllProjectMembers(projectId).subscribe(
-      {
-        next: (members) => {
-          allProjectMemebers = members;
-        },
-        error: (response) => {
-          console.log(response);
-        }
-      }
-    );
-
-    for(let member of allProjectMemebers)
-    {
-      this.assigneesOptions.push({element: member, checked: false});
-    }
-    */
     this.userService.GetAllProjectRoles().subscribe(
       {
         next: (roles) =>
@@ -156,58 +138,6 @@ export class NewProjectComponent implements OnInit{
     return fileArray;
   }
 
-  /* MULTISELECT */
-
-  public showMultiselect(multiselect: HTMLDivElement)
-  {
-    if(multiselect.style.display == 'block')
-      multiselect.style.display = 'none';
-    else
-      multiselect.style.display = 'block';
-  }
-
-  /*
-  public addAssignee(element: Member)
-  {
-    for(let option of this.assigneesOptions)
-    {
-      if(option.element.userId == element.userId)
-      {
-        option.checked = !option.checked
-
-        if(option.checked == true)
-        {
-          this.assigneesSelected.push(element);
-        }
-        else
-        {
-          this.removeAssignee(element);
-        }
-
-        break;
-      }
-    }
-  }
-
-  public removeAssignee(assignee: Member)
-  {
-    for(let i = 0; i < this.assigneesSelected.length; i++)
-    {
-      if(assignee.userId == this.assigneesSelected[i].userId)
-      {
-        this.assigneesSelected.splice(i, 1);
-        break;
-      }
-    }
-
-    for(let option of this.assigneesOptions)
-    {
-      if(option.element.userId == assignee.userId)
-        option.checked = false;
-    }
-  }
-  */
-
   openInviteDialog(): void 
   {
     let possible_members: Member[] = [];
@@ -258,6 +188,25 @@ export class NewProjectComponent implements OnInit{
   {
     console.log(index);
     this.filteredMembers.splice(index, 1);
+  }
+
+  public addTaskStatus(element: HTMLInputElement)
+  {
+    if(element.value.trim() != "")
+    {
+      this.taskStatuses.push(element.value);
+    }
+    element.value = "";
+  }
+
+  public removeTaskStatus(index: number)
+  {
+    this.taskStatuses.splice(index, 1);
+  }
+
+  public removeDefaultTaskStatus(index: number)
+  {
+    this.defaultStatuses.splice(index, 1);
   }
 }
 

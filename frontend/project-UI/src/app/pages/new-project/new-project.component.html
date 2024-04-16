@@ -41,9 +41,9 @@
                         <table class="table table-striped table-hover table-sm table-bordered throw-shade">
                             <thead>
                                 <tr>
-                                    <td>Name</td>
-                                    <td>Permission level</td>
-                                    <td>&nbsp;</td>
+                                    <td style="width: 40%;">Name</td>
+                                    <td style="width: 40%;">Permission level</td>
+                                    <td style="width: 20%;">&nbsp;</td>
                                 </tr>
                             </thead>
                             <tbody>
@@ -62,37 +62,6 @@
                             </tbody>
                         </table>
                     </div>
-                </div>
-                <div class="row my-3">
-                    <h6 class="fw-normal">To-Do:</h6>
-
-                    <div class="row p-0  mx-auto">
-                        <div class="col-11">
-                            <input type="text" class="round-border" style="width: 100%; " #newTodo>
-                        </div>
-                        <div class="col-1">
-                            <button type="button" class="round-border"
-                                id="addTodoBtn">
-                                <mat-icon class="checkIcon">
-                                    check
-                                </mat-icon>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="row p-0  mx-auto" *ngFor="let item of [1, 2, 3]">
-                        <div class="col-11">
-                            <textarea type="text" class="round-border" id="addedTodoTextarea" #todo value="{{item}}"
-                                disabled></textarea>
-                        </div>
-                        <div class="col-1">
-                            <button type="button" class="round-border"
-                                id="removeTodoBtn">
-                                <mat-icon class="cancelIcon">close</mat-icon>
-                            </button>
-                        </div>
-                    </div>
-
                 </div>
                 <div class="row my-3">
                     <div class="row">
@@ -125,54 +94,9 @@
                         </div>
                     </div>
                 </div>
-                <!--
-                <div class="row my-3">
-                    <div class="col">
-                        <div>
-                            <h6 class="fw-normal">Assignees:</h6>
-                        </div>
-                        <div class="customMultiselect round-border" (click)="showMultiselect(customMultiselectOptions)">
-                            &nbsp;
-                            <mat-icon class="expandIcon">expand_more</mat-icon>
-                        </div>
-                        <div class="round-border" style="display: none;" #customMultiselectOptions>
-                            <div class="option" *ngFor="let option of assigneesOptions"
-                                (click)="addAssignee(option.element)">
-                                <span>{{option.element.firstName}} {{option.element.lastName}}</span>
-                                <input type="checkbox" (mouseup)="addAssignee(option.element)"
-                                    [checked]="option.checked" style="z-index: -1;">
-                            </div>
-                        </div>
-                        <div *ngIf="assigneesSelected.length > 0">
-                            <mat-chip-set>
-                                <mat-chip-option *ngFor="let assignee of assigneesSelected"
-                                    (removed)="removeAssignee(assignee)" style="font-size: 13px; height: 25px;">
-                                    {{assignee.firstName}} {{assignee.lastName}}
-                                    <button type="button" matChipRemove>
-                                        <mat-icon>cancel</mat-icon>
-                                    </button>
-                                </mat-chip-option>
-                            </mat-chip-set>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div>
-                            <h6 class="fw-normal">Responsible:</h6>
-                        </div>
-                        <div>
-                            <select class="full-width round-border" style="height: 27.6px;"
-                                formControlName="responsible">
-                                <option value="0"></option>
-                                <option *ngFor="let option of assigneesOptions" value="{{option.element.userId}}">
-                                    {{option.element.firstName}} {{option.element.lastName}}</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-                -->
             </div>
             <div class="col-md-4">
-                <div class="row row-cols-2 my-3 round-border">
+                <div class="row row-cols-2 my-3 rounded throw-shade">
                     <div class="col py-2">
                         <div id="div1">
                             <h6 class="fw-normal">Start Date:</h6>
@@ -189,6 +113,52 @@
                             <input class="round-border" type="date" style="width: 100%;" formControlName="endDate">
                         </div>
                     </div>
+                </div>
+
+                <div class="row my-3 py-2 row-cols-1 rounded throw-shade">
+                    <div class="col">
+                        <h6 class="fw-normal">Task statuses:</h6>
+                    </div>
+                    <div class="col p-0">
+                        <div class="d-flex justify-content-center">
+                            <input type="text" class="round-border" style="width: 80%; margin-right: 2%;" #newTaskStatus>
+                        
+                            <button type="button" class="round-border"
+                                id="addTodoBtn" (click)="addTaskStatus(newTaskStatus)">
+                                <mat-icon class="checkIcon">
+                                    check
+                                </mat-icon>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col" *ngIf="defaultStatuses.length > 0">
+                        <div class="mt-2 py-2 myAlert">
+                            We added some default statuses to get you started! :)
+                        </div>
+                        <div class="py-2 myDefault" *ngIf="defaultStatuses.length > 0">
+                            <mat-chip-set>
+                                <mat-chip-option *ngFor="let item of defaultStatuses; index as i" (removed)="removeDefaultTaskStatus(i)"
+                                    style="font-size: 13px; height: 25px; background-color: rgba(242, 100, 25, 0.15)">
+                                    {{item}}
+                                    <button type="button" matChipRemove>
+                                        <mat-icon>cancel</mat-icon>
+                                    </button>
+                                </mat-chip-option>
+                            </mat-chip-set>
+                        </div>
+                    </div>
+                    <div class="col" id="chips" *ngIf="taskStatuses.length > 0">
+                        <mat-chip-set>
+                            <mat-chip-option *ngFor="let item of taskStatuses; index as i" (removed)="removeTaskStatus(i)"
+                                style="font-size: 13px; height: 25px;">
+                                {{item}}
+                                <button type="button" matChipRemove>
+                                    <mat-icon>cancel</mat-icon>
+                                </button>
+                            </mat-chip-option>
+                        </mat-chip-set>
+                    </div>
+
                 </div>
             </div>
         </div>
