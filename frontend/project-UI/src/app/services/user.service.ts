@@ -7,7 +7,7 @@ import { Observable, last } from 'rxjs';
   providedIn: 'root'
 })
 export class UserService {
-  baseUrl = "http://localhost:5002/api";
+  baseUrl = "http:// 172.21.0.1:1091/api";
   urlLogin = "https://localhost:7276/Auth/login";
   urlRegister = "https://localhost:7276/Auth/register";
   protected user? : User;
@@ -26,25 +26,25 @@ export class UserService {
     this.http.post(this.urlRegister, {"firstName": firstName, "lastName": lastName, "username": username, "password": password, "email": email, "roleId": 1}).subscribe((result)=>{console.log(result)})
   }
 
-  // http://localhost:5002/api/User/getAllUsers
+  // http:// 172.21.0.1:1091/api/User/getAllUsers
   getAllUsers() : Observable<any>
   {
     return this.http.get<any>(this.baseUrl + "/User/getAllUsers");
   }
 
-  // http://localhost:5002/api/User/ProjectManagers
+  // http:// 172.21.0.1:1091/api/User/ProjectManagers
   getAllManagers() : Observable<any>
   {
     return this.http.get<any>(this.baseUrl + "/User/ProjectManagers");
   }
 
-  // http://localhost:5002/api/UserRole/globalRoles
+  // http:// 172.21.0.1:1091/api/UserRole/globalRoles
   GetAllGlobalRoles() : Observable<GlobalRole[]>
   {
     return this.http.get<GlobalRole[]>(this.baseUrl + "/UserRole/globalRoles");
   }
 
-  // http://localhost:5002/Auth/register
+  // http:// 172.21.0.1:1091/Auth/register
   registerNewUser(firstName : string,lastName : string, username : string, password : string, email :string,roleId : number) : Observable<any>
   {
     console.log(firstName)
@@ -63,7 +63,7 @@ export class UserService {
       roleId : roleId
     }
 
-    return this.http.post<any>("http://localhost:5002/Auth/register",body);
+    return this.http.post<any>("http:// 172.21.0.1:1091/Auth/register",body);
   }
 
 }

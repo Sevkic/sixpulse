@@ -11,6 +11,6 @@ export class HomeService {
   constructor(private http: HttpClient) { }
 
   fetchTasks(userId: number): Observable<TaskDto[]> {
-    return this.http.get<TaskDto[]>(`http://localhost:5002/api/Task/User/${userId}/tasks`);
+    return this.http.get<TaskDto[]>(`http:// 172.21.0.1:1091/api/Task/User/${userId}/tasks`);
   }
 }
