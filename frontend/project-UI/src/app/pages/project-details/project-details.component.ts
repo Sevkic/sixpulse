@@ -11,6 +11,8 @@ import { AddProjectTaskStatusDialogComponent } from '../../components/add-projec
 import { EditProjectDialogComponent } from '../../components/edit-project-dialog/edit-project-dialog.component';
 import { response } from 'express';
 import { ToastrService } from 'ngx-toastr';
+import { UserService } from '../../services/user.service';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-project-details',
@@ -20,6 +22,7 @@ import { ToastrService } from 'ngx-toastr';
 export class ProjectDetailsComponent implements OnInit {
 
   private projectService: ProjectService = inject(ProjectService);
+  private userService: UserService = inject(UserService);
   public project?: Project | undefined;
   projectId: number = 0;
   public status: ProjectStatus = {id: 0, name: ""};
@@ -29,7 +32,7 @@ export class ProjectDetailsComponent implements OnInit {
   public taskStatus: ITaskStatus[] = [];
   public attachments : Attachment[] = [];
 
-  constructor(private route: ActivatedRoute, public dialog: Dialog, private toastr: ToastrService)
+  constructor(private route: ActivatedRoute, public matDialog: MatDialog, public dialog: Dialog, private toastr: ToastrService)
   {}
 
   public ngOnInit()
@@ -77,6 +80,17 @@ export class ProjectDetailsComponent implements OnInit {
           );
 
           this.getProjectTaskStatus();
+
+          this.projectService.getAllFilesForProject(this.projectId).subscribe(
+            {
+              next: (files) => {
+                this.attachments = files;
+              },
+              error: (response) => {
+                console.log(response);
+              }
+            }
+          );
         },
         error: (response) => {
           console.log(response);
@@ -92,17 +106,6 @@ export class ProjectDetailsComponent implements OnInit {
         next: (taskStatuses) => {
           console.log("GET PROJECT TASK STATUS");
           this.taskStatus = taskStatuses;
-        },
-        error: (response) => {
-          console.log(response);
-        }
-      }
-    );
-
-    this.projectService.getAllFilesForProject(this.projectId).subscribe(
-      {
-        next: (files) => {
-          this.attachments = files;
         },
         error: (response) => {
           console.log(response);
@@ -277,19 +280,54 @@ export class ProjectDetailsComponent implements OnInit {
     });
   }
 
-  openInviteDialog(): void {
-    const dialogRef = this.dialog.open<string>(InviteMemberDialogComponent);
+  openInviteDialog(): void 
+  {
+    let possible_members: Member[] = [];
 
-    dialogRef.closed.subscribe(result => {
-      console.log('The invite dialog was closed')
-    });
+    if (this.project !== undefined)
+    {
+      this.userService.getAllUsers().subscribe(
+        {
+        next: (response) => {
+          possible_members = response;
+          
+          //dobijanje svih mogucih usera koji koji se vec ne nalaze na projektu
+          possible_members = possible_members.filter(member => {
+            return this.members.findIndex(existing_member => existing_member.userId === member.userId) === -1;
+          });
+
+          const dialogRef = this.matDialog.open(InviteMemberDialogComponent, {
+            data: { members: possible_members, projectId : this.projectId }
+          });
+        
+          dialogRef.afterClosed().subscribe(result => {
+            this.projectService.getAllProjectMembers(this.projectId).subscribe(
+              {
+                next: (members) => {
+                  this.members = members;
+                },
+                error: (response) => {
+                  console.log(response);
+                }
+              }
+            );
+          });
+
+        },
+        error: (err) => 
+        {
+          console.error('Error occurred while fetching all members for project id:', err);
+        }
+      });
+    }
   }
 
   openStatusDialog(): void {
-    const dialogRef = this.dialog.open<string>(AddProjectTaskStatusDialogComponent);
+    const dialogRef = this.dialog.open<string>(AddProjectTaskStatusDialogComponent, {data: this.project});
 
     dialogRef.closed.subscribe(result => {
-      console.log('The status dialog was closed')
+      console.log('The status dialog was closed');
+      this.getProjectTaskStatus();
     });
   }
 

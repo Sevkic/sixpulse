@@ -60,6 +60,7 @@ import { AccordionModule } from 'primeng/accordion';
 import { TableModule } from 'primeng/table';
 import { DetectFilterExpandableBarProjectsComponent } from './components/detect-filter-expandable-bar-projects/detect-filter-expandable-bar-projects.component';
 import { DropdownModule } from 'primeng/dropdown';
+import { InviteMemberDialogComponent } from './components/invite-member-dialog/invite-member-dialog.component';
 
 @NgModule({
   declarations: [
@@ -93,7 +94,8 @@ import { DropdownModule } from 'primeng/dropdown';
     DetectFilterExpandableBarProjectsComponent,
     EditTaskDialogComponent,
     TaskListViewComponent,
-    AddSubprojectDialogComponent
+    AddSubprojectDialogComponent,
+    InviteMemberDialogComponent
   ],
   imports: [
     CommonModule,

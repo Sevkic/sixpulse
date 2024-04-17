@@ -49,11 +49,11 @@ namespace project_api.Controllers
                 var result = await _projectService.AddTaskStatusToProjectAsync(projectTaskStatusDto);
                 if (result)
                 {
-                    return Ok("Task status successfully added to project.");
+                    return Ok(new { message = "Task status successfully added to project." });
                 }
                 else
                 {
-                    return BadRequest("Failed to add task status to project.");
+                    return BadRequest(new { message = "Failed to add task status to project."});
                 }
             }
             catch (Exception ex)

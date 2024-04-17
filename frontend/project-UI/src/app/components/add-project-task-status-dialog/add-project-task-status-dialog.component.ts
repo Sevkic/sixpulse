@@ -3,6 +3,7 @@ import { DialogRef, DIALOG_DATA } from '@angular/cdk/dialog';
 import { MaterialModule } from '../../material/material.module';
 import { ProjectService } from '../../services/project.service';
 import { ActivatedRoute } from '@angular/router';
+import { Project } from '../../models/project.model';
 
 @Component({
   selector: 'app-add-project-task-status-dialog',
@@ -15,35 +16,23 @@ export class AddProjectTaskStatusDialogComponent {
   
   private projectService: ProjectService = inject(ProjectService);
 
-  constructor(public dialogRef: DialogRef<string>, private route: ActivatedRoute) 
+  constructor(public dialogRef: DialogRef<string>, private route: ActivatedRoute, @Inject(DIALOG_DATA) public data: Project) 
   {}
 
-  public saveStatus(statusName: String){
+  public saveStatus(statusName: string){
 
     console.log(statusName);
-    let projectId = Number(this.route.snapshot.paramMap.get('id')); //potencijalno ne radi?
-    /*
-    this.projectService.addTaskStatus(statusName).subscribe(
+
+    this.projectService.addTaskStatusToProject(this.data.id, statusName).subscribe(
       {
-        next: (taskStatusId) => {
-          this.projectService.addTaskStatusToProject(projectId, taskStatusId).subscribe(
-            {
-               next: (response) => {
-                this.dialogRef.close();
-                //dodaj toast
-              },
-              error: (response) => {
-                console.log(response);
-              }
-            }
-          );
+        next: (response) => {
+          this.dialogRef.close();
+          //dodaj toast
         },
         error: (response) => {
           console.log(response);
         }
       }
     );
-    */
-
   }
 }
