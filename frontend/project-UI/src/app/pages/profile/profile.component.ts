@@ -11,30 +11,29 @@ export class ProfileComponent implements OnInit {
   constructor(private userService: UserService) {} // Injektujte UserService
   
   ngOnInit() {
-    // Prikaz korisničkih informacija prilikom inicijalizacije komponente
     this.getUserProfile();
   }
 
   getUserProfile() {
-    // Poziv UserService-a za dobijanje korisničkih informacija
     this.userService.getUserDetails().subscribe({
       next: (userData) => {
-        // Postavljanje korisničkih informacija na user promenljivu
         this.user = userData;
         console.log(this.user);
-      },
-      error: (error) => {
-        // Handlujte grešku prilikom dobijanja korisničkih informacija
-        console.error('Greška prilikom dobijanja korisničkih informacija:', error);
-        // Handlujte grešku
       }
     });
   }
   
-  saveChanges() {
-    // Implementirajte logiku za čuvanje ažuriranih podataka korisnika
+  saveChanges(): void {
+    this.userService.saveUserDetails(this.user).subscribe({
+      next: (response) => {
+        console.log('Izmene su uspješno sačuvane.');
+      },
+      error: (error) => {
+        console.error('Došlo je do greške prilikom čuvanja izmjena:', error);
+      }
+    });
   }
-
+  
   changePassword() {
     // Implementirajte logiku za promenu šifre
   }

@@ -1,7 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { AuthService } from './auth.service'; // Dodajte import AuthService
+import { Observable, throwError } from 'rxjs';
+import { catchError } from 'rxjs/operators';
+import { AuthService } from './auth.service';
 
 @Injectable({
   providedIn: 'root'
@@ -11,26 +12,43 @@ export class UserService {
 
   constructor(
     private http: HttpClient,
-    private authService: AuthService // Dodajte AuthService kao zavisnost
+    private authService: AuthService
   ) {}
 
   getUserDetails(): Observable<any> {
-    // Dobijanje tokena kroz AuthService
     const token = this.authService.getAuthToken();
-
-    // Provera da li je token dostupan
     if (!token) {
-      console.error('Token nije dostupan.');
-      // Možete dodati dodatnu logiku ili rukovanje ovde
-      return;
+      return new Observable((observer) => {
+        observer.error('Token nije dostupan. user-profile-service.service.ts');
+      });
     }
-
-    // Kreiranje zaglavlja sa autorizacijskim tokenom
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${token}`
     });
 
-    // Slanje HTTP GET zahteva za dobijanje korisničkih detalja
-    return this.http.get<any>(this.baseUrl, { headers });
+  
+    return this.http.get<any>(this.baseUrl, { headers }).pipe(
+      catchError(error => {
+        return new Observable((observer) => {
+          observer.error(error);
+        });
+      })
+    );
+  }
+
+  saveUserDetails(userDetails: any): Observable<any> {
+    const token = this.authService.getAuthToken();
+    if (!token)   
+       return throwError('Token nije dostupan. user-profile-service.service.ts');
+    
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    return this.http.post<any>(this.baseUrl, userDetails, { headers }).pipe(
+      catchError(error => {
+        return throwError(error);
+      })
+    );
   }
 }
