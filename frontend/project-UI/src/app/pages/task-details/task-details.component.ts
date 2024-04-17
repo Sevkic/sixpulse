@@ -618,7 +618,7 @@ export class TaskDetailsComponent implements OnInit{
   }
 
   openFileInNewTab(id: number) {
-    const newTab = window.open(`http:// 172.21.0.1:1091/api/Attachment/${id}`, '_blank');
+    const newTab = window.open(`http:// 172.21.0.1:10191/api/Attachment/${id}`, '_blank');
     if (newTab) {
       newTab.focus();
     } else {

@@ -11,9 +11,9 @@ import { Subproject } from '../models/subproject.model';
   providedIn: 'root'
 })
 export class ProjectService {
-  private baseUrl = "http:// 172.21.0.1:1091/api";
+  private baseUrl = "http:// 172.21.0.1:10191/api";
 
-  private url = "http:// 172.21.0.1:1091/api";//Task/user/3/tasks
+  private url = "http:// 172.21.0.1:10191/api";//Task/user/3/tasks
 
   constructor(protected http: HttpClient) { }
 
@@ -77,7 +77,7 @@ export class ProjectService {
     return this.http.delete(this.url + "/ProjectTask/project/" + projectId + "/status/" + statusId + "/delete");
   }
 
-  // http:// 172.21.0.1:1091/api/Project/User/filter?UserId=1
+  // http:// 172.21.0.1:10191/api/Project/User/filter?UserId=1
   getAllProjects(title: string = '', startDate: string = '', endDate: string = '', projectStatusId: number = 0,managerId : number = 0): Observable<Project[]> {
     let url = `${this.baseUrl}/Project/User/filter?UserId=1`;
 
@@ -148,7 +148,7 @@ export class ProjectService {
     ];
   }
 
-  // http:// 172.21.0.1:1091/api/Project/Subproject/1
+  // http:// 172.21.0.1:10191/api/Project/Subproject/1
   getAllSubprojectsForProject(parentProjectId: number) : Observable<ISubproject[]>
   {
     return this.http.get<ISubproject[]>(this.url + "/Project/Subproject/" + parentProjectId);
@@ -224,13 +224,13 @@ export class ProjectService {
     return this.http.get<ITaskStatus[]>(this.url + "/ProjectStatus/projectstatus/" + projectId + "/taskstatuses");
   }
 
-  // http:// 172.21.0.1:1091/api/ProjectStatus/projectstatus/get/allstatuses
+  // http:// 172.21.0.1:10191/api/ProjectStatus/projectstatus/get/allstatuses
   getAllProjectStatuses() : Observable<any[]>
   {
     return this.http.get<any[]>(this.url + "/ProjectStatus/projectstatus/get/allstatuses");
   }
 
-  // http:// 172.21.0.1:1091/api/Project/File/1
+  // http:// 172.21.0.1:10191/api/Project/File/1
   uploadProjectFile(projectId: number, file: File) : Observable<any> {
     const formData = new FormData();
     formData.append('file', file);
@@ -238,24 +238,24 @@ export class ProjectService {
     return this.http.post(this.baseUrl + "/Project/File/" + projectId, formData);
   }
 
-  // http:// 172.21.0.1:1091/api/Project/1/getAllAttachments
+  // http:// 172.21.0.1:10191/api/Project/1/getAllAttachments
   getAllFilesForProject(projectId: number) : Observable<Attachment[]>{
     return this.http.get<Attachment[]>(this.baseUrl + "/Project/" + projectId + "/getAllAttachments");
   }
 
   //open i delete su isti kao u task.service
 
-  // http:// 172.21.0.1:1091/api/Attachment/3
+  // http:// 172.21.0.1:10191/api/Attachment/3
   openAttachment(AttachmentId: number) : Observable<any>{
     return this.http.get<any>(this.baseUrl + "/Attachment/" + AttachmentId);
   }
 
-  // http:// 172.21.0.1:1091/api/Attachment/3
+  // http:// 172.21.0.1:10191/api/Attachment/3
   deleteAttachment(AttachmentId: number) : Observable<any>{
     return this.http.delete<any>(this.baseUrl + "/Attachment/" + AttachmentId);
   }
 
-  // http:// 172.21.0.1:1091/api/Project/File/1
+  // http:// 172.21.0.1:10191/api/Project/File/1
   AddProjectMember(projectId: number, userId: number, projectRole: number) : Observable<any> 
   {
     return this.http.post(this.baseUrl + "/ProjectMember", {projectId: projectId, userId: userId, projectRoleId: projectRole});
