@@ -858,3 +858,145 @@ SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`Last
 FROM `User` AS `u`
 WHERE FALSE
 LIMIT 1
+2024-04-16T12:46:21.0691233Z [Information] Executed DbCommand (2ms) [Parameters=[@__UserId_0='?' (DbType = Int64), @__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`ResponsibleUserId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM (
+    SELECT `u`.`TaskId`
+    FROM `UserTasks` AS `u`
+    WHERE `u`.`UserId` = @__UserId_0
+    LIMIT @__p_2 OFFSET @__p_1
+) AS `t`
+INNER JOIN `Tasks` AS `t0` ON `t`.`TaskId` = `t0`.`TaskId`
+INNER JOIN `TaskStatus` AS `t1` ON `t0`.`StatusId` = `t1`.`Id`
+INNER JOIN `Project` AS `p` ON `t0`.`ProjectId` = `p`.`Id`
+2024-04-16T12:46:34.7758652Z [Information] Executed DbCommand (1ms) [Parameters=[@__UserId_0='?' (DbType = Int64), @__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`ResponsibleUserId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM (
+    SELECT `u`.`TaskId`
+    FROM `UserTasks` AS `u`
+    WHERE `u`.`UserId` = @__UserId_0
+    LIMIT @__p_2 OFFSET @__p_1
+) AS `t`
+INNER JOIN `Tasks` AS `t0` ON `t`.`TaskId` = `t0`.`TaskId`
+INNER JOIN `TaskStatus` AS `t1` ON `t0`.`StatusId` = `t1`.`Id`
+INNER JOIN `Project` AS `p` ON `t0`.`ProjectId` = `p`.`Id`
+2024-04-17T12:44:11.0655960Z [Information] Now listening on: http://localhost:5002
+2024-04-17T12:44:11.0867234Z [Information] Application started. Press Ctrl+C to shut down.
+2024-04-17T12:44:11.0870913Z [Information] Hosting environment: Development
+2024-04-17T12:44:11.0931160Z [Information] Content root path: D:\FAKS\2 SEMESTAR\SI\sixpulse\backend\project_api\project_api
+2024-04-17T12:44:55.3780522Z [Warning] Failed to determine the https port for redirect.
+2024-04-17T12:44:56.6497205Z [Warning] The query uses a row limiting operator ('Skip'/'Take') without an 'OrderBy' operator. This may lead to unpredictable results. If the 'Distinct' operator is used after 'OrderBy', then make sure to use the 'OrderBy' operator after 'Distinct' as the ordering would otherwise get erased.
+2024-04-17T12:44:56.6705369Z [Warning] The query uses a row limiting operator ('Skip'/'Take') without an 'OrderBy' operator. This may lead to unpredictable results. If the 'Distinct' operator is used after 'OrderBy', then make sure to use the 'OrderBy' operator after 'Distinct' as the ordering would otherwise get erased.
+2024-04-17T12:44:56.8824405Z [Information] Executed DbCommand (49ms) [Parameters=[@__UserId_0='?' (DbType = Int64), @__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`ResponsibleUserId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM (
+    SELECT `u`.`TaskId`
+    FROM `UserTasks` AS `u`
+    WHERE `u`.`UserId` = @__UserId_0
+    LIMIT @__p_2 OFFSET @__p_1
+) AS `t`
+INNER JOIN `Tasks` AS `t0` ON `t`.`TaskId` = `t0`.`TaskId`
+INNER JOIN `TaskStatus` AS `t1` ON `t0`.`StatusId` = `t1`.`Id`
+INNER JOIN `Project` AS `p` ON `t0`.`ProjectId` = `p`.`Id`
+2024-04-17T12:45:05.1596536Z [Information] Authenticating User: johndoe
+2024-04-17T12:45:05.1879575Z [Information] Executed DbCommand (6ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-17T12:45:05.4695987Z [Information] User authenticated successfully: johndoe
+2024-04-17T12:45:05.5841578Z [Information] Executed DbCommand (1ms) [Parameters=[@__UserId_0='?' (DbType = Int64), @__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`ResponsibleUserId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM (
+    SELECT `u`.`TaskId`
+    FROM `UserTasks` AS `u`
+    WHERE `u`.`UserId` = @__UserId_0
+    LIMIT @__p_2 OFFSET @__p_1
+) AS `t`
+INNER JOIN `Tasks` AS `t0` ON `t`.`TaskId` = `t0`.`TaskId`
+INNER JOIN `TaskStatus` AS `t1` ON `t0`.`StatusId` = `t1`.`Id`
+INNER JOIN `Project` AS `p` ON `t0`.`ProjectId` = `p`.`Id`
+2024-04-17T12:58:12.7783436Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-17T12:58:12.8089577Z [Information] Executed DbCommand (4ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-04-17T12:58:12.8259751Z [Information] Executed DbCommand (3ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-17T12:59:01.8387401Z [Information] Executed DbCommand (5ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-17T12:59:01.8429015Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-04-17T12:59:01.8499726Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-17T13:00:01.0473135Z [Information] Executed DbCommand (2ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-17T13:00:01.0537152Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-04-17T13:00:01.0567947Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-17T13:01:46.6123775Z [Information] Executed DbCommand (5ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-17T13:01:46.6519586Z [Information] Executed DbCommand (7ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-04-17T13:01:46.6851875Z [Information] Executed DbCommand (2ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-17T13:02:41.6764518Z [Information] Executed DbCommand (2ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-17T13:02:41.7141824Z [Information] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-04-17T13:02:41.7180213Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-17T13:04:01.5692953Z [Information] Executed DbCommand (6ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-17T13:04:01.5889101Z [Information] Executed DbCommand (5ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-04-17T13:04:01.5926526Z [Information] Executed DbCommand (2ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
