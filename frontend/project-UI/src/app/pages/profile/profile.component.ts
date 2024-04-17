@@ -24,16 +24,18 @@ export class ProfileComponent implements OnInit {
   }
   
   saveChanges(): void {
-    this.userService.saveUserDetails(this.user).subscribe({
+    this.userService.saveCurrentUserDetails().subscribe({
       next: (response) => {
-        console.log('Izmene su uspješno sačuvane.');
+        console.log('Izmene su uspešno sačuvane.');
       },
       error: (error) => {
-        console.error('Došlo je do greške prilikom čuvanja izmjena:', error);
+        console.error('Došlo je do greške prilikom čuvanja izmena:', error);
       }
     });
   }
   
+  
+
   changePassword() {
     // Implementirajte logiku za promenu šifre
   }

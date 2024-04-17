@@ -36,19 +36,20 @@ export class UserService {
     );
   }
 
-  saveUserDetails(userDetails: any): Observable<any> {
-    const token = this.authService.getAuthToken();
-    if (!token)   
-       return throwError('Token nije dostupan. user-profile-service.service.ts');
-    
-    const headers = new HttpHeaders({
-      'Authorization': `Bearer ${token}`
-    });
-
-    return this.http.post<any>(this.baseUrl, userDetails, { headers }).pipe(
-      catchError(error => {
-        return throwError(error);
-      })
-    );
+  saveCurrentUserDetails(): Observable<any> {
+    const currentUser = this.authService.getCurrentUser();
+    if (currentUser) {
+      const headers = new HttpHeaders({
+        'Authorization': `Bearer ${currentUser.token}`
+      });
+  
+      const url = `${this.baseUrl}/${currentUser.id}`;
+  
+      return this.http.put<any>(url, currentUser, { headers });
+    } else {
+      // Handle error if no user is logged in
+      return throwError('No user is logged in.');
+    }
   }
+  
 }
