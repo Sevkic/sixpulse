@@ -1,4 +1,4 @@
-<div style="height: 55vh; margin: 5%; padding: 5%; overflow-y: auto;">
+<div style="height: 60vh; margin: 5%; padding: 5%; overflow-y: auto;">
   <div class="modal-header text-center">
     <h4 class="modal-title">Add new user</h4>
   </div>
@@ -8,44 +8,44 @@
         <div class="col-md-6">
           <div class="form-group">
             <label>First Name:</label>
-            <input type="text" class="form-control" name="firstName" placeholder="first name..." [(ngModel)]="firstName" required>
+            <input type="text" class="form-control" name="firstName" placeholder="First name..." [(ngModel)]="firstName" required>
           </div>
           <div class="form-group">
             <label>Last Name:</label>
-            <input type="text" class="form-control" name="lastName" placeholder="last name..." [(ngModel)]="lastName" required>
+            <input type="text" class="form-control" name="lastName" placeholder="Last name..." [(ngModel)]="lastName" required>
           </div>
           <div class="form-group">
             <label>Username:</label>
-            <input type="text" class="form-control" name="username" placeholder="username..." [(ngModel)]="username" required>
+            <input type="text" class="form-control" name="username" placeholder="Username..." [(ngModel)]="username" required>
           </div>
         </div>
         <div class="col-md-6">
           <div class="form-group">
             <label>Password:</label>
-            <input type="password" class="form-control" name="password" placeholder="password..." [(ngModel)]="password" required>
+            <input type="password" class="form-control" name="password" placeholder="Password..." [(ngModel)]="password" required>
           </div>
           <div class="form-group">
             <label>Confirm Password:</label>
-            <input type="password" class="form-control" name="confirmPassword" placeholder="password again..." [(ngModel)]="confirmPassword" required>
+            <input type="password" class="form-control" name="confirmPassword" placeholder="Password again..." [(ngModel)]="confirmPassword" required>
           </div>
-          <div class="form-group">
+          <div class="form-group" style="position: relative;">
             <label>Role:</label>
-            <select class="form-control" name="selectedRole" style="color: bla;" [(ngModel)]="selectedRole" required>
-              <option *ngFor="let role of roles" [value]="role.id">{{ role.name }}</option>
-            </select>
+            <p-dropdown [options]="roles" [(ngModel)]="selectedRole" optionLabel="name" appendTo="body" 
+                        [style]="{ 'width': '100%', 'max-height': '200px', 'overflow-y': 'auto', 'font-size': '10px' }">
+            </p-dropdown>
           </div>
         </div>
       </div>
       <div class="form-group">
         <label>Email:</label>
-        <input type="email" class="form-control" name="email" placeholder="email..." [(ngModel)]="email" required>
+        <input type="email" class="form-control" name="email" placeholder="Email..." [(ngModel)]="email" required>
       </div>
       <div class="row mt-4">
         <div class="col">
-          <button type="submit" class="btn btn-primary btn-block" style="width: 60%;">Save</button>
+          <button type="submit" class="btn btn-primary btn-block" style="width: 100%;">Save</button>
         </div>
         <div class="col">
-          <button type="button" class="btn btn-secondary btn-block" style="float: right; width: 60%;" (click)="dialogRef.close()">Cancel</button>
+          <button type="button" class="btn btn-secondary btn-block" style="width: 100%;" (click)="dialogRef.close()">Cancel</button>
         </div>
       </div>
     </form>
