@@ -98,7 +98,7 @@ namespace project_api.Services
                 Attachment userAttachment = _attachmentService.GetAttachmentsForEntity(user.UserId, EntityAttachmentType.User).FirstOrDefault();
                 if (userAttachment != null)
                 {
-                    userDTO.ProfileImage = userAttachment.Url;
+                    userDTO.attachment = userAttachment;
                 }
                 return userDTO;
             }

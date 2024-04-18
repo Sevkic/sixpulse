@@ -1,4 +1,8 @@
-﻿namespace project_api.dto
+﻿
+
+using project_api.Models;
+
+namespace project_api.dto
 {
     public class UserDetailsDTO
     {
@@ -7,6 +11,6 @@
         public string Username {  get; set; }
         public string Email { get; set; }
         public string GlobalRole { get; set; }
-        public string ProfileImage {  get; set; }
+        public Attachment attachment { get; set; }
     }
 }
