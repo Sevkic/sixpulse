@@ -1,1 +1,1 @@
-find src/app -type f -exec sed -i 's/ 172\.21\.0\.1:10191/172.21.0.1:10191/g' {} +
+find src/app -type f -exec sed -i 's/ 172\.21\.0\.1:10191/softeng.pmf.kg.ac.rs:10191/g' {} +

@@ -7,7 +7,7 @@ import { Observable, last } from 'rxjs';
   providedIn: 'root'
 })
 export class UserService {
-  baseUrl = "http:// 172.21.0.1:10191/api";
+  baseUrl = "http://softeng.pmf.kg.ac.rs:10191/api";
   urlLogin = "https://localhost:7276/Auth/login";
   urlRegister = "https://localhost:7276/Auth/register";
   protected user? : User;
@@ -26,25 +26,25 @@ export class UserService {
     this.http.post(this.urlRegister, {"firstName": firstName, "lastName": lastName, "username": username, "password": password, "email": email, "roleId": 1}).subscribe((result)=>{console.log(result)})
   }
 
-  // http:// 172.21.0.1:10191/api/User/getAllUsers
+  // http://softeng.pmf.kg.ac.rs:10191/api/User/getAllUsers
   getAllUsers() : Observable<any>
   {
     return this.http.get<any>(this.baseUrl + "/User/getAllUsers");
   }
 
-  // http:// 172.21.0.1:10191/api/User/ProjectManagers
+  // http://softeng.pmf.kg.ac.rs:10191/api/User/ProjectManagers
   getAllManagers() : Observable<any>
   {
     return this.http.get<any>(this.baseUrl + "/User/ProjectManagers");
   }
 
-  // http:// 172.21.0.1:10191/api/UserRole/globalRoles
+  // http://softeng.pmf.kg.ac.rs:10191/api/UserRole/globalRoles
   GetAllGlobalRoles() : Observable<GlobalRole[]>
   {
     return this.http.get<GlobalRole[]>(this.baseUrl + "/UserRole/globalRoles");
   }
 
-  // http:// 172.21.0.1:10191/Auth/register
+  // http://softeng.pmf.kg.ac.rs:10191/Auth/register
   registerNewUser(firstName : string,lastName : string, username : string, password : string, email :string,roleId : number) : Observable<any>
   {
     console.log(firstName)
@@ -63,7 +63,7 @@ export class UserService {
       roleId : roleId
     }
 
-    return this.http.post<any>("http:// 172.21.0.1:10191/Auth/register",body);
+    return this.http.post<any>("http://softeng.pmf.kg.ac.rs:10191/Auth/register",body);
   }
 
 }
