@@ -68,3 +68,7 @@ input, label{
 .fw-normal {
     color: #1F2D36;
 }
+
+.profile_slika {
+    cursor: pointer;
+}

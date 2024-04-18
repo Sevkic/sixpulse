@@ -36,20 +36,21 @@ export class UserService {
     );
   }
 
-  saveCurrentUserDetails(): Observable<any> {
-    const currentUser = this.authService.getCurrentUser();
-    if (currentUser) {
-      const headers = new HttpHeaders({
-        'Authorization': `Bearer ${currentUser.token}`
-      });
-  
-      const url = `${this.baseUrl}/${currentUser.id}`;
-  
-      return this.http.put<any>(url, currentUser, { headers });
-    } else {
-      // Handle error if no user is logged in
-      return throwError('No user is logged in.');
-    }
+  saveCurrentUserDetails(userDetails: any) {
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+    return this.http.put(this.baseUrl, userDetails, { headers });
   }
   
+  uploadProfileImage(userId: string, formData: FormData) {
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`,
+    });
+    const uploadUrl = `${this.baseUrl}/user/${userId}/upload`;
+     // Ovde je upload URL sa korisničkim ID-om
+    return this.http.post(uploadUrl, formData, { headers }); 
+  }
 }

@@ -58,13 +58,16 @@ export class AuthService {
   }
 
   getCurrentUser(): any {
-  const token = this.getAuthToken();
-  if (token) {
-    const decodedToken = this.decodeToken(token);
-    return decodedToken; // Ovo bi trebalo da bude objekat sa informacijama o korisniku iz tokena
-  } else {
-    return null;
+    const token = this.getAuthToken();
+    if (token) {
+      const decodedToken = this.decodeToken(token);
+      return decodedToken;
+      // Ovo bi trebalo da bude objekat sa informacijama o korisniku 
+      // iz tokena
+    } else {
+      return null;
+    }
   }
-}
+
 
 }
