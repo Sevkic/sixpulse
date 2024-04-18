@@ -10,15 +10,13 @@
     <div class="row">
         <div class="d-flex flex-row justify-content-sm-start align-items-center mb-4">
             <div class="profile_slika" (click)="onProfileImageClick()">
-                <img class="pic"
-                    src="{{ user && user.profileImage ? user.profileImage : 'assets/images/profilepic.png' }}"
-                    alt="Profile Picture">
+                <img class="pic" src="assets/images/profilepic.png" alt="Profile Picture">
                 <input type="file" #fileInput style="display: none" (change)="onFileSelected($event)">
             </div>
 
             <div class="profile_username_name">
-                <div class="profle_name">{{ user.firstName }} {{ user.lastName }}</div>
-                <div class="profile_username">{{ user.username }}</div>
+                <div class="profle_name">{{ tempUser.firstName }} {{ tempUser.lastName }}</div>
+                <div class="profile_username">{{ tempUser.username }}</div>
             </div>
         </div>
     </div>
@@ -45,7 +43,7 @@
     <div class="row d-flex mb-5">
         <div class="col-3">
             <label for="Role">Role:</label>
-            <input type="text" class="form-control" [(ngModel)]="user.globalRole">
+            <input type="text" class="form-control" [(ngModel)]="user.globalRole" disabled>
         </div>
         <div class="save_button col-3">
             <button class="save btn btn-primary" (click)="saveChanges()">SAVE</button>

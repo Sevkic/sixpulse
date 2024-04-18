@@ -8,6 +8,7 @@ import { AuthService } from '../../services/auth.service';
 })
 export class ProfileComponent implements OnInit {
   user: any = {};
+  tempUser: any = {};
 
   @ViewChild('fileInput') fileInput: ElementRef;
   
@@ -16,26 +17,31 @@ export class ProfileComponent implements OnInit {
   
   ngOnInit() {
     this.getUserProfile();
+    this.tempUser = { ...this.user };
   }
 
   getUserProfile() {
     this.userService.getUserDetails().subscribe({
       next: (userData) => {
+        console.log(userData);
         this.user = userData;
+        this.tempUser = { ...this.user };
       }
     });
   }
-  
+
   saveChanges(): void {
-    this.userService.saveCurrentUserDetails(this.user).subscribe({
+    this.userService.saveUserDetails(this.user).subscribe({
       next: (response) => {
         console.log('Changes have been successfully saved.');
+        this.tempUser = { ...this.user };
       },
       error: (error) => {
         console.error('An error occurred while saving changes:', error);
       }
     });
   }
+  
   
   onProfileImageClick() {
     this.fileInput.nativeElement.click();
