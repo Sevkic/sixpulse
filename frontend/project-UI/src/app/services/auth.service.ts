@@ -9,10 +9,14 @@ export class AuthService {
   constructor() {}
 
   getAuthToken(): string | null {
-    if (typeof localStorage !== 'undefined') {
-      return localStorage.getItem(this.authTokenKey);
-    } else {
-      console.error('localStorage is not available. get');
+    try {
+      if (typeof localStorage !== 'undefined') {
+        return localStorage.getItem(this.authTokenKey);
+      } else {
+        return null;
+      }
+    } catch (error) {
+      console.error('Error accessing localStorage:', error);
       return null;
     }
   }
@@ -48,8 +52,22 @@ export class AuthService {
       const payloadJson = atob(payloadBase64);
       return JSON.parse(payloadJson);
     } catch (error) {
-      console.error('Error decoding token:', error);
+      console.error('Greška prilikom dekodiranja tokena:', error);
       return null;
     }
   }
+
+  getCurrentUser(): any {
+    const token = this.getAuthToken();
+    if (token) {
+      const decodedToken = this.decodeToken(token);
+      return decodedToken;
+      // Ovo bi trebalo da bude objekat sa informacijama o korisniku 
+      // iz tokena
+    } else {
+      return null;
+    }
+  }
+
+
 }
