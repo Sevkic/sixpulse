@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { IAddProject } from '../../models/project.model';
+import { IAddProject, NewProjectReturn, Project } from '../../models/project.model';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ProjectService } from '../../services/project.service';
 import { NgxFileDropEntry } from 'ngx-file-drop';
@@ -9,6 +9,7 @@ import { UserService } from '../../services/user.service';
 import { InviteMemberDialogComponent } from '../../components/invite-member-dialog/invite-member-dialog.component';
 import { ProjectRole } from '../../models/user.model';
 import { response } from 'express';
+import { concat } from 'rxjs';
 
 @Component({
   selector: 'app-new-project',
@@ -18,14 +19,10 @@ import { response } from 'express';
 export class NewProjectComponent implements OnInit{
 
   addProjectRequest: IAddProject = {
-    title: "",
+    name: "",
     description: "",
-    attachments: [],
-    members: [],
     startDate: new Date,
-    endDate: new Date,
-    subprojects: [],
-    taskStatuses: []
+    endDate: new Date
   }
 
   newProjectForm = new FormGroup({
@@ -67,23 +64,77 @@ export class NewProjectComponent implements OnInit{
     )
   }
 
+  projectId: number = 0;
+
   addProject()
   {
-    this.addProjectRequest.title = this.newProjectForm.value.title ?? "";
+    this.addProjectRequest.name = this.newProjectForm.value.title ?? "";
     this.addProjectRequest.description = this.newProjectForm.value.description ?? "";
-    //this.addProjectRequest.attachments = this.relativePaths();
+    this.addProjectRequest.startDate = this.newProjectForm.value.startDate ?? "";
+    this.addProjectRequest.endDate = this.newProjectForm.value.endDate ?? "";
 
-    /*
-    for(let assignee of this.assigneesSelected)
+    this.projectService.createNewProject(this.addProjectRequest).subscribe(
+      {
+        next: (project: NewProjectReturn) => {
+          console.log(project);
+          this.projectId = project.id;
+
+          if(this.files)
+          {
+            for(let droppedFile of this.files)
+            {
+              const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
+              fileEntry.file((file: File) => 
+              {
+                this.uploadFile(file)
+              });
+            }
+          }
+
+          this.addMembers();
+          this.addStatuses();
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
+  }
+
+  addMembers()
+  {
+    for(let member of this.filteredMembers)
     {
-      this.addTaskRequest.assignees.push(assignee.userId);
+      this.projectService.AddProjectMember(this.projectId, member.member.userId, member.roleId).subscribe(
+        {
+          next: (response) => {
+            console.log("Uspesno dodat clan: ", member);
+          },
+          error: (response) => {
+            console.log("Greska pri dodavanju clana: ", member);
+          }
+        }
+      );
     }
-    */
+  }
 
-    this.addProjectRequest.startDate = this.newProjectForm.value.startDate ?? new Date;
-    this.addProjectRequest.endDate = this.newProjectForm.value.endDate ?? new Date;
+  addStatuses()
+  {
+    this.taskStatuses = this.taskStatuses.concat(this.defaultStatuses);
 
-    //this.projectService.addProject(this.addProjectRequest);
+    for(let status of this.taskStatuses)
+    {
+      this.projectService.addTaskStatusToProject(this.projectId, status).subscribe(
+        {
+          next: (response) => {
+            console.log("Uspesno dodat status: ", status);
+          },
+          error: (response) => {
+            console.log("Greska pri dodavanju statusa: ", status);
+          }
+        }
+      )
+    }
   }
 
   /* DRAG AND DROP */
@@ -136,6 +187,19 @@ export class NewProjectComponent implements OnInit{
     }
 
     return fileArray;
+  }
+
+  uploadFile(file : File)
+  {
+    this.projectService.uploadProjectFile(this.projectId, file).subscribe(
+    {
+      next: (response) => {
+        console.log('Uspesno dodat fajl: ', file);
+      },
+      error: (response) => {
+        console.error('Greska pri dodavanju fajla: ', file);
+      }
+    });
   }
 
   openInviteDialog(): void 

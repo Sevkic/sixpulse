@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { ISubproject, Project, ProjectEdit, ProjectStatus } from '../models/project.model';
+import { IAddProject, ISubproject, NewProjectReturn, Project, ProjectEdit, ProjectStatus } from '../models/project.model';
 import { Member } from '../models/member.model';
 import { Attachment, ITask, ITaskStatus, Task, TaskDto } from '../models/task.model';
 import { Observable, map } from 'rxjs';
@@ -259,5 +259,10 @@ export class ProjectService {
   AddProjectMember(projectId: number, userId: number, projectRole: number) : Observable<any> 
   {
     return this.http.post(this.baseUrl + "/ProjectMember", {projectId: projectId, userId: userId, projectRoleId: projectRole});
+  }
+
+  createNewProject(projectRequest: IAddProject) : Observable<any>
+  {
+    return this.http.post<IAddProject>(this.baseUrl + '/Project/project/create', projectRequest);
   }
 }
