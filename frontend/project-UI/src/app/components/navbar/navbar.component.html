@@ -17,7 +17,7 @@
                 <button mat-button routerLink="people" class="text-white">People</button>
                 <div style="margin-left: auto;">
                     <button mat-button extended [matMenuTriggerFor]="userIconMenu" class="text-white">
-                        <span>John Doe</span>
+                        <span>{{ currentUser?.firstName }} {{ currentUser?.lastName }}</span>
                         <mat-icon class="mat-icon-size">account_circle</mat-icon>
                     </button>
                     <mat-menu #userIconMenu="matMenu">
