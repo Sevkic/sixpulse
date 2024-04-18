@@ -1,14 +1,22 @@
 FROM node:latest as build
 
-WORKDIR /app/src
-COPY package*.json ./
-RUN npm ci
-COPY . ./
-RUN npm run build
+WORKDIR /app
 
-FROM node:latest
-WORKDIR /usr/app
-COPY --from=build /app/src/dist/project-ui/server ./
-CMD node server.mjs
+COPY package*.json ./
+
+RUN npm ci
+
+RUN npm install -g @angular/cli
+
+COPY . .
+
+RUN npm run build --configuration=production
+
+FROM nginx:latest
+
+COPY --from=build /app/dist/project-ui/browser /usr/share/nginx/html/
+
+COPY ./nginx.conf /etc/nginx/conf.d/default.conf
+
 
 EXPOSE 80
