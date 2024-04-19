@@ -10,6 +10,8 @@ import { InviteMemberDialogComponent } from '../../components/invite-member-dial
 import { ProjectRole } from '../../models/user.model';
 import { response } from 'express';
 import { concat } from 'rxjs';
+import { Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-new-project',
@@ -21,8 +23,8 @@ export class NewProjectComponent implements OnInit{
   addProjectRequest: IAddProject = {
     name: "",
     description: "",
-    startDate: new Date,
-    endDate: new Date
+    startline: new Date,
+    deadline: new Date
   }
 
   newProjectForm = new FormGroup({
@@ -37,14 +39,10 @@ export class NewProjectComponent implements OnInit{
   projectRoles: ProjectRole[] = [];
   taskStatuses: string[] = [];
   defaultStatuses: string[] = ['In progress', 'On hold', 'Closed'];
-
-  /*
-  public assigneesSelected: Member[] = [];
-  public assigneesOptions: MultiselectOptions<Member>[] = [];
-  */
   public subprojects: [] = [];
+  alreadyExistsError: boolean = false;
 
-  constructor(private projectService: ProjectService, private userService: UserService, public matDialog: MatDialog){
+  constructor(private projectService: ProjectService, private userService: UserService, public matDialog: MatDialog, private router: Router, private toastr: ToastrService){
   }
 
   public ngOnInit()
@@ -68,11 +66,13 @@ export class NewProjectComponent implements OnInit{
 
   addProject()
   {
+    this.alreadyExistsError = false;
     this.addProjectRequest.name = this.newProjectForm.value.title ?? "";
     this.addProjectRequest.description = this.newProjectForm.value.description ?? "";
-    this.addProjectRequest.startDate = this.newProjectForm.value.startDate ?? "";
-    this.addProjectRequest.endDate = this.newProjectForm.value.endDate ?? "";
+    this.addProjectRequest.startline = this.newProjectForm.value.startDate ?? "";
+    this.addProjectRequest.deadline = this.newProjectForm.value.endDate ?? "";
 
+    console.log("ADD PROJECT REQUEST: ", this.addProjectRequest);
     this.projectService.createNewProject(this.addProjectRequest).subscribe(
       {
         next: (project: NewProjectReturn) => {
@@ -93,9 +93,14 @@ export class NewProjectComponent implements OnInit{
 
           this.addMembers();
           this.addStatuses();
+
+          this.router.navigate(['/projects']);
+          this.toastr.success('Project successfully added! :)');
         },
         error: (response) => {
-          console.log(response);
+          console.log(response); 
+          //Ako ne prodje dodavanje, verovatno je zbog toga sto vec postoji projekat sa istim nazivom
+          this.alreadyExistsError = true;
         }
       }
     );

@@ -51,8 +51,8 @@ export interface IAddProject
 {
     name: string,
     description: string,
-    startDate: Date,
-    endDate: Date
+    startline: Date,
+    deadline: Date
 }
 
 export interface InvitedMember {

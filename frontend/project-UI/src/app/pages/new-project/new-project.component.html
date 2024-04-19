@@ -19,7 +19,15 @@
                 <div class="row">
                     <h6 class="fw-normal">Title:</h6>
                     <div class="row mx-auto">
-                        <input type="text" class="round-border" formControlName="title">
+                        <input type="text" class="round-border" *ngIf="!alreadyExistsError" formControlName="title">
+                        <input type="text" 
+                        class="round-border" 
+                        *ngIf="alreadyExistsError" 
+                        formControlName="title"
+                        style="border-color: red;">
+                        <div style="padding: 0px;">
+                            <span *ngIf="alreadyExistsError" style="color: red;"><i>This project title is not available! :(</i></span>
+                        </div>
                     </div>
                 </div>
                 <div class="row my-3">

@@ -79,7 +79,7 @@ export class ProjectService {
 
   // http://localhost:5002/api/Project/User/filter?UserId=1
   getAllProjects(title: string = '', startDate: string = '', endDate: string = '', projectStatusId: number = 0,managerId : number = 0): Observable<Project[]> {
-    let url = `${this.baseUrl}/Project/User/filter?UserId=1`;
+    let url = `${this.baseUrl}/Project/User/filter?UserId=3`;
 
     if (title) {
       url += `&Title=${title}`;
@@ -263,6 +263,7 @@ export class ProjectService {
 
   createNewProject(projectRequest: IAddProject) : Observable<any>
   {
+    console.log("CREATE NEW PROJECT: ", projectRequest);
     return this.http.post<IAddProject>(this.baseUrl + '/Project/project/create', projectRequest);
   }
 }
