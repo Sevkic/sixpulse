@@ -9,6 +9,6 @@
         public string Name { get; set; }
         public string Color { get; set; }
 
-        public string state { get; set; } = "active";
+        public bool deleted { get; set; } = false;
     }
 }

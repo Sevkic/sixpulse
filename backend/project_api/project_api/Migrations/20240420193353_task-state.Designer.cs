@@ -12,8 +12,8 @@ using project_api.Data;
 namespace project_api.Migrations
 {
     [DbContext(typeof(DataContext))]
-    [Migration("20240420173503_test")]
-    partial class test
+    [Migration("20240420193353_task-state")]
+    partial class taskstate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -280,18 +280,12 @@ namespace project_api.Migrations
                     b.Property<long>("ProjectId")
                         .HasColumnType("bigint");
 
-                    b.Property<long?>("TaskStatusId")
-                        .HasColumnType("bigint");
-
-                    b.Property<string>("state")
-                        .IsRequired()
-                        .HasColumnType("longtext");
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
 
                     b.HasKey("ProjectTaskStatusId");
 
                     b.HasIndex("ProjectId");
-
-                    b.HasIndex("TaskStatusId");
 
                     b.ToTable("ProjectTaskStatus");
                 });
@@ -596,10 +590,6 @@ namespace project_api.Migrations
                         .HasForeignKey("ProjectId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.HasOne("project_api.Models.TaskStatus", null)
-                        .WithMany("ProjectTaskStatuses")
-                        .HasForeignKey("TaskStatusId");
                 });
 
             modelBuilder.Entity("project_api.Models.Task", b =>
@@ -685,11 +675,6 @@ namespace project_api.Migrations
                     b.Navigation("Todos");
 
                     b.Navigation("UserTasks");
-                });
-
-            modelBuilder.Entity("project_api.Models.TaskStatus", b =>
-                {
-                    b.Navigation("ProjectTaskStatuses");
                 });
 
             modelBuilder.Entity("project_api.Models.User", b =>

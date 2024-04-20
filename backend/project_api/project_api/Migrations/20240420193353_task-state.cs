@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace project_api.Migrations
 {
     /// <inheritdoc />
-    public partial class test : Migration
+    public partial class taskstate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -259,9 +259,7 @@ namespace project_api.Migrations
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     Color = table.Column<string>(type: "longtext", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
-                    state = table.Column<string>(type: "longtext", nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    TaskStatusId = table.Column<long>(type: "bigint", nullable: true)
+                    deleted = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -272,11 +270,6 @@ namespace project_api.Migrations
                         principalTable: "Project",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_ProjectTaskStatus_TaskStatus_TaskStatusId",
-                        column: x => x.TaskStatusId,
-                        principalTable: "TaskStatus",
-                        principalColumn: "Id");
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
 
@@ -502,11 +495,6 @@ namespace project_api.Migrations
                 name: "IX_ProjectTaskStatus_ProjectId",
                 table: "ProjectTaskStatus",
                 column: "ProjectId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_ProjectTaskStatus_TaskStatusId",
-                table: "ProjectTaskStatus",
-                column: "TaskStatusId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Tasks_ProjectId",
