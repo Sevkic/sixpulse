@@ -12,11 +12,13 @@ namespace project_api.Services
     {
         private readonly ITaskRepository _taskRepository;
         private readonly ITodoRepository _todoRepository;
+        private readonly IUserActivityService _userActivityService;
 
-        public TaskService(ITaskRepository taskRepository, ITodoRepository todoRepository)
+        public TaskService(ITaskRepository taskRepository, ITodoRepository todoRepository, IUserActivityService userActivityService)
         {
             this._taskRepository = taskRepository;
             this._todoRepository = todoRepository;
+            _userActivityService = userActivityService;
         }
 
         //TASK FUNCTIONS
