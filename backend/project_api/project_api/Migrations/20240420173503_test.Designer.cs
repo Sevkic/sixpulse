@@ -12,8 +12,8 @@ using project_api.Data;
 namespace project_api.Migrations
 {
     [DbContext(typeof(DataContext))]
-    [Migration("20240408182249_TaskStatusId")]
-    partial class TaskStatusId
+    [Migration("20240420173503_test")]
+    partial class test
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -269,11 +269,23 @@ namespace project_api.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("ProjectTaskStatusId"));
 
+                    b.Property<string>("Color")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
                     b.Property<long>("ProjectId")
                         .HasColumnType("bigint");
 
                     b.Property<long?>("TaskStatusId")
                         .HasColumnType("bigint");
+
+                    b.Property<string>("state")
+                        .IsRequired()
+                        .HasColumnType("longtext");
 
                     b.HasKey("ProjectTaskStatusId");
 
@@ -337,6 +349,10 @@ namespace project_api.Migrations
                         .HasColumnType("bigint");
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Color")
+                        .IsRequired()
+                        .HasColumnType("longtext");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -575,19 +591,15 @@ namespace project_api.Migrations
 
             modelBuilder.Entity("project_api.Models.ProjectTaskStatus", b =>
                 {
-                    b.HasOne("project_api.Models.Project", "Project")
+                    b.HasOne("project_api.Models.Project", null)
                         .WithMany("ProjectTaskStatuses")
                         .HasForeignKey("ProjectId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("project_api.Models.TaskStatus", "TaskStatus")
+                    b.HasOne("project_api.Models.TaskStatus", null)
                         .WithMany("ProjectTaskStatuses")
                         .HasForeignKey("TaskStatusId");
-
-                    b.Navigation("Project");
-
-                    b.Navigation("TaskStatus");
                 });
 
             modelBuilder.Entity("project_api.Models.Task", b =>
