@@ -19,7 +19,6 @@ interface Status{
   styleUrl: './projects.component.css'
 })
 export class ProjectsComponent implements OnInit {
-  
 
   projects: Project[] = [];
   statuses : Status[] = []
@@ -96,10 +95,10 @@ export class ProjectsComponent implements OnInit {
     });
   }
 
-  openAccordionTab(searchTerm: string): void {
-    const activeProjectIndex = this.projects.some(project => project.status === "ACTIVE" && project.name.toLowerCase().includes(searchTerm.toLowerCase()));
-    const holdProjectIndex = this.projects.some(project => project.status === "ON HOLD" && project.name.toLowerCase().includes(searchTerm.toLowerCase()));
-    const closedProjectIndex = this.projects.some(project => project.status === "CLOSED" && project.name.toLowerCase().includes(searchTerm.toLowerCase()));
+  openAccordionTab(): void {
+    const activeProjectIndex = this.projects.some(project => project.status === "ACTIVE" && project.name.toLowerCase().includes(this.searchTerm.toLowerCase()));
+    const holdProjectIndex = this.projects.some(project => project.status === "ON HOLD" && project.name.toLowerCase().includes(this.searchTerm.toLowerCase()));
+    const closedProjectIndex = this.projects.some(project => project.status === "CLOSED" && project.name.toLowerCase().includes(this.searchTerm.toLowerCase()));
   
     this.activeIndex = [];
   
@@ -115,8 +114,14 @@ export class ProjectsComponent implements OnInit {
   }
 
   resetAccordion(): void {
-    this.activeIndex = [];
+    this.activeIndex = [0];
   }
+
+  clearTextInput(event : Event){
+    this.searchTerm = ''
+    this.resetAccordion()
+  }
+
 
   formateDate(dateString: string): string {
     const date = new Date(dateString); // Parsiranje stringa u Date objekat
@@ -129,9 +134,8 @@ export class ProjectsComponent implements OnInit {
 
   receiveDataFromFilter(data : any)
   {
-    console.log(data)
     this.projectService.getAllProjects(
-      data.title,
+      this.searchTerm,
       data.startdate,
       data.enddate,
       data.status,
@@ -144,7 +148,7 @@ export class ProjectsComponent implements OnInit {
         console.log(error)
       }
     })
+    this.searchTerm ? this.openAccordionTab() : this.resetAccordion()
   }
-  
   
 }
