@@ -1,11 +1,8 @@
 ﻿using AutoMapper;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using project_api.Data;
 using project_api.dto;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
-using project_api.Services;
 
 namespace project_api.Controllers
 {
@@ -15,11 +12,13 @@ namespace project_api.Controllers
     {
         private readonly INotificationService notificationService;
         private readonly IMapper mapper;
+        private readonly IUserService userService;
 
-        public NotificationController(INotificationService notificationService,IMapper mapper)
+        public NotificationController(INotificationService notificationService,IMapper mapper, IUserService userService)
         {
             this.notificationService = notificationService;
             this.mapper = mapper;
+            this.userService = userService;
         }
 
 
@@ -28,7 +27,8 @@ namespace project_api.Controllers
         [ProducesResponseType(200, Type = typeof(List<NotificationDto>))]
         public async Task<IActionResult> getAllUserNotifications(long Id)
         {
-            var notifications = await notificationService.GetAllNotificationsForUserAsync(Id);
+            User user = userService.getUserByUsername(userService.GetUserDetails().Username);
+            var notifications = await notificationService.GetAllNotificationsForUserAsync(user.UserId);
 
             if (notifications == null)
             {
