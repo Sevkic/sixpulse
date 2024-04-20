@@ -73,7 +73,12 @@ export class DetectFilterExpandableBarProjectsComponent implements OnInit{
   }
 
   clearFilters() {
-    console.log('Filters cleared');
+    this.title = '';
+    this.startdate = '';
+    this.enddate = '';
+    this.status = 0;
+    this.managerId = 0;
+    this.applyFilters();
   }
 
   applyFilters() {

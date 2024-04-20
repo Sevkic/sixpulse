@@ -26,7 +26,7 @@ export class ProjectsComponent implements OnInit {
   sortField: string = ''; // polje po kojem se vrši sortiranje
   sortOrder: number = 1; // redosled sortiranja (1 - rastući, -1 - opadajući)
   searchTerm: string = ''; // Tekst pretrage
-  activeIndex: number[] = [];
+  activeIndex: number[] = [0];
 
   constructor(private projectService: ProjectService){}
 
