@@ -74,22 +74,26 @@ namespace project_api.Data
                     new Models.TaskStatus
                     {
                         Id = 1,
-                        Name = "TO DO"
+                        Name = "TO DO",
+                        Color = "#30abdb"
                     },
                     new Models.TaskStatus
                     {
                         Id = 2,
-                        Name = "IN PROGRESS"
+                        Name = "IN PROGRESS",
+                        Color = "#ebf21f"
                     },
                     new Models.TaskStatus
                     {
                         Id = 3,
-                        Name = "REVIEW"
+                        Name = "REVIEW",
+                        Color = "#f59b33"
                     },
                     new Models.TaskStatus
                     {
                         Id = 4,
-                        Name = "DONE"
+                        Name = "DONE",
+                        Color = "#26d42f"
                     },
                 };
 
