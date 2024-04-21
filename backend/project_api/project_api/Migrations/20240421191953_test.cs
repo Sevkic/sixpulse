@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace project_api.Migrations
 {
     /// <inheritdoc />
-    public partial class TaskStatusId : Migration
+    public partial class test : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -288,7 +288,8 @@ namespace project_api.Migrations
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     ResponsibleUserId = table.Column<long>(type: "bigint", nullable: true),
                     ProjectId = table.Column<long>(type: "bigint", nullable: false),
-                    StatusId = table.Column<long>(type: "bigint", nullable: false)
+                    StatusId = table.Column<long>(type: "bigint", nullable: false),
+                    deleted = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
                 {

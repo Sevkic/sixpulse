@@ -48,6 +48,7 @@ namespace project_api.Repository
         public async Task<Models.Task?> GetByIdAsync(long Id)
         {
             return await _dataContext.Tasks
+                .Where(a => a.deleted == false)
                 .Include(a => a.Status)
                 .Include(a => a.Project)
                 .FirstOrDefaultAsync(a => a.TaskId == Id);
@@ -231,7 +232,7 @@ namespace project_api.Repository
             var tasksQuery = _dataContext.Tasks
                                 .Include(t => t.Project) 
                                 .Include(t => t.Status) 
-                                .Where(t => subProjectIds.Contains(t.Project.Id));
+                                .Where(t => subProjectIds.Contains(t.Project.Id) && t.deleted == false);
 
             if (filter != null)
             {
@@ -415,7 +416,7 @@ namespace project_api.Repository
                 if (taskDto.Linked != null && taskDto.Linked.Any())
                 {
                     var linkedTasks = await _dataContext.Tasks
-                        .Where(t => taskDto.Linked.Contains(t.TaskId))
+                        .Where(t => taskDto.Linked.Contains(t.TaskId) && t.deleted == false)
                         .ToListAsync();
 
                     foreach (var linkedTask in linkedTasks)
@@ -427,7 +428,7 @@ namespace project_api.Repository
                 if (taskDto.Blocking != null && taskDto.Blocking.Any())
                 {
                     var blocking = await _dataContext.Tasks
-                        .Where(t => taskDto.Blocking.Contains(t.TaskId))
+                        .Where(t => taskDto.Blocking.Contains(t.TaskId) && t.deleted == false)
                         .ToListAsync();
                     foreach (var blockingTask in blocking)
                     {
@@ -643,7 +644,7 @@ namespace project_api.Repository
             var tasks = await _dataContext.Tasks
                 .Include(t => t.Status)
                 .Include(t => t.Project)
-                .Where(t => t.Status.Id == taskStatusId && t.Project.Id == projectId)
+                .Where(t => t.Status.Id == taskStatusId && t.Project.Id == projectId && t.deleted == false)
                 .ToListAsync();
 
             var taskDtos = _mapper.Map<List<TaskDto>>(tasks);

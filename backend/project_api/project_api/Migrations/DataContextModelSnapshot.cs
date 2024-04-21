@@ -318,6 +318,9 @@ namespace project_api.Migrations
                     b.Property<long>("StatusId")
                         .HasColumnType("bigint");
 
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
+
                     b.HasKey("TaskId");
 
                     b.HasIndex("ProjectId");
