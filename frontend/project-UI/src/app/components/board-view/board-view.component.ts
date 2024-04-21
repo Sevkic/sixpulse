@@ -1,5 +1,12 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { TaskBoard } from '../../models/task.model';
+import { Task, TaskBoard } from '../../models/task.model';
+import { StatusService } from '../../services/status.service';
+
+export interface taskStatus{
+  id: number,
+  name: string,
+  tasks: Task[]
+}
 
 @Component({
   selector: 'app-board-view',
@@ -8,7 +15,9 @@ import { TaskBoard } from '../../models/task.model';
 })
 export class BoardViewComponent implements OnInit{
 
-  statusi = ['Past due', 'In progress', 'On hold', 'Closed'];
+  constructor(private statusService: StatusService) {}
+
+  statusi : taskStatus[];
 
   pastDue = [
     {taskId:1,parentId:1,taskName:"task 1",deadline:new Date(),status:'Past due'},
@@ -23,13 +32,26 @@ export class BoardViewComponent implements OnInit{
   closed = [
     {taskId:5,parentId:2,taskName:"task 5",deadline:new Date(),status:'Closed'}
   ]
-  medjuNiz: TaskBoard[] = [];
+  taskovi: Task[] = [];
+  medjuNiz: Task[] = [];
 
-  currentBox!: TaskBoard;
+  currentBox!: Task;
 
 
   ngOnInit(){
+    this.statusService.getAllStatuses().subscribe(nizStatusa => this.statusi = nizStatusa);
+    this.statusi.forEach(s => {
+      this.statusService.getTasksArrayByStatus(s.id).subscribe(niz => s.tasks = niz);
+    });
+  }
+
+  getTaskArray(status:taskStatus): Task[]{
+    this.statusi.forEach(s => {
+      this.statusService.getTasksArrayByStatus(status.id).subscribe(niz => s.tasks = niz);
+    });
     
+    this.statusService.getTasksArrayByStatus(status.id).subscribe(niz => this.taskovi = niz);
+    return this.taskovi
   }
 
   onDragStart() : void{
@@ -44,34 +66,16 @@ export class BoardViewComponent implements OnInit{
     console.log("drag end");
   }
 
-  move(task: TaskBoard,status: string) {
+  move(task: Task,status: taskStatus) {
     this.medjuNiz.push(task);
-    remove(task,this.pastDue);
-    remove(task,this.inProgress);
-    remove(task,this.onHold);
-    remove(task,this.closed);
-    task.status=status;
-    switch (status) {
-      case "Past due":
-        this.pastDue.push(task);
-        break;
-      case "In progress":
-        this.inProgress.push(task);
-        break;
-      case "On hold":
-        this.onHold.push(task);
-        break;
-      case "Closed":
-        this.closed.push(task);
-        break;
-
-      default:
-        break;
-    }
-    console.log(`pomeren task ${task.taskName} u listu ${status}`)
+    this.statusi.forEach(s => {
+      remove(task,s.tasks)
+    });
+    status.tasks.push(task);
+    //console.log(`pomeren task ${task.taskName} u listu ${status}`)
   }
 }
-function remove(task: TaskBoard, list: { taskId: number; parentId: number; taskName: string; deadline: Date; status: string; }[]) {
+function remove(task: Task, list: Task[]) {
   if(list.indexOf(task) != -1){
     list.splice(list.indexOf(task),1)
   }
