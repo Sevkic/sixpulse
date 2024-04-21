@@ -158,5 +158,10 @@ namespace project_api.Services
         {
             return _userRepository.getAllProjectManagers();
         }
+
+        public Task<int> numberOfUsers()
+        {
+            return _userRepository.numberOfUsers();
+        }
     }
 }

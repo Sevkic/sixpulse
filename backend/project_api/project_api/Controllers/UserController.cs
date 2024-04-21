@@ -68,6 +68,12 @@ namespace project_api.Controllers
             return Ok(users);
         }
 
+        [HttpGet("NumberOfUsers")]
+        public async Task<IActionResult> numberOfUsers()
+        {
+            return Ok(await userService.numberOfUsers());
+        }
+
         [HttpGet("ProjectManagers")]
         public async Task<IActionResult> getAllProjectManagers()
         {

@@ -12,6 +12,7 @@ namespace project_api.Interfaces.ServiceInterface
         Task<GlobalRole> GetGlobal(long roleId);
         void UpdateUserInfo(UserDetailsDTO dto);
         UserDetailsDTO GetUserDetails();
+        Task<int> numberOfUsers();
         Task<bool> ChangeUserPassword(string username, string newPassword);
         User getUserByUsername(string username);
         List<User> getAllProjectManagers();

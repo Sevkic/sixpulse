@@ -132,5 +132,10 @@ namespace project_api.Repository
 
             return users;
         }
+
+        public Task<int> numberOfUsers()
+        {
+            return _context.User.CountAsync();
+        }
     }
 }
