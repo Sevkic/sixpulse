@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Task, TaskBoard } from '../../models/task.model';
 import { StatusService } from '../../services/status.service';
+import { TaskService } from '../../services/task.service';
 
 export interface taskStatus{
   id: number,
@@ -15,24 +16,11 @@ export interface taskStatus{
 })
 export class BoardViewComponent implements OnInit{
 
-  constructor(private statusService: StatusService) {}
+  constructor(private statusService: StatusService,
+              private taskService: TaskService) {}
 
   statusi : taskStatus[];
 
-  pastDue = [
-    {taskId:1,parentId:1,taskName:"task 1",deadline:new Date(),status:'Past due'},
-    {taskId:4,parentId:2,taskName:"task 4",deadline:new Date(),status:'Past due'}
-  ]
-  inProgress = [
-    {taskId:2,parentId:1,taskName:"task 2",deadline:new Date(),status:'In progress'}
-  ]
-  onHold = [
-    {taskId:3,parentId:3,taskName:"task 3",deadline:new Date(),status:'On hold'}
-  ]
-  closed = [
-    {taskId:5,parentId:2,taskName:"task 5",deadline:new Date(),status:'Closed'}
-  ]
-  taskovi: Task[] = [];
   medjuNiz: Task[] = [];
 
   currentBox!: Task;
@@ -43,15 +31,6 @@ export class BoardViewComponent implements OnInit{
     this.statusi.forEach(s => {
       this.statusService.getTasksArrayByStatus(s.id).subscribe(niz => s.tasks = niz);
     });
-  }
-
-  getTaskArray(status:taskStatus): Task[]{
-    this.statusi.forEach(s => {
-      this.statusService.getTasksArrayByStatus(status.id).subscribe(niz => s.tasks = niz);
-    });
-    
-    this.statusService.getTasksArrayByStatus(status.id).subscribe(niz => this.taskovi = niz);
-    return this.taskovi
   }
 
   onDragStart() : void{
@@ -72,8 +51,15 @@ export class BoardViewComponent implements OnInit{
       remove(task,s.tasks)
     });
     status.tasks.push(task);
+    this.changeStatus(task.taskId,status.id);
     //console.log(`pomeren task ${task.taskName} u listu ${status}`)
   }
+
+  changeStatus(taskId: number, newStatusId: number)
+  {
+    this.taskService.setTaskStatus(taskId,newStatusId).subscribe();
+  }
+
 }
 function remove(task: Task, list: Task[]) {
   if(list.indexOf(task) != -1){
