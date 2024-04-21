@@ -96,10 +96,12 @@ export class NewProjectComponent implements OnInit{
 
           this.router.navigate(['/projects']);
           this.toastr.success('Project successfully added! :)');
+          this.projectService.notifyAboutNewProject(this.projectId);
         },
         error: (response) => {
           console.log(response); 
           //Ako ne prodje dodavanje, verovatno je zbog toga sto vec postoji projekat sa istim nazivom
+          // NE nego mora da se setuju title, desc, start date i end date
           this.alreadyExistsError = true;
         }
       }

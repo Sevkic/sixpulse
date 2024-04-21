@@ -5,6 +5,7 @@ import { AccordionModule } from 'primeng/accordion';
 import { TableModule } from 'primeng/table';
 import { InputTextModule } from 'primeng/inputtext';
 import { error } from 'console';
+import { response } from 'express';
 
 
 
@@ -54,6 +55,21 @@ export class ProjectsComponent implements OnInit {
       }
     );
 
+    this.projectService.newProjectSubject.subscribe(newProjectId => 
+      {
+        this.projectService.getProjectById(newProjectId).subscribe(
+          {
+            next: (project) => {
+              this.projects.push();
+              console.log('Dodat projekat');
+            },
+            error: (response) => {
+              console.log('Nije dodat projekat');
+            }
+          }
+        )
+      }
+    );
   }
 
   getStatusProjectsCount(status: string): number {

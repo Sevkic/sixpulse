@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { IAddProject, ISubproject, NewProjectReturn, Project, ProjectEdit, ProjectStatus } from '../models/project.model';
 import { Member } from '../models/member.model';
 import { Attachment, ITask, ITaskStatus, Task, TaskDto } from '../models/task.model';
-import { Observable, map } from 'rxjs';
+import { Observable, Subject, map } from 'rxjs';
 import { GanttGroup, GanttItem } from '@worktile/gantt';
 import { Subproject } from '../models/subproject.model';
 
@@ -14,6 +14,8 @@ export class ProjectService {
   private baseUrl = "http://localhost:5002/api";
 
   private url = "http://localhost:5002/api";//Task/user/3/tasks
+
+  newProjectSubject = new Subject<number>();
 
   constructor(protected http: HttpClient) { }
 
@@ -265,5 +267,10 @@ export class ProjectService {
   {
     console.log("CREATE NEW PROJECT: ", projectRequest);
     return this.http.post<IAddProject>(this.baseUrl + '/Project/project/create', projectRequest);
+  }
+
+  notifyAboutNewProject(newProjectId: number)
+  {
+    this.newProjectSubject.next(newProjectId);
   }
 }
