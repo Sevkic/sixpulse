@@ -56,9 +56,9 @@ namespace project_api.Controllers
         }
 
         [HttpGet("getAllUsers")]
-        public async Task<IActionResult> getAllUsers()
+        public async Task<IActionResult> getAllUsers([FromQuery] string? filterQuery,[FromQuery] int PageNumber = 1, [FromQuery] int pageSize = 1000)
         {
-            var users = userService.GetAllUsers();
+            var users = userService.GetAllUsers(filterQuery,PageNumber,pageSize);
 
             if(users == null)
             {

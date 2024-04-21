@@ -139,9 +139,9 @@ namespace project_api.Services
             return user;
         }
 
-        public List<User> GetAllUsers()
+        public List<User> GetAllUsers(string? filterQuery = null, int pageNumber = 1, int pageSize = 1000)
         {
-            return _userRepository.GetAllUsers();
+            return _userRepository.GetAllUsers(filterQuery,pageNumber,pageSize);
         }
 
         public List<User> GetUsersNotOnProject(long projectId)
