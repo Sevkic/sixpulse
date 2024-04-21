@@ -28,7 +28,7 @@
                         </div>
                         <!-- helper -->
                         
-                        <div *appDraggableHelper class="row align-items-center past-due" style="width: 300px;">
+                        <div *appDraggableHelper class="row align-items-center" [ngClass]="getClass(t)" style="width: 300px;">
                             <div class="col-9">
                                 <h5 class="taskname">{{t.name}}</h5>
                             </div>
