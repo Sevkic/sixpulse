@@ -28,6 +28,7 @@ export class ProjectsComponent implements OnInit {
   sortOrder: number = 1; // redosled sortiranja (1 - rastući, -1 - opadajući)
   searchTerm: string = ''; // Tekst pretrage
   activeIndex: number[] = [];
+  refresh: number = 1;
 
   constructor(private projectService: ProjectService){}
 
@@ -62,6 +63,7 @@ export class ProjectsComponent implements OnInit {
             next: (project) => {
               this.projects.push();
               console.log('Dodat projekat');
+              this.refresh == 2? 1 : 2; //da bi se trigger-ovao refresh HTML view-a
             },
             error: (response) => {
               console.log('Nije dodat projekat');
