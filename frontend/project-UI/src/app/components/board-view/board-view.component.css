@@ -104,4 +104,14 @@ p{
     display: none;
 }
 
+.c1{
+    background-color: rgb(255, 147, 147,0.4);
+}
 
+.c2{
+    background-color: rgb(246, 174, 45,0.4);
+}
+
+.c3{
+    background-color: rgb(76, 175, 80,0.12);
+}

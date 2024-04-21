@@ -27,10 +27,17 @@ export class BoardViewComponent implements OnInit{
 
 
   ngOnInit(){
-    this.statusService.getAllStatuses().subscribe(nizStatusa => this.statusi = nizStatusa);
-    this.statusi.forEach(s => {
-      this.statusService.getTasksArrayByStatus(s.id).subscribe(niz => s.tasks = niz);
+    this.statusService.getAllStatuses().subscribe(nizStatusa => {this.statusi = nizStatusa
+      this.statusi.forEach(s => {
+        this.statusService.getTasksArrayByStatus(s.id).subscribe(niz => s.tasks = niz);
+      });
     });
+    
+  }
+
+  getClass(task: Task): string
+  {
+    return "c"+task.priority;
   }
 
   onDragStart() : void{

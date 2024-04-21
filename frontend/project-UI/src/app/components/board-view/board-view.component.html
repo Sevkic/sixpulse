@@ -7,12 +7,12 @@
     <div class="horizontal-scrollable">
         <div class="outer">
             <div *ngFor="let s of statusi" class="board" appDropzone (drop)="move(currentBox,s)" >
-                <h3 style="margin-top: 15px;text-align: center;">{{s.name}}</h3>
+                <h3 style="margin-top: 15px;text-align: center;user-select: none;">{{s.name}}</h3>
                 <hr>
                 <!-- Staticki sam dodelio klase za css, smisliti neku ideju kako to da se odradi dinamicki za svaki moguci status, sto ugradjeni, sto custom -->
                 <div *ngFor="let t of s.tasks">
                     <!---->
-                    <div class="row align-items-center" [ngClass]="'past-due'"
+                    <div class="row align-items-center" [ngClass]="getClass(t)"
                     appDroppable (dragStart)="currentBox = t">
                         <div class="col-9">
                             <h5 class="taskname">{{t.name}}</h5>
