@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
-import { catchError } from 'rxjs/operators';
+import { catchError, tap } from 'rxjs/operators';
 import { AuthService } from './auth.service';
 
 @Injectable({
@@ -42,32 +42,44 @@ export class UserService {
       'Authorization': `Bearer ${token}`,
       'Content-Type': 'application/json'
     });
-
-    const profileImage = userDetails.profileImage ? userDetails.profileImage.split('/').pop() : null;
+  
+    const profileImageUrl = userDetails.attachment?.url || '';
+    const profileImageName = profileImageUrl.split('\\').pop();
+  
     const payload = {
       email: userDetails.email,
       firstName: userDetails.firstName,
       globalRole: userDetails.globalRole,
       lastName: userDetails.lastName,
-      profileImage,
       username: userDetails.username,
-    };
+      attachment: userDetails.attachment, // Koristite attachment ID
+  };
 
-
+  this.http.put(this.baseUrl, payload, { headers }).pipe(
+    catchError((error) => throwError(error))).subscribe(() => console.log("Promene sačuvane"));
     return this.http.put(this.baseUrl, payload, { headers }).pipe(
-      catchError(error => {
+      catchError((error) => {
         return throwError(error);
       })
     );
   }
 
-  uploadProfileImage(userId: string, formData: FormData) {
+
+  uploadProfileImage(userId: string, formData: FormData): Observable<any> {
     const token = this.authService.getAuthToken();
     const headers = new HttpHeaders({
-      'Authorization': `Bearer ${token}`,
+      'Authorization': `Bearer ${token}`
     });
+
     const uploadUrl = `${this.baseUrl}/user/${userId}/upload`;
-     // Ovde je upload URL sa korisničkim ID-om
-    return this.http.post(uploadUrl, formData, { headers }); 
+    return this.http.post(uploadUrl, formData, { headers }).pipe(
+      catchError((error) => {
+        console.error('Greška prilikom upload-a slike:', error);
+        return throwError(error);
+      }),
+      tap((response: any) => {
+        console.log('Attachment:', response.attachment);
+      })
+    );
   }
 }

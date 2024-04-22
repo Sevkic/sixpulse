@@ -10,51 +10,55 @@
     <div class="row">
         <div class="d-flex flex-row justify-content-sm-start align-items-center mb-4">
             <div class="profile_slika" (click)="onProfileImageClick()">
-                <img class="pic" [src]="user?.attachment?.url ? user.attachment.url : 'assets/images/profilepic.png'"
-                    alt="Profilna slika">
+                <img [src]="'/api/attachment/' + user.attachment.attachmentId" alt="Profile Picture" />
                 <input type="file" #fileInput style="display: none" (change)="onFileSelected($event)">
             </div>
-        </div>
-        <div class="row mb-3">
-            <div class="col-3" *ngIf="user && user.firstName">
-                <label for="First">First name:</label>
-                <input type="text" class="form-control" [(ngModel)]="user.firstName">
+            <div class="profile_username_name">
+                <div class="profle_name">{{ tempUser.firstName }} {{ tempUser.lastName }}</div>
+                <div class="profile_username">{{ tempUser.username }}</div>
             </div>
-            <div class="col-3">
-                <label for="Last">Last name:</label>
-                <input type="text" class="form-control" [(ngModel)]="user.lastName">
-            </div>
-        </div>
-        <div class="row mb-3">
-            <div class="col-3">
-                <label for="User">Username:</label>
-                <input type="text" class="form-control" [(ngModel)]="user.username">
-            </div>
-            <div class="col-3">
-                <label for="Email">E-mail:</label>
-                <input type="text" class="form-control" [(ngModel)]="user.email">
-            </div>
-        </div>
-        <div class="row d-flex mb-5">
-            <div class="col-3">
-                <label for="Role">Role:</label>
-                <input type="text" class="form-control" [(ngModel)]="user.globalRole" disabled>
-            </div>
-            <div class="save_button col-3">
-                <button class="save btn btn-primary" (click)="saveChanges()">SAVE</button>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-3">
-                <button class="change_password btn btn-primary" (click)="changePassword()">CHANGE PASSWORD</button>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col">
-                <h3 class="fw-normal">Activity</h3>
-            </div>
-        </div>
-        <div class="row">
-            <hr>
         </div>
     </div>
+    <div class="row mb-3">
+        <div class="col-3" *ngIf="user && user.firstName">
+            <label for="First">First name:</label>
+            <input type="text" class="form-control" [(ngModel)]="user.firstName">
+        </div>
+        <div class="col-3">
+            <label for="Last">Last name:</label>
+            <input type="text" class="form-control" [(ngModel)]="user.lastName">
+        </div>
+    </div>
+    <div class="row mb-3">
+        <div class="col-3">
+            <label for="User">Username:</label>
+            <input type="text" class="form-control" [(ngModel)]="user.username">
+        </div>
+        <div class="col-3">
+            <label for="Email">E-mail:</label>
+            <input type="text" class="form-control" [(ngModel)]="user.email">
+        </div>
+    </div>
+    <div class="row d-flex mb-5">
+        <div class="col-3">
+            <label for="Role">Role:</label>
+            <input type="text" class="form-control" [(ngModel)]="user.globalRole" disabled>
+        </div>
+        <div class="save_button col-3">
+            <button class="save btn btn-primary" (click)="saveChanges()">SAVE</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-3">
+            <button class="change_password btn btn-primary" (click)="changePassword()">CHANGE PASSWORD</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            <h3 class="fw-normal">Activity</h3>
+        </div>
+    </div>
+    <div class="row">
+        <hr>
+    </div>
+</div>

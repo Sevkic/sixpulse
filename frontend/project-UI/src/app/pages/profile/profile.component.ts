@@ -9,6 +9,8 @@ import { AuthService } from '../../services/auth.service';
 export class ProfileComponent implements OnInit {
   user: any = {};
   tempUser: any = {};
+  defaultProfilePic: string = 'frontend\project-UI\src\assets\images\profilepic.png';
+
 
   @ViewChild('fileInput') fileInput: ElementRef;
   
@@ -22,48 +24,29 @@ export class ProfileComponent implements OnInit {
 
   getUserProfile() {
     this.userService.getUserDetails().subscribe({
-        next: (userData) => {
-            console.log('Korisnički podaci:', userData);
-            this.user = userData;
-        },
-        error: (error) => {
-            console.error('Greška prilikom učitavanja profila:', error);
-            this.user = {
-                firstName: '',
-                lastName: '',
-                username: '',
-                email: '',
-                globalRole: '',
-                attachment: {
-                    url: 'assets/images/profilepic.png',
-                },
-            };
-        },
-    });
-}
-
-
-  saveChanges() {
-    const updatedUserDetails = {
-        email: this.user.email,
-        firstName: this.user.firstName,
-        lastName: this.user.lastName,
-        username: this.user.username,
-        globalRole: this.user.globalRole,
-        attachment: this.user.attachment,
-    };
-
-    this.userService.saveUserDetails(updatedUserDetails).subscribe({
-        next: () => {
-            console.log('Promene su uspešno sačuvane.');
-        },
-        error: (error) => {
-            console.error('Greška prilikom čuvanja promena:', error);
-        },
+      next: (userData) => {
+        console.log(userData);
+        this.user = userData;
+        this.tempUser = { ...this.user };
+      }
     });
   }
 
-  
+  saveChanges() {
+    this.userService.saveUserDetails(this.user).subscribe({
+      next: () => {
+        console.log('Promene su uspešno sačuvane.');
+      },
+      error: (error) => {
+        console.error('Greška pri čuvanju promena:', error);
+      },
+    });
+  }
+
+  transformToWebPath(filePath: string): string {
+    // Ako je putanja apsolutna, transformiši je u relativnu
+    return filePath.replace(/\\/g, '/').replace(/^[A-Za-z]:/, '');
+  }
   
   onProfileImageClick() {
     this.fileInput.nativeElement.click();
@@ -78,26 +61,26 @@ export class ProfileComponent implements OnInit {
 
   uploadProfileImage(file: File) {
     const formData = new FormData();
-    const uniqueFileName = `${Date.now()}-${file.name}`;
-    formData.append('file', file, uniqueFileName); 
+    formData.append('file', file);
+  
     const currentUser = this.authService.getCurrentUser();
-    if (currentUser && currentUser.nameid) {
-        const userId = currentUser.nameid;
-
-        this.userService.uploadProfileImage(userId, formData).subscribe({
-            next: () => {
-                console.log('Profilna slika je uspešno učitana.');
-                this.getUserProfile(); 
-            },
-            error: (error) => {
-                console.error('Greška pri učitavanju profilne slike:', error);
-            },
-        });
+  
+    if (currentUser && currentUser.nameid) { 
+      const userId = currentUser.nameid;
+  
+      this.userService.uploadProfileImage(userId, formData).subscribe({
+        next: () => {
+          console.log('Slika uspešno upload-ovana.');
+          this.getUserProfile();
+        },
+        error: (error) => {
+          console.error('Greška pri upload-u slike:', error);
+        },
+      });
     } else {
-        console.error('Nije moguće dobiti korisnički ID iz tokena.');
+      console.error('Nije moguće dobiti korisnički ID iz tokena.');
     }
-}
-
+  }
 
 
   changePassword() {
