@@ -10,6 +10,7 @@ import { Task, TaskBoard } from '../models/task.model';
 export class StatusService {
 
   private baseUrl = "http://localhost:5002/api"
+  
 
   constructor(private http: HttpClient) { }
 
@@ -18,8 +19,8 @@ export class StatusService {
     return this.http.get<taskStatus[]>(this.baseUrl+"/Task/tasks/statuses");
   }
 
-  getTasksArrayByStatus( statusId:number): Observable<Task[]>
+  getTasksArrayByStatus(projectId: number, statusId:number): Observable<Task[]>
   {
-    return this.http.get<Task[]>(this.baseUrl+"/Task/projects/"+1+"/tasks?TaskStatusId="+statusId);
+    return this.http.get<Task[]>(this.baseUrl+"/Task/projects/"+projectId+"/tasks?TaskStatusId="+statusId);
   }
 }

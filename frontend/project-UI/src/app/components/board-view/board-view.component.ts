@@ -4,6 +4,7 @@ import { StatusService } from '../../services/status.service';
 import { TaskService } from '../../services/task.service';
 import { Project } from '../../models/project.model';
 import { ProjectService } from '../../services/project.service';
+import { ActivatedRoute } from '@angular/router';
 
 export interface taskStatus{
   id: number,
@@ -20,7 +21,8 @@ export class BoardViewComponent implements OnInit{
 
   constructor(private statusService: StatusService,
               private taskService: TaskService,
-              private projectService: ProjectService) {}
+              private projectService: ProjectService,
+              private route: ActivatedRoute) {}
 
   statusi : taskStatus[];
 
@@ -28,11 +30,14 @@ export class BoardViewComponent implements OnInit{
 
   currentBox!: Task;
 
+  private projectId: number;
+
 
   ngOnInit(){
+    this.projectId = Number(this.route.snapshot.paramMap.get('id'));
     this.statusService.getAllStatuses().subscribe(nizStatusa => {this.statusi = nizStatusa
       this.statusi.forEach(s => {
-        this.statusService.getTasksArrayByStatus(s.id).subscribe(niz => s.tasks = niz);
+        this.statusService.getTasksArrayByStatus(this.projectId,s.id).subscribe(niz => s.tasks = niz);
       });
     });
     
