@@ -108,7 +108,7 @@ export class TimelineViewComponent implements OnInit {
 
     lineClick(event: any) {
       console.log('Clicked on line', event);
-      this.openAddTaskToLinkDialog(event.source.id,event.target.id)
+    //   this.openAddTaskToLinkDialog(event.source.id,event.target.id)
     }
 
     openAddTaskToLinkDialog(first_task : number,second_task : number): void {
@@ -177,20 +177,20 @@ export class TimelineViewComponent implements OnInit {
     }
 
     linkDragEnded(event: any) {
+        this.toastr.success(`NOT YET IMPLEMENTED`);
         
-    this.taskService.blockTask(Number(event.source.id),Number(event.target.id)).subscribe(
-        {
-        next: (response) => {
-            this.toastr.success(`Task ${event.source.title} is succesfully blocking ${event.target.title}`);
-            console.log(response)
-        },
-        error: (err) => 
-        {
-            this.toastr.error('Link between two tasks unsuccesfully created');
-            console.error('Error occurred while making link with two tasks:', err);
-        }
-        });
-
+        // this.taskService.blockTask(Number(event.source.id),Number(event.target.id)).subscribe(
+            //     {
+                //     next: (response) => {
+                    //         this.toastr.success(`Task ${event.source.title} is succesfully blocking ${event.target.title}`);
+                    //         console.log(response)
+                    //     },
+                    //     error: (err) => 
+                        //     {
+                            //         this.toastr.error('Link between two tasks unsuccesfully created');
+                            //         console.error('Error occurred while making link with two tasks:', err);
+                            //     }
+                            //     });
     }
 
     print(name: string) {
