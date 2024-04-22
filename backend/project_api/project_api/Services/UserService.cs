@@ -98,7 +98,7 @@ namespace project_api.Services
                 Attachment userAttachment = _attachmentService.GetAttachmentsForEntity(user.UserId, EntityAttachmentType.User).FirstOrDefault();
                 if (userAttachment != null)
                 {
-                    userDTO.ProfileImage = userAttachment.Url;
+                    userDTO.attachment = userAttachment;
                 }
                 return userDTO;
             }
@@ -152,6 +152,11 @@ namespace project_api.Services
         public List<User> GetUsersNotOnTask(long projectId, long taskId)
         {
             return _userRepository.GetUsersNotOnTask(projectId,taskId);
+        }
+
+        public List<User> getAllProjectManagers()
+        {
+            return _userRepository.getAllProjectManagers();
         }
     }
 }

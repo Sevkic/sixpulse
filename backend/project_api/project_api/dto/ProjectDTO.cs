@@ -16,6 +16,7 @@ namespace project_api.dto
 
     public class UserProfile
     {
+        public string username { get; set; }
         public long CreatorId { get; set; }
         public string? profilePicture { get; set; }
 

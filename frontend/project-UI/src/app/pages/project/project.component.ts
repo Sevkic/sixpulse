@@ -4,7 +4,7 @@ import { Project } from '../../models/project.model';
 import { ProjectService } from '../../services/project.service';
 import { Dialog } from '@angular/cdk/dialog';
 import { NewTaskDialogComponent } from '../../components/new-task-dialog/new-task-dialog.component';
-import { AddSubprojectDialogComponent } from '../../components/add-subproject-dialog/add-subproject-dialog.component';
+import { AddSubprojectDialogComponent } from '../../components/dialogs/add-subproject-dialog/add-subproject-dialog.component';
 
 @Component({
   selector: 'app-project',
@@ -15,8 +15,9 @@ export class ProjectComponent implements OnInit{
   projectService: ProjectService = inject(ProjectService);
   project?: Project | undefined;
   projectId: number = 0;
+  childRefresh: boolean = false;
 
-  constructor(private route: ActivatedRoute, public dialog: Dialog,public addSubDialog: AddSubprojectDialogComponent){
+  constructor(private route: ActivatedRoute, public dialog: Dialog, private addSubDialog : AddSubprojectDialogComponent){
   }
 
   ngOnInit(){
@@ -29,6 +30,7 @@ export class ProjectComponent implements OnInit{
           this.project = project;
         },
         error: (response) => {
+          console.log("Oprem");
           console.log(response);
         }
       }
@@ -40,7 +42,7 @@ export class ProjectComponent implements OnInit{
 
   addSubProject()
   {
-    this.addSubDialog.addSubproject();
+    this.addSubDialog.addSubProject();
   }
   
   selected: number = 1;
@@ -57,4 +59,25 @@ export class ProjectComponent implements OnInit{
       console.log('The dialog was closed')
     });
   }
+
+  openAddSubprojectDialog(): void {
+    const dialogRef = this.dialog.open(AddSubprojectDialogComponent, {
+      width: '400px', 
+    });
+
+    dialogRef.closed.subscribe(result => {
+      if(result)
+      {
+        console.log('The dialog was closed YES');
+        this.childRefresh = !this.childRefresh; ////////////// problematicno
+      }
+      else
+      {
+        console.log('The dialog was closed NO');
+      }
+    });
+  }
+
+ 
+  
 }

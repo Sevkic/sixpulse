@@ -47,7 +47,5 @@ testem.log
 Thumbs.db
 
 #log files
-logs/
-
-
+/logs/
 

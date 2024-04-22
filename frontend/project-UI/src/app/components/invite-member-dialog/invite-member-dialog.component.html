@@ -1,43 +1,52 @@
-<div class="container mx-0 px-0">
+<div class="container mx-0 px-0" style="max-width: 550px;">
     <div class="row mx-0 my-2">
-        <h6 class="mx-0 px-0">Invite Member</h6>
+        <h5 class="mx-0 px-0 text-center">Invite Member</h5>
     </div>
-    <div class="row">
-        <label>Member:</label>
-    </div>
-    <div class="row">
+    <div class="row row-cols-1">
         <div class="col">
-            <button class="btn btn-sm btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                Select Member
-            </button>
-            <ul class="dropdown-menu">
-                <li><a class="dropdown-item" href="#">Action</a></li>
-                <li><a class="dropdown-item" href="#">Another action</a></li>
-                <li><a class="dropdown-item" href="#">Something else here</a></li>
-            </ul>
+            <input type="text" class="rounded" style="border: 1px solid gray;" placeholder="Search employees" #searchInput (keyup)="search(searchInput.value)">
+        </div>
+        <div class="col text-center mb-5">    
+            <div style="height: 350px; overflow-y: auto;">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th style="width: 10%; font-weight: normal;">Select</th>
+                            <th style="width: 20%; font-weight: normal;">Photo</th>
+                            <th style="width: 20%; font-weight: normal;">First Name</th>
+                            <th style="width: 20%; font-weight: normal;">Last Name</th>
+                            <th style="width: 30%; font-weight: normal;">Project Role</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let member of filtered">
+                            <td>
+                                <input type="checkbox" (change)="checkMember(member.userId)" [checked]="isChecked(member.userId) ? 'checked' : ''">
+                            </td>
+                            <td>
+                                <img class="pic small-pic me-2" *ngIf="!member.profilePhotoPath" src="assets/images/profilepic.png" alt="Default Profile Picture">
+                                <img class="pic small-pic me-2" *ngIf="member.profilePhotoPath" [src]="member.profilePhotoPath" alt="Profile Picture">
+                            </td>
+                            <td>{{ member.firstName }}</td>
+                            <td>{{ member.lastName }}</td>
+                            <td>
+                                <select #sel (change)="setRole(member.userId, sel.value)" class="full-width round-border" style="height: 27.6px;">
+                                    <option value="1" [selected]="role(member.userId) == 3 ? 'selected' : ''">Member</option>
+                                    <option value="2" [selected]="role(member.userId) == 2 ? 'selected' : ''">Project Manager</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr *ngIf="filtered.length == 0">
+                            <td colspan="5" style="color: rgb(179, 179, 179);">No employees to show :(</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
-    <div class="row">
-        <label>Project Role:</label>
-    </div>
-    <div class="row">
+    <div class="row mt-3 text-center">
         <div class="col">
-            <button class="btn btn-sm btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                Select Project Role
-            </button>
-            <ul class="dropdown-menu">
-                <li><a class="dropdown-item" href="#">Action</a></li>
-                <li><a class="dropdown-item" href="#">Another action</a></li>
-                <li><a class="dropdown-item" href="#">Something else here</a></li>
-            </ul>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col">
-            <button mat-flat-button (click)="dialogRef.close()">OK</button>
-        </div>
-        <div class="col">
-            <button mat-flat-button style="float: right;" (click)="dialogRef.close()">Cancel</button>
+            <button class="btn btn-sm btn-primary" [disabled]="!hasCheckedMembers()" (click)="addMembers()" type="submit" style="cursor: pointer;">Add members</button>
         </div>
     </div>
 </div>

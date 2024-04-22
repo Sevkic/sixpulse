@@ -4,11 +4,15 @@ import { ProjectService } from '../../services/project.service';
 import { Project, ProjectStatus } from '../../models/project.model';
 import { ActivatedRoute } from '@angular/router';
 import { Member } from '../../models/member.model';
-import { ITaskStatus } from '../../models/task.model';
+import { Attachment, ITaskStatus } from '../../models/task.model';
 import { Dialog, DialogConfig } from '@angular/cdk/dialog';
 import { InviteMemberDialogComponent } from '../../components/invite-member-dialog/invite-member-dialog.component';
 import { AddProjectTaskStatusDialogComponent } from '../../components/add-project-task-status-dialog/add-project-task-status-dialog.component';
 import { EditProjectDialogComponent } from '../../components/edit-project-dialog/edit-project-dialog.component';
+import { response } from 'express';
+import { ToastrService } from 'ngx-toastr';
+import { UserService } from '../../services/user.service';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-project-details',
@@ -18,6 +22,7 @@ import { EditProjectDialogComponent } from '../../components/edit-project-dialog
 export class ProjectDetailsComponent implements OnInit {
 
   private projectService: ProjectService = inject(ProjectService);
+  private userService: UserService = inject(UserService);
   public project?: Project | undefined;
   projectId: number = 0;
   public status: ProjectStatus = {id: 0, name: ""};
@@ -25,8 +30,9 @@ export class ProjectDetailsComponent implements OnInit {
   public allProjectStatus: ProjectStatus[] = [];
   public members: Member[] = [];
   public taskStatus: ITaskStatus[] = [];
+  public attachments : Attachment[] = [];
 
-  constructor(private route: ActivatedRoute, public dialog: Dialog)
+  constructor(private route: ActivatedRoute, public matDialog: MatDialog, public dialog: Dialog, private toastr: ToastrService)
   {}
 
   public ngOnInit()
@@ -73,7 +79,33 @@ export class ProjectDetailsComponent implements OnInit {
             }
           );
 
-          this.taskStatus = this.projectService.getProjectTaskStatus(this.projectId);
+          this.getProjectTaskStatus();
+
+          this.projectService.getAllFilesForProject(this.projectId).subscribe(
+            {
+              next: (files) => {
+                this.attachments = files;
+              },
+              error: (response) => {
+                console.log(response);
+              }
+            }
+          );
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
+  }
+
+  public getProjectTaskStatus()
+  {
+    this.projectService.getProjectTaskStatus(this.projectId).subscribe(
+      {
+        next: (taskStatuses) => {
+          console.log("GET PROJECT TASK STATUS");
+          this.taskStatus = taskStatuses;
         },
         error: (response) => {
           console.log(response);
@@ -97,11 +129,11 @@ export class ProjectDetailsComponent implements OnInit {
   }
 
   /* DRAG AND DROP */
-  public files: NgxFileDropEntry[] = [];
+  public dropped_files: NgxFileDropEntry[] = [];
 
-  public dropped(files: NgxFileDropEntry[]) 
+  public dropped(dropped_files: NgxFileDropEntry[]) 
   {
-    for (const droppedFile of files) 
+    for (const droppedFile of dropped_files) 
     {
       if (droppedFile.fileEntry.isFile) 
       {
@@ -109,7 +141,8 @@ export class ProjectDetailsComponent implements OnInit {
         fileEntry.file((file: File) => 
         {
           console.log(droppedFile.relativePath, file);
-          this.files.push(droppedFile);
+          this.dropped_files.push(droppedFile);
+          this.uploadFile(file)
         });
       } 
       else 
@@ -118,6 +151,31 @@ export class ProjectDetailsComponent implements OnInit {
         console.log(droppedFile.relativePath, fileEntry);
       }
     }
+  }
+
+  uploadFile(file : File)
+  {
+    this.projectService.uploadProjectFile(this.projectId, file).subscribe(
+    {
+      next: (response) => {
+        this.projectService.getAllFilesForProject(this.projectId).subscribe(
+          {
+            next: (files) => {
+              this.attachments = files;
+            },
+            error: (response) => {
+              console.log(response);
+            }
+          }
+        );
+
+        this.toastr.success('File succesfully uploaded');
+      },
+      error: (response) => {
+        console.error('File succesfully uploaded', response);
+        this.toastr.error('File succesfully uploaded');
+      }
+    });
   }
 
   public fileOver(event: Event)
@@ -130,22 +188,34 @@ export class ProjectDetailsComponent implements OnInit {
     console.log(event);
   }
 
-  public removeFile(file: NgxFileDropEntry)
+  public removeFile(attachmentId : number)
   {
-    let index = this.files.indexOf(file);
-    this.files.splice(index, 1);
+    console.log(attachmentId)
+    this.projectService.deleteAttachment(attachmentId).subscribe(
+    {
+      next: (response) => {
+        this.toastr.success('File succesfully deleted');
+        this.projectService.getAllFilesForProject(this.projectId).subscribe(
+          {
+            next: (files) => {
+              this.attachments = files;
+            },
+            error: (response) => {
+              console.log(response);
+            }
+          }
+        );
+      }
+    });
   }
 
-  relativePaths() : string[]
-  {
-    let fileArray = [];
-
-    for(let file of this.files)
-    {
-      fileArray.push(file.relativePath);
+  openFileInNewTab(id: number) {
+    const newTab = window.open(`http://localhost:5002/api/Attachment/${id}`, '_blank');
+    if (newTab) {
+      newTab.focus();
+    } else {
+      alert('Pop-up blockers might prevent opening the file in a new tab.');
     }
-
-    return fileArray;
   }
 
   /* Project status change*/
@@ -196,19 +266,68 @@ export class ProjectDetailsComponent implements OnInit {
     console.log("styleStatus izvrsen");
   }
 
-  openInviteDialog(): void {
-    const dialogRef = this.dialog.open<string>(InviteMemberDialogComponent);
-
-    dialogRef.closed.subscribe(result => {
-      console.log('The invite dialog was closed')
+  public removeProjectTaskStatus(statusId: number)
+  {
+    this.projectService.removeProjectTaskStatus(this.projectId, statusId).subscribe(
+    {
+      next: (response) => {
+        console.log(response);
+        this.getProjectTaskStatus();
+      },
+      error: (response) => {
+        console.log(response);
+      }
     });
   }
 
+  openInviteDialog(): void 
+  {
+    let possible_members: Member[] = [];
+
+    if (this.project !== undefined)
+    {
+      this.userService.getAllUsers().subscribe(
+        {
+        next: (response) => {
+          possible_members = response;
+          
+          //dobijanje svih mogucih usera koji koji se vec ne nalaze na projektu
+          possible_members = possible_members.filter(member => {
+            return this.members.findIndex(existing_member => existing_member.userId === member.userId) === -1;
+          });
+
+          const dialogRef = this.matDialog.open(InviteMemberDialogComponent, {
+            data: { members: possible_members, projectId : this.projectId }
+          });
+        
+          dialogRef.afterClosed().subscribe(result => {
+            this.projectService.getAllProjectMembers(this.projectId).subscribe(
+              {
+                next: (members) => {
+                  this.members = members;
+                },
+                error: (response) => {
+                  console.log(response);
+                }
+              }
+            );
+          });
+
+        },
+        error: (err) => 
+        {
+          console.error('Error occurred while fetching all members for project id:', err);
+        }
+      });
+    }
+  }
+
   openStatusDialog(): void {
-    const dialogRef = this.dialog.open<string>(AddProjectTaskStatusDialogComponent);
+    const dialogRef = this.dialog.open<string>(AddProjectTaskStatusDialogComponent, {data: this.project});
 
     dialogRef.closed.subscribe(result => {
-      console.log('The status dialog was closed')
+      console.log('The status dialog was closed');
+      this.getProjectTaskStatus();
     });
   }
 

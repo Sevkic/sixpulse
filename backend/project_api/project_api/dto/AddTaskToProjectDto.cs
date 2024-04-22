@@ -10,6 +10,7 @@ namespace project_api.dto
         public int? Points { get; set; }
         public string Title { get; set; }
         public long? ProjectId { get; set; }
+        public long? TaskId { get; set; } /// dodato
         public long? StatusId { get; set; }
         public string? Description { get; set; }
         public long? ResponsibleId { get; set; }

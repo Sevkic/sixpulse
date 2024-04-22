@@ -6,10 +6,9 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ProjectService } from '../../services/project.service';
 import { Member } from '../../models/member.model';
 import { Project } from '../../models/project.model';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AddTaskToProjectDto } from '../../models/addTaskToProjectDto';
 import { link } from 'fs';
-import { NewTaskDialogComponent } from '../../components/new-task-dialog/new-task-dialog.component';
 import { Dialog } from '@angular/cdk/dialog';
 import { TaskAddedDialogComponent } from '../../components/task-added-dialog/task-added-dialog.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
@@ -77,19 +76,20 @@ export class NewTaskComponent implements OnInit{
   public allTaskPriorities: ITaskPriority[] = [];
 
   public subprojects: Project[] = [];
+  public projectId: number;
 
-  constructor(private taskService: TaskService, private projectService: ProjectService, private route: ActivatedRoute,public dialog: Dialog,private toastr: ToastrService){
+  constructor(private taskService: TaskService, private projectService: ProjectService, private route: ActivatedRoute,public dialog: Dialog,private toastr: ToastrService, private router: Router){
   }
 
   ngOnInit(): void 
   {
-    let projectId = Number(this.route.snapshot.paramMap.get('id'));
+    this.projectId = Number(this.route.snapshot.paramMap.get('id'));
     
     /* Inicijalizacija Assignees multiselect polja */
-    this.projectService.getAllProjectMembers(projectId);
+    this.projectService.getAllProjectMembers(this.projectId);
 
     let allProjectMemebers: Member[] = [];
-    this.projectService.getAllProjectMembers(projectId).subscribe(
+    this.projectService.getAllProjectMembers(this.projectId).subscribe(
       {
         next: (members) => {
           allProjectMemebers = members;
@@ -124,7 +124,7 @@ export class NewTaskComponent implements OnInit{
     }
 
     /* Inicijalizacija Depends On, Dependent Tasks i Linked Tasks multiselect polja */
-    let allProjectTasks = this.projectService.getAllProjectTasks(projectId);
+    let allProjectTasks = this.projectService.getAllProjectTasks(this.projectId);
 
 
     allProjectTasks.subscribe(
@@ -142,7 +142,7 @@ export class NewTaskComponent implements OnInit{
     );
 
 
-    this.projectService.getAllSubprojects(projectId).subscribe(
+    this.projectService.getAllSubprojects(this.projectId).subscribe(
       (response: Project[]) => {
         this.subprojects = response;
       },
@@ -158,17 +158,17 @@ export class NewTaskComponent implements OnInit{
     this.addTaskRequest.description = this.newTaskForm.value.description ?? "";
     this.addTaskRequest.toDos = this.todos ?? [];
     this.addTaskRequest.urls = this.newTaskForm.value.urls ?? [];
-    this.addTaskRequest.blockedBy = this.dependsOnSelected.map(task => task.taskId);
-    this.addTaskRequest.blocking = this.dependentTasksSelected.map(task => task.taskId);
-    this.addTaskRequest.linked = this.linkedTasksSelected?.map((task: any) => task.taskId) ?? [];   
+    this.addTaskRequest.blockedBy = this.dependsOnSelected.map(task => task.id);
+    this.addTaskRequest.blocking = this.dependentTasksSelected.map(task => task.id);
+    this.addTaskRequest.linked = this.linkedTasksSelected?.map((task: any) => task.id) ?? [];   
     this.addTaskRequest.assignees = this.assigneesSelected?.map(assignee => assignee.userId) ?? [];
     this.addTaskRequest.responsibleId = this.newTaskForm.value.responsible ?? 0;
     this.addTaskRequest.startTime = this.newTaskForm.value.startDate ? new Date(this.newTaskForm.value.startDate) : null;
     this.addTaskRequest.endTime = this.newTaskForm.value.endDate ? new Date(this.newTaskForm.value.endDate) : null;
 
     const priority = typeof this.newTaskForm.value.priority === 'string' ? parseInt(this.newTaskForm.value.priority, 10) : this.newTaskForm.value.priority;
-    this.addTaskRequest.priority = priority;
-    this.addTaskRequest.projectId = this.newTaskForm.value.projectId ?? 0;
+    this.addTaskRequest.priority = priority == 0 ? 3 : priority;
+    this.addTaskRequest.projectId = this.newTaskForm.value.projectId ?? this.projectId;
     this.addTaskRequest.statusId = this.newTaskForm.value.statusId ?? null;
     this.addTaskRequest.subproject = this.newTaskForm.value.subproject;
     if(this.addTaskRequest.subproject)
@@ -180,6 +180,8 @@ export class NewTaskComponent implements OnInit{
       (response) => {
         console.log('Odgovor od servera:', response);
         this.taskCreated = true;
+        this.projectService.notifyAboutNewTask(response.taskId);
+        this.router.navigate(['projects/project/'+this.projectId]);
         this.toastr.success('New task added successfully!', 'Success');
       },
       (error) => {
@@ -322,7 +324,7 @@ export class NewTaskComponent implements OnInit{
 
   public addDependsOn(task: ITask){
     for(let option of this.dependsOnOptions){
-      if(option.element.taskId == task.taskId)
+      if(option.element.id == task.id)
       {
         option.checked = !option.checked
 
@@ -342,7 +344,7 @@ export class NewTaskComponent implements OnInit{
   {
     for(let i = 0; i < this.dependsOnSelected.length; i++)
     {
-      if(task.taskId == this.dependsOnSelected[i].taskId)
+      if(task.id == this.dependsOnSelected[i].id)
       {
         this.dependsOnSelected.splice(i, 1);
         break;
@@ -351,14 +353,14 @@ export class NewTaskComponent implements OnInit{
 
     for(let option of this.dependsOnOptions)
     {
-      if(option.element.taskId == task.taskId)
+      if(option.element.id == task.id)
         option.checked = false;
     }
   }
 
   public addDependentTasks(task: ITask){
     for(let option of this.dependentTasksOptions){
-      if(option.element.taskId == task.taskId)
+      if(option.element.id == task.id)
       {
         option.checked = !option.checked
 
@@ -378,7 +380,7 @@ export class NewTaskComponent implements OnInit{
   {
     for(let i = 0; i < this.dependentTasksSelected.length; i++)
     {
-      if(task.taskId == this.dependentTasksSelected[i].taskId)
+      if(task.id == this.dependentTasksSelected[i].id)
       {
         this.dependentTasksSelected.splice(i, 1);
         break;
@@ -387,14 +389,14 @@ export class NewTaskComponent implements OnInit{
 
     for(let option of this.dependentTasksOptions)
     {
-      if(option.element.taskId == task.taskId)
+      if(option.element.id == task.id)
         option.checked = false;
     }
   }
 
   public addLinkedTasks(task: ITask){
     for(let option of this.linkedTasksOptions){
-      if(option.element.taskId == task.taskId)
+      if(option.element.id == task.id)
       {
         option.checked = !option.checked
 
@@ -414,7 +416,7 @@ export class NewTaskComponent implements OnInit{
   {
     for(let i = 0; i < this.linkedTasksSelected.length; i++)
     {
-      if(task.taskId == this.linkedTasksSelected[i].taskId)
+      if(task.id == this.linkedTasksSelected[i].id)
       {
         this.linkedTasksSelected.splice(i, 1);
         break;
@@ -423,7 +425,7 @@ export class NewTaskComponent implements OnInit{
 
     for(let option of this.linkedTasksOptions)
     {
-      if(option.element.taskId == task.taskId)
+      if(option.element.id == task.id)
         option.checked = false;
     }
   }
