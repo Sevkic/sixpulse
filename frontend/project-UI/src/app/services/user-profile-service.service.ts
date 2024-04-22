@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
-import { catchError, tap } from 'rxjs/operators';
+import { catchError } from 'rxjs/operators';
 import { AuthService } from './auth.service';
 
 @Injectable({
@@ -40,46 +40,33 @@ export class UserService {
     const token = this.authService.getAuthToken();
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${token}`,
-      'Content-Type': 'application/json'
+      'Content-Type': 'application/json' // Postavite tip sadržaja na JSON
     });
-  
-    const profileImageUrl = userDetails.attachment?.url || '';
-    const profileImageName = profileImageUrl.split('\\').pop();
-  
+
+    // Kreiranje objekta koji će sadržati samo ime datoteke slike
     const payload = {
       email: userDetails.email,
       firstName: userDetails.firstName,
       globalRole: userDetails.globalRole,
       lastName: userDetails.lastName,
-      username: userDetails.username,
-      attachment: userDetails.attachment, // Koristite attachment ID
-  };
+      profileImage: userDetails.profileImage.split('\\').pop(), // Dobijanje samo imena datoteke iz putanje
+      username: userDetails.username
+    };
 
-  this.http.put(this.baseUrl, payload, { headers }).pipe(
-    catchError((error) => throwError(error))).subscribe(() => console.log("Promene sačuvane"));
     return this.http.put(this.baseUrl, payload, { headers }).pipe(
-      catchError((error) => {
+      catchError(error => {
         return throwError(error);
       })
     );
   }
-
-
-  uploadProfileImage(userId: string, formData: FormData): Observable<any> {
+  
+  uploadProfileImage(userId: string, formData: FormData) {
     const token = this.authService.getAuthToken();
     const headers = new HttpHeaders({
-      'Authorization': `Bearer ${token}`
+      'Authorization': `Bearer ${token}`,
     });
-
     const uploadUrl = `${this.baseUrl}/user/${userId}/upload`;
-    return this.http.post(uploadUrl, formData, { headers }).pipe(
-      catchError((error) => {
-        console.error('Greška prilikom upload-a slike:', error);
-        return throwError(error);
-      }),
-      tap((response: any) => {
-        console.log('Attachment:', response.attachment);
-      })
-    );
+     // Ovde je upload URL sa korisničkim ID-om
+    return this.http.post(uploadUrl, formData, { headers }); 
   }
 }

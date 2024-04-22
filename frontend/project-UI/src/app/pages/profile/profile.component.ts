@@ -9,8 +9,6 @@ import { AuthService } from '../../services/auth.service';
 export class ProfileComponent implements OnInit {
   user: any = {};
   tempUser: any = {};
-  defaultProfilePic: string = 'frontend\project-UI\src\assets\images\profilepic.png';
-
 
   @ViewChild('fileInput') fileInput: ElementRef;
   
@@ -25,29 +23,29 @@ export class ProfileComponent implements OnInit {
   getUserProfile() {
     this.userService.getUserDetails().subscribe({
       next: (userData) => {
-        console.log(userData);
+        console.log('User Data:', userData);
+
+        if (!userData.attachment) {
+          userData.attachment = null;
+        }
+
         this.user = userData;
         this.tempUser = { ...this.user };
+      },
+      error: (err) => {
+        console.error("Greška pri dobijanju korisničkih podataka:", err);
       }
     });
   }
 
-  saveChanges() {
-    this.userService.saveUserDetails(this.user).subscribe({
-      next: () => {
-        console.log('Promene su uspešno sačuvane.');
-      },
-      error: (error) => {
-        console.error('Greška pri čuvanju promena:', error);
-      },
-    });
-  }
-
-  transformToWebPath(filePath: string): string {
-    // Ako je putanja apsolutna, transformiši je u relativnu
-    return filePath.replace(/\\/g, '/').replace(/^[A-Za-z]:/, '');
-  }
-  
+  getProfileImage() {
+    if (this.user?.attachment?.attachmentId) {
+        const attachmentId = this.user.attachment.attachmentId;
+        return `http://localhost:5002/api/attachment/${attachmentId}`;
+    } else {
+        return 'assets/images/profilepic.png';
+    }
+}
   onProfileImageClick() {
     this.fileInput.nativeElement.click();
   }
@@ -62,24 +60,42 @@ export class ProfileComponent implements OnInit {
   uploadProfileImage(file: File) {
     const formData = new FormData();
     formData.append('file', file);
-  
+
     const currentUser = this.authService.getCurrentUser();
-  
-    if (currentUser && currentUser.nameid) { 
-      const userId = currentUser.nameid;
-  
-      this.userService.uploadProfileImage(userId, formData).subscribe({
-        next: () => {
-          console.log('Slika uspešno upload-ovana.');
-          this.getUserProfile();
-        },
-        error: (error) => {
-          console.error('Greška pri upload-u slike:', error);
-        },
-      });
+    if (currentUser && currentUser.nameid) {
+        const userId = currentUser.nameid;
+        this.userService.uploadProfileImage(userId, formData).subscribe({
+            next: (response: any) => {
+                console.log('Profilna slika uspešno postavljena.');
+
+                const attachmentId = response?.attachmentId ?? null;
+
+                if (attachmentId) {
+                    this.user.attachment = { attachmentId: attachmentId };
+                } else {
+                    console.warn("Attachment ID nije pronađen u odgovoru.");
+                }
+                this.getUserProfile();
+            },
+            error: (err) => {
+                console.error("Greška pri upload-u slike:", err);
+            }
+        });
     } else {
-      console.error('Nije moguće dobiti korisnički ID iz tokena.');
+        console.error("Korisnički ID nije pronađen.");
     }
+}
+
+  saveChanges() {
+    this.userService.saveUserDetails(this.user).subscribe({
+      next: (response) => {
+        console.log("Promene su uspešno sačuvane.");
+        this.tempUser = { ...this.user };
+      },
+      error: (err) => {
+        console.error("Greška pri čuvanju promena:", err);
+      }
+    });
   }
 
 
