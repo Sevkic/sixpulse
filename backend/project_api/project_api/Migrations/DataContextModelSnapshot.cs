@@ -40,6 +40,9 @@ namespace project_api.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
+
                     b.HasKey("AttachmentId");
 
                     b.ToTable("Attachments");
@@ -156,6 +159,9 @@ namespace project_api.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
+
                     b.HasKey("NotificationId");
 
                     b.HasIndex("ReceiverUserId");
@@ -178,6 +184,9 @@ namespace project_api.Migrations
 
                     b.Property<DateTime>("deadline")
                         .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
 
                     b.Property<string>("description")
                         .IsRequired()
@@ -215,6 +224,9 @@ namespace project_api.Migrations
 
                     b.Property<long>("UserId")
                         .HasColumnType("bigint");
+
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
 
                     b.Property<long>("projectId")
                         .HasColumnType("bigint");

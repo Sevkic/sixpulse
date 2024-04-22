@@ -24,7 +24,8 @@ namespace project_api.Migrations
                     EntityId = table.Column<long>(type: "bigint", nullable: false),
                     EntityType = table.Column<int>(type: "int", nullable: false),
                     Url = table.Column<string>(type: "longtext", nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4")
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    deleted = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -137,7 +138,8 @@ namespace project_api.Migrations
                     description = table.Column<string>(type: "longtext", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     deadline = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    startline = table.Column<DateTime>(type: "datetime(6)", nullable: false)
+                    startline = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    deleted = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -169,7 +171,8 @@ namespace project_api.Migrations
                     Status = table.Column<bool>(type: "tinyint(1)", nullable: false),
                     StartTime = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     SenderUserId = table.Column<long>(type: "bigint", nullable: false),
-                    ReceiverUserId = table.Column<long>(type: "bigint", nullable: false)
+                    ReceiverUserId = table.Column<long>(type: "bigint", nullable: false),
+                    deleted = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -220,7 +223,8 @@ namespace project_api.Migrations
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                     RoleTypeId = table.Column<long>(type: "bigint", nullable: false),
                     projectId = table.Column<long>(type: "bigint", nullable: false),
-                    UserId = table.Column<long>(type: "bigint", nullable: false)
+                    UserId = table.Column<long>(type: "bigint", nullable: false),
+                    deleted = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
                 {
