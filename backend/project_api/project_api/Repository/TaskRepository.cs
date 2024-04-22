@@ -383,6 +383,17 @@ namespace project_api.Repository
 
                 var task = _mapper.Map<Models.Task>(taskDto);
 
+                if (taskDto.StartTime == null)
+                {
+                    task.StartTime = DateTime.UtcNow;
+                }
+                else
+                {
+                    task.StartTime = taskDto.StartTime.Value;
+                }
+
+                task.EndTime = taskDto.EndTime ?? DateTime.MinValue;
+
                 task.Project = project;
                 task.Status = status;
 
@@ -435,11 +446,11 @@ namespace project_api.Repository
                     }
                 }
 
+
                 _dataContext.Tasks.Add(task);
 
                 await _dataContext.SaveChangesAsync();
 
-                // Dodaj to-do zadatke (to-dos)
                 if (taskDto.ToDos != null && taskDto.ToDos.Any())
                 {
                     foreach (var todoDescription in taskDto.ToDos)
