@@ -5,6 +5,7 @@ import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { ToastrService } from 'ngx-toastr';
 import { formatDate } from '@angular/common';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { TaskDto } from '../../../models/task.model';
 
 
 interface TasksWithCheckStatus {
@@ -20,7 +21,11 @@ interface TasksWithCheckStatus {
 export class AddBlockedByTaskDialogComponent {
 
   tasksWithCheckStatus: TasksWithCheckStatus[] = [];
-
+  filtered: TaskDto[] = [];
+  blocked: TaskDto[];
+  pageSize: number = 5;
+  currentPage: number = 1;
+  totalPages: number;
 
   constructor(
     public dialogRef: DialogRef<string>, 
@@ -30,7 +35,10 @@ export class AddBlockedByTaskDialogComponent {
     ) 
     {
       this.tasksWithCheckStatus = data.possible_tasks.map((task: any) => ({ id: task.taskId, checked: false }));
-      console.log(data.possible_tasks)
+      console.log(data.possible_tasks);
+      this.filtered = data.possible_tasks.map((task: TaskDto) => (task));
+      this.totalPages = Math.ceil(this.filtered.length / this.pageSize);
+      this.loadPage(this.currentPage);
     }
 
     checkTask(taskId: number): void {
@@ -42,6 +50,15 @@ export class AddBlockedByTaskDialogComponent {
   
     hasCheckedTasks(): boolean {
       return this.tasksWithCheckStatus.some(task => task.checked);
+    }
+
+    isChecked(taskId: number) : boolean
+    {
+      const taskIndex = this.tasksWithCheckStatus.findIndex(task => task.id === taskId);
+      if (taskIndex !== -1) {
+        return this.tasksWithCheckStatus[taskIndex].checked;
+      }
+      return false;
     }
   
     addBlockedByTasks()
@@ -95,4 +112,44 @@ export class AddBlockedByTaskDialogComponent {
       return `${diffDays}d : ${diffHours}h`;
   }
 
+  public search(searchInput: string)
+  {
+    if(searchInput.trim() != "")
+    {
+      this.filtered = [];
+      let regex = new RegExp(searchInput.trim(), "i");
+      for(let task of this.data.possible_tasks)
+      {
+        if(regex.test(task.name))
+        {
+          this.filtered.push(task);
+        }
+      }
+    }
+    else
+    {
+      this.filtered = this.data.possible_tasks.map((task: TaskDto) => (task));
+    }
+    this.loadPage(this.currentPage);
+  }
+
+  loadPage(page: number) {
+    const startIndex = (page - 1) * this.pageSize;
+    const endIndex = startIndex + this.pageSize;
+    this.blocked = this.filtered.slice(startIndex, endIndex);
+  }
+
+  nextPage() {
+    if (this.currentPage < Math.ceil(this.filtered.length / this.pageSize)) {
+        this.currentPage++;
+        this.loadPage(this.currentPage);
+    }
+  }
+
+  prevPage() {
+    if (this.currentPage > 1) {
+        this.currentPage--;
+        this.loadPage(this.currentPage);
+    }
+  }
 }

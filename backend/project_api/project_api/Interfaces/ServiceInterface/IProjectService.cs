@@ -25,11 +25,12 @@ namespace project_api.Interfaces.ServiceInterface
         Task<List<ProjectStatus>> GetProjectStatuses();
         Task<ProjectStatus?> GetStatusForProjectById(long Id);
         Task<Project?> UpdateProjectStatusById(long Id, long statusId);
-        Task<List<Models.TaskStatus>> GetTaskStatusesForProjectAsync(long projectId);
+        Task<List<Models.ProjectTaskStatus>> GetTaskStatusesForProjectAsync(long projectId);
 
         Task<List<Project>> GetSubprojectsForProject(long ProjectId);
-        Task<List<Models.TaskStatus>>getProjectTaskStatuses(long projectId);
+        Task<List<Models.ProjectTaskStatus>>getProjectTaskStatuses(long projectId);
         Task<bool> AddTaskStatusToProjectAsync(ProjectTaskStatusDto projectTaskStatusDto);
         Task<bool> RemoveTaskStatusFromProjectAsync(long projectId, long taskStatusId);
+        Task<Models.ProjectTaskStatus>updateProjectTaskStatus(ProjectTaskStatus projectTaskStatus);
     }
 }

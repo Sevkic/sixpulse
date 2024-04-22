@@ -1,11 +1,11 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Project, ProjectEdit, ProjectStatus } from '../models/project.model';
+import { ISubproject, Project, ProjectEdit, ProjectStatus } from '../models/project.model';
 import { Member } from '../models/member.model';
-import { ITask, ITaskStatus, Task, TaskDto } from '../models/task.model';
-import { Observable } from 'rxjs';
+import { Attachment, ITask, ITaskStatus, Task, TaskDto } from '../models/task.model';
+import { Observable, map } from 'rxjs';
 import { GanttGroup, GanttItem } from '@worktile/gantt';
-import { map } from 'rxjs/operators';
+import { Subproject } from '../models/subproject.model';
 
 @Injectable({
   providedIn: 'root'
@@ -13,26 +13,12 @@ import { map } from 'rxjs/operators';
 export class ProjectService {
   private baseUrl = "http://localhost:5002/api";
 
-  private _url = "http://localhost:5002/api/Project/User/filter";
-
   private url = "http://localhost:5002/api";//Task/user/3/tasks
 
   constructor(protected http: HttpClient) { }
 
   getProjectById(id: number) : Observable<Project>
   {
-    /*
-    return {
-      projectId: 1,
-      parentId: 0,
-      name: "Project 1",
-      startDate: new Date(),
-      endDate: new Date(),
-      description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
-      status: 1
-    };
-    */
-    
     return this.http.get<Project>(this.url + "/Project/" + id)
   }
 
@@ -76,65 +62,59 @@ export class ProjectService {
     return this.http.get<GanttItem[]>(this.url + "/Gantt/Tasks/" + projectId);
   }
 
-  /*
-  addTaskStatus(projectId: number, statusName: string) : Observable<any>
+  addSubProject(projectDetails: Subproject) 
   {
-    return this.http.put(this.baseUrl + "/Task", {statusName: statusName});
+    return this.http.post(this.url + "/Project/project/create",projectDetails);
   }
 
-  addTaskStatusToProject(projectId: number, statusId: number) : Observable<any>
+  addTaskStatusToProject(projectId: number, statusName: string) : Observable<any>
   {
-    return this.http.put(this.baseUrl + "/Task", {projectId: projectId, statusId: statusId});
+    return this.http.post(this.url + "/TaskStatus/add", {projectId: projectId, taskStatusId: 0, taskStatusName: statusName});
   }
-  */
-  getAllProjects() : Observable<Project[]>{
-    return this.http.get<Project[]>(this._url + "?UserId=3");
+
+  removeProjectTaskStatus(projectId: number, statusId: number) : Observable<any>
+  {
+    return this.http.delete(this.url + "/ProjectTask/project/" + projectId + "/status/" + statusId + "/delete");
+  }
+
+  // http://localhost:5002/api/Project/User/filter?UserId=1
+  getAllProjects(title: string = '', startDate: string = '', endDate: string = '', projectStatusId: number = 0,managerId : number = 0): Observable<Project[]> {
+    let url = `${this.baseUrl}/Project/User/filter?UserId=1`;
+
+    if (title) {
+      url += `&Title=${title}`;
+    }
+    if (startDate) {
+      url += `&StartDate=${startDate}`;
+    }
+    if (endDate) {
+      url += `&EndDate=${endDate}`;
+    }
+    if (projectStatusId) {
+      url += `&ProjectStatusId=${projectStatusId}`;
+    }
+    if (managerId) {
+      url += `&OwnerId=${managerId}`;
+    }
+
+    console.log(url)
+    return this.http.get<Project[]>(url);
   }
 
   /* Ako se uopste budu potprojekti dovlacili zasebno */
   getAllSubprojects(parentProjectId: number){
-   return this.http.get<Project[]>(this.baseUrl + `/Project/Subproject/${parentProjectId}`)
+    return this.http.get<Project[]>(this.baseUrl + `/Project/Subproject/${parentProjectId}`)
+  }
+
+  // http://localhost:5002/api/Project/Subproject/1
+  getAllSubprojectsForProject(parentProjectId: number) : Observable<ISubproject[]>
+  {
+    return this.http.get<ISubproject[]>(this.url + "/Project/Subproject/" + parentProjectId);
   }
 
   /* Proslediti id projekta */
   getAllProjectMembers(id: number) : Observable<Member[]>
   {
-    /*
-    return [
-      {
-        id: 1,
-        firstName: "Mark",
-        lastName: "Thompson",
-        username: "mark.thompson",
-        profilePicture: "picture1",
-        projectRole: "Project Manager"
-      },
-      {
-        id: 2,
-        firstName: "Julia",
-        lastName: "Stevens",
-        username: "julia.stevens",
-        profilePicture: "picture2",
-        projectRole: "Project Manager"
-      },
-      {
-        id: 3,
-        firstName: "James",
-        lastName: "Marten",
-        username: "james.marten",
-        profilePicture: "picture3",
-        projectRole: "Developer"
-      },
-      {
-        id: 4,
-        firstName: "Samantha",
-        lastName: "Daves",
-        username: "samantha.daves",
-        profilePicture: "picture4",
-        projectRole: "Developer"
-      }
-    ];
-    */
     return this.http.get<Member[]>(this.url + "/ProjectMember/" + id)
   }
 
@@ -146,30 +126,51 @@ export class ProjectService {
       );
   }
 
-  getProjectTaskStatus(projectId: number) : ITaskStatus[]{
-    return [
-      {
-        id: 1,
-        name: "In progress",
-        color: "#58D25D"
-      },
-      {
-        id: 2,
-        name: "On hold",
-        color: "#ECD400"
-      },
-      {
-        id: 3,
-        name: "Blocked",
-        color: "#FF3434"
-      },
-      {
-        id: 4,
-        name: "Closed",
-        color: "#1E1E1E"
-      }
-    ];
+
+
+  getProjectTaskStatus(projectId: number) : Observable<ITaskStatus[]>
+  {
+    return this.http.get<ITaskStatus[]>(this.url + "/ProjectStatus/projectstatus/" + projectId + "/taskstatuses");
   }
 
+  // http://localhost:5002/api/ProjectStatus/projectstatus/get/allstatuses
+  getAllProjectStatuses() : Observable<any[]>
+  {
+    return this.http.get<any[]>(this.url + "/ProjectStatus/projectstatus/get/allstatuses");
+  }
 
+  // http://localhost:5002/api/Project/File/1
+  uploadProjectFile(projectId: number, file: File) : Observable<any> {
+    const formData = new FormData();
+    formData.append('file', file);
+
+    return this.http.post(this.baseUrl + "/Project/File/" + projectId, formData);
+  }
+
+  // http://localhost:5002/api/Project/1/getAllAttachments
+  getAllFilesForProject(projectId: number) : Observable<Attachment[]>{
+    return this.http.get<Attachment[]>(this.baseUrl + "/Project/" + projectId + "/getAllAttachments");
+  }
+
+  //open i delete su isti kao u task.service
+
+
+
+  //open i delete su isti kao u task.service
+
+  // http://localhost:5002/api/Attachment/3
+  openAttachment(AttachmentId: number) : Observable<any>{
+    return this.http.get<any>(this.baseUrl + "/Attachment/" + AttachmentId);
+  }
+
+  // http://localhost:5002/api/Attachment/3
+  deleteAttachment(AttachmentId: number) : Observable<any>{
+    return this.http.delete<any>(this.baseUrl + "/Attachment/" + AttachmentId);
+  }
+
+  // http://localhost:5002/api/Project/File/1
+  AddProjectMember(projectId: number, userId: number, projectRole: number) : Observable<any> 
+  {
+    return this.http.post(this.baseUrl + "/ProjectMember", {projectId: projectId, userId: userId, projectRoleId: projectRole});
+  }
 }

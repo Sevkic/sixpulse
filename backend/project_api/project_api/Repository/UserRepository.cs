@@ -117,5 +117,17 @@ namespace project_api.Repository
 
            return users;
         }
+
+        public List<User> getAllProjectManagers()
+        {
+            var users = _context.User.Where(u => u.GlobalRoleId == 2).ToList();
+
+            if (users == null)
+            {
+                return null;
+            }
+
+            return users;
+        }
     }
 }

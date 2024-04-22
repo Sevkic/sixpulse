@@ -1,4 +1,4 @@
-import { Component, Inject, Input, OnInit, Output, inject } from '@angular/core';
+import { Component, Inject, OnInit, inject } from '@angular/core';
 import { ProjectService } from '../../services/project.service';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { ActivatedRoute } from '@angular/router';
@@ -20,7 +20,8 @@ export class EditProjectDialogComponent implements OnInit {
     name: "",
     description: "",
     startline: new Date(),
-    deadline: new Date()
+    deadline: new Date(),
+    parentId: 0,
   };
   public projectId: number = 0;
 
@@ -34,9 +35,7 @@ export class EditProjectDialogComponent implements OnInit {
     this.project.description = this.data.description;
     this.project.startline = this.data.startline;
     this.project.deadline = this.data.deadline;
-    this.projectId =this.data.id;
-
-    console.log(this.data.startline);
+    this.projectId = this.data.id;
   }
 
   public editProject()

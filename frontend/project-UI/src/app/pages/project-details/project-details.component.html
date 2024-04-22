@@ -1,10 +1,11 @@
+
 <div class="container-md my-4">
     <div class="row row-cols-2">
         <div class="col">
             <h3 class="fw-light">{{project?.name}}</h3>
         </div>
         <div class="col">
-            <button mat-flat-button class="border float-end rounded-pill" type="button" (click)="openProjectEditDialog()">Edit</button>
+            <button mat-raised-button class="border float-end rounded-pill" type="button" (click)="openProjectEditDialog()">Edit</button>
         </div>
     </div>
     <div class="row">
@@ -24,11 +25,11 @@
                         <h6 class="fw-normal">Members:</h6>
                     </div>
                     <div class="col p-0">
-                        <button mat-flat-button class="float-end rounded-pill bg-light-blue" type="button" (click)="openInviteDialog()">+ Invite</button>
+                        <button mat-raised-button class="float-end rounded-pill bg-light-blue" type="button" (click)="openInviteDialog()">+ Invite</button>
                     </div>
                 </div>
                 <div class="row mx-auto">
-                    <table class="table table-striped table-hover table-sm table-bordered ">
+                    <table class="table table-striped table-hover table-sm table-bordered throw-shade">
                         <thead>
                             <tr>
                                 <td>Name</td>
@@ -49,21 +50,22 @@
                     <h6 class="fw-normal">Attachments:</h6>
                 </div>
                 <div class="h-10  mx-auto">
-                    <div id="chips" *ngIf="files.length > 0">
+                    <div id="chips" *ngIf="attachments.length > 0">
                         <mat-chip-set>
                             <mat-chip-option 
-                                *ngFor="let item of files" 
-                                (removed)="removeFile(item)"
+                                *ngFor="let item of attachments" 
                                 style="font-size: 13px; height: 25px;"
+                                (click)="openFileInNewTab(item.attachmentId)"
+                                class="throw-shade" 
                             >
-                                {{item.relativePath}}
-                                <button type="button"  matChipRemove>
+                                {{item.url.substring(item.url.lastIndexOf('\\') + 1)}}
+                                <button type="button" matChipRemove (click)="removeFile(item.attachmentId)">
                                     <mat-icon>cancel</mat-icon>
                                 </button>
                             </mat-chip-option>
                         </mat-chip-set>
                     </div>
-                    <div *ngIf="files.length == 0">
+                    <div *ngIf="attachments.length == 0">
                         <p style="color: rgb(179, 179, 179);">No attached files yet :(</p>
                     </div>
                 </div>
@@ -73,35 +75,29 @@
                     <h6 class="fw-normal">Attach file:</h6>
                 </div>
                 <div class="row mx-auto">
-                    <ngx-file-drop 
-                    dropZoneLabel="Drop files here" (onFileDrop)="dropped($event)" 
-                    (onFileOver)="fileOver($event)" (onFileLeave)="fileLeave($event)"
-                    dropZoneClassName="myDropZone"
-                    contentClassName="myContent"
-                    style="padding-right: 0px;
+                    <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="dropped($event)"
+                        (onFileOver)="fileOver($event)" (onFileLeave)="fileLeave($event)" dropZoneClassName="myDropZone"
+                        contentClassName="myContent" style="padding-right: 0px;
                     padding-left: 0px;">
-                        <ng-template 
-                        ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
-                        Drag and drop files or
-                        <button type="button" 
-                            (click)="openFileSelector()"
-                            class="myBrowseBtn"
-                        >
-                            Click to browse
-                        </button>
+                        <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
+                            Drag and drop files or
+                            <button type="button" (click)="openFileSelector()" class="myBrowseBtn">
+                                Click to browse
+                            </button>
                         </ng-template>
                     </ngx-file-drop>
                 </div>
             </div>
         </div>
         <div class="col-md-4">
-            <div class="row row-cols-2 my-3 round-border">
+            <div class="row row-cols-2 my-3 rounded throw-shade">
                 <div class="col py-2">
                     <div id="div1">
                         <h6 class="fw-normal">Start Date:</h6>
                     </div>
                     <div id="div2">
-                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">{{project?.startline | date: "shortDate"}}</p>
+                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">
+                            {{project?.startline | date: "shortDate"}}</p>
                     </div>
                 </div>
                 <div class="col py-2" style="border-left: 1px solid gray;">
@@ -109,31 +105,30 @@
                         <h6 class="fw-normal">End Date:</h6>
                     </div>
                     <div id="div2">
-                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">{{project?.deadline  | date: "shortDate"}}</p>
+                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">
+                            {{project?.deadline | date: "shortDate"}}</p>
                     </div>
                 </div>
             </div>
             <div class="row row-cols-2">
-                <div class="col py-2 round-border">
+                <div class="col py-2 rounded throw-shade">
                     <div id="div1">
                         <h6 class="fw-normal d-inline" style="margin-right: 15%;">Status:</h6>
-                    
+
                         <div class="btn-group dropdown">
-                            <button type="button" 
-                                class="btn btn-secondary dropdown-toggle rounded-pill border-0 text-dark-slate-gray" 
-                                data-bs-toggle="dropdown" #statusBtn
-                                (load)="styleStatus()"
+                            <button type="button"
+                                class="btn btn-secondary dropdown-toggle rounded-pill border-0 text-dark-slate-gray"
+                                data-bs-toggle="dropdown" #statusBtn (load)="styleStatus()"
                                 [ngStyle]="{'background-color': projectStatusColor}">
                                 <span #statusSpan>
                                     {{status.name}}
                                 </span>
                             </button>
-                            
+
                             <ul class="dropdown-menu" #drop>
                                 <li *ngFor="let projectStatus of allProjectStatus">
-                                    <a class="dropdown-item" 
-                                    *ngIf="status.id != projectStatus.id" 
-                                    (click)="changeProjectStatus(projectStatus.id)">
+                                    <a class="dropdown-item" *ngIf="status.id != projectStatus.id"
+                                        (click)="changeProjectStatus(projectStatus.id)">
                                         {{projectStatus.name}}
                                     </a>
                                 </li>
@@ -147,23 +142,26 @@
                 </div>
             </div>
 
-            <div class="row round-border mt-3 row-cols-1 py-2">
+            <div class="row mt-3 row-cols-1 py-2 rounded throw-shade">
                 <div class="col">
                     <div class="row">
                         <div class="col">
                             <h6 class="fw-normal">Project task status:</h6>
                         </div>
                         <div class="col">
-                            <button mat-flat-button class="float-end rounded-pill bg-light-blue" type="button" (click)="openStatusDialog()">+ Add status</button>
+                            <button mat-raised-button class="float-end rounded-pill bg-light-blue" type="button" (click)="openStatusDialog()">+ Add status</button>
                         </div>
                     </div>
                     <div class="row">
                         <div class="row" *ngFor="let status of taskStatus">
                             <div class="align-content-center w-100" id="taskStatus">
-                                <button class="rounded-pill border-0" style="background-color: transparent;"><mat-icon [ngStyle]="{'color': status.color}">lens</mat-icon></button> 
+                                <button class="rounded-pill border-0" style="background-color: transparent;"> <!-- <mat-icon [ngStyle]="{'color': status.color}">lens</mat-icon> --> </button> 
                                 <span>{{status.name}}</span>
-                                <button class="rounded-pill border-0" style="background-color: transparent; float: right;"><mat-icon style="font-size: 15px; height: 20px;" class="text-slate-gray">close</mat-icon></button>
+                                <button class="rounded-pill border-0" style="background-color: transparent; float: right;" (click)="removeProjectTaskStatus(status.id)"><mat-icon style="font-size: 15px; height: 20px;" class="text-slate-gray">close</mat-icon></button>
                             </div>
+                        </div>
+                        <div class="row" *ngIf="taskStatus.length == 0">
+                            <p style="color: rgb(179, 179, 179);">No task status yet :(</p>
                         </div>
                     </div>
                 </div>

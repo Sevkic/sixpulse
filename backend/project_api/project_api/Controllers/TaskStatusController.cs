@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models.DTOs;
+using project_api.Models;
 using project_api.Services;
 
 namespace project_api.Controllers
@@ -30,7 +31,7 @@ namespace project_api.Controllers
         public async Task<IActionResult> GetProjectTaskStatuses(long projectId)
         {
             var taskStatuses = await _projectService.getProjectTaskStatuses(projectId);
-            Console.WriteLine(taskStatuses);
+
             if(taskStatuses != null)
             {
                 return Ok(taskStatuses);
@@ -40,7 +41,8 @@ namespace project_api.Controllers
 
         }
 
-        [HttpPost("add")]
+        [HttpPost]
+        [Route("add")]
         public async Task<IActionResult> AddTaskStatusToProject([FromBody] ProjectTaskStatusDto projectTaskStatusDto)
         {
             try
@@ -48,17 +50,31 @@ namespace project_api.Controllers
                 var result = await _projectService.AddTaskStatusToProjectAsync(projectTaskStatusDto);
                 if (result)
                 {
-                    return Ok("Task status successfully added to project.");
+                    return Ok(new { message = "Task status successfully added to project." });
                 }
                 else
                 {
-                    return BadRequest("Failed to add task status to project.");
+                    return BadRequest(new { message = "Failed to add task status to project."});
                 }
             }
             catch (Exception ex)
             {
                 return StatusCode(500, $"Internal server error: {ex.Message}");
             }
+        }
+
+        [HttpPut]
+        [Route("update")]
+        public async Task<IActionResult> UpdateTaskStatus([FromBody] ProjectTaskStatus projectTaskStatus)
+        {
+            var taskStatus = await _projectService.updateProjectTaskStatus(projectTaskStatus);
+
+            if(taskStatus != null) 
+            {
+                return Ok(taskStatus);
+            }
+
+            return BadRequest();
         }
     }
 }

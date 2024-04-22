@@ -43,17 +43,17 @@ namespace project_api.Controllers
                 return StatusCode(500, $"Internal server error: {ex.Message}");
             }
         }
-        [HttpDelete("project/{projectId}/status/{taskStatusId}/delete")]
+        [HttpPut("project/{projectId}/status/{taskStatusId}/delete")]
         public async Task<IActionResult> RemoveTaskStatusFromProject(long projectId, long taskStatusId)
         {
             var result = await _projectService.RemoveTaskStatusFromProjectAsync(projectId, taskStatusId);
             if (result)
             {
-                return Ok("TaskStatus successfully removed from project.");
+                return Ok(new { message = "TaskStatus successfully removed from project." });
             }
             else
             {
-                return NotFound("TaskStatus or project not found.");
+                return NotFound(new { message = "TaskStatus or project not found." });
             }
         }
 
