@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { ISubproject, Project, ProjectEdit, ProjectStatus } from '../models/project.model';
 import { Member } from '../models/member.model';
 import { Attachment, ITask, ITaskStatus, Task, TaskDto } from '../models/task.model';
-import { Observable, map } from 'rxjs';
+import { Observable, Subject, map } from 'rxjs';
 import { GanttGroup, GanttItem } from '@worktile/gantt';
 import { Subproject } from '../models/subproject.model';
 
@@ -14,6 +14,8 @@ export class ProjectService {
   private baseUrl = "http://localhost:5002/api";
 
   private url = "http://localhost:5002/api";//Task/user/3/tasks
+
+  newTaskSubject = new Subject<number>();
 
   constructor(protected http: HttpClient) { }
 
@@ -79,7 +81,7 @@ export class ProjectService {
 
   // http://localhost:5002/api/Project/User/filter?UserId=1
   getAllProjects(title: string = '', startDate: string = '', endDate: string = '', projectStatusId: number = 0,managerId : number = 0): Observable<Project[]> {
-    let url = `${this.baseUrl}/Project/User/filter?UserId=1`;
+    let url = `${this.baseUrl}/Project/User/filter?UserId=3`;
 
     if (title) {
       url += `&Title=${title}`;
@@ -172,5 +174,10 @@ export class ProjectService {
   AddProjectMember(projectId: number, userId: number, projectRole: number) : Observable<any> 
   {
     return this.http.post(this.baseUrl + "/ProjectMember", {projectId: projectId, userId: userId, projectRoleId: projectRole});
+  }
+
+  notifyAboutNewTask(newTaskId: number)
+  {
+    this.newTaskSubject.next(newTaskId);
   }
 }
