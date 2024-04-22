@@ -8022,3 +8022,761 @@ SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
 FROM `Attachments` AS `a`
 WHERE `a`.`AttachmentId` = @__id_0
 LIMIT 1
+2024-04-22T16:17:06.3815795Z [Information] Executed DbCommand (4ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:17:06.3900721Z [Information] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-04-22T16:17:06.4100939Z [Information] Executed DbCommand (10ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-22T16:17:06.4176379Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-04-22T16:17:06.4206515Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-22T16:17:06.4386555Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-04-22T16:18:41.0542927Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-04-22T16:21:25.5081190Z [Information] Executed DbCommand (4ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:21:25.5198449Z [Information] Executed DbCommand (5ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-04-22T16:21:25.5230185Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-22T16:21:25.5293147Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:21:25.5327728Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-04-22T16:21:25.5350037Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-22T16:21:25.5724454Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-04-22T16:21:29.3688227Z [Information] Executed DbCommand (2ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:21:33.5590078Z [Error] An unhandled exception has occurred while executing the request.
+2024-04-22T16:21:33.5669991Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-04-22T16:21:37.5539995Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:23:13.8756944Z [Error] An unhandled exception has occurred while executing the request.
+2024-04-22T16:23:13.8870365Z [Information] Executed DbCommand (2ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:23:13.8992819Z [Information] Executed DbCommand (6ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-04-22T16:23:13.9102343Z [Information] Executed DbCommand (5ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-22T16:23:13.9135244Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-04-22T16:23:13.9161117Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-22T16:23:13.9331702Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-04-22T16:23:14.9772351Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-04-22T16:23:16.1490040Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:23:19.1573806Z [Error] An unhandled exception has occurred while executing the request.
+2024-04-22T16:28:50.1121497Z [Information] Executed DbCommand (3ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:28:50.1167769Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-04-22T16:28:50.1198443Z [Information] Executed DbCommand (2ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-22T16:28:50.1266209Z [Information] Executed DbCommand (2ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:28:50.1295488Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-04-22T16:28:50.1319602Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-22T16:28:50.1641664Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-04-22T16:28:52.9355366Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:28:57.0280231Z [Error] An unhandled exception has occurred while executing the request.
+2024-04-22T16:32:42.8829238Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-04-22T16:32:45.4165408Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:33:47.7769050Z [Error] An unhandled exception has occurred while executing the request.
+2024-04-22T16:33:47.7879688Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:33:47.7978178Z [Information] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-04-22T16:33:47.8046880Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-22T16:33:47.8063737Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:33:47.8095846Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-04-22T16:33:47.8122863Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-22T16:33:47.8271825Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-04-22T16:33:48.8576249Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-04-22T16:34:38.3900827Z [Information] Executed DbCommand (5ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:38:32.4775563Z [Error] An unhandled exception has occurred while executing the request.
+2024-04-22T16:40:06.9511363Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:40:08.9317865Z [Error] An unhandled exception has occurred while executing the request.
+2024-04-22T16:40:43.4252648Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:40:43.4580829Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-04-22T16:40:43.4610826Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-22T16:40:43.4698308Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:40:43.4722168Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-04-22T16:40:43.4746458Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-22T16:40:43.5655330Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-04-22T16:40:44.6709056Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:40:46.4732847Z [Error] An unhandled exception has occurred while executing the request.
+2024-04-22T16:41:15.4652818Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:41:17.9825990Z [Error] An unhandled exception has occurred while executing the request.
+2024-04-22T16:41:30.6597301Z [Information] Authenticating User: johndoe
+2024-04-22T16:41:30.6627145Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:41:30.7781287Z [Information] User authenticated successfully: johndoe
+2024-04-22T16:41:30.8077940Z [Information] Executed DbCommand (2ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:41:30.8105112Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-04-22T16:41:30.8114133Z [Information] Executed DbCommand (7ms) [Parameters=[@__UserId_0='?' (DbType = Int64), @__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`ResponsibleUserId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM (
+    SELECT `u`.`TaskId`
+    FROM `UserTasks` AS `u`
+    WHERE `u`.`UserId` = @__UserId_0
+    LIMIT @__p_2 OFFSET @__p_1
+) AS `t`
+INNER JOIN `Tasks` AS `t0` ON `t`.`TaskId` = `t0`.`TaskId`
+INNER JOIN `TaskStatus` AS `t1` ON `t0`.`StatusId` = `t1`.`Id`
+INNER JOIN `Project` AS `p` ON `t0`.`ProjectId` = `p`.`Id`
+2024-04-22T16:41:30.8126951Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-22T16:41:30.8216814Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:41:30.8248726Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-04-22T16:41:30.8282280Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-22T16:41:45.5102250Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:41:45.5129728Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-04-22T16:41:45.5159541Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-22T16:41:45.5295197Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-04-22T16:41:47.9095735Z [Error] An unhandled exception has occurred while executing the request.
+2024-04-22T16:41:52.3554189Z [Information] Executed DbCommand (5ms) [Parameters=[@p0='?' (DbType = Int64), @p1='?' (DbType = Int32), @p2='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+INSERT INTO `Attachments` (`EntityId`, `EntityType`, `Url`)
+VALUES (@p0, @p1, @p2);
+SELECT `AttachmentId`
+FROM `Attachments`
+WHERE ROW_COUNT() = 1 AND `AttachmentId` = LAST_INSERT_ID();
+2024-04-22T16:41:52.3812121Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:41:52.3834054Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-04-22T16:41:52.3854345Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-22T16:42:19.3090865Z [Information] Authenticating User: derickrose
+2024-04-22T16:42:19.3130706Z [Information] Executed DbCommand (2ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:42:19.4284139Z [Information] User authenticated successfully: derickrose
+2024-04-22T16:42:19.4610433Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:42:19.4629927Z [Information] Executed DbCommand (5ms) [Parameters=[@__UserId_0='?' (DbType = Int64), @__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`ResponsibleUserId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM (
+    SELECT `u`.`TaskId`
+    FROM `UserTasks` AS `u`
+    WHERE `u`.`UserId` = @__UserId_0
+    LIMIT @__p_2 OFFSET @__p_1
+) AS `t`
+INNER JOIN `Tasks` AS `t0` ON `t`.`TaskId` = `t0`.`TaskId`
+INNER JOIN `TaskStatus` AS `t1` ON `t0`.`StatusId` = `t1`.`Id`
+INNER JOIN `Project` AS `p` ON `t0`.`ProjectId` = `p`.`Id`
+2024-04-22T16:42:19.4639926Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-04-22T16:42:19.4675104Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-22T16:42:19.4818801Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:42:19.4850999Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-04-22T16:42:19.4873825Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-22T16:42:21.0188552Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:42:21.0218803Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-04-22T16:42:21.0243327Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-22T16:42:21.0385909Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-04-22T16:42:27.9858917Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:42:30.6038379Z [Error] An unhandled exception has occurred while executing the request.
+2024-04-22T16:42:53.2989268Z [Information] Executed DbCommand (5ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:42:53.3156896Z [Information] Executed DbCommand (15ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:42:53.3369786Z [Information] Executed DbCommand (21ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-04-22T16:42:53.3420484Z [Information] Executed DbCommand (4ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-04-22T16:42:53.3446472Z [Information] Executed DbCommand (2ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-22T16:42:53.3471989Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-22T16:42:53.3793586Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-04-22T16:43:13.7639409Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:43:29.3616403Z [Error] An unhandled exception has occurred while executing the request.
+2024-04-22T16:43:52.1738896Z [Information] Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`Name`
+FROM `ProjectStatus` AS `p`
+2024-04-22T16:43:52.1748982Z [Information] Executed DbCommand (3ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__projectFilter_UserId_0)
+2024-04-22T16:43:52.2035862Z [Information] Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`GlobalRoleId` = 2
+2024-04-22T16:43:52.2046459Z [Information] Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`
+FROM `ProjectRoleType` AS `p`
+WHERE `p`.`Id` = 2
+LIMIT 1
+2024-04-22T16:43:52.2159396Z [Information] Executed DbCommand (2ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__projectFilter_UserId_0
+2024-04-22T16:43:52.2370471Z [Information] Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` = 1
+2024-04-22T16:44:02.7309983Z [Information] Executed DbCommand (4ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Project` AS `p`
+WHERE `p`.`Id` = @__id_0
+LIMIT 1
+2024-04-22T16:44:02.7360992Z [Information] Executed DbCommand (9ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`, `p0`.`Id`, `p0`.`Name`
+FROM `Project` AS `p`
+INNER JOIN `ProjectStatus` AS `p0` ON `p`.`StatusId` = `p0`.`Id`
+WHERE `p`.`Id` = @__Id_0
+LIMIT 1
+2024-04-22T16:44:02.7653285Z [Information] Executed DbCommand (2ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`, `p0`.`Id`, `p0`.`Name`
+FROM `Project` AS `p`
+INNER JOIN `ProjectStatus` AS `p0` ON `p`.`StatusId` = `p0`.`Id`
+WHERE `p`.`Id` = @__Id_0
+LIMIT 1
+2024-04-22T16:44:02.7955216Z [Information] Executed DbCommand (2ms) [Parameters=[@__ProjectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`, `p1`.`Id`, `p1`.`Name`
+FROM `Project` AS `p`
+LEFT JOIN `Project` AS `p0` ON `p`.`parentId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p`.`StatusId` = `p1`.`Id`
+WHERE `p0`.`Id` = @__ProjectId_0
+2024-04-22T16:44:02.7961809Z [Information] Executed DbCommand (2ms) [Parameters=[@__projectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`ProjectTaskStatusId`, `p`.`ProjectId`, `p`.`TaskStatusId`, `t`.`Id`, `t`.`Name`
+FROM `ProjectTaskStatus` AS `p`
+LEFT JOIN `TaskStatus` AS `t` ON `p`.`TaskStatusId` = `t`.`Id`
+WHERE `p`.`ProjectId` = @__projectId_0
+2024-04-22T16:44:02.8228282Z [Information] Executed DbCommand (1ms) [Parameters=[@__ProjectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`, `p1`.`Id`, `p1`.`Name`
+FROM `Project` AS `p`
+LEFT JOIN `Project` AS `p0` ON `p`.`parentId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p`.`StatusId` = `p1`.`Id`
+WHERE `p0`.`Id` = @__ProjectId_0
+2024-04-22T16:44:02.8251810Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`, `t0`.`Id`, `t0`.`Name`
+FROM `Tasks` AS `t`
+INNER JOIN `Project` AS `p` ON `t`.`ProjectId` = `p`.`Id`
+INNER JOIN `TaskStatus` AS `t0` ON `t`.`StatusId` = `t0`.`Id`
+WHERE `p`.`Id` = 1
+2024-04-22T16:44:05.2599080Z [Information] Executed DbCommand (7ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `Tasks` AS `t`
+WHERE `t`.`TaskId` = @__Id_0
+LIMIT 1
+2024-04-22T16:44:05.2724539Z [Information] Executed DbCommand (11ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`ResponsibleUserId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Checked`, `t1`.`Description`, `t1`.`TaskId`
+FROM (
+    SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+    FROM `Tasks` AS `t`
+    WHERE `t`.`TaskId` = @__taskId_0
+    LIMIT 1
+) AS `t0`
+LEFT JOIN `Todos` AS `t1` ON `t0`.`TaskId` = `t1`.`TaskId`
+ORDER BY `t0`.`TaskId`
+2024-04-22T16:44:05.2902450Z [Information] Executed DbCommand (4ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `BlockedTasks` AS `b`
+INNER JOIN `Tasks` AS `t` ON `b`.`FromTaskId` = `t`.`TaskId`
+WHERE `b`.`ToTaskId` = @__taskId_0
+2024-04-22T16:44:05.2957261Z [Information] Executed DbCommand (3ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `u0`.`UserId`, `u0`.`Email`, `u0`.`FirstName`, `u0`.`GlobalRoleId`, `u0`.`LastName`, `u0`.`Password`, `u0`.`ProfilePhotoPath`, `u0`.`Username`
+FROM `UserTasks` AS `u`
+INNER JOIN `Tasks` AS `t` ON `u`.`TaskId` = `t`.`TaskId`
+INNER JOIN `User` AS `u0` ON `u`.`UserId` = `u0`.`UserId`
+WHERE `t`.`TaskId` = @__Id_0
+2024-04-22T16:44:05.2986882Z [Information] Executed DbCommand (1ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `BlockedTasks` AS `b`
+INNER JOIN `Tasks` AS `t` ON `b`.`ToTaskId` = `t`.`TaskId`
+WHERE `b`.`FromTaskId` = @__taskId_0
+2024-04-22T16:44:05.3011511Z [Information] Executed DbCommand (3ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `LinkedTasks` AS `l`
+INNER JOIN `Tasks` AS `t` ON `l`.`SecondTaskId` = `t`.`TaskId`
+WHERE `l`.`FirstTaskId` = @__taskId_0
+2024-04-22T16:44:05.3073357Z [Information] Executed DbCommand (4ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`, `t0`.`Id`, `t0`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Tasks` AS `t`
+INNER JOIN `TaskStatus` AS `t0` ON `t`.`StatusId` = `t0`.`Id`
+INNER JOIN `Project` AS `p` ON `t`.`ProjectId` = `p`.`Id`
+WHERE `t`.`TaskId` = @__Id_0
+LIMIT 1
+2024-04-22T16:44:05.3310426Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`ProjectTaskStatusId`, `p`.`ProjectId`, `p`.`TaskStatusId`, `t`.`Id`, `t`.`Name`
+FROM `ProjectTaskStatus` AS `p`
+LEFT JOIN `TaskStatus` AS `t` ON `p`.`TaskStatusId` = `t`.`Id`
+WHERE `p`.`ProjectId` = @__projectId_0
+2024-04-22T16:44:07.5407814Z [Information] Executed DbCommand (1ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`FirstName`, `u`.`LastName`, `p1`.`Name` AS `RoleName`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p1` ON `p`.`RoleTypeId` = `p1`.`Id`
+WHERE `p0`.`Id` = @__Id_0
+2024-04-22T16:44:10.3320922Z [Information] Executed DbCommand (2ms) [Parameters=[@__UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`UserId` = @__UserId_0
+LIMIT 1
+2024-04-22T16:44:10.3476897Z [Information] Executed DbCommand (2ms) [Parameters=[@__TaskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `Tasks` AS `t`
+WHERE `t`.`TaskId` = @__TaskId_0
+LIMIT 1
+2024-04-22T16:44:10.3654638Z [Information] Executed DbCommand (1ms) [Parameters=[@__User_UserId_0='?' (DbType = Int64), @__Task_TaskId_1='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`TaskId`
+FROM `UserTasks` AS `u`
+INNER JOIN `User` AS `u0` ON `u`.`UserId` = `u0`.`UserId`
+INNER JOIN `Tasks` AS `t` ON `u`.`TaskId` = `t`.`TaskId`
+WHERE (`u0`.`UserId` = @__User_UserId_0) AND (`t`.`TaskId` = @__Task_TaskId_1)
+LIMIT 1
+2024-04-22T16:44:10.4522561Z [Information] Executed DbCommand (28ms) [Parameters=[@p0='?' (DbType = Int64), @p1='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+INSERT INTO `UserTasks` (`TaskId`, `UserId`)
+VALUES (@p0, @p1);
+2024-04-22T16:44:10.4546848Z [Information] Executed DbCommand (31ms) [Parameters=[@p0='?' (DbType = Int64), @p1='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+INSERT INTO `UserTasks` (`TaskId`, `UserId`)
+VALUES (@p0, @p1);
+2024-04-22T16:44:10.4752766Z [Information] Executed DbCommand (2ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `Tasks` AS `t`
+WHERE `t`.`TaskId` = @__Id_0
+LIMIT 1
+2024-04-22T16:44:10.4787527Z [Information] Executed DbCommand (1ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `u0`.`UserId`, `u0`.`Email`, `u0`.`FirstName`, `u0`.`GlobalRoleId`, `u0`.`LastName`, `u0`.`Password`, `u0`.`ProfilePhotoPath`, `u0`.`Username`
+FROM `UserTasks` AS `u`
+INNER JOIN `Tasks` AS `t` ON `u`.`TaskId` = `t`.`TaskId`
+INNER JOIN `User` AS `u0` ON `u`.`UserId` = `u0`.`UserId`
+WHERE `t`.`TaskId` = @__Id_0
+2024-04-22T16:44:13.3864315Z [Information] Executed DbCommand (2ms) [Parameters=[@__UserId_0='?' (DbType = Int64), @__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`ResponsibleUserId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM (
+    SELECT `u`.`TaskId`
+    FROM `UserTasks` AS `u`
+    WHERE `u`.`UserId` = @__UserId_0
+    LIMIT @__p_2 OFFSET @__p_1
+) AS `t`
+INNER JOIN `Tasks` AS `t0` ON `t`.`TaskId` = `t0`.`TaskId`
+INNER JOIN `TaskStatus` AS `t1` ON `t0`.`StatusId` = `t1`.`Id`
+INNER JOIN `Project` AS `p` ON `t0`.`ProjectId` = `p`.`Id`
+2024-04-22T16:44:13.3891608Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:44:13.3921168Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-04-22T16:44:13.3947162Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-22T16:44:29.8682107Z [Information] Executed DbCommand (1ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityType` = 1) AND (`a`.`EntityId` = @__taskId_0)
+2024-04-22T16:44:29.8727257Z [Information] Executed DbCommand (1ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `BlockedTasks` AS `b`
+INNER JOIN `Tasks` AS `t` ON `b`.`ToTaskId` = `t`.`TaskId`
+WHERE `b`.`FromTaskId` = @__taskId_0
+2024-04-22T16:44:29.8758306Z [Information] Executed DbCommand (1ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `BlockedTasks` AS `b`
+INNER JOIN `Tasks` AS `t` ON `b`.`FromTaskId` = `t`.`TaskId`
+WHERE `b`.`ToTaskId` = @__taskId_0
+2024-04-22T16:44:29.8765623Z [Information] Executed DbCommand (2ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`, `t0`.`Id`, `t0`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM `Tasks` AS `t`
+INNER JOIN `TaskStatus` AS `t0` ON `t`.`StatusId` = `t0`.`Id`
+INNER JOIN `Project` AS `p` ON `t`.`ProjectId` = `p`.`Id`
+WHERE `t`.`TaskId` = @__Id_0
+LIMIT 1
+2024-04-22T16:44:29.8783461Z [Information] Executed DbCommand (2ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `Tasks` AS `t`
+WHERE `t`.`TaskId` = @__Id_0
+LIMIT 1
+2024-04-22T16:44:29.8809733Z [Information] Executed DbCommand (3ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `Tasks` AS `t`
+WHERE `t`.`TaskId` = @__p_0
+LIMIT 1
+2024-04-22T16:44:29.8949039Z [Information] Executed DbCommand (2ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`ResponsibleUserId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Checked`, `t1`.`Description`, `t1`.`TaskId`
+FROM (
+    SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+    FROM `Tasks` AS `t`
+    WHERE `t`.`TaskId` = @__taskId_0
+    LIMIT 1
+) AS `t0`
+LEFT JOIN `Todos` AS `t1` ON `t0`.`TaskId` = `t1`.`TaskId`
+ORDER BY `t0`.`TaskId`
+2024-04-22T16:44:29.8954327Z [Information] Executed DbCommand (2ms) [Parameters=[@__Id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `u0`.`UserId`, `u0`.`Email`, `u0`.`FirstName`, `u0`.`GlobalRoleId`, `u0`.`LastName`, `u0`.`Password`, `u0`.`ProfilePhotoPath`, `u0`.`Username`
+FROM `UserTasks` AS `u`
+INNER JOIN `Tasks` AS `t` ON `u`.`TaskId` = `t`.`TaskId`
+INNER JOIN `User` AS `u0` ON `u`.`UserId` = `u0`.`UserId`
+WHERE `t`.`TaskId` = @__Id_0
+2024-04-22T16:44:29.8981470Z [Information] Executed DbCommand (1ms) [Parameters=[@__taskId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `t`.`TaskId`, `t`.`Description`, `t`.`EndTime`, `t`.`Name`, `t`.`Points`, `t`.`Priority`, `t`.`ProjectId`, `t`.`ResponsibleUserId`, `t`.`StartTime`, `t`.`StatusId`
+FROM `LinkedTasks` AS `l`
+INNER JOIN `Tasks` AS `t` ON `l`.`SecondTaskId` = `t`.`TaskId`
+WHERE `l`.`FirstTaskId` = @__taskId_0
+2024-04-22T16:44:29.9282169Z [Information] Executed DbCommand (2ms) [Parameters=[@__projectId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`ProjectTaskStatusId`, `p`.`ProjectId`, `p`.`TaskStatusId`, `t`.`Id`, `t`.`Name`
+FROM `ProjectTaskStatus` AS `p`
+LEFT JOIN `TaskStatus` AS `t` ON `p`.`TaskStatusId` = `t`.`Id`
+WHERE `p`.`ProjectId` = @__projectId_0
+2024-04-22T16:44:30.1739981Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-04-22T16:44:30.1763860Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-04-22T16:44:30.1785223Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-04-22T16:44:35.8334998Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`GlobalRoleId` = 2
+2024-04-22T16:44:35.8350739Z [Information] Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`Name`
+FROM `ProjectStatus` AS `p`
+2024-04-22T16:44:35.8378262Z [Information] Executed DbCommand (3ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__projectFilter_UserId_0)
+2024-04-22T16:44:35.8413891Z [Information] Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`
+FROM `ProjectRoleType` AS `p`
+WHERE `p`.`Id` = 2
+LIMIT 1
+2024-04-22T16:44:35.8501195Z [Information] Executed DbCommand (4ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__projectFilter_UserId_0
+2024-04-22T16:44:35.8539072Z [Information] Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`Name`
+FROM `ProjectStatus` AS `p`
+2024-04-22T16:44:35.8576583Z [Information] Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE `p0`.`Id` = 1
+2024-04-22T16:44:36.5508298Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`

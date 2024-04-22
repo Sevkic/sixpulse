@@ -45,7 +45,7 @@ export class ProfileComponent implements OnInit {
     } else {
         return 'assets/images/profilepic.png';
     }
-}
+  }
   onProfileImageClick() {
     this.fileInput.nativeElement.click();
   }
@@ -67,7 +67,7 @@ export class ProfileComponent implements OnInit {
         this.userService.uploadProfileImage(userId, formData).subscribe({
             next: (response: any) => {
                 console.log('Profilna slika uspešno postavljena.');
-
+                
                 const attachmentId = response?.attachmentId ?? null;
 
                 if (attachmentId) {

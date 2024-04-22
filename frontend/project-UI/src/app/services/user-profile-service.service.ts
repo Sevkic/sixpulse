@@ -26,7 +26,6 @@ export class UserService {
       'Authorization': `Bearer ${token}`
     });
 
-  
     return this.http.get<any>(this.baseUrl, { headers }).pipe(
       catchError(error => {
         return new Observable((observer) => {
@@ -40,33 +39,33 @@ export class UserService {
     const token = this.authService.getAuthToken();
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${token}`,
-      'Content-Type': 'application/json' // Postavite tip sadržaja na JSON
+      'Content-Type': 'application/json'
     });
 
-    // Kreiranje objekta koji će sadržati samo ime datoteke slike
+    const attachment = userDetails.attachment || null;
+
     const payload = {
-      email: userDetails.email,
       firstName: userDetails.firstName,
-      globalRole: userDetails.globalRole,
       lastName: userDetails.lastName,
-      profileImage: userDetails.profileImage.split('\\').pop(), // Dobijanje samo imena datoteke iz putanje
-      username: userDetails.username
+      username: userDetails.username,
+      email: userDetails.email,
+      globalRole: userDetails.globalRole,
+      attachment: attachment
     };
 
+    console.log('Payload za slanje:', payload);
+
     return this.http.put(this.baseUrl, payload, { headers }).pipe(
-      catchError(error => {
-        return throwError(error);
-      })
+      catchError((error) => throwError(error))
     );
   }
-  
+
   uploadProfileImage(userId: string, formData: FormData) {
     const token = this.authService.getAuthToken();
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${token}`,
     });
     const uploadUrl = `${this.baseUrl}/user/${userId}/upload`;
-     // Ovde je upload URL sa korisničkim ID-om
-    return this.http.post(uploadUrl, formData, { headers }); 
+    return this.http.post(uploadUrl, formData, { headers });
   }
 }
