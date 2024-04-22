@@ -20,6 +20,7 @@ export class Task {
     priority: Priority = Priority.very_low;
     status: Status = Status.past_due;
     process: number = 0;
+    responsibleId: number = 0;
     type: Type = Type.task;
     due: number = 0;
 

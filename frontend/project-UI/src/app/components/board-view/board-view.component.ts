@@ -5,6 +5,8 @@ import { TaskService } from '../../services/task.service';
 import { Project } from '../../models/project.model';
 import { ProjectService } from '../../services/project.service';
 import { ActivatedRoute } from '@angular/router';
+import { User } from '../../models/user.model';
+import { UserService } from '../../services/user-profile-service.service';
 
 export interface taskStatus{
   id: number,
@@ -19,18 +21,22 @@ export interface taskStatus{
 })
 export class BoardViewComponent implements OnInit{
 
+  statusi : taskStatus[];
+  medjuNiz: Task[] = [];
+  currentBox!: Task;
+  projectId: number;
+  user: User;
+  ParentProject: Project;
+
   constructor(private statusService: StatusService,
               private taskService: TaskService,
               private projectService: ProjectService,
-              private route: ActivatedRoute) {}
+              private route: ActivatedRoute,
+              private userService: UserService) {}
 
-  statusi : taskStatus[];
 
-  medjuNiz: Task[] = [];
 
-  currentBox!: Task;
 
-  private projectId: number;
 
 
   ngOnInit(){
@@ -39,6 +45,8 @@ export class BoardViewComponent implements OnInit{
       this.statusi.forEach(s => {
         this.statusService.getTasksArrayByStatus(this.projectId,s.id).subscribe(niz => s.tasks = niz);
       });
+    
+      
     });
     
   }
@@ -48,7 +56,6 @@ export class BoardViewComponent implements OnInit{
     return "c"+task.priority;
   }
 
-  ParentProject: Project;
 
   //TODO odredjivanje parent projekta, slike(?) i ukloniti hardkodovanje za projekat
 
@@ -60,6 +67,11 @@ export class BoardViewComponent implements OnInit{
       return this.ParentProject.name; 
     }
     else return 'No parent subproject!';
+  }
+
+  getProfilePic(id:number)
+  {
+    //treba pozvati endpoint za uzimanje attachmenta 
   }
 
 
@@ -80,6 +92,7 @@ export class BoardViewComponent implements OnInit{
   }
 
 }
+
 function remove(task: Task, list: Task[]) {
   if(list.indexOf(task) != -1){
     list.splice(list.indexOf(task),1)
