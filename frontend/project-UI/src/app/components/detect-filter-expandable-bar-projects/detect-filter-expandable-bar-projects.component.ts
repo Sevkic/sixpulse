@@ -25,6 +25,7 @@ interface Manager{
 export class DetectFilterExpandableBarProjectsComponent implements OnInit{
   
   @Output() eventEmitter = new EventEmitter<any>();
+  @Output() ClearEmitter = new EventEmitter<any>();
 
   expanded = false;
   statuses : Status[] = []
@@ -73,12 +74,16 @@ export class DetectFilterExpandableBarProjectsComponent implements OnInit{
   }
 
   clearFilters() {
-    console.log('Filters cleared');
+    this.startdate = '';
+    this.enddate = '';
+    this.status = 0;
+    this.managerId = 0;
+    this.applyFilters();
+    this.ClearEmitter.emit()
   }
 
   applyFilters() {
     const data = {
-      title: this.title,
       startdate: this.startdate,
       enddate: this.enddate,
       status: this.status,

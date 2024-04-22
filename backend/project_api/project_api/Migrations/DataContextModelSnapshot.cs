@@ -284,11 +284,19 @@ namespace project_api.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("ProjectTaskStatusId"));
 
+                    b.Property<string>("Color")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
                     b.Property<long>("ProjectId")
                         .HasColumnType("bigint");
 
-                    b.Property<long?>("TaskStatusId")
-                        .HasColumnType("bigint");
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
 
                     b.Property<bool>("deleted")
                         .HasColumnType("tinyint(1)");
@@ -296,8 +304,6 @@ namespace project_api.Migrations
                     b.HasKey("ProjectTaskStatusId");
 
                     b.HasIndex("ProjectId");
-
-                    b.HasIndex("TaskStatusId");
 
                     b.ToTable("ProjectTaskStatus");
                 });
@@ -358,6 +364,10 @@ namespace project_api.Migrations
                         .HasColumnType("bigint");
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Color")
+                        .IsRequired()
+                        .HasColumnType("longtext");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -608,19 +618,11 @@ namespace project_api.Migrations
 
             modelBuilder.Entity("project_api.Models.ProjectTaskStatus", b =>
                 {
-                    b.HasOne("project_api.Models.Project", "Project")
+                    b.HasOne("project_api.Models.Project", null)
                         .WithMany("ProjectTaskStatuses")
                         .HasForeignKey("ProjectId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.HasOne("project_api.Models.TaskStatus", "TaskStatus")
-                        .WithMany("ProjectTaskStatuses")
-                        .HasForeignKey("TaskStatusId");
-
-                    b.Navigation("Project");
-
-                    b.Navigation("TaskStatus");
                 });
 
             modelBuilder.Entity("project_api.Models.Task", b =>
@@ -706,11 +708,6 @@ namespace project_api.Migrations
                     b.Navigation("Todos");
 
                     b.Navigation("UserTasks");
-                });
-
-            modelBuilder.Entity("project_api.Models.TaskStatus", b =>
-                {
-                    b.Navigation("ProjectTaskStatuses");
                 });
 
             modelBuilder.Entity("project_api.Models.User", b =>

@@ -7,7 +7,11 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace project_api.Migrations
 {
     /// <inheritdoc />
+<<<<<<<< HEAD:backend/project_api/project_api/Migrations/20240422145705_test.cs
     public partial class test : Migration
+========
+    public partial class taskstate : Migration
+>>>>>>>> dev:backend/project_api/project_api/Migrations/20240420193353_task-state.cs
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -86,7 +90,12 @@ namespace project_api.Migrations
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                     Name = table.Column<string>(type: "longtext", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
+<<<<<<<< HEAD:backend/project_api/project_api/Migrations/20240422145705_test.cs
                     deleted = table.Column<bool>(type: "tinyint(1)", nullable: false)
+========
+                    Color = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4")
+>>>>>>>> dev:backend/project_api/project_api/Migrations/20240420193353_task-state.cs
                 },
                 constraints: table =>
                 {
@@ -259,7 +268,14 @@ namespace project_api.Migrations
                     ProjectTaskStatusId = table.Column<long>(type: "bigint", nullable: false)
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                     ProjectId = table.Column<long>(type: "bigint", nullable: false),
+<<<<<<<< HEAD:backend/project_api/project_api/Migrations/20240422145705_test.cs
                     TaskStatusId = table.Column<long>(type: "bigint", nullable: true),
+========
+                    Name = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    Color = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+>>>>>>>> dev:backend/project_api/project_api/Migrations/20240420193353_task-state.cs
                     deleted = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
@@ -271,11 +287,6 @@ namespace project_api.Migrations
                         principalTable: "Project",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_ProjectTaskStatus_TaskStatus_TaskStatusId",
-                        column: x => x.TaskStatusId,
-                        principalTable: "TaskStatus",
-                        principalColumn: "Id");
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
 
@@ -506,11 +517,6 @@ namespace project_api.Migrations
                 name: "IX_ProjectTaskStatus_ProjectId",
                 table: "ProjectTaskStatus",
                 column: "ProjectId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_ProjectTaskStatus_TaskStatusId",
-                table: "ProjectTaskStatus",
-                column: "TaskStatusId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Tasks_ProjectId",
