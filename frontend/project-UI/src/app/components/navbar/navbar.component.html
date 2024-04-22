@@ -7,6 +7,10 @@
             <span class="navbar-toggler-icon"></span>
         </button>
 
+        <input type="text" [(ngModel)]="message">
+        <button (click)="echo()">Echo</button>
+        <p *ngFor="let m of messages">{{m}}</p>
+
         <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
             <div class="d-flex w-100" style="margin-left: 10px;">
                 <button mat-button extended routerLink="/home" class="text-white">

@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
 import { UserService } from '../../services/user-profile-service.service';
+import {HubConnection, HubConnectionBuilder} from '@microsoft/signalr'
 
 @Component({
   selector: 'app-navbar',
@@ -12,10 +13,31 @@ export class NavbarComponent {
 
   currentUser: any;
 
+  message: string;
+  messages: string[];
+  public HubConnection : HubConnection;
+
+  echo()
+  {
+    this.HubConnection.invoke("Echo",this.message);
+  }
+
   constructor(private authService: AuthService, private router: Router, private userService: UserService,) {}
 
   ngOnInit(): void {
     this.getUserProfile();
+
+    this.HubConnection = new HubConnectionBuilder()
+    .withUrl('http://localhost:5002/notification')
+    .build();
+
+    this.HubConnection.start()
+    .then(() => {console.log("Connection started")})
+    .catch((err) => console.log(err))
+
+    this.HubConnection.on("Send",(msg) => {
+      this.messages.push(msg)
+    })
   }
 
 
