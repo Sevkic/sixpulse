@@ -2,6 +2,8 @@ import { Component, Input, OnInit } from '@angular/core';
 import { Task, TaskBoard } from '../../models/task.model';
 import { StatusService } from '../../services/status.service';
 import { TaskService } from '../../services/task.service';
+import { Project } from '../../models/project.model';
+import { ProjectService } from '../../services/project.service';
 
 export interface taskStatus{
   id: number,
@@ -17,7 +19,8 @@ export interface taskStatus{
 export class BoardViewComponent implements OnInit{
 
   constructor(private statusService: StatusService,
-              private taskService: TaskService) {}
+              private taskService: TaskService,
+              private projectService: ProjectService) {}
 
   statusi : taskStatus[];
 
@@ -40,17 +43,21 @@ export class BoardViewComponent implements OnInit{
     return "c"+task.priority;
   }
 
-  onDragStart() : void{
-    console.log("drag start");
+  ParentProject: Project;
+
+  //TODO odredjivanje parent projekta, slike(?) i ukloniti hardkodovanje za projekat
+
+  getSubProject(task: Task)
+  {
+    if(task.parentProjectId != undefined)
+    {
+      this.projectService.getProjectById(task.parentProjectId).subscribe(val => this.ParentProject = val);
+      return this.ParentProject.name; 
+    }
+    else return 'No parent subproject!';
   }
 
-  onDragMove(event: PointerEvent) : void{
-    console.log(`drag move ${Math.round(event.clientX)} ${Math.round(event.clientY)} `);
-  }
 
-  onDragEnd() : void{
-    console.log("drag end");
-  }
 
   move(task: Task,status: taskStatus) {
     this.medjuNiz.push(task);
