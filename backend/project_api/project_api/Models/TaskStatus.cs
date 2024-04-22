@@ -8,5 +8,6 @@ namespace project_api.Models
         public string Name { get; set; }
         public string Color { get; set; }
 
+        public bool deleted { get; set; } = false;
     }
 }

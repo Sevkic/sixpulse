@@ -59,7 +59,7 @@ namespace project_api.Controllers
             }
         }
 
-        [HttpDelete("{taskId}/todos/{todoId}")]
+        [HttpPut("{taskId}/todos/{todoId}")]
         public async Task<IActionResult> DeleteTodoFromTask(long taskId, long todoId)
         {
             var isDeleted = await _taskService.RemoveTodoFromTask(taskId, todoId);

@@ -73,8 +73,8 @@ namespace project_api.Controllers
             return CreatedAtAction(nameof(getNotificationById), new { Id = NotificationDomainModel.NotificationId}, NotificationDto);
         }
 
-        [HttpDelete]
-        [Route("{Id:long}")]
+        [HttpPut]
+        [Route("delete/{Id:long}")]
         public async Task<IActionResult> DeleteNotification([FromRoute] long Id)
         {
             var notificationDomainModel = await notificationService.DeleteNotificationAsync(Id);
