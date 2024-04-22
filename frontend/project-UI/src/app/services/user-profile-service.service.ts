@@ -40,18 +40,19 @@ export class UserService {
     const token = this.authService.getAuthToken();
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${token}`,
-      'Content-Type': 'application/json' // Postavite tip sadržaja na JSON
+      'Content-Type': 'application/json'
     });
 
-    // Kreiranje objekta koji će sadržati samo ime datoteke slike
+    const profileImage = userDetails.profileImage ? userDetails.profileImage.split('/').pop() : null;
     const payload = {
       email: userDetails.email,
       firstName: userDetails.firstName,
       globalRole: userDetails.globalRole,
       lastName: userDetails.lastName,
-      profileImage: userDetails.profileImage.split('\\').pop(), // Dobijanje samo imena datoteke iz putanje
-      username: userDetails.username
+      profileImage,
+      username: userDetails.username,
     };
+
 
     return this.http.put(this.baseUrl, payload, { headers }).pipe(
       catchError(error => {
@@ -59,7 +60,7 @@ export class UserService {
       })
     );
   }
-  
+
   uploadProfileImage(userId: string, formData: FormData) {
     const token = this.authService.getAuthToken();
     const headers = new HttpHeaders({

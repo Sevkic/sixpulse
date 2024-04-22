@@ -22,25 +22,47 @@ export class ProfileComponent implements OnInit {
 
   getUserProfile() {
     this.userService.getUserDetails().subscribe({
-      next: (userData) => {
-        console.log(userData);
-        this.user = userData;
-        this.tempUser = { ...this.user };
-      }
+        next: (userData) => {
+            console.log('Korisnički podaci:', userData);
+            this.user = userData;
+        },
+        error: (error) => {
+            console.error('Greška prilikom učitavanja profila:', error);
+            this.user = {
+                firstName: '',
+                lastName: '',
+                username: '',
+                email: '',
+                globalRole: '',
+                attachment: {
+                    url: 'assets/images/profilepic.png',
+                },
+            };
+        },
+    });
+}
+
+
+  saveChanges() {
+    const updatedUserDetails = {
+        email: this.user.email,
+        firstName: this.user.firstName,
+        lastName: this.user.lastName,
+        username: this.user.username,
+        globalRole: this.user.globalRole,
+        attachment: this.user.attachment,
+    };
+
+    this.userService.saveUserDetails(updatedUserDetails).subscribe({
+        next: () => {
+            console.log('Promene su uspešno sačuvane.');
+        },
+        error: (error) => {
+            console.error('Greška prilikom čuvanja promena:', error);
+        },
     });
   }
 
-  saveChanges(): void {
-    this.userService.saveUserDetails(this.user).subscribe({
-      next: (response) => {
-        console.log('Changes have been successfully saved.');
-        this.tempUser = { ...this.user };
-      },
-      error: (error) => {
-        console.error('An error occurred while saving changes:', error);
-      }
-    });
-  }
   
   
   onProfileImageClick() {
@@ -56,24 +78,26 @@ export class ProfileComponent implements OnInit {
 
   uploadProfileImage(file: File) {
     const formData = new FormData();
-    formData.append('file', file);
-  
+    const uniqueFileName = `${Date.now()}-${file.name}`;
+    formData.append('file', file, uniqueFileName); 
     const currentUser = this.authService.getCurrentUser();
     if (currentUser && currentUser.nameid) {
-      const userId = currentUser.nameid;
-      this.userService.uploadProfileImage(userId, formData).subscribe({
-        next: (response) => {
-          console.log('Profile image uploaded successfully.');
-          this.getUserProfile();
-        },
-        error: (error) => {
-          console.error('An error occurred while uploading profile image:', error);
-        }
-      });
+        const userId = currentUser.nameid;
+
+        this.userService.uploadProfileImage(userId, formData).subscribe({
+            next: () => {
+                console.log('Profilna slika je uspešno učitana.');
+                this.getUserProfile(); 
+            },
+            error: (error) => {
+                console.error('Greška pri učitavanju profilne slike:', error);
+            },
+        });
     } else {
-      console.error('Unable to get user ID from token.');
+        console.error('Nije moguće dobiti korisnički ID iz tokena.');
     }
-  }
+}
+
 
 
   changePassword() {
