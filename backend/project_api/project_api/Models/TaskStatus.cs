@@ -10,5 +10,6 @@ namespace project_api.Models
         [JsonIgnore]
         public List<ProjectTaskStatus> ProjectTaskStatuses { get; set; }
 
+        public bool deleted { get; set; } = false;
     }
 }

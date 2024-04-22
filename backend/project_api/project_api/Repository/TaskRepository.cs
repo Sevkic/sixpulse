@@ -64,7 +64,7 @@ namespace project_api.Repository
 
             if (task != null)
             {
-                var todos = task.Todos.ToList();
+                var todos = task.Todos.Where(t => t.deleted == false).ToList();
                 return todos;
             }
 
@@ -120,8 +120,7 @@ namespace project_api.Repository
                 return false;
             }
 
-            _dataContext.Todos.Remove(todoToRemove);
-            //task.Todos.Remove(todoToRemove);
+            todoToRemove.deleted = true;
             await _dataContext.SaveChangesAsync();
 
             return true;
@@ -165,7 +164,7 @@ namespace project_api.Repository
             }
 
             var Users = await _dataContext.UserTasks
-                              .Where(t => t.Task.TaskId == Id)
+                              .Where(t => t.Task.TaskId == Id && t.deleted == false)
                               .Select(u => u.User)
                               .ToListAsync();
             return Users;
@@ -209,14 +208,14 @@ namespace project_api.Repository
         public async Task<User> DeleteMemberAsync(long UserId, long TaskId)
         {
             var existingUserTask = await _dataContext.UserTasks
-                .FirstOrDefaultAsync(ut => ut.UserId == UserId && ut.TaskId == TaskId);
+                .FirstOrDefaultAsync(ut => ut.UserId == UserId && ut.TaskId == TaskId && ut.deleted == false);
 
             if (existingUserTask == null)
             {
                 return null;
             }
 
-            _dataContext.UserTasks.Remove(existingUserTask);
+            existingUserTask.deleted = true;
             await _dataContext.SaveChangesAsync();
 
             return await _dataContext.User.FirstOrDefaultAsync(u => u.UserId == UserId);
@@ -276,7 +275,7 @@ namespace project_api.Repository
 
         public async Task<List<Models.TaskStatus>> GetAllTaskStatuses()
         {
-            return await _dataContext.TaskStatus.ToListAsync();
+            return await _dataContext.TaskStatus.Where(t => t.deleted == false).ToListAsync();
         }
 
         public async Task<bool> AddTaskStatus(string status)
@@ -315,7 +314,7 @@ namespace project_api.Repository
             if (status == null)
                 return false;
 
-            _dataContext.TaskStatus.Remove(status);
+            status.deleted = true;
             await _dataContext.SaveChangesAsync();
             return true;
         }

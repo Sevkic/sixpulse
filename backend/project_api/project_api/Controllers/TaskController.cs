@@ -113,7 +113,7 @@ namespace project_api.Controllers
             fileService.SaveFile(file, path, Id, EntityAttachmentType.Task);
         }
 
-        [HttpDelete]
+        [HttpPut]
         [Route("tasks/delete/status")]
         public async Task<IActionResult> DeleteTaskStatus(long statusId)
         {

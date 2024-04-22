@@ -299,7 +299,7 @@ namespace project_api.Repository
         public async Task<List<Models.TaskStatus>> GetTaskStatusesForProjectAsync(long projectId)
         {
             var projectTaskStatuses = await dataContext.ProjectTaskStatus
-                .Where(pts => pts.ProjectId == projectId)
+                .Where(pts => pts.ProjectId == projectId && pts.deleted == false)
                 .Include(pts => pts.TaskStatus)
                 .ToListAsync();
 
@@ -313,7 +313,7 @@ namespace project_api.Repository
         public async Task<List<Models.TaskStatus>> getProjectTaskStatuses(long projectId)
         {
             var projectTaskStatuses = await dataContext.ProjectTaskStatus
-                .Where(pts => pts.ProjectId == projectId)
+                .Where(pts => pts.ProjectId == projectId && pts.deleted == false)
                 .Include (pts => pts.TaskStatus)
                 .ToListAsync();
 
@@ -410,7 +410,7 @@ namespace project_api.Repository
             if (projectTaskStatus == null)
                 return false;
 
-            dataContext.ProjectTaskStatus.Remove(projectTaskStatus);
+            projectTaskStatus.deleted = true;
             await dataContext.SaveChangesAsync();
             return true;
         }

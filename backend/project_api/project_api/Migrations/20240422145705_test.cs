@@ -85,7 +85,8 @@ namespace project_api.Migrations
                     Id = table.Column<long>(type: "bigint", nullable: false)
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                     Name = table.Column<string>(type: "longtext", nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4")
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    deleted = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -111,7 +112,8 @@ namespace project_api.Migrations
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     ProfilePhotoPath = table.Column<string>(type: "longtext", nullable: true)
                         .Annotation("MySql:CharSet", "utf8mb4"),
-                    GlobalRoleId = table.Column<long>(type: "bigint", nullable: false)
+                    GlobalRoleId = table.Column<long>(type: "bigint", nullable: false),
+                    deleted = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -257,7 +259,8 @@ namespace project_api.Migrations
                     ProjectTaskStatusId = table.Column<long>(type: "bigint", nullable: false)
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                     ProjectId = table.Column<long>(type: "bigint", nullable: false),
-                    TaskStatusId = table.Column<long>(type: "bigint", nullable: true)
+                    TaskStatusId = table.Column<long>(type: "bigint", nullable: true),
+                    deleted = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -404,6 +407,7 @@ namespace project_api.Migrations
                     Description = table.Column<string>(type: "longtext", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     Checked = table.Column<bool>(type: "tinyint(1)", nullable: false),
+                    deleted = table.Column<bool>(type: "tinyint(1)", nullable: false),
                     TaskId = table.Column<long>(type: "bigint", nullable: true)
                 },
                 constraints: table =>
