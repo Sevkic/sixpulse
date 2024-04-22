@@ -218,8 +218,8 @@ namespace project_api.Controllers
             _taskService.linkTasks(linkedTaskDto);
         }
 
-        [HttpDelete]
-        [Route("tasks/link")]
+        [HttpPost]
+        [Route("tasks/delete/link")]
         public void deleteTaskLink([FromBody] LinkedTaskDto linkedTaskDto)
         {
             _taskService.deleteTaskLink(linkedTaskDto);

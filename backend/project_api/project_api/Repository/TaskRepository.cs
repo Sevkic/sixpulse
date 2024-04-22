@@ -340,7 +340,7 @@ namespace project_api.Repository
 
         public List<Models.Task> getLinkedTasks(long taskId)
         {
-            var tasks = _dataContext.LinkedTasks.Where(x => x.FirstTaskId == taskId)
+            var tasks = _dataContext.LinkedTasks.Where(x => x.FirstTaskId == taskId && x.deleted == false)
                                                 .Include(lt => lt.FirstTask)
                                                 .Include(lt => lt.SecondTask)
                                                 .Select(y => y.SecondTask);
@@ -467,8 +467,8 @@ namespace project_api.Repository
 
             if (linked != null && linked2 != null)
             {
-                _dataContext.LinkedTasks.Remove(linked);
-                _dataContext.LinkedTasks.Remove(linked2);
+                linked.deleted = true;
+                linked2.deleted = true;
                 _dataContext.SaveChanges();
             }
         }
@@ -485,7 +485,7 @@ namespace project_api.Repository
 
         public List<Models.Task> getBlockedTasks(long taskId)
         {
-            var tasks = _dataContext.BlockedTasks.Where(x => x.FromTaskId == taskId)
+            var tasks = _dataContext.BlockedTasks.Where(x => x.FromTaskId == taskId && x.deleted == false)
                                                 .Include(lt => lt.FromTask)
                                                 .Include(lt => lt.ToTask)
                                                 .Select(y => y.ToTask);
@@ -500,7 +500,7 @@ namespace project_api.Repository
 
         public List<Models.Task> getBlockedTasksBy(long taskId)
         {
-            var tasks = _dataContext.BlockedTasks.Where(x => x.ToTaskId == taskId)
+            var tasks = _dataContext.BlockedTasks.Where(x => x.ToTaskId == taskId && x.deleted == false)
                                                 .Include(lt => lt.FromTask)
                                                 .Include(lt => lt.ToTask)
                                                 .Select(y => y.FromTask);
@@ -534,7 +534,7 @@ namespace project_api.Repository
 
             if (blocked != null)
             {
-                _dataContext.BlockedTasks.Remove(blocked);
+                blocked.deleted = true;
                 _dataContext.SaveChanges();
             }
         }

@@ -53,6 +53,9 @@ namespace project_api.Migrations
                     b.Property<long>("ToTaskId")
                         .HasColumnType("bigint");
 
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
+
                     b.HasKey("FromTaskId", "ToTaskId");
 
                     b.HasIndex("ToTaskId");
@@ -114,6 +117,9 @@ namespace project_api.Migrations
 
                     b.Property<long>("SecondTaskId")
                         .HasColumnType("bigint");
+
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
 
                     b.HasKey("FirstTaskId", "SecondTaskId");
 
@@ -420,6 +426,9 @@ namespace project_api.Migrations
 
                     b.Property<long>("TaskId")
                         .HasColumnType("bigint");
+
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
 
                     b.HasKey("UserId", "TaskId");
 

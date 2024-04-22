@@ -314,7 +314,8 @@ namespace project_api.Migrations
                 columns: table => new
                 {
                     FromTaskId = table.Column<long>(type: "bigint", nullable: false),
-                    ToTaskId = table.Column<long>(type: "bigint", nullable: false)
+                    ToTaskId = table.Column<long>(type: "bigint", nullable: false),
+                    deleted = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -369,7 +370,8 @@ namespace project_api.Migrations
                 columns: table => new
                 {
                     FirstTaskId = table.Column<long>(type: "bigint", nullable: false),
-                    SecondTaskId = table.Column<long>(type: "bigint", nullable: false)
+                    SecondTaskId = table.Column<long>(type: "bigint", nullable: false),
+                    deleted = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -416,7 +418,8 @@ namespace project_api.Migrations
                 columns: table => new
                 {
                     UserId = table.Column<long>(type: "bigint", nullable: false),
-                    TaskId = table.Column<long>(type: "bigint", nullable: false)
+                    TaskId = table.Column<long>(type: "bigint", nullable: false),
+                    deleted = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
                 {

@@ -12,7 +12,7 @@ using project_api.Data;
 namespace project_api.Migrations
 {
     [DbContext(typeof(DataContext))]
-    [Migration("20240421191953_test")]
+    [Migration("20240422072808_test")]
     partial class test
     {
         /// <inheritdoc />
@@ -55,6 +55,9 @@ namespace project_api.Migrations
 
                     b.Property<long>("ToTaskId")
                         .HasColumnType("bigint");
+
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
 
                     b.HasKey("FromTaskId", "ToTaskId");
 
@@ -117,6 +120,9 @@ namespace project_api.Migrations
 
                     b.Property<long>("SecondTaskId")
                         .HasColumnType("bigint");
+
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
 
                     b.HasKey("FirstTaskId", "SecondTaskId");
 
@@ -423,6 +429,9 @@ namespace project_api.Migrations
 
                     b.Property<long>("TaskId")
                         .HasColumnType("bigint");
+
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
 
                     b.HasKey("UserId", "TaskId");
 
