@@ -3,6 +3,8 @@ import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
 import { UserService } from '../../services/user-profile-service.service';
 import {HubConnection, HubConnectionBuilder} from '@microsoft/signalr'
+import { OverlayPanelModule } from 'primeng/overlaypanel';
+
 
 @Component({
   selector: 'app-navbar',
@@ -10,9 +12,11 @@ import {HubConnection, HubConnectionBuilder} from '@microsoft/signalr'
   styleUrl: './navbar.component.css'
 })
 export class NavbarComponent {
+openNotifications() {
+throw new Error('Method not implemented.');
+}
 
   currentUser: any;
-
   message: string;
   messages: string[];
   public HubConnection : HubConnection;

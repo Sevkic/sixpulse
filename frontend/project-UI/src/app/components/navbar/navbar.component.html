@@ -7,9 +7,9 @@
             <span class="navbar-toggler-icon"></span>
         </button>
 
-        <input type="text" [(ngModel)]="message">
+        <!-- <input type="text" [(ngModel)]="message">
         <button (click)="echo()">Echo</button>
-        <p *ngFor="let m of messages">{{m}}</p>
+        <p *ngFor="let m of messages">{{m}}</p> -->
 
         <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
             <div class="d-flex w-100" style="margin-left: 10px;">
@@ -20,6 +20,11 @@
                 <button mat-button routerLink="projects" class="text-white">Projects</button>
                 <button mat-button routerLink="people" class="text-white">People</button>
                 <div style="margin-left: auto;">
+                    <button mat-button extended class="text-white justify-content-center align-items-center" (click)="openNotifications()">
+                        <mat-icon matBadge="1">
+                            notifications
+                        </mat-icon>
+                    </button>
                     <button mat-button extended [matMenuTriggerFor]="userIconMenu" class="text-white">
                         <span>{{ currentUser?.firstName }} {{ currentUser?.lastName }}</span>
                         <mat-icon class="mat-icon-size">account_circle</mat-icon>
@@ -32,4 +37,6 @@
             </div>
         </div>
     </div>
+    
+    
 </nav>
