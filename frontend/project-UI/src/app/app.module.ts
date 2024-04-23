@@ -62,6 +62,9 @@ import { DetectFilterExpandableBarProjectsComponent } from './components/detect-
 import { DropdownModule } from 'primeng/dropdown';
 import { InviteMemberDialogComponent } from './components/invite-member-dialog/invite-member-dialog.component';
 import { NewProjectComponent } from './pages/new-project/new-project.component';
+import { OverlayPanelModule } from 'primeng/overlaypanel';
+import { ButtonModule } from 'primeng/button';
+import { ListboxModule } from 'primeng/listbox';
 
 @NgModule({
   declarations: [
@@ -121,9 +124,9 @@ import { NewProjectComponent } from './pages/new-project/new-project.component';
     AccordionModule,
     TableModule,
     DropdownModule,
-    CardModule,
     OverlayPanelModule,
-    ButtonModule  
+    ButtonModule,
+    ListboxModule
   ],
   providers: [
     provideClientHydration(),

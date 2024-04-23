@@ -4,6 +4,8 @@ import { Router } from '@angular/router';
 import { UserService } from '../../services/user-profile-service.service';
 import {HubConnection, HubConnectionBuilder} from '@microsoft/signalr'
 import { OverlayPanelModule } from 'primeng/overlaypanel';
+import { ListboxModule } from 'primeng/listbox';
+
 
 
 @Component({
@@ -12,13 +14,24 @@ import { OverlayPanelModule } from 'primeng/overlaypanel';
   styleUrl: './navbar.component.css'
 })
 export class NavbarComponent {
-openNotifications() {
-throw new Error('Method not implemented.');
-}
 
   currentUser: any;
   message: string;
   messages: string[];
+  selectedNotification: any;
+
+  notifications = [
+    {
+      title : "You have been added to task #1"
+    },
+    {
+      title : "You have been added to task #2"
+    },
+    {
+      title : "You have been added to task #3"
+    }
+  ]
+
   public HubConnection : HubConnection;
 
   echo()

@@ -11,6 +11,14 @@
         <button (click)="echo()">Echo</button>
         <p *ngFor="let m of messages">{{m}}</p> -->
 
+        <p-overlayPanel #op>
+            <p-listbox [options]="notifications" [style]="{'width':'15rem'}" [listStyle]="{'max-height': '220px'}" [(ngModel)]="selectedNotification">
+                <ng-template let-notification pTemplate="item">
+                  <div>{{ notification.title }}</div>
+                </ng-template>
+              </p-listbox>
+        </p-overlayPanel>
+
         <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
             <div class="d-flex w-100" style="margin-left: 10px;">
                 <button mat-button extended routerLink="/home" class="text-white">
@@ -20,7 +28,7 @@
                 <button mat-button routerLink="projects" class="text-white">Projects</button>
                 <button mat-button routerLink="people" class="text-white">People</button>
                 <div style="margin-left: auto;">
-                    <button mat-button extended class="text-white justify-content-center align-items-center" (click)="openNotifications()">
+                    <button mat-button extended class="text-white justify-content-center align-items-center" (click)="op.toggle($event)">
                         <mat-icon matBadge="1">
                             notifications
                         </mat-icon>
