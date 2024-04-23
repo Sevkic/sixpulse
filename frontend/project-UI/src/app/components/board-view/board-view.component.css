@@ -72,10 +72,15 @@ p{
 
 .taskname{
     margin-bottom: 0px;
+    font-weight: normal;
+    padding-bottom: 1%;
+    max-width: 90%;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .info{
-    font-size: 1vw;
+    font-size: 0.8em;
 }
 
 

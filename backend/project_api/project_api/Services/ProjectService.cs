@@ -82,12 +82,12 @@ namespace project_api.Services
             return await projectRepository.getSubprojectsForProject(ProjectId);
         }
 
-        public async Task<List<Models.TaskStatus>> GetTaskStatusesForProjectAsync(long projectId)
+        public async Task<List<Models.ProjectTaskStatus>> GetTaskStatusesForProjectAsync(long projectId)
         {
             return await projectRepository.GetTaskStatusesForProjectAsync(projectId);
         }
 
-        public async Task<List<Models.TaskStatus>> getProjectTaskStatuses(long projectId)
+        public async Task<List<Models.ProjectTaskStatus>> getProjectTaskStatuses(long projectId)
         {
             return await projectRepository.getProjectTaskStatuses(projectId);
         }
@@ -103,6 +103,11 @@ namespace project_api.Services
         public async Task<List<GlobalRole>> GetAllGlobalRoles()
         {
             return await globalRolesService.GetAllGlobalRoles();
+        }
+
+        public async Task<ProjectTaskStatus> updateProjectTaskStatus(ProjectTaskStatus projectTaskStatus)
+        {
+            return await projectRepository.updateProjectTaskStatus(projectTaskStatus);
         }
     }
 }

@@ -158,5 +158,10 @@ namespace project_api.Services
         {
             return _userRepository.getAllProjectManagers();
         }
+
+        public bool deleteUser(long userId)
+        {
+            return _userRepository.deleteUser(userId);
+        }
     }
 }

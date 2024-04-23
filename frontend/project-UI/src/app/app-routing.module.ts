@@ -20,6 +20,7 @@ import { AuthGuard } from './pages/protected/auth.guard';
 import { TaskListViewComponent } from './components/task-list-view/task-list-view.component';
 
 import { AddSubprojectDialogComponent } from './components/dialogs/add-subproject-dialog/add-subproject-dialog.component';
+import { NewProjectComponent } from './pages/new-project/new-project.component';
 
 const routes: Routes = [
   {
@@ -57,6 +58,11 @@ const routes: Routes = [
       {
         path: "projects/project/:id/tasks",
         component: TaskListViewComponent
+      },
+      {
+        path: "projects/newProject",
+        component: NewProjectComponent,
+        title: "New Project"
       },
       {
         path: "projects",

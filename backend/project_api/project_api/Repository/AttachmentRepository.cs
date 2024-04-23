@@ -17,12 +17,12 @@ namespace project_api.Repository
 
         public List<Attachment> GetAttachmentsForProject(long projectId)
         {
-            return _context.Attachments.Where(a => a.EntityType == EntityAttachmentType.Project && a.EntityId == projectId).ToList();
+            return _context.Attachments.Where(a => a.EntityType == EntityAttachmentType.Project && a.EntityId == projectId && a.deleted == false).ToList();
         }
 
         public List<Attachment> GetAttachmentsForTask(long taskId)
         {
-            return _context.Attachments.Where(a => a.EntityType == EntityAttachmentType.Task && a.EntityId == taskId).ToList();
+            return _context.Attachments.Where(a => a.EntityType == EntityAttachmentType.Task && a.EntityId == taskId && a.deleted == false).ToList();
         }
 
         public Attachment? GetAttachment(long id)
@@ -38,7 +38,7 @@ namespace project_api.Repository
 
         public List<Attachment> GetAttachmentsForEntity(long entityId, EntityAttachmentType type)
         {
-            return _context.Attachments.Where(at => at.EntityId == entityId && at.EntityType == type).ToList();
+            return _context.Attachments.Where(at => at.EntityId == entityId && at.EntityType == type && at.deleted == false).ToList();
         }
 
         public async Task<bool> Delete(long id)
@@ -50,7 +50,7 @@ namespace project_api.Repository
                 return false;
             }
 
-            _context.Attachments.Remove(attachment);
+            attachment.deleted = true;
             await _context.SaveChangesAsync();
             return true;
 
