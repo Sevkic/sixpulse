@@ -60,8 +60,9 @@ export class ProjectsComponent implements OnInit {
         this.projectService.getProjectById(newProjectId).subscribe(
           {
             next: (project) => {
-              this.projects.push();
-              console.log('Dodat projekat');
+              this.projects.push(project);
+              //console.log('Dodat projekat: ', project);
+              //console.log(this.projects);
               this.refresh == 2? 1 : 2; //da bi se trigger-ovao refresh HTML view-a
             },
             error: (response) => {
