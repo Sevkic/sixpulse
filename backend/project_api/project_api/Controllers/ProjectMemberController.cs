@@ -49,7 +49,8 @@ namespace project_api.Controllers
             return Ok(mapper.Map<ProjectMembersInfoDto>(ProjectRole));
         }
 
-        [HttpDelete]
+        [HttpPut]
+        [Route("delete")]
         public async Task<IActionResult> RemoveMemberFromProject([FromBody] RemoveMemberRequestDto requestDto)
         {
             var RoleDomainModel = await projectService.DeleteMemberAsync(requestDto.ProjectId, requestDto.UserId);

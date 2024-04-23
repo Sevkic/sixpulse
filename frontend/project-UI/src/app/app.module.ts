@@ -61,6 +61,7 @@ import { TableModule } from 'primeng/table';
 import { DetectFilterExpandableBarProjectsComponent } from './components/detect-filter-expandable-bar-projects/detect-filter-expandable-bar-projects.component';
 import { DropdownModule } from 'primeng/dropdown';
 import { InviteMemberDialogComponent } from './components/invite-member-dialog/invite-member-dialog.component';
+import { NewProjectComponent } from './pages/new-project/new-project.component';
 import { TaskAddedDialogComponent } from './components/task-added-dialog/task-added-dialog.component'; 
 
 
@@ -98,8 +99,8 @@ import { TaskAddedDialogComponent } from './components/task-added-dialog/task-ad
     TaskListViewComponent,
     AddSubprojectDialogComponent,
     InviteMemberDialogComponent,
+    NewProjectComponent,
     TaskAddedDialogComponent,
-    AddSubprojectDialogComponent,
   ],
   imports: [
     CommonModule,

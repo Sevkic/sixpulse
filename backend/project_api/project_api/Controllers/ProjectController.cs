@@ -64,7 +64,7 @@ namespace project_api.Controllers
             }
 
 
-           var ProjectDomainModel = await projectService.CreateAsync(requestDto);
+            var ProjectDomainModel = await projectService.CreateAsync(requestDto);
 
             if (ProjectDomainModel == null)
             {
@@ -77,8 +77,8 @@ namespace project_api.Controllers
             return CreatedAtAction(nameof(getProjectById), new { Id = ProjectDomainModel.Id }, ProjectDto);
         }
 
-        [HttpDelete]
-        [Route("{Id:long}")]
+        [HttpPut]
+        [Route("delete/{Id:long}")]
         public async Task<IActionResult> DeleteProject([FromRoute] long Id)
         {
             var projectDomainModel = await projectService.DeleteProjectAsync(Id);

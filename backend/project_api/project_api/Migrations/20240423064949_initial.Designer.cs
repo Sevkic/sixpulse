@@ -12,8 +12,8 @@ using project_api.Data;
 namespace project_api.Migrations
 {
     [DbContext(typeof(DataContext))]
-    [Migration("20240420193353_task-state")]
-    partial class taskstate
+    [Migration("20240423064949_initial")]
+    partial class initial
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -43,6 +43,9 @@ namespace project_api.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
+
                     b.HasKey("AttachmentId");
 
                     b.ToTable("Attachments");
@@ -55,6 +58,9 @@ namespace project_api.Migrations
 
                     b.Property<long>("ToTaskId")
                         .HasColumnType("bigint");
+
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
 
                     b.HasKey("FromTaskId", "ToTaskId");
 
@@ -118,6 +124,9 @@ namespace project_api.Migrations
                     b.Property<long>("SecondTaskId")
                         .HasColumnType("bigint");
 
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
+
                     b.HasKey("FirstTaskId", "SecondTaskId");
 
                     b.HasIndex("SecondTaskId");
@@ -153,6 +162,9 @@ namespace project_api.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
+
                     b.HasKey("NotificationId");
 
                     b.HasIndex("ReceiverUserId");
@@ -175,6 +187,9 @@ namespace project_api.Migrations
 
                     b.Property<DateTime>("deadline")
                         .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
 
                     b.Property<string>("description")
                         .IsRequired()
@@ -212,6 +227,9 @@ namespace project_api.Migrations
 
                     b.Property<long>("UserId")
                         .HasColumnType("bigint");
+
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
 
                     b.Property<long>("projectId")
                         .HasColumnType("bigint");
@@ -280,12 +298,17 @@ namespace project_api.Migrations
                     b.Property<long>("ProjectId")
                         .HasColumnType("bigint");
 
+                    b.Property<long?>("TaskStatusId")
+                        .HasColumnType("bigint");
+
                     b.Property<bool>("deleted")
                         .HasColumnType("tinyint(1)");
 
                     b.HasKey("ProjectTaskStatusId");
 
                     b.HasIndex("ProjectId");
+
+                    b.HasIndex("TaskStatusId");
 
                     b.ToTable("ProjectTaskStatus");
                 });
@@ -327,6 +350,9 @@ namespace project_api.Migrations
                     b.Property<long>("StatusId")
                         .HasColumnType("bigint");
 
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
+
                     b.HasKey("TaskId");
 
                     b.HasIndex("ProjectId");
@@ -352,6 +378,9 @@ namespace project_api.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
+
                     b.HasKey("Id");
 
                     b.ToTable("TaskStatus");
@@ -374,6 +403,9 @@ namespace project_api.Migrations
 
                     b.Property<long?>("TaskId")
                         .HasColumnType("bigint");
+
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
 
                     b.HasKey("Id");
 
@@ -416,6 +448,9 @@ namespace project_api.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
+
                     b.HasKey("UserId");
 
                     b.HasIndex("GlobalRoleId");
@@ -430,6 +465,9 @@ namespace project_api.Migrations
 
                     b.Property<long>("TaskId")
                         .HasColumnType("bigint");
+
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
 
                     b.HasKey("UserId", "TaskId");
 
@@ -590,6 +628,12 @@ namespace project_api.Migrations
                         .HasForeignKey("ProjectId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("project_api.Models.TaskStatus", "TaskStatus")
+                        .WithMany()
+                        .HasForeignKey("TaskStatusId");
+
+                    b.Navigation("TaskStatus");
                 });
 
             modelBuilder.Entity("project_api.Models.Task", b =>

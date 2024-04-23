@@ -82,7 +82,7 @@ namespace project_api.Repository
             }
 
             var projectsQuery = dataContext.ProjectRole
-            .Where(p => projectIds.Contains(p.project.Id))
+            .Where(p => projectIds.Contains(p.project.Id) &&  p.project.deleted == false)
             .Include(p => p.project.Status)
             .Include(p => p.user)
             .Include(p => p.RoleType)
@@ -156,7 +156,7 @@ namespace project_api.Repository
                 return null;
             }
 
-            dataContext.Remove(existingProject);
+            existingProject.deleted = true;
             await dataContext.SaveChangesAsync();
 
             return existingProject;
@@ -184,7 +184,7 @@ namespace project_api.Repository
         public async Task<List<ProjectMembersInfoDto>> GetProjectMembers(long Id)
         {
             var membersInfo = await dataContext.ProjectRole
-             .Where(pr => pr.project.Id == Id)
+             .Where(pr => pr.project.Id == Id && pr.project.deleted == false && pr.deleted == false)
              .Include(pr => pr.RoleType)
              .Include(pr => pr.user)
              .Select(pr => new ProjectMembersInfoDto
@@ -210,7 +210,7 @@ namespace project_api.Repository
                 return null;
             }
 
-            dataContext.ProjectRole.Remove(existingRole);
+            existingRole.deleted = true;
             await dataContext.SaveChangesAsync();
 
             return existingRole;
@@ -300,6 +300,7 @@ namespace project_api.Repository
         {
             var projectTaskStatuses = await dataContext.ProjectTaskStatus
                 .Where(pts => pts.ProjectId == projectId && pts.deleted == false)
+                .Include(pts => pts.TaskStatus)
                 .ToListAsync();
 
             return projectTaskStatuses;
@@ -309,6 +310,7 @@ namespace project_api.Repository
         {
             var projectTaskStatuses = await dataContext.ProjectTaskStatus
                 .Where(pts => pts.ProjectId == projectId && pts.deleted == false)
+                .Include (pts => pts.TaskStatus)
                 .ToListAsync();
 
             return projectTaskStatuses;

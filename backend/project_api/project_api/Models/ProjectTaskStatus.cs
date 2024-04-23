@@ -9,6 +9,8 @@
         public string Name { get; set; }
         public string Color { get; set; }
 
+        public long? TaskStatusId { get; set; }
+        public TaskStatus TaskStatus { get; set; }
         public bool deleted { get; set; } = false;
     }
 }
