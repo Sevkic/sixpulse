@@ -114,6 +114,12 @@ export interface ITaskStatus {
     //color: string
 }
 
+export interface IProjectTaskStatus {
+    projectId: number,
+    taskStatusName: string,
+    taskColor: string
+}
+
 export interface ITaskEdit
 {
     name: string;

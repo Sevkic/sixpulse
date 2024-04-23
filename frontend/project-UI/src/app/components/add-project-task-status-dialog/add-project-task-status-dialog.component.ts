@@ -23,7 +23,7 @@ export class AddProjectTaskStatusDialogComponent {
 
     console.log(statusName);
 
-    this.projectService.addTaskStatusToProject(this.data.id, statusName).subscribe(
+    this.projectService.addTaskStatusToProject(this.data.id, {projectId: 0, taskStatusName: statusName, taskColor: "#eeeeee"}).subscribe(
       {
         next: (response) => {
           this.dialogRef.close();
