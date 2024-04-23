@@ -1,0 +1,16 @@
+.custom-header-style {
+    text-decoration: none; /* Uklanja podvučenost */
+    color: black; /* Menja boju teksta */
+    /* Dodajte ostale stilove prema potrebi */
+}
+
+.card-title
+{
+    text-align: center;
+    padding-bottom: 20px;
+}
+
+.project-item
+{
+    text-align: center;
+}

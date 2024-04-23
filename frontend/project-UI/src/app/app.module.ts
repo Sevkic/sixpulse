@@ -8,6 +8,7 @@ import { faClock } from '@fortawesome/free-solid-svg-icons';
 import { NgxFileDropModule } from 'ngx-file-drop';
 import { DraggableModule } from './directives/draggable/draggable.module';
 import { OverlayModule } from '@angular/cdk/overlay';
+import { ChartModule } from '@syncfusion/ej2-ng-charts’; 
 
 /* COMPONENTS */
 import { AppComponent } from './app.component';
@@ -60,6 +61,8 @@ import { AccordionModule } from 'primeng/accordion';
 import { TableModule } from 'primeng/table';
 import { DetectFilterExpandableBarProjectsComponent } from './components/detect-filter-expandable-bar-projects/detect-filter-expandable-bar-projects.component';
 import { InviteMemberDialogComponent } from './components/invite-member-dialog/invite-member-dialog.component';
+import { OverviewComponent } from './pages/overview/overview.component';
+import { ChartComponent } from './components/chart/chart.component';
 
 @NgModule({
   declarations: [
@@ -94,7 +97,10 @@ import { InviteMemberDialogComponent } from './components/invite-member-dialog/i
     EditTaskDialogComponent,
     TaskListViewComponent,
     AddSubprojectDialogComponent,
-    InviteMemberDialogComponent
+    InviteMemberDialogComponent,
+    OverviewComponent,
+    ChartComponent,
+
   ],
   imports: [
     CommonModule,
@@ -116,7 +122,8 @@ import { InviteMemberDialogComponent } from './components/invite-member-dialog/i
     DraggableModule,
     FormsModule,
     AccordionModule,
-    TableModule
+    TableModule,
+    ChartComponent
   ],
   providers: [
     provideClientHydration(),

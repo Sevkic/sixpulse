@@ -221,7 +221,7 @@ export class ProjectService {
 
   getProjectTaskStatus(projectId: number) : Observable<ITaskStatus[]>
   {
-    return this.http.get<ITaskStatus[]>(this.url + "/ProjectStatus/projectstatus/" + projectId + "/taskstatuses");
+    return this.http.get<ITaskStatus[]>(this.url + "/TaskStatus/project/" + projectId + "/statuses");
   }
 
   // http://softeng.pmf.kg.ac.rs:10191/api/ProjectStatus/projectstatus/get/allstatuses

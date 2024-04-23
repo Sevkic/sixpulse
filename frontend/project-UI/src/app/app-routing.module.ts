@@ -20,12 +20,17 @@ import { AuthGuard } from './pages/protected/auth.guard';
 import { TaskListViewComponent } from './components/task-list-view/task-list-view.component';
 
 import { AddSubprojectDialogComponent } from './components/dialogs/add-subproject-dialog/add-subproject-dialog.component';
+import { OverviewComponent } from './pages/overview/overview.component';
 
 const routes: Routes = [
   {
     path: "",
     component: BaseComponent,
     children: [
+      {
+        path: "overview",
+        component: OverviewComponent
+      },
       {
         path: "home",
         component: HomeComponent
@@ -134,6 +139,10 @@ const routes: Routes = [
     component: TaskDetailsComponent,
     canActivate: [AuthGuard]
   },
+  {
+    path: "overview",
+    component: OverviewComponent,
+  }
   // Dodajte ovde druge rute po potrebi
 ];
 
