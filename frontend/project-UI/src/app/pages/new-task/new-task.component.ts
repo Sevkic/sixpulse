@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from 'ngx-file-drop';
-import { ITask, ITaskPriority, Task } from '../../models/task.model';
+import { ITask, ITaskPriority, Task, TaskMember } from '../../models/task.model';
 import { TaskService } from '../../services/task.service';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ProjectService } from '../../services/project.service';
@@ -13,6 +13,8 @@ import { Dialog } from '@angular/cdk/dialog';
 import { TaskAddedDialogComponent } from '../../components/task-added-dialog/task-added-dialog.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ToastrModule, ToastrService } from 'ngx-toastr';
+import { MatDialog } from '@angular/material/dialog';
+import { AddMemberToTaskDialogComponent } from '../../components/dialogs/add-member-to-task-dialog/add-member-to-task-dialog.component';
 
 
 @Component({
@@ -77,8 +79,9 @@ export class NewTaskComponent implements OnInit{
 
   public subprojects: Project[] = [];
   public projectId: number;
+  public members: TaskMember[] = [];
 
-  constructor(private taskService: TaskService, private projectService: ProjectService, private route: ActivatedRoute,public dialog: Dialog,private toastr: ToastrService, private router: Router){
+  constructor(private taskService: TaskService, private projectService: ProjectService, private route: ActivatedRoute,public dialog: MatDialog,private toastr: ToastrService, private router: Router){
   }
 
   ngOnInit(): void 
@@ -193,16 +196,7 @@ export class NewTaskComponent implements OnInit{
   setPoints(point: number)
   {
     this.addTaskRequest.points = point;
-  }
-
-  openTaskAddedDialog() {
-    const dialogRef = this.dialog.open(TaskAddedDialogComponent);
-  
-    dialogRef.closed.subscribe(result => {
-      console.log('The dialog was closed');
-    });
-  }
-  
+  }  
 
   /* TODOS */
   public todos: string[] = [];
@@ -428,6 +422,77 @@ export class NewTaskComponent implements OnInit{
       if(option.element.id == task.id)
         option.checked = false;
     }
+  }
+
+  openAddMemberToTaskDialog(): void {
+    let possible_members: Member[] = [];
+    if (this.projectId !== undefined)
+    {
+      this.projectService.getAllMembersForProject(this.projectId).subscribe(
+        {
+        next: (response) => {
+          possible_members = response;
+          
+          //dobijanje svih mogucih usera koji koji se vec ne nalaze na tasku
+          possible_members = possible_members.filter(member => {
+            return this.members.findIndex(existing_member => existing_member.userId === member.userId) === -1;
+          });
+
+          const dialogRef = this.dialog.open(AddMemberToTaskDialogComponent, {
+            data: { members: possible_members }
+          });
+        
+          dialogRef.afterClosed().subscribe(newMembers => {
+            if(newMembers)
+            {
+              newMembers.forEach((newMember: number, index: number) =>
+              {
+                let member = possible_members[possible_members.findIndex((member: Member) => member.userId == newMember)];
+                this.members.push(
+                {
+                  userId: member.userId,
+                  firstName: member.firstName,
+                  lastName: member.lastName,
+                  username: "",
+                  profilePhotoPath: member.profilePicture
+                });
+
+                if(index == 0 && this.addTaskRequest.responsibleId == 0)
+                {
+                  this.addTaskRequest.responsibleId = member.userId; 
+                }
+              })
+  
+              console.log("MEMBERS: ", this.members);
+            }
+            else
+            {
+              console.log("NO ADDED MEMBERS");
+            }
+          });
+
+        },
+        error: (err) => 
+        {
+          console.error('Error occurred while fetching all tasks for project id:', err);
+        }
+      });
+    }
+  }
+
+  deleteMemberFromTask(memberIndex : number)
+  {
+    this.members.splice(memberIndex, 1);
+  }
+
+  isResponsible(userId: number): boolean {
+    return this.addTaskRequest.responsibleId === userId;
+  }
+
+  public setResponsibleMember(userIdString: string)
+  {
+    let userId = parseInt(userIdString);
+    this.addTaskRequest.responsibleId = userId;
   }
 }
 

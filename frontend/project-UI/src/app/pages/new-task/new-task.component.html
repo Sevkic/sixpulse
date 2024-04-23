@@ -90,49 +90,6 @@
                         </div>
                     </div>
                 </div>
-                <div class="row my-3">
-                    <div class="col">
-                        <div>
-                            <h6 class="fw-normal">Assignees:</h6>
-                        </div>
-                        <div class="customMultiselect round-border" (click)="showMultiselect(customMultiselectOptions)">
-                            &nbsp;
-                            <mat-icon class="expandIcon">expand_more</mat-icon>
-                        </div>
-                        <div class="round-border" style="display: none;" #customMultiselectOptions>
-                            <div class="option" *ngFor="let option of assigneesOptions"
-                                (click)="addAssignee(option.element)">
-                                <span>{{option.element.firstName}} {{option.element.lastName}}</span>
-                                <input type="checkbox" (mouseup)="addAssignee(option.element)"
-                                    [checked]="option.checked" style="z-index: -1;">
-                            </div>
-                        </div>
-                        <div *ngIf="assigneesSelected.length > 0">
-                            <mat-chip-set>
-                                <mat-chip-option *ngFor="let assignee of assigneesSelected"
-                                    (removed)="removeAssignee(assignee)" style="font-size: 13px; height: 25px;">
-                                    {{assignee.firstName}} {{assignee.lastName}}
-                                    <button type="button" matChipRemove>
-                                        <mat-icon>cancel</mat-icon>
-                                    </button>
-                                </mat-chip-option>
-                            </mat-chip-set>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div>
-                            <h6 class="fw-normal">Responsible:</h6>
-                        </div>
-                        <div>
-                            <select class="full-width round-border" style="height: 27.6px;"
-                                formControlName="responsible">
-                                <option value="0"></option>
-                                <option *ngFor="let option of assigneesOptions" value="{{option.element.userId}}">
-                                    {{option.element.firstName}} {{option.element.lastName}}</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
             </div>
             <div class="col-md-4">
                 <div class="row row-cols-2 my-3 round-border">
@@ -211,7 +168,54 @@
                         </div>
                     </div>
                 </div>
-
+                <div class="row my-3 bg-white rounded throw-shade row-cols-1">
+                    <div class="col d-flex justify-content-between">
+                        <h6 class="fw-normal py-3" style="display: inline;">Assignees</h6>
+                        <button mat-raised-button class="rounded-pill custom-btn bg-light-blue my-2" (click)="openAddMemberToTaskDialog()" type="button">Add</button>
+                    </div>
+                    <div class="col">
+                        <div class="list-group">
+                            <ng-container *ngIf="members.length != 0">
+                                <ng-container *ngFor="let assignee of members; index as i">
+                                    <div class="list-group-item mb-2 d-flex align-items-end"
+                                        [ngClass]="{'responsible': isResponsible(assignee.userId)}">
+                                        <div class="me-auto">
+                                            <img class="pic small-pic me-2" *ngIf="!assignee.profilePhotoPath"
+                                                src="assets/images/profilepic.png" alt="Default Profile Picture">
+                                            <img class="pic small-pic me-2" *ngIf="assignee.profilePhotoPath"
+                                                [src]="assignee.profilePhotoPath" alt="Profile Picture">
+                                            {{ assignee.firstName }} {{ assignee.lastName }}
+                                            <span class="responsible-text mx-5"
+                                                *ngIf="assignee.userId === addTaskRequest.responsibleId">responsible</span>
+                                        </div>
+                                        <div style="text-align: center; cursor: pointer;"
+                                            (click)="deleteMemberFromTask(i)"><mat-icon>delete</mat-icon>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                            </ng-container>
+                            <ng-container *ngIf="members.length == 0">
+                                <span style="color: rgb(179, 179, 179); text-align: center; margin-bottom: 20px;">No assignees in sight :(</span>
+                            </ng-container>
+                        </div>
+                    </div>
+                    
+                    <div class="col">
+                        <button class="btn my-2" *ngIf="members.length != 0" type="button" id="respBtn" data-bs-toggle="collapse" data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample" [disabled]="members.length == 0 ? 'disabled' : ''">
+                            <i style="font-size: 0.9em">Set who is responsible</i>
+                        </button>
+                    </div>
+                    <div class="collapse" id="collapseExample">
+                        <div class="card card-body border-0">
+                            <select class="full-width round-border" style="height: 27.6px;" #resMem (change)="setResponsibleMember(resMem.value)">
+                                <option *ngFor="let member of members" value="{{member.userId}}" [selected]="isResponsible(member.userId) ? 'selected' : ''">
+                                    {{member.firstName}} {{member.lastName}}
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                </div>
                 <div class="row round-border mt-3 row-cols-1 g-4">
                     <div class="col my-2">
                         <h6 class="fw-normal">Depends on:</h6>

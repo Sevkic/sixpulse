@@ -136,12 +136,7 @@ import { TaskAddedDialogComponent } from './components/task-added-dialog/task-ad
     { provide: DEFAULT_DIALOG_CONFIG, useValue: { hasBackdrop: true } },
     { provide: MAT_DIALOG_DATA, useValue: {} },
     { provide: DialogRef, useValue: {} },
-
     AddSubprojectDialogComponent,
-    {provide: DEFAULT_DIALOG_CONFIG, useValue: {hasBackdrop: true}},
-    { provide: MAT_DIALOG_DATA, useValue: {} },
-    AddSubprojectDialogComponent,
-    { provide: MatDialogRef, useValue: {} }
   ],
   bootstrap: [AppComponent]
 })

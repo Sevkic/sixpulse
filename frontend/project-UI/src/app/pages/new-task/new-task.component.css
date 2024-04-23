@@ -110,3 +110,47 @@
     float: right;
     border: 1px solid gray;
 }
+
+
+.small-pic {
+    max-width: 7%;
+    max-height: 7%;
+  }
+  
+  .ocean {
+    height: 80px; /* promenite visinu talasa ovde */
+    width: 100%;
+    position: fixed; /* promenjeno sa 'absolute' na 'fixed' */
+    bottom: 0;
+    left: 0;
+    right: 0;
+    overflow-x: hidden;
+    z-index: -1; /* Postavljanje z-indexa na negativnu vrijednost */
+  }
+  
+  .responsible {
+    border: 3px solid lightblue; /* Dodajte željeni border */
+    border-radius: 4px; /* Opciono: Dodajte zaobljeni ugao oko bordera */
+  }
+  
+  .responsible-text {
+    font-style: italic;
+    font-weight: normal;
+    color: rgb(141, 141, 141);
+  }
+  
+  .image-container img
+  {
+    width: 25px;
+  }
+  
+  #respBtn:hover
+  {
+    border: 1px solid gray;
+  }
+
+  #respBtn:disabled
+  {
+    border: 1px solid transparent;
+    color: rgb(174, 174, 174);
+  }

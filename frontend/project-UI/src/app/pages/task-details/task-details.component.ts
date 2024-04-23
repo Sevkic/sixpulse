@@ -16,6 +16,7 @@ import { AddBlockingTaskDialogComponent } from '../../components/dialogs/add-blo
 import { AddLinkedTaskDialogComponent } from '../../components/dialogs/add-linked-task-dialog/add-linked-task-dialog.component';
 import { FileSystemDirectoryEntry, FileSystemFileEntry, NgxFileDropEntry } from 'ngx-file-drop';
 import { EditTaskDialogComponent } from '../../components/dialogs/edit-task-dialog/edit-task-dialog.component';
+import { first, last } from 'rxjs';
 
 interface Assignee {
   userId: number;
@@ -280,36 +281,73 @@ export class TaskDetailsComponent implements OnInit{
   }
 
   openAddMemberToTaskDialog(): void {
-    let possible_members: Member[] = [];
+    let possible_members: TaskMember[] = [];
     if (this.task !== undefined)
     {
       this.projectService.getAllMembersForProject(this.task.projectId).subscribe(
         {
-        next: (response) => {
-          possible_members = response;
-          
+          next: (response: Member[]) => {
+          response.forEach(
+            (member) => 
+              possible_members.push(
+              { 
+                userId: member.userId,
+                firstName: member.firstName,
+                lastName: member.lastName,
+                username: "",
+                profilePhotoPath: member.profilePicture,
+              }
+            )); 
+          console.log("PROJECT ID: ", this.task?.projectId);
+          console.log("POSSIBLE MEMBERS BEFORE FILTER: ", possible_members);
           //dobijanje svih mogucih usera koji koji se vec ne nalaze na tasku
           possible_members = possible_members.filter(member => {
             return this.members.findIndex(existing_member => existing_member.userId === member.userId) === -1;
           });
 
           const dialogRef = this.dialog.open(AddMemberToTaskDialogComponent, {
-            data: { members: possible_members, taskId : this.taskId }
+            data: { members: possible_members }
           });
         
-          dialogRef.afterClosed().subscribe(result => {
-            this.taskService.getMembersOfTask(this.taskId).subscribe(
+          dialogRef.afterClosed().subscribe(newMembers => {
+            console.log(newMembers);
+            if(newMembers)
+            {
+              newMembers.forEach((newMember: number, index: number) =>
               {
-                next: (members) => {
-                  this.members = members;
-                },
-                error: (response) => {
-                  console.log(response);
-                }
-              }
-            );
-          });
+                this.taskService.addMemberToTask(newMember, this.taskId).subscribe({
+                  next: (response: any) => {
+                    console.log("Member ", index, ": ", newMember);
 
+                    if(index == newMembers.length - 1)
+                    {
+                      this.toastr.success('Successfully added member(s) to task');
+                      console.log("KRAJ NIZA NEW MEMBERES");
+
+                      this.taskService.getMembersOfTask(this.taskId).subscribe(
+                        {
+                          next: (members) => {
+                            this.members = members;
+                          },
+                          error: (response) => {
+                            console.log(response);
+                          }
+                        }
+                      );
+                    }
+                  },
+                  error: (error) => {
+                    this.toastr.error('Failed to user to task');
+                    console.error('Error occurred while adding user to task:', error);
+                  }
+                });
+              })
+            }
+            else
+            {
+              console.log("NO NEW MEMBERS");
+            }
+          });
         },
         error: (err) => 
         {
