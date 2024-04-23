@@ -83,9 +83,9 @@ p{
     user-select: none;
 }
 
-.dragging{
-    display: none;
-}
+/*.dragging{
+    TODO
+}*/
 
 .c1{
     background-color: rgb(255, 147, 147,0.4);

@@ -4,7 +4,7 @@ import { StatusService } from '../../services/status.service';
 import { TaskService } from '../../services/task.service';
 import { Project } from '../../models/project.model';
 import { ProjectService } from '../../services/project.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { User } from '../../models/user.model';
 import { UserService } from '../../services/user-profile-service.service';
 
@@ -32,7 +32,8 @@ export class BoardViewComponent implements OnInit{
               private taskService: TaskService,
               private projectService: ProjectService,
               private route: ActivatedRoute,
-              private userService: UserService) {}
+              private userService: UserService,
+              private router: Router) {}
 
 
 
@@ -69,6 +70,8 @@ export class BoardViewComponent implements OnInit{
     else return 'No parent subproject!';
   }
 
+
+
   getProfilePic(id:number)
   {
     //treba pozvati endpoint za uzimanje attachmenta 
@@ -77,7 +80,7 @@ export class BoardViewComponent implements OnInit{
 
 
   move(task: Task,status: taskStatus) {
-    this.medjuNiz.push(task);
+    //this.medjuNiz.push(task);
     this.statusi.forEach(s => {
       remove(task,s.tasks)
     });

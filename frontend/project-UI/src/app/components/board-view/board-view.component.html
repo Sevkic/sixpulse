@@ -13,7 +13,7 @@
                 <div *ngFor="let t of s.tasks">
                     <!---->
                     <div class="row align-items-center" [ngClass]="getClass(t)"
-                    appDroppable (dragStart)="currentBox = t">
+                    appDroppable (dragStart)="currentBox = t" >
                         <div class="col-9">
                             <h5 class="taskname">{{t.name}}</h5>
                         </div>
