@@ -16,7 +16,7 @@
           </div>
       </div>
       <div class="float-end">
-          <button mat-flat-button color="primary">+Add projects</button>
+          <button mat-flat-button color="primary" routerLink="newProject">+Add projects</button>
       </div>
   </div>
 
@@ -25,7 +25,7 @@
     </div>
     
   
-    <p-accordion [multiple]="true" [activeIndex]="activeIndex">
+    <p-accordion [multiple]="true" [activeIndex]="activeIndex" *ngIf="refresh"> <!--da bi se trigger-ovao refresh HTML view-a-->
       <p-accordionTab [headerStyle]="{'text-decoration' : 'none','color' : 'black', 'border' : '1px solid grey'}" *ngFor="let status of statuses; let i = index" header="{{ status.name }}  ({{ getStatusProjectsCount(status.name) }})">
         <p-table [value]="getProjectsByStatus(status.name)" [tableStyle]="{'min-width': '60rem'}">
           <ng-template pTemplate="header">

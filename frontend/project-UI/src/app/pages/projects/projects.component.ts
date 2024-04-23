@@ -5,6 +5,7 @@ import { AccordionModule } from 'primeng/accordion';
 import { TableModule } from 'primeng/table';
 import { InputTextModule } from 'primeng/inputtext';
 import { error } from 'console';
+import { response } from 'express';
 
 
 
@@ -25,7 +26,8 @@ export class ProjectsComponent implements OnInit {
   sortField: string = ''; // polje po kojem se vrši sortiranje
   sortOrder: number = 1; // redosled sortiranja (1 - rastući, -1 - opadajući)
   searchTerm: string = ''; // Tekst pretrage
-  activeIndex: number[] = [0];
+  activeIndex: number[] = [];
+  refresh: number = 1;
 
   constructor(private projectService: ProjectService){}
 
@@ -53,6 +55,22 @@ export class ProjectsComponent implements OnInit {
       }
     );
 
+    this.projectService.newProjectSubject.subscribe(newProjectId => 
+      {
+        this.projectService.getProjectById(newProjectId).subscribe(
+          {
+            next: (project) => {
+              this.projects.push();
+              console.log('Dodat projekat');
+              this.refresh == 2? 1 : 2; //da bi se trigger-ovao refresh HTML view-a
+            },
+            error: (response) => {
+              console.log('Nije dodat projekat');
+            }
+          }
+        )
+      }
+    );
   }
 
   getStatusProjectsCount(status: string): number {

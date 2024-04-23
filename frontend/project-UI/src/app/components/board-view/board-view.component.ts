@@ -1,5 +1,18 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { TaskBoard } from '../../models/task.model';
+import { Task, TaskBoard } from '../../models/task.model';
+import { StatusService } from '../../services/status.service';
+import { TaskService } from '../../services/task.service';
+import { Project } from '../../models/project.model';
+import { ProjectService } from '../../services/project.service';
+import { ActivatedRoute, Router } from '@angular/router';
+import { User } from '../../models/user.model';
+import { UserService } from '../../services/user-profile-service.service';
+
+export interface taskStatus{
+  id: number,
+  name: string,
+  tasks: Task[]
+}
 
 @Component({
   selector: 'app-board-view',
@@ -8,70 +21,84 @@ import { TaskBoard } from '../../models/task.model';
 })
 export class BoardViewComponent implements OnInit{
 
-  statusi = ['Past due', 'In progress', 'On hold', 'Closed'];
+  statusi : taskStatus[];
+  medjuNiz: Task[] = [];
+  currentBox!: Task;
+  projectId: number;
+  user: User;
+  ParentProject: Project;
 
-  pastDue = [
-    {taskId:1,parentId:1,taskName:"task 1",deadline:new Date(),status:'Past due'},
-    {taskId:4,parentId:2,taskName:"task 4",deadline:new Date(),status:'Past due'}
-  ]
-  inProgress = [
-    {taskId:2,parentId:1,taskName:"task 2",deadline:new Date(),status:'In progress'}
-  ]
-  onHold = [
-    {taskId:3,parentId:3,taskName:"task 3",deadline:new Date(),status:'On hold'}
-  ]
-  closed = [
-    {taskId:5,parentId:2,taskName:"task 5",deadline:new Date(),status:'Closed'}
-  ]
-  medjuNiz: TaskBoard[] = [];
+  constructor(private statusService: StatusService,
+              private taskService: TaskService,
+              private projectService: ProjectService,
+              private route: ActivatedRoute,
+              private userService: UserService,
+              private router: Router) {}
 
-  currentBox!: TaskBoard;
+
+
+
 
 
   ngOnInit(){
+    this.projectId = Number(this.route.snapshot.paramMap.get('id'));
+    this.statusService.getAllStatuses().subscribe(nizStatusa => {this.statusi = nizStatusa
+      this.statusi.forEach(s => {
+        this.statusService.getTasksArrayByStatus(this.projectId,s.id).subscribe(niz => s.tasks = niz);
+      });
+    
+      
+    });
     
   }
 
-  onDragStart() : void{
-    console.log("drag start");
+  getClass(task: Task): string
+  {
+    return "c"+task.priority;
   }
 
-  onDragMove(event: PointerEvent) : void{
-    console.log(`drag move ${Math.round(event.clientX)} ${Math.round(event.clientY)} `);
-  }
 
-  onDragEnd() : void{
-    console.log("drag end");
-  }
+  //TODO odredjivanje parent projekta, slike(?) i ukloniti hardkodovanje za projekat
 
-  move(task: TaskBoard,status: string) {
-    this.medjuNiz.push(task);
-    remove(task,this.pastDue);
-    remove(task,this.inProgress);
-    remove(task,this.onHold);
-    remove(task,this.closed);
-    task.status=status;
-    switch (status) {
-      case "Past due":
-        this.pastDue.push(task);
-        break;
-      case "In progress":
-        this.inProgress.push(task);
-        break;
-      case "On hold":
-        this.onHold.push(task);
-        break;
-      case "Closed":
-        this.closed.push(task);
-        break;
-
-      default:
-        break;
+  getSubProject(task: Task)
+  {
+    if(task.parentProjectId != undefined)
+    {
+      this.projectService.getProjectById(task.parentProjectId).subscribe(val => this.ParentProject = val);
+      return this.ParentProject.name; 
     }
-    console.log(`pomeren task ${task.taskName} u listu ${status}`)
+    else return 'No parent subproject!';
   }
+
+  viewTask(id : any){
+    window.open('http://localhost:4200/home/tasks/task/'+id+'/details')
+  }
+
+  getProfilePic(id:number)
+  {
+    //treba pozvati endpoint za uzimanje attachmenta 
+  }
+
+
+
+  move(task: Task,status: taskStatus) {
+    //this.medjuNiz.push(task);
+    this.statusi.forEach(s => {
+      remove(task,s.tasks)
+    });
+    status.tasks.push(task);
+    this.changeStatus(task.taskId,status.id);
+    //console.log(`pomeren task ${task.taskName} u listu ${status}`)
+  }
+
+  changeStatus(taskId: number, newStatusId: number)
+  {
+    this.taskService.setTaskStatus(taskId,newStatusId).subscribe();
+  }
+
 }
-function remove(task: TaskBoard, list: { taskId: number; parentId: number; taskName: string; deadline: Date; status: string; }[]) {
+
+function remove(task: Task, list: Task[]) {
   if(list.indexOf(task) != -1){
     list.splice(list.indexOf(task),1)
   }

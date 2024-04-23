@@ -61,9 +61,7 @@ import { TableModule } from 'primeng/table';
 import { DetectFilterExpandableBarProjectsComponent } from './components/detect-filter-expandable-bar-projects/detect-filter-expandable-bar-projects.component';
 import { DropdownModule } from 'primeng/dropdown';
 import { InviteMemberDialogComponent } from './components/invite-member-dialog/invite-member-dialog.component';
-import { CardModule } from 'primeng/card';
-import { OverlayPanelModule } from 'primeng/overlaypanel';
-import { ButtonModule } from 'primeng/button';
+import { NewProjectComponent } from './pages/new-project/new-project.component';
 
 @NgModule({
   declarations: [
@@ -98,7 +96,8 @@ import { ButtonModule } from 'primeng/button';
     EditTaskDialogComponent,
     TaskListViewComponent,
     AddSubprojectDialogComponent,
-    InviteMemberDialogComponent
+    InviteMemberDialogComponent,
+    NewProjectComponent
   ],
   imports: [
     CommonModule,

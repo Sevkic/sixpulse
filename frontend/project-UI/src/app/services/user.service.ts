@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { GlobalRole, User } from '../models/user.model';
+import { GlobalRole, ProjectRole, User } from '../models/user.model';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, last } from 'rxjs';
 
@@ -42,6 +42,12 @@ export class UserService {
   GetAllGlobalRoles() : Observable<GlobalRole[]>
   {
     return this.http.get<GlobalRole[]>(this.baseUrl + "/UserRole/globalRoles");
+  }
+
+  // http://localhost:5002/api/UserRole/globarRoleTypes
+  GetAllProjectRoles() : Observable<ProjectRole[]>
+  {
+    return this.http.get<ProjectRole[]>(this.baseUrl + "/UserRole/globarRoleTypes");
   }
 
   // http://localhost:5002/Auth/register
