@@ -70,7 +70,9 @@ export class BoardViewComponent implements OnInit{
     else return 'No parent subproject!';
   }
 
-
+  viewTask(id : any){
+    window.open('http://localhost:4200/home/tasks/task/'+id+'/details')
+  }
 
   getProfilePic(id:number)
   {
