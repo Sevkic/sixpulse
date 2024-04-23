@@ -116,5 +116,21 @@ namespace project_api.Controllers
 
             fileService.SaveFile(file, path, Id, Models.EntityAttachmentType.User);
         }
+
+        [HttpPut]
+        [Route("delete")]
+        public async Task<IActionResult> deleteUser(long userId)
+        {
+            bool deleted = userService.deleteUser(userId);
+
+            if(deleted)
+            {
+                return Ok(new { message = "User successfully deleted" });
+            }
+            else 
+            {
+                return NotFound(new {message = "User not found"});
+            }
+        }
     }
 }

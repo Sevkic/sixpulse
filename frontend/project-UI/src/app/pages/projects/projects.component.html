@@ -7,12 +7,12 @@
     </div>
 
     <div class="header d-flex justify-content-between align-items-center">
-      <div class="filter my-3" style="width: 50%;">
+      <div class="filter my-3" style="width: 49%;">
           <div class="input-group">
               <span class="input-group-text">
                   <mat-icon>search</mat-icon>
               </span>
-              <input type="text" [(ngModel)]="searchTerm" (input)="searchTerm ? openAccordionTab(searchTerm) : resetAccordion()" class="form-control" placeholder="Search...">
+              <input type="text" [(ngModel)]="searchTerm" class="form-control" placeholder="Search...">
           </div>
       </div>
       <div class="float-end">
@@ -21,7 +21,7 @@
   </div>
 
     <div class="row mb-3">
-      <app-detect-filter-expandable-bar-projects (eventEmitter)="receiveDataFromFilter($event)"></app-detect-filter-expandable-bar-projects>
+      <app-detect-filter-expandable-bar-projects (ClearEmitter)="clearTextInput($event)" (eventEmitter)="receiveDataFromFilter($event)"></app-detect-filter-expandable-bar-projects>
     </div>
     
   

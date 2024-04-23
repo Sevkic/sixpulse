@@ -12,6 +12,7 @@ import { response } from 'express';
 import { concat } from 'rxjs';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
+import { IProjectTaskStatus } from '../../models/task.model';
 
 @Component({
   selector: 'app-new-project',
@@ -37,8 +38,11 @@ export class NewProjectComponent implements OnInit{
   //members: Member[] = [];
   filteredMembers: MemberRole[] = [];
   projectRoles: ProjectRole[] = [];
-  taskStatuses: string[] = [];
-  defaultStatuses: string[] = ['In progress', 'On hold', 'Closed'];
+  taskStatuses: IProjectTaskStatus[] = [];
+  defaultStatuses: IProjectTaskStatus[] = [
+    {projectId: 0, taskStatusName:'TO DO', taskColor: "#30abdb"}, 
+    {projectId: 0, taskStatusName:'IN PROGRESS', taskColor: "#ebf21f"}, 
+    {projectId: 0, taskStatusName:'DONE', taskColor: "#30abdb"}, ]
   public subprojects: [] = [];
   alreadyExistsError: boolean = false;
 
@@ -94,9 +98,9 @@ export class NewProjectComponent implements OnInit{
           this.addMembers();
           this.addStatuses();
 
+          this.projectService.notifyAboutNewProject(this.projectId);
           this.router.navigate(['/projects']);
           this.toastr.success('Project successfully added! :)');
-          this.projectService.notifyAboutNewProject(this.projectId);
         },
         error: (response) => {
           console.log(response); 
@@ -267,9 +271,9 @@ export class NewProjectComponent implements OnInit{
     this.validStatus = true;
     if(element.value.trim() != "")
     {
-      if(this.taskStatuses.findIndex(status => status.toLowerCase() == element.value.trim().toLowerCase()) == -1)
+      if(this.taskStatuses.findIndex(status => status.taskStatusName.toLowerCase() == element.value.trim().toLowerCase()) == -1)
       {
-        this.taskStatuses.push(element.value);
+        this.taskStatuses.push({projectId: 0, taskStatusName: element.value, taskColor: "#eeeeee"});
         element.value = "";
       }
       else

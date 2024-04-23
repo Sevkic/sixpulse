@@ -151,7 +151,7 @@
                             <mat-chip-set>
                                 <mat-chip-option *ngFor="let item of defaultStatuses; index as i" (removed)="removeDefaultTaskStatus(i)"
                                     style="font-size: 13px; height: 25px; background-color: rgba(242, 100, 25, 0.15)">
-                                    {{item}}
+                                    {{item.taskStatusName}}
                                     <button type="button" matChipRemove>
                                         <mat-icon>cancel</mat-icon>
                                     </button>
@@ -163,7 +163,7 @@
                         <mat-chip-set>
                             <mat-chip-option *ngFor="let item of taskStatuses; index as i" (removed)="removeTaskStatus(i)"
                                 style="font-size: 13px; height: 25px;">
-                                {{item}}
+                                {{item.taskStatusName}}
                                 <button type="button" matChipRemove>
                                     <mat-icon>cancel</mat-icon>
                                 </button>

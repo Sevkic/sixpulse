@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { IAddProject, ISubproject, NewProjectReturn, Project, ProjectEdit, ProjectStatus } from '../models/project.model';
 import { Member } from '../models/member.model';
-import { Attachment, ITask, ITaskStatus, Task, TaskDto } from '../models/task.model';
+import { Attachment, IProjectTaskStatus, ITask, ITaskStatus, Task, TaskDto } from '../models/task.model';
 import { Observable, Subject, map } from 'rxjs';
 import { GanttGroup, GanttItem } from '@worktile/gantt';
 import { Subproject } from '../models/subproject.model';
@@ -69,9 +69,9 @@ export class ProjectService {
     return this.http.post(this.url + "/Project/project/create",projectDetails);
   }
 
-  addTaskStatusToProject(projectId: number, statusName: string) : Observable<any>
+  addTaskStatusToProject(projectId: number, status: IProjectTaskStatus) : Observable<any>
   {
-    return this.http.post(this.url + "/TaskStatus/add", {projectId: projectId, taskStatusId: 0, taskStatusName: statusName});
+    return this.http.post(this.url + "/TaskStatus/add", {projectId: projectId, taskStatusName: status.taskStatusName, taskColor: status.taskColor});
   }
 
   removeProjectTaskStatus(projectId: number, statusId: number) : Observable<any>

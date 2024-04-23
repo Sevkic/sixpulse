@@ -59,6 +59,7 @@ import { AddSubprojectDialogComponent } from './components/dialogs/add-subprojec
 import { AccordionModule } from 'primeng/accordion';
 import { TableModule } from 'primeng/table';
 import { DetectFilterExpandableBarProjectsComponent } from './components/detect-filter-expandable-bar-projects/detect-filter-expandable-bar-projects.component';
+import { DropdownModule } from 'primeng/dropdown';
 import { InviteMemberDialogComponent } from './components/invite-member-dialog/invite-member-dialog.component';
 import { NewProjectComponent } from './pages/new-project/new-project.component';
 
@@ -118,7 +119,8 @@ import { NewProjectComponent } from './pages/new-project/new-project.component';
     DraggableModule,
     FormsModule,
     AccordionModule,
-    TableModule
+    TableModule,
+    DropdownModule 
   ],
   providers: [
     provideClientHydration(),
