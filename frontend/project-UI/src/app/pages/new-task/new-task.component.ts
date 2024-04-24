@@ -16,6 +16,9 @@ import { ToastrModule, ToastrService } from 'ngx-toastr';
 import { MatDialog } from '@angular/material/dialog';
 import { AddMemberToTaskDialogComponent } from '../../components/dialogs/add-member-to-task-dialog/add-member-to-task-dialog.component';
 import { LoadingService } from '../../services/loading.service';
+import { AddBlockedByTaskDialogComponent } from '../../components/dialogs/add-blocked-by-task-dialog/add-blocked-by-task-dialog.component';
+import { AddBlockingTaskDialogComponent } from '../../components/dialogs/add-blocking-task-dialog/add-blocking-task-dialog.component';
+import { AddLinkedTaskDialogComponent } from '../../components/dialogs/add-linked-task-dialog/add-linked-task-dialog.component';
 
 
 @Component({
@@ -331,37 +334,130 @@ export class NewTaskComponent implements OnInit{
 
   openAddTaskToBlockedByDialog()
   {
+    let possible_tasks: TaskDto[] = [];
+    this.projectService.getAllTasksForProject(this.projectId).subscribe(
+    {
+      next: (response) => {
+        // uzeti samo u obzir koji ni nisu u nizu blocked by
+        possible_tasks = response.filter(task => !this.blockedBy.some(blockedTask => blockedTask.taskId === task.taskId));
 
+        const dialogRef = this.dialog.open(AddBlockedByTaskDialogComponent, 
+          { data: { possible_tasks: possible_tasks }});
+        
+        dialogRef.afterClosed().subscribe(addedTasks => {
+          if(addedTasks)
+          {
+            addedTasks.forEach((taskId: number, index: number) =>
+            {
+              let task = possible_tasks[possible_tasks.findIndex((task: TaskDto) => task.taskId == taskId)];
+              this.blockedBy.push(task);
+            })
+
+            console.log("BLOCKED BY TASKS: ", this.blockedBy);
+          }
+          else
+          {
+            console.log("NO ADDED BLOCKED BY TASKS");
+          }
+        });
+      },
+      error: (err) => 
+      {
+        console.error('Error occurred while fetching all tasks for project id:', err);
+      }
+    });
   }
 
   openTaskToANewTab(taskId: number)
   {
-
+    window.open(`/home/tasks/task/${taskId}/details`, '_blank');
   }
 
-  deleteTaskFromBlockingBy(taskId: number)
+  deleteTaskFromBlockedBy(index: number)
   {
-
+    this.blockedBy.splice(index, 1);
   }
 
   openAddTaskToBlockDialog()
   {
+    let possible_tasks: TaskDto[] = [];
+    this.projectService.getAllTasksForProject(this.projectId).subscribe(
+    {
+      next: (response) => {
+        // uzeti samo u obzir koji ni nisu u nizu blocking
+        possible_tasks = response.filter(task => !this.blockingTasks.some(blockingTask => blockingTask.taskId === task.taskId));
 
+        const dialogRef = this.dialog.open(AddBlockingTaskDialogComponent, 
+          { data: { possible_tasks: possible_tasks }});
+        
+        dialogRef.afterClosed().subscribe(addedTasks => {
+          if(addedTasks)
+          {
+            addedTasks.forEach((taskId: number, index: number) =>
+            {
+              let task = possible_tasks[possible_tasks.findIndex((task: TaskDto) => task.taskId == taskId)];
+              this.blockingTasks.push(task);
+            })
+
+            console.log("BLOCKING TASKS: ", this.blockingTasks);
+          }
+          else
+          {
+            console.log("NO ADDED BLOCKING TASKS");
+          }
+        });
+      },
+      error: (err) => 
+      {
+        console.error('Error occurred while fetching all tasks for project id:', err);
+      }
+    });
   }
 
-  deleteTaskFromBlocking(taskId: number)
+  deleteTaskFromBlocking(index: number)
   {
-
+    this.blockingTasks.splice(index, 1);
   }
 
   openAddTaskToLinkDialog()
   {
+    let possible_tasks: TaskDto[] = [];
+    this.projectService.getAllTasksForProject(this.projectId).subscribe(
+    {
+      next: (response) => {
+        // uzeti samo u obzir koji ni nisu u nizu blocking
+        possible_tasks = response.filter(task => !this.linkedTasks.some(linkedTask => linkedTask.taskId === task.taskId));
 
+        const dialogRef = this.dialog.open(AddLinkedTaskDialogComponent, 
+          { data: { possible_tasks: possible_tasks }});
+        
+        dialogRef.afterClosed().subscribe(addedTasks => {
+          if(addedTasks)
+          {
+            addedTasks.forEach((taskId: number, index: number) =>
+            {
+              let task = possible_tasks[possible_tasks.findIndex((task: TaskDto) => task.taskId == taskId)];
+              this.linkedTasks.push(task);
+            })
+
+            console.log("LINKED TASKS: ", this.linkedTasks);
+          }
+          else
+          {
+            console.log("NO ADDED LINKED TASKS");
+          }
+        });
+      },
+      error: (err) => 
+      {
+        console.error('Error occurred while fetching all tasks for project id:', err);
+      }
+    });
   }
 
-  deleteTaskFromLinked(taskId: number)
+  deleteTaskFromLinked(index: number)
   {
-    
+    this.linkedTasks.splice(index, 1);
   }
 }
 

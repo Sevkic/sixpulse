@@ -369,8 +369,20 @@ namespace project_api.Repository
                 SecondTask = t1
             };
 
-            _dataContext.LinkedTasks.Add(Linked1);
-            _dataContext.LinkedTasks.Add(Linked2);
+            var check = _dataContext.LinkedTasks.FirstOrDefault(l => l.FirstTaskId == linkedTask.firstTaskId && l.SecondTaskId == linkedTask.secondTaskId);
+
+            if(check is not null && check.deleted)
+            {
+                check.deleted = false;
+                check = _dataContext.LinkedTasks.FirstOrDefault(l => l.FirstTaskId == linkedTask.secondTaskId && l.SecondTaskId == linkedTask.firstTaskId);
+                check.deleted = false;
+            }
+            else
+            {
+                _dataContext.LinkedTasks.Add(Linked1);
+                _dataContext.LinkedTasks.Add(Linked2);
+            }
+
             _dataContext.SaveChanges();
         }
         public async Task<AddTaskToProjectDto> AddTaskToProjectAsync(AddTaskToProjectDto taskDto)
@@ -542,7 +554,17 @@ namespace project_api.Repository
                 ToTask = ToTask
             };
 
-            _dataContext.BlockedTasks.Add(blocked);
+            var check = _dataContext.BlockedTasks.FirstOrDefault(t => t.FromTaskId == blockedTask.FromTaskId && t.ToTaskId == blockedTask.ToTaskId);
+
+            if (check is not null && check.deleted)
+            {
+                check.deleted = false;
+            }
+            else
+            {
+                _dataContext.BlockedTasks.Add(blocked);
+            }    
+            
             _dataContext.SaveChanges();
         }
 

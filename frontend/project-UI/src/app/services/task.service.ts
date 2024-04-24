@@ -143,12 +143,12 @@ export class TaskService {
 
   unlinkTask(firstTaskId: number, secondTaskid: number): Observable<any> {
 
-    const body = {
+    const send = {
       firstTaskId: firstTaskId,
       secondTaskId: secondTaskid
     }
-
-    return this.http.delete<any>(this.baseUrl + "/Task/tasks/link", { body: body })
+    console.log('UNLINK TASK BODY: ', send);
+    return this.http.post<any>(this.baseUrl + "/Task/tasks/delete/link", send)
   }
 
   // https://localhost:5002/api/Gantt/Date/Task/{id}

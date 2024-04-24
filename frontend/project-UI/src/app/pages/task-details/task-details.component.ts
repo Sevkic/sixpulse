@@ -434,7 +434,7 @@ export class TaskDetailsComponent implements OnInit{
 
   deleteTaskFromLinked(LinkedTaskId : number)
   {
-    this.taskService.unlinkTask(this.taskId,LinkedTaskId).subscribe(
+    this.taskService.unlinkTask(this.taskId, LinkedTaskId).subscribe(
       {
       next: (response) => {
         this.taskService.getLinkedTasks(this.taskId).subscribe(
@@ -475,17 +475,42 @@ export class TaskDetailsComponent implements OnInit{
             data: { possible_tasks: possible_tasks, toBeBlocked : this.taskId }
           });
           
-          dialogRef.afterClosed().subscribe(result => {
-            this.taskService.getBlockedByTasks(this.taskId).subscribe(
+          dialogRef.afterClosed().subscribe(addedTasks => { 
+            console.log("BLOCKED BY TASK IDS FROM DIALOG: ", addedTasks);
+            if(addedTasks)
+            {
+              addedTasks.forEach((taskId: number, index: number) =>
               {
-                next: (tasks) => {
-                  this.BlockingBy = tasks;
-                },
-                error: (response) => {
-                  console.log(response);
-                }
-              }
-            );
+                this.taskService.blockTask(taskId, this.taskId).subscribe({
+                  next: (response: any) => {
+                    if(index == addedTasks.length - 1)
+                    {
+                      this.toastr.success('Successfully added blocked by tasks');
+                      console.log("KRAJ NIZA ADDED TASKS");
+
+                      this.taskService.getBlockedByTasks(this.taskId).subscribe(
+                        {
+                          next: (tasks) => {
+                            this.BlockingBy = tasks;
+                          },
+                          error: (response) => {
+                            console.log(response);
+                          }
+                        }
+                      );
+                    }
+                  },
+                  error: (error) => {
+                    this.toastr.error('Failed to add blocked by task');
+                    console.error('Error occurred while adding blocked by task:', error);
+                  }
+                });
+              })
+            }
+            else
+            {
+              console.log("NO NEW BLOCKING TASKS");
+            }
           });
 
         },
@@ -513,20 +538,45 @@ export class TaskDetailsComponent implements OnInit{
 
 
           const dialogRef = this.dialog.open(AddBlockingTaskDialogComponent, {
-            data: { possible_tasks: possible_tasks, BlockingTask : this.taskId }
+            data: { possible_tasks: possible_tasks }
           });
           
-          dialogRef.afterClosed().subscribe(result => {
-            this.taskService.getBlockingTasks(this.taskId).subscribe(
+          dialogRef.afterClosed().subscribe(addedTasks => { 
+            console.log("BLOCKING TASK IDS FROM DIALOG: ", addedTasks);
+            if(addedTasks)
+            {
+              addedTasks.forEach((taskId: number, index: number) =>
               {
-                next: (tasks) => {
-                  this.BlockingTasks = tasks;
-                },
-                error: (response) => {
-                  console.log(response);
-                }
-              }
-            );
+                this.taskService.blockTask(this.taskId, taskId).subscribe({
+                  next: (response: any) => {
+                    if(index == addedTasks.length - 1)
+                    {
+                      this.toastr.success('Successfully added blocking tasks');
+                      console.log("KRAJ NIZA ADDED TASKS");
+
+                      this.taskService.getBlockingTasks(this.taskId).subscribe(
+                        {
+                          next: (tasks) => {
+                            this.BlockingTasks = tasks;
+                          },
+                          error: (response) => {
+                            console.log(response);
+                          }
+                        }
+                      );
+                    }
+                  },
+                  error: (error) => {
+                    this.toastr.error('Failed to add blocking task');
+                    console.error('Error occurred while adding blocking task:', error);
+                  }
+                });
+              })
+            }
+            else
+            {
+              console.log("NO NEW BLOCKING TASKS");
+            }
           });
 
         },
@@ -553,20 +603,45 @@ export class TaskDetailsComponent implements OnInit{
 
 
           const dialogRef = this.dialog.open(AddLinkedTaskDialogComponent, {
-            data: { possible_tasks: possible_tasks, linkedTask : this.taskId }
+            data: { possible_tasks: possible_tasks }
           });
           
-          dialogRef.afterClosed().subscribe(result => {
-            this.taskService.getLinkedTasks(this.taskId).subscribe(
+          dialogRef.afterClosed().subscribe(addedTasks => { 
+            console.log("LINKED TASK IDS FROM DIALOG: ", addedTasks);
+            if(addedTasks)
+            {
+              addedTasks.forEach((taskId: number, index: number) =>
               {
-                next: (tasks) => {
-                  this.LinkedTasks = tasks;
-                },
-                error: (response) => {
-                  console.log(response);
-                }
-              }
-            );
+                this.taskService.linkTask(this.taskId, taskId).subscribe({
+                  next: (response: any) => {
+                    if(index == addedTasks.length - 1)
+                    {
+                      this.toastr.success('Successfully added linked tasks');
+                      console.log("KRAJ NIZA ADDED TASKS");
+
+                      this.taskService.getLinkedTasks(this.taskId).subscribe(
+                        {
+                          next: (tasks) => {
+                            this.LinkedTasks = tasks;
+                          },
+                          error: (response) => {
+                            console.log(response);
+                          }
+                        }
+                      );
+                    }
+                  },
+                  error: (error) => {
+                    this.toastr.error('Failed to add linked task');
+                    console.error('Error occurred while adding linked task:', error);
+                  }
+                });
+              })
+            }
+            else
+            {
+              console.log("NO NEW LINKED TASKS");
+            }
           });
 
         },

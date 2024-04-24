@@ -247,10 +247,10 @@
                     <div class="row">
                         <div class="col">
                             <div class="list-group">
-                                <ng-container *ngFor="let task of blockedBy">
+                                <ng-container *ngFor="let task of blockedBy; index as i">
                                     <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
                                         <span  (click)="openTaskToANewTab(task.taskId)" style="cursor: pointer;">{{ task.name}}</span>
-                                        <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteTaskFromBlockingBy(task.taskId)" >delete</mat-icon>
+                                        <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteTaskFromBlockedBy(i)" >delete</mat-icon>
                                     </div>
                                 </ng-container>
                                 <div *ngIf="blockedBy.length == 0" class="pb-3">
@@ -270,10 +270,10 @@
                     <div class="row">
                         <div class="col">
                             <div class="list-group">
-                                <ng-container *ngFor="let task of blockingTasks">
+                                <ng-container *ngFor="let task of blockingTasks; index as i">
                                     <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
                                         <span (click)="openTaskToANewTab(task.taskId)" style="cursor: pointer;">{{ task.name}}</span>
-                                        <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteTaskFromBlocking(task.taskId)" >delete</mat-icon>
+                                        <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteTaskFromBlocking(i)" >delete</mat-icon>
                                     </div>
                                 </ng-container>
                                 <div *ngIf="blockingTasks.length == 0" class="pb-3">
@@ -293,10 +293,10 @@
                     <div class="row">
                         <div class="col">
                             <div class="list-group">
-                                <ng-container *ngFor="let task of linkedTasks">
+                                <ng-container *ngFor="let task of linkedTasks; index as i">
                                     <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
                                         <span (click)="openTaskToANewTab(task.taskId)" style="cursor: pointer;">{{ task.name}}</span>
-                                        <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteTaskFromLinked(task.taskId)" >delete</mat-icon>
+                                        <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteTaskFromLinked(i)" >delete</mat-icon>
                                     </div>
                                 </ng-container>
                                 <div *ngIf="linkedTasks.length == 0" class="pb-3">
