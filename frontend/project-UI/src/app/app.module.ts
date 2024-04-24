@@ -126,8 +126,7 @@ import { TabViewModule } from 'primeng/tabview';
     FormsModule,
     AccordionModule,
     TableModule,
-    DropdownModule,
-    PaginatorModule
+    PaginatorModule,
     DropdownModule,
     OverlayPanelModule,
     ButtonModule,

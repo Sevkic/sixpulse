@@ -34,8 +34,8 @@ export class TimelineViewComponent implements OnInit {
     ];
 
     @ViewChild('gantt') ganttComponent!: NgxGanttComponent;
-    viewType: GanttViewType = GanttViewType.month;
-    selectedViewType: GanttViewType = GanttViewType.month;
+    viewType: GanttViewType = GanttViewType.week;
+    selectedViewType: GanttViewType = GanttViewType.week;
 
     isBaselineChecked = false;
     loading = false;
