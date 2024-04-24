@@ -33,6 +33,8 @@ export class TaskService {
     return this.http.post<any>(this.baseUrl + "/TaskMember/", body);
   }
 
+
+
   // https://softeng.pmf.kg.ac.rs:10191/api/TaskMember
   removeMemberFromTask(userId: number, taskId: number): Observable<any> {
 
@@ -195,5 +197,10 @@ export class TaskService {
 
   getProjectTasks(id: number): Observable<TaskDto[]> {
     return this.http.get<TaskDto[]>(this.baseUrl + "/Task/projects/" + id + "/tasks");
+  }
+
+  getTaskStatusesOnProject(projecId: number)
+  {
+    return this.http.get<ITask[]>(this.baseUrl + "/TaskStatus/project/"+ projecId +"/statuses");
   }
 }

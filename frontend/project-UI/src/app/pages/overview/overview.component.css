@@ -13,7 +13,13 @@
 .project-item
 {
     text-align: center;
+    text-decoration: none;
+    display: flex;
+    flex-direction: row;
+    font-size: 13px;
+    width: auto;
 }
+
 
 .list-group
 {
@@ -23,6 +29,12 @@
     flex-direction: row;
     justify-content: center;
 }
+#project-list
+{
+    list-style-type: none;
+}
+
+
 
 .list-group-item
 {

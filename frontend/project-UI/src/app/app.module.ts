@@ -39,7 +39,7 @@ import { TaskDetailsComponent } from './pages/task-details/task-details.componen
 import { LoaderComponent } from './components/loader/loader.component';
 import { BrowserAnimationsModule, provideAnimations } from '@angular/platform-browser/animations';
 import { ToastrModule, provideToastr } from 'ngx-toastr';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DatePipe } from '@angular/common';
 import { NewTodoDialogComponent } from './components/dialogs/new-todo-dialog/new-todo-dialog.component';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { AddMemberToTaskDialogComponent } from './components/dialogs/add-member-to-task-dialog/add-member-to-task-dialog.component';
@@ -133,9 +133,8 @@ import { ChartComponent } from './components/chart/chart.component';
     { provide: DEFAULT_DIALOG_CONFIG, useValue: { hasBackdrop: true } },
     { provide: MAT_DIALOG_DATA, useValue: {} },
     { provide: DialogRef, useValue: {} },
-
     AddSubprojectDialogComponent,
-  ],
+],
   bootstrap: [AppComponent]
 })
 export class AppModule {

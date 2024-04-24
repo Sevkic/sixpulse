@@ -1,12 +1,14 @@
   import { Component, Input, OnInit} from '@angular/core';
   import { ProjectService } from '../../services/project.service';
   import { ITask } from '../../models/task.model';
-import { TaskService } from '../../services/task.service';
+  import { TaskService } from '../../services/task.service';
+  import { Observable } from 'rxjs';
+  import { Project, ProjectStatus } from '../../models/project.model';
 
   @Component({
     selector: 'app-overview',
     templateUrl: './overview.component.html',
-    styleUrls: ['./overview.component.css']
+    styleUrls: ['./overview.component.css'],
   })
   export class OverviewComponent {
 
@@ -20,19 +22,28 @@ import { TaskService } from '../../services/task.service';
     public priorities : number[] = [1,2,3];
     tasks: ITask[] = [];
     statuses: ITask[] = [];
+    projects: Project[] = [];
 
     taskPriorityData = [0,0,0];
 
     constructor(
       private projectService: ProjectService,
-      private taskService: TaskService
+      private taskService: TaskService,
     ){}
 
     ngOnInit()
     {
       this.loadChartData('PROJECT PROGRESS');
       this.taskPriorityData = this.calculatePrioritiesCount(this.getAllTaskFromProject(1));
-      this.statuses = this.getAllTaskStatusForProject(1);
+
+      this.taskService.getTaskStatusesOnProject(1).subscribe((data: ITask[]) => {
+        this.statuses = data;
+      });    
+
+      this.getAllAvailableProjects().subscribe((data: Project[]) => {
+        this.projects = data;
+        console.log(this.projects);
+      });   
     }
 
 
@@ -42,7 +53,7 @@ import { TaskService } from '../../services/task.service';
     }
 
     loadChartData(tabName: string) {
-      if (tabName === 'PROJECT PROGRESS') {
+      if (tabName === 'PROJECT PROGRESS') {     
         this.chartData = [10, 20, 30];
         this.chartTitle = 'PROJECT PROGRESS';
         this.chartX = [];
@@ -75,10 +86,7 @@ import { TaskService } from '../../services/task.service';
       }
     }
 
-    getAllTaskStatusForProject(projectId: number)
-    {
-      return this.projectService.getProjectStatus(projectId);
-    }
+    
     getAllTaskFromProject(projectId: number) {
       return this.projectService.getAllProjectTasks(projectId);
     }
@@ -89,5 +97,21 @@ import { TaskService } from '../../services/task.service';
         counts[task.priority - 1]++;
       });
       return counts;
+    }
+
+    getAllAvailableProjects()
+    {
+      return this.projectService.getAllProjects();
+    }
+
+    calculateRemainingHours(endDate: string | Date): number {
+      if (typeof endDate === 'string') {
+        endDate = new Date(endDate);
+      }
+      const endDateObj = endDate as Date;
+      const currentTime = new Date();
+      const timeDifference = endDateObj.getTime() - currentTime.getTime();
+      const hoursDifference = Math.floor(timeDifference / (1000 * 60 * 60));
+      return hoursDifference;
     }
   }
