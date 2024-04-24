@@ -1,42 +1,84 @@
-import { Component, Input } from '@angular/core';
+  import { Component, Input, OnInit} from '@angular/core';
+  import { ProjectService } from '../../services/project.service';
+  import { ITask } from '../../models/task.model';
 
-@Component({
-  selector: 'app-overview',
-  templateUrl: './overview.component.html',
-  styleUrls: ['./overview.component.css']
-})
-export class OverviewComponent {
+  @Component({
+    selector: 'app-overview',
+    templateUrl: './overview.component.html',
+    styleUrls: ['./overview.component.css']
+  })
+  export class OverviewComponent {
 
-  @Input() chartData: number[] = [];
-  @Input() chartTitle: string = '';
+    @Input() chartData: number[] = [];
+    @Input() chartTitle: string = '';
+    @Input() chartX: string = '';
+    @Input() chartY: string = '';
+    @Input() chartType: string = '';
 
-  selectedTab: string = 'PROJECT PROGRESS';
+    selectedTab: string = 'PROJECT PROGRESS';
+    public priorities : number[] = [1,2,3];
+    tasks: ITask[] = [];
 
-  constructor() {
-    this.loadChartData('PROJECT PROGRESS');
-  }
+    taskPriorityData = [0,0,0];
 
-  selectTab(tabName: string) {
-    this.selectedTab = tabName;
-    this.loadChartData(tabName);
-  }
+    constructor(private projectService: ProjectService){}
 
-  loadChartData(tabName: string) {
-    if (tabName === 'PROJECT PROGRESS') {
-      this.chartData = [10, 20, 30];
-      this.chartTitle = 'PROJECT PROGRESS';
-    } else if (tabName === 'TASK STATUS') {
-      this.chartData = [5, 15, 25];
-      this.chartTitle = 'TASK STATUS';
-    } else if (tabName === 'TASK PRIORITY') {
-      this.chartData = [8, 18, 28];
-      this.chartTitle = 'TASK PRIORITY';
-    }else if (tabName == 'USER TASK LOAD') {
-      this.chartData = [1, 1, 1];
-      this.chartTitle = 'USER TASK LOAD';
-    }else if (tabName == 'DEAD LINES') {
-      this.chartData = [10 ,15 ,30];
-      this.chartTitle = 'DEAD LINES';
+    ngOnInit()
+    {
+      this.loadChartData('PROJECT PROGRESS');
+      this.taskPriorityData = this.calculatePrioritiesCount(this.getAllTaskFromProject(1));
+      console.log(this.taskPriorityData);
+    }
+
+
+    selectTab(tabName: string) {
+      this.selectedTab = tabName;
+      this.loadChartData(tabName);
+    }
+
+    loadChartData(tabName: string) {
+      if (tabName === 'PROJECT PROGRESS') {
+        this.chartData = [10, 20, 30];
+        this.chartTitle = 'PROJECT PROGRESS';
+        this.chartX = 'X axis';
+        this.chartY = 'Y axis';
+        this.chartType = 'column';
+      } else if (tabName === 'TASK STATUS') {
+        this.chartData = [5, 15, 25];
+        this.chartTitle = 'TASK STATUS';
+        this.chartX = 'X axis';
+        this.chartY = 'Y axis';
+        this.chartType = 'column';
+      } else if (tabName === 'TASK PRIORITY') {
+        this.chartData = this.taskPriorityData;
+        this.chartTitle = 'TASK PRIORITY';
+        this.chartX = 'Priority';
+        this.chartY = 'Number of tasks';
+        this.chartType = 'column';
+      } else if (tabName == 'USER TASK LOAD') {
+        this.chartData = [1, 1, 1];
+        this.chartTitle = 'USER TASK LOAD';
+        this.chartX = 'X axis';
+        this.chartY = 'Y axis';
+        this.chartType = 'column';
+      } else if (tabName == 'DEAD LINES') {
+        this.chartData = [10, 15, 30];
+        this.chartTitle = 'DEAD LINES';
+        this.chartX = 'X axis';
+        this.chartY = 'Y axis';
+        this.chartType = 'column';
+      }
+    }
+
+    getAllTaskFromProject(projectId: number) {
+      return this.projectService.getAllProjectTasks(projectId);
+    }
+
+    calculatePrioritiesCount(tasks: ITask[]): number[] {
+      const counts = [0, 0, 0];
+      tasks.forEach(task => {
+        counts[task.priority - 1]++;
+      });
+      return counts;
     }
   }
-}

@@ -8,34 +8,48 @@ import { Chart } from 'angular-highcharts';
 })
 export class ChartComponent implements OnChanges {
 
-  @Input() chartData: number[] = [];
+  @Input() chartData: any[] = [];
   @Input() chartTitle: string = '';
+  @Input() chartType: string = ''; // Tip grafikona
+  @Input() chartX: string[] = []; // Dinamički podaci za X osu
+  @Input() chartY: string = ''; // Naziv Y ose
 
   chart: Chart;
 
   constructor() {}
 
   ngOnChanges(changes: SimpleChanges) {
-    if (changes['chartData'] || changes['chartTitle']) {
-      this.chart = this.LineChart(this.chartData, this.chartTitle);
+    if (changes['chartData'] || changes['chartTitle'] || changes['xAxisCategories'] || changes['yAxisTitle']) {
+      this.chart = this.createChart(this.chartData, this.chartTitle, this.chartType, this.chartX, this.chartY);
     }
   }
   
-  LineChart(data: Array<number>, title: string): Chart {
+  createChart(data: any[], title: string, type: string, xAxisCategories: string[], yAxisTitle: string): Chart {
     return new Chart({
       chart: {
-        type: 'line'
+        type: type
       },
       title: {
         text: title
+      },
+      xAxis: {
+        categories: xAxisCategories,
+        title: {
+          text: String(xAxisCategories)
+        }
+      },
+      yAxis: {
+        title: {
+          text: yAxisTitle
+        }
       },
       credits: {
         enabled: false
       },
       series: [
         {
-          type: 'line',
-          name: 'Line 1',
+          type: 'column',
+          name: 'Data',
           data: data,
         }
       ]

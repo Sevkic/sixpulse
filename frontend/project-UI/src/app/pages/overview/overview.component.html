@@ -36,7 +36,13 @@
           <li class="list-group-item" [ngClass]="{ 'active': selectedTab === 'DEAD LINES' }" (click)="selectTab('DEAD LINES')">DEAD LINES</li>
         </ul>           
       </nav>
-      <app-chart [chartData]="chartData" [chartTitle]="chartTitle"></app-chart>
+      <app-chart 
+      [chartData]="chartData" 
+      [chartTitle]="chartTitle"
+      [charType]="chartType"
+      [xAxisCategories]="chartX"
+      [yAxisTitle]="chartY">
+    </app-chart>
     </div>
 
     <div class="col-md-2">
@@ -57,3 +63,5 @@
     </div>
   </div>
 </div>
+
+<button (click)="getAllTaskFromProject(1)">Klikni me</button>
