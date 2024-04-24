@@ -62,6 +62,7 @@ import { DetectFilterExpandableBarProjectsComponent } from './components/detect-
 import { DropdownModule } from 'primeng/dropdown';
 import { InviteMemberDialogComponent } from './components/invite-member-dialog/invite-member-dialog.component';
 import { NewProjectComponent } from './pages/new-project/new-project.component';
+import { PaginatorModule } from 'primeng/paginator';
 
 @NgModule({
   declarations: [
@@ -120,7 +121,8 @@ import { NewProjectComponent } from './pages/new-project/new-project.component';
     FormsModule,
     AccordionModule,
     TableModule,
-    DropdownModule 
+    DropdownModule,
+    PaginatorModule
   ],
   providers: [
     provideClientHydration(),
