@@ -80,6 +80,7 @@
                         <div id="chips" *ngIf="files.length > 0">
                             <mat-chip-set>
                                 <mat-chip-option *ngFor="let item of files" (removed)="removeFile(item)"
+                                    class="throw-shade"
                                     style="font-size: 13px; height: 25px;">
                                     {{item.relativePath}}
                                     <button type="button" matChipRemove>
@@ -92,7 +93,7 @@
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="row row-cols-2 my-3 round-border">
+                <div class="row row-cols-2 my-3 rounded throw-shade border-0">
                     <div class="col py-2">
                         <div id="div1">
                             <h6 class="fw-normal">Start Date:</h6>
@@ -101,7 +102,7 @@
                             <input class="round-border" type="date" style="width: 100%;" formControlName="startDate">
                         </div>
                     </div>
-                    <div class="col border-left py-2">
+                    <div class="col border-left py-2" style="border-color: rgb(179, 179, 179);">
                         <div id="div1">
                             <h6 class="fw-normal">End Date:</h6>
                         </div>
@@ -110,13 +111,13 @@
                         </div>
                     </div>
                 </div>
-                <div class="row row-cols-2 my-3 round-border">
-                    <div class="col py-2">
-                        <div id="div1">
-                            <h6 class="fw-normal">Points:</h6>
+                <div class="row row-cols-sm-1 my-3">
+                    <div class="col-xxl-7 col-sm-12 py-2 rounded throw-shade border-0">
+                        <div class="d-inline">
+                            <h6 class="fw-normal d-inline" style="margin-right: 5%;">Points:</h6>
                         </div>
-                        <div id="div2" style="display: flex; justify-content: center;">
-                            <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
+                        <div class="d-inline">
+                            <div class="btn-group points" role="group" aria-label="Basic radio toggle button group">
                                 <input type="radio" class="btn-check" name="btnradio" id="btnradio1" autocomplete="off"
                                     checked (click)="setPoints(1)">
                                 <label class="btn btn-outline-primary" for="btnradio1">1</label>
@@ -139,22 +140,42 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col border-left py-2">
-                        <div id="div1">
-                            <h6 class="fw-normal">Priority:</h6>
+                </div>
+                <div class="row my-3 row-cols-sm-1">
+                    <!-- Priority dropdown -->
+                    <div class="col-xxl-4 col-sm-12 py-2 rounded throw-shade border-0">
+                        <div style="display: inline;">
+                            <h6 class="fw-normal d-inline" style="margin-right: 5%;">Priority:</h6>
                         </div>
-                        <div id="div2">
-                            <select class="full-width round-border" style="height: 27.6px;" formControlName="priority">
-                                <option value="0"></option>
-                                <option value="1">Jedan</option>
-                                <option value="2">Dva</option>
-                                <option value="3">Tri</option>
-                            </select>
+                        <div class="btn-group dropdown image-container d-inline">
+                            <button type="button" 
+                                class="btn btn-secondary dropdown-toggle rounded text-dark" 
+                                style="background-color: white; border: 1px solid grey;"
+                                data-bs-toggle="dropdown">
+                                <ng-container *ngIf="addTaskRequest.priority !== undefined">
+                                    <img [src]="getImageUrl(addTaskRequest.priority ?? 3)" alt="Priority Image">
+                                </ng-container>
+                            </button>
+
+                            <ul class="dropdown-menu">
+                                <li *ngFor="let new_priority of priorities;">
+                                    <a *ngIf="new_priority!=addTaskRequest.priority" class="dropdown-item" (click)="ChangeTaskPriority(new_priority)">
+                                        <ng-container>
+                                            <div class="image-container">
+                                                <img [src]="getImageUrl(new_priority)" alt="Priority Image">
+                                                <span style="margin-left: 10%;" *ngIf="new_priority == 3">Low</span>
+                                                <span style="margin-left: 10%;" *ngIf="new_priority == 2">Medium</span>
+                                                <span style="margin-left: 10%;" *ngIf="new_priority == 1">High</span>
+                                            </div>
+                                        </ng-container>
+                                    </a>
+                                </li>
+                            </ul>
                         </div>
                     </div>
                 </div>
 
-                <div class="row round-border mt-3">
+                <div class="row mt-3 rounded throw-shade border-0">
                     <div class="col my-2">
                         <div id="div1">
                             <h6 class="fw-normal">Subproject:</h6>
@@ -162,7 +183,7 @@
                         <div id="div2">
                             <select class="full-width round-border" style="height: 27.6px;"
                                 formControlName="subproject">
-                                <option value="0"></option>
+                                <option value="0" selected style="color: rgb(152, 152, 152);"> -- Ungrouped -- </option>
                                 <option *ngFor="let sub of subprojects" value="{{sub.id}}">{{sub.name}}</option>
                             </select>
                         </div>

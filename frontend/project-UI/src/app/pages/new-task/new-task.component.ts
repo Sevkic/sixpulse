@@ -30,7 +30,7 @@ export class NewTaskComponent implements OnInit{
     responsibleId: 0,
     startTime: null,
     endTime: null,
-    priority: 0,
+    priority: 3,
     subproject: 0,
     projectId: null,
     statusId: 1,
@@ -48,7 +48,7 @@ export class NewTaskComponent implements OnInit{
     responsible: new FormControl(0),
     startDate: new FormControl(''),
     endDate: new FormControl(''),
-    priority: new FormControl(0),
+    priority: new FormControl(3),
     subproject: new FormControl(0),
     assignees: new FormControl([]),
     toDos: new FormControl([]),
@@ -80,6 +80,7 @@ export class NewTaskComponent implements OnInit{
   public subprojects: Project[] = [];
   public projectId: number;
   public members: TaskMember[] = [];
+  public priorities : number[] = [1,2,3];
 
   constructor(private taskService: TaskService, private projectService: ProjectService, private route: ActivatedRoute,public dialog: MatDialog,private toastr: ToastrService, private router: Router){
   }
@@ -169,8 +170,6 @@ export class NewTaskComponent implements OnInit{
     this.addTaskRequest.startTime = this.newTaskForm.value.startDate ? new Date(this.newTaskForm.value.startDate) : null;
     this.addTaskRequest.endTime = this.newTaskForm.value.endDate ? new Date(this.newTaskForm.value.endDate) : null;
 
-    const priority = typeof this.newTaskForm.value.priority === 'string' ? parseInt(this.newTaskForm.value.priority, 10) : this.newTaskForm.value.priority;
-    this.addTaskRequest.priority = priority == 0 ? 3 : priority;
     this.addTaskRequest.projectId = this.newTaskForm.value.projectId ?? this.projectId;
     this.addTaskRequest.statusId = this.newTaskForm.value.statusId ?? null;
     this.addTaskRequest.subproject = this.newTaskForm.value.subproject;
@@ -493,6 +492,25 @@ export class NewTaskComponent implements OnInit{
   {
     let userId = parseInt(userIdString);
     this.addTaskRequest.responsibleId = userId;
+  }
+
+  getImageUrl(priority: number): string {
+    switch (priority) {
+      case 1:
+          return '../../assets/images/high-priority.svg';
+      case 2:
+        return '../../assets/images/medium-priority.svg';
+      case 3:
+        return '../../assets/images/low-priority.svg';
+      //case 4:
+      //  return '../../assets/images/priority-very low.png';
+      default:
+        return "";
+    }
+  }
+
+  ChangeTaskPriority(new_priority: number): void {
+    this.addTaskRequest.priority = new_priority;
   }
 }
 
