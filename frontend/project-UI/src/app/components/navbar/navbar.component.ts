@@ -46,18 +46,27 @@ export class NavbarComponent implements OnInit {
   constructor(private authService: AuthService, private router: Router, private userService: UserService) {}
 
   ngOnInit(): void {
-    this.getUserProfile();
 
-    this.hubConnection = new HubConnectionBuilder()
-      .withUrl('http://localhost:5002/notification')
-      .build();
+    this.userService.getUserDetails().subscribe({
+      next: (userData) => {
+        this.currentUser = userData;
 
-    this.hubConnection.start()
-      .then(() => console.log("Connection started"))
-      .catch((err) => console.log(err));
+        this.hubConnection = new HubConnectionBuilder()
+        .withUrl('http://localhost:5002/notification', { accessTokenFactory: () => userData.username })
+        .build();
+    
+        this.hubConnection.start()
+          .then(() => console.log("Connection started"))
+          .catch((err) => console.log(err));
+    
+        this.hubConnection.on("Send", (msg) => {
+          this.messages.push(msg);
+        });
 
-    this.hubConnection.on("Send", (msg) => {
-      this.messages.push(msg);
+      },
+      error: (error) => {
+        console.error('An error occurred while fetching user profile:', error);
+      }
     });
   }
 
