@@ -6,6 +6,7 @@ import { TableModule } from 'primeng/table';
 import { InputTextModule } from 'primeng/inputtext';
 import { error } from 'console';
 import { response } from 'express';
+import { LoadingService } from '../../services/loading.service';
 
 
 
@@ -29,7 +30,7 @@ export class ProjectsComponent implements OnInit {
   activeIndex: number[] = [];
   refresh: number = 1;
 
-  constructor(private projectService: ProjectService){}
+  constructor(private projectService: ProjectService, private loadingService : LoadingService){}
 
   ngOnInit(): void {
 
@@ -61,9 +62,8 @@ export class ProjectsComponent implements OnInit {
           {
             next: (project) => {
               this.projects.push(project);
-              //console.log('Dodat projekat: ', project);
-              //console.log(this.projects);
               this.refresh == 2? 1 : 2; //da bi se trigger-ovao refresh HTML view-a
+              this.loadingService.hideLoader();
             },
             error: (response) => {
               console.log('Nije dodat projekat');
