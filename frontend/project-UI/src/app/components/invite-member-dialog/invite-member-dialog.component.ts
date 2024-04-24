@@ -1,9 +1,10 @@
 import { DialogRef, DIALOG_DATA } from '@angular/cdk/dialog';
 import { Component, Inject } from '@angular/core';
 import { TaskMember } from '../../models/task.model';
-import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { ToastrService } from 'ngx-toastr';
 import { ProjectService } from '../../services/project.service';
+import { InvitedMember } from '../../models/project.model';
 
 interface MemberWithCheckStatus {
   id: number;
@@ -22,7 +23,7 @@ export class InviteMemberDialogComponent
   filtered: TaskMember[] = [];
 
   constructor(
-    public dialogRef: DialogRef<string>, 
+    public dialogRef: MatDialogRef<InvitedMember[]>, 
     private projectService: ProjectService,  
     @Inject(MAT_DIALOG_DATA) public data: any,
     private toastr: ToastrService
@@ -53,13 +54,14 @@ export class InviteMemberDialogComponent
 
   addMembers()
   {
+    let newMembers: InvitedMember[] = [];
      this.membersWithCheckStatus.map((newMember) =>
      {
 
       if(newMember.checked == false)
         return
 
-      if (this.data.projectId !== undefined) {
+        /*
         this.projectService.AddProjectMember(this.data.projectId, newMember.id, newMember.projectRole).subscribe({
           next: (response: any) => {
             this.toastr.success('User successfully added to project');
@@ -70,9 +72,11 @@ export class InviteMemberDialogComponent
             console.error('Error occurred while adding user to project:', error);
           }
         });
-        
-      }
+        */
+        newMembers.push({id: newMember.id, projectRole: newMember.projectRole});
      })
+     console.log("DIALOG: ", newMembers);
+     this.dialogRef.close(newMembers);
   }
 
   public search(searchInput: string)

@@ -7,148 +7,44 @@
     <div class="horizontal-scrollable">
         <div class="outer">
             <div *ngFor="let s of statusi" class="board" appDropzone (drop)="move(currentBox,s)" >
-                <h3 style="margin-top: 15px;text-align: center;">{{s}}</h3>
+                <h5 style="margin-top: 15px;text-align: center;user-select: none;" class="fw-light">{{s.name}}</h5>
                 <hr>
                 <!-- Staticki sam dodelio klase za css, smisliti neku ideju kako to da se odradi dinamicki za svaki moguci status, sto ugradjeni, sto custom -->
-                <div *ngFor="let t of pastDue">
+                <div *ngFor="let t of s.tasks">
                     <!---->
-                    <div *ngIf="t.status==s && s=='Past due'" class="row align-items-center" [ngClass]="'past-due'"
-                    appDroppable (dragStart)="currentBox = t">
+                    <div class="row align-items-center" [ngClass]="getClass(t)"
+                    appDroppable (dragStart)="currentBox = t" (click)="viewTask(t.taskId)" >
                         <div class="col-9">
-                            <h5 class="taskname">{{t.taskName}}</h5>
+                            <h6 class="taskname">{{t.name}}</h6>
                         </div>
                         <div class="col-3">
                             <img class="img float-end" src="/assets/images/profilepic.png" alt="">
                         </div>
                         <div class="col-6">
-                            <p class="info">Subproject {{t.parentId}}</p>
+                            <p class="info">{{getSubProject(t)}}</p>
                         </div>
                         <div class="col-6" style="text-align: right;">
-                            <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
+                            <p class="info">{{t.endTime | date : 'MMMM/dd/yyyy'}}</p>
                         </div>
                         <!-- helper -->
                         
-                        <div *appDraggableHelper class="row align-items-center past-due" style="width: 300px;">
+                        <div *appDraggableHelper class="row align-items-center" [ngClass]="getClass(t)" style="width: 300px;">
                             <div class="col-9">
-                                <h5 class="taskname">{{t.taskName}}</h5>
+                                <h6 class="taskname">{{t.name}}</h6>
                             </div>
                             <div class="col-3">
                                 <img class="img float-end" src="/assets/images/profilepic.png" alt="">
                             </div>
                             <div class="col-6">
-                                <p class="info">Subproject {{t.parentId}}</p>
+                                <p class="info">{{getSubProject(t)}}</p>
                             </div>
                             <div class="col-6" style="text-align: right;">
-                                <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
+                                <p class="info">{{t.endTime | date : 'MMMM/dd/yyyy'}}</p>
                             </div>
                         </div>    
                     </div>
                 </div>
-                <!--in progress-->
-                <div *ngFor="let t of inProgress">
-                    <!---->
-                    <div *ngIf="t.status==s && s=='In progress'" class="row align-items-center" [ngClass]="'in-progress'"
-                    appDroppable (dragStart)="currentBox = t">
-                        <div class="col-9">
-                            <h5 class="taskname">{{t.taskName}}</h5>
-                        </div>
-                        <div class="col-3">
-                            <img class="img float-end" src="/assets/images/profilepic.png" alt="">
-                        </div>
-                        <div class="col-6">
-                            <p class="info">Subproject {{t.parentId}}</p>
-                        </div>
-                        <div class="col-6" style="text-align: right;">
-                            <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
-                        </div>
-                        <!-- helper -->
-                        
-                        <div *appDraggableHelper class="row align-items-center in-progress" style="width: 300px;">
-                            <div class="col-9">
-                                <h5 class="taskname">{{t.taskName}}</h5>
-                            </div>
-                            <div class="col-3">
-                                <img class="img float-end" src="/assets/images/profilepic.png" alt="">
-                            </div>
-                            <div class="col-6">
-                                <p class="info">Subproject {{t.parentId}}</p>
-                            </div>
-                            <div class="col-6" style="text-align: right;">
-                                <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
-                            </div>
-                        </div>    
-                    </div>
-                </div>
-                <!--on hold-->
-                <div *ngFor="let t of onHold">
-                    <!---->
-                    <div *ngIf="t.status==s && s=='On hold'" class="row align-items-center" [ngClass]="'on-hold'"
-                    appDroppable (dragStart)="currentBox = t">
-                        <div class="col-9">
-                            <h5 class="taskname">{{t.taskName}}</h5>
-                        </div>
-                        <div class="col-3">
-                            <img class="img float-end" src="/assets/images/profilepic.png" alt="">
-                        </div>
-                        <div class="col-6">
-                            <p class="info">Subproject {{t.parentId}}</p>
-                        </div>
-                        <div class="col-6" style="text-align: right;">
-                            <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
-                        </div>
-                        <!-- helper -->
-                        
-                        <div *appDraggableHelper class="row align-items-center on-hold" style="width: 300px;">
-                            <div class="col-9">
-                                <h5 class="taskname">{{t.taskName}}</h5>
-                            </div>
-                            <div class="col-3">
-                                <img class="img float-end" src="/assets/images/profilepic.png" alt="">
-                            </div>
-                            <div class="col-6">
-                                <p class="info">Subproject {{t.parentId}}</p>
-                            </div>
-                            <div class="col-6" style="text-align: right;">
-                                <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
-                            </div>
-                        </div>    
-                    </div>
-                </div>
-                <!--closed-->
-                <div *ngFor="let t of closed">
-                    <!---->
-                    <div *ngIf="t.status==s && s=='Closed'" class="row align-items-center" [ngClass]="'closed'"
-                    appDroppable (dragStart)="currentBox = t">
-                        <div class="col-9">
-                            <h5 class="taskname">{{t.taskName}}</h5>
-                        </div>
-                        <div class="col-3">
-                            <img class="img float-end" src="/assets/images/profilepic.png" alt="">
-                        </div>
-                        <div class="col-6">
-                            <p class="info">Subproject {{t.parentId}}</p>
-                        </div>
-                        <div class="col-6" style="text-align: right;">
-                            <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
-                        </div>
-                        <!-- helper -->
-                        
-                        <div *appDraggableHelper class="row align-items-center closed" style="width: 300px;">
-                            <div class="col-9">
-                                <h5 class="taskname">{{t.taskName}}</h5>
-                            </div>
-                            <div class="col-3">
-                                <img class="img float-end" src="/assets/images/profilepic.png" alt="">
-                            </div>
-                            <div class="col-6">
-                                <p class="info">Subproject {{t.parentId}}</p>
-                            </div>
-                            <div class="col-6" style="text-align: right;">
-                                <p class="info">{{t.deadline | date : 'MMMM/dd/yyyy'}}</p>
-                            </div>
-                        </div>    
-                    </div>
-                </div>
+                
             </div> 
         </div>
     </div>

@@ -13,3 +13,9 @@ export interface GlobalRole
     id: number,
     name: string
 }
+
+export interface ProjectRole
+{
+  id: number,
+  name: string
+}

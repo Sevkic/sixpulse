@@ -8,5 +8,7 @@
 
         public Task FirstTask { get; set; }
         public Task SecondTask { get; set; }
+
+        public bool deleted { get; set; } = false;
     }
 }

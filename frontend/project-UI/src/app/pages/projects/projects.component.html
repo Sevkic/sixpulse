@@ -7,25 +7,25 @@
     </div>
 
     <div class="header d-flex justify-content-between align-items-center">
-      <div class="filter my-3" style="width: 50%;">
+      <div class="filter my-3" style="width: 49%;">
           <div class="input-group">
               <span class="input-group-text">
                   <mat-icon>search</mat-icon>
               </span>
-              <input type="text" [(ngModel)]="searchTerm" (input)="searchTerm ? openAccordionTab(searchTerm) : resetAccordion()" class="form-control" placeholder="Search...">
+              <input type="text" [(ngModel)]="searchTerm" class="form-control" placeholder="Search...">
           </div>
       </div>
       <div class="float-end">
-          <button mat-flat-button color="primary">+Add projects</button>
+          <button mat-flat-button color="primary" routerLink="newProject">+Add projects</button>
       </div>
   </div>
 
     <div class="row mb-3">
-      <app-detect-filter-expandable-bar-projects (eventEmitter)="receiveDataFromFilter($event)"></app-detect-filter-expandable-bar-projects>
+      <app-detect-filter-expandable-bar-projects (ClearEmitter)="clearTextInput($event)" (eventEmitter)="receiveDataFromFilter($event)"></app-detect-filter-expandable-bar-projects>
     </div>
     
   
-    <p-accordion [multiple]="true" [activeIndex]="activeIndex">
+    <p-accordion [multiple]="true" [activeIndex]="activeIndex" *ngIf="refresh"> <!--da bi se trigger-ovao refresh HTML view-a-->
       <p-accordionTab [headerStyle]="{'text-decoration' : 'none','color' : 'black', 'border' : '1px solid grey'}" *ngFor="let status of statuses; let i = index" header="{{ status.name }}  ({{ getStatusProjectsCount(status.name) }})">
         <p-table [value]="getProjectsByStatus(status.name)" [tableStyle]="{'min-width': '60rem'}">
           <ng-template pTemplate="header">
