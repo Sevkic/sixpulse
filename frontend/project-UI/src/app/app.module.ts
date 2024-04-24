@@ -62,6 +62,7 @@ import { DetectFilterExpandableBarProjectsComponent } from './components/detect-
 import { DropdownModule } from 'primeng/dropdown';
 import { InviteMemberDialogComponent } from './components/invite-member-dialog/invite-member-dialog.component';
 import { NewProjectComponent } from './pages/new-project/new-project.component';
+import { PaginatorModule } from 'primeng/paginator';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { ButtonModule } from 'primeng/button';
 import { ListboxModule } from 'primeng/listbox';
@@ -125,6 +126,8 @@ import { TabViewModule } from 'primeng/tabview';
     FormsModule,
     AccordionModule,
     TableModule,
+    DropdownModule,
+    PaginatorModule
     DropdownModule,
     OverlayPanelModule,
     ButtonModule,
