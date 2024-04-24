@@ -6,29 +6,53 @@
     </div>
   </div>
   <hr>
-  <div class="container">
-    <div class="row">
-      <div class="col-md-4 d-flex justify-content-center">
-        <div class="card" style="width: 18rem;">
-          <div class="card-body">
-            <h5 class="card-title">My Projects</h5>
-            <div class="project-item">
-              <a href="#" class="card-link">Project 1</a>
-            </div>
-            <div class="project-item">
-              <a href="#" class="card-link">Project 2</a>
-            </div>
-            <div class="project-item">
-              <a href="#" class="card-link">Project 3</a>
-            </div>
+  <div class="row">
+    <!-- Leva kolona -->
+    <div class="col-md-2">
+      <div class="card" style="width: 100%;">
+        <div class="card-body">
+          <h5 class="card-title">My Projects</h5>
+          <div class="project-item">
+            <a href="#" class="card-link">Project 1</a>
+          </div>
+          <div class="project-item">
+            <a href="#" class="card-link">Project 2</a>
+          </div>
+          <div class="project-item">
+            <a href="#" class="card-link">Project 3</a>
           </div>
         </div>
       </div>
-      <div class="col-md-8">
-        <app-chart></app-chart>
-      </div>
-      <div class="col-md-4">
-        
+    </div>
+
+    <div class="col-md-8"> <!-- Šira srednja kolona -->
+      <h2 id="title">PROJECT INSIGHTS</h2>
+      <nav>
+        <ul class="list-group" id="navList">
+          <li class="list-group-item" [ngClass]="{ 'active': selectedTab === 'PROJECT PROGRESS' }" (click)="selectTab('PROJECT PROGRESS')">PROJECT PROGRESS</li>
+          <li class="list-group-item" [ngClass]="{ 'active': selectedTab === 'TASK STATUS' }" (click)="selectTab('TASK STATUS')">TASK STATUS</li>
+          <li class="list-group-item" [ngClass]="{ 'active': selectedTab === 'TASK PRIORITY' }" (click)="selectTab('TASK PRIORITY')">TASK PRIORITY</li>
+          <li class="list-group-item" [ngClass]="{ 'active': selectedTab === 'USER TASK LOAD' }" (click)="selectTab('USER TASK LOAD')">USER TASK LOAD</li>
+          <li class="list-group-item" [ngClass]="{ 'active': selectedTab === 'DEAD LINES' }" (click)="selectTab('DEAD LINES')">DEAD LINES</li>
+        </ul>           
+      </nav>
+      <app-chart [chartData]="chartData" [chartTitle]="chartTitle"></app-chart>
+    </div>
+
+    <div class="col-md-2">
+      <div class="card" style="width: 100%;">
+        <div class="card-body">
+          <h5 class="card-title">Recent Activity</h5>
+          <div class="project-item">
+            <a href="#" class="card-link">Activity 1</a>
+          </div>
+          <div class="project-item">
+            <a href="#" class="card-link">Activity 2</a>
+          </div>
+          <div class="project-item">
+            <a href="#" class="card-link">Activity 3</a>
+          </div>
+        </div>
       </div>
     </div>
   </div>

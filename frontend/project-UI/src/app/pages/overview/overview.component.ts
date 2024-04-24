@@ -1,71 +1,42 @@
-import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
-import { Chart, ChartConfiguration } from 'chart.js';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-overview',
   templateUrl: './overview.component.html',
   styleUrls: ['./overview.component.css']
 })
-export class OverviewComponent implements AfterViewInit, OnDestroy {
+export class OverviewComponent {
 
-  @ViewChild('myChart') chartCanvas?: ElementRef<HTMLCanvasElement>;
-  private chart?: Chart;
+  @Input() chartData: number[] = [];
+  @Input() chartTitle: string = '';
 
-  constructor() { }
+  selectedTab: string = 'PROJECT PROGRESS';
 
-  ngAfterViewInit(): void {
-    setTimeout(() => {
-      this.initializeChart();
-    }, 0);
+  constructor() {
+    this.loadChartData('PROJECT PROGRESS');
   }
 
-  ngOnDestroy(): void {
-    if (this.chart) {
-      this.chart.destroy();
+  selectTab(tabName: string) {
+    this.selectedTab = tabName;
+    this.loadChartData(tabName);
+  }
+
+  loadChartData(tabName: string) {
+    if (tabName === 'PROJECT PROGRESS') {
+      this.chartData = [10, 20, 30];
+      this.chartTitle = 'PROJECT PROGRESS';
+    } else if (tabName === 'TASK STATUS') {
+      this.chartData = [5, 15, 25];
+      this.chartTitle = 'TASK STATUS';
+    } else if (tabName === 'TASK PRIORITY') {
+      this.chartData = [8, 18, 28];
+      this.chartTitle = 'TASK PRIORITY';
+    }else if (tabName == 'USER TASK LOAD') {
+      this.chartData = [1, 1, 1];
+      this.chartTitle = 'USER TASK LOAD';
+    }else if (tabName == 'DEAD LINES') {
+      this.chartData = [10 ,15 ,30];
+      this.chartTitle = 'DEAD LINES';
     }
   }
-
-  initializeChart(): void {
-    if (this.chartCanvas) {
-      const ctx = this.chartCanvas.nativeElement.getContext('2d');
-      if (ctx) {
-        const chartConfig: ChartConfiguration = {
-          type: 'bar',
-          data: {
-              labels: ['Red', 'Blue', 'Yellow', 'Green', 'Purple', 'Orange'],
-              datasets: [{
-                  label: '# of Votes',
-                  data: [12, 19, 3, 5, 2, 3],
-                  backgroundColor: [
-                      'rgba(255, 99, 132, 0.2)',
-                      'rgba(54, 162, 235, 0.2)',
-                      'rgba(255, 206, 86, 0.2)',
-                      'rgba(75, 192, 192, 0.2)',
-                      'rgba(153, 102, 255, 0.2)',
-                      'rgba(255, 159, 64, 0.2)'
-                  ],
-                  borderColor: [
-                      'rgba(255, 99, 132, 1)',
-                      'rgba(54, 162, 235, 1)',
-                      'rgba(255, 206, 86, 1)',
-                      'rgba(75, 192, 192, 1)',
-                      'rgba(153, 102, 255, 1)',
-                      'rgba(255, 159, 64, 1)'
-                  ],
-                  borderWidth: 1
-              }]
-          },
-          options: {
-              scales: {
-                  y: {
-                      beginAtZero: true
-                  }
-              }
-          }
-        };
-        this.chart = new Chart(ctx, chartConfig);
-      }
-    }
-  }
-
 }

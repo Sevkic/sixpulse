@@ -1,5 +1,5 @@
 /* MODULES */
-import { NgModule } from '@angular/core';
+import { Input, NgModule } from '@angular/core';
 import { BrowserModule, provideClientHydration } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { MaterialModule } from './material/material.module'; //<-- ovde importovati module iz Angular Material biblioteke
@@ -8,7 +8,7 @@ import { faClock } from '@fortawesome/free-solid-svg-icons';
 import { NgxFileDropModule } from 'ngx-file-drop';
 import { DraggableModule } from './directives/draggable/draggable.module';
 import { OverlayModule } from '@angular/cdk/overlay';
-import { ChartModule } from '@syncfusion/ej2-ng-charts’; 
+import { ChartModule } from 'angular-highcharts';
 
 /* COMPONENTS */
 import { AppComponent } from './app.component';
@@ -100,7 +100,6 @@ import { ChartComponent } from './components/chart/chart.component';
     InviteMemberDialogComponent,
     OverviewComponent,
     ChartComponent,
-
   ],
   imports: [
     CommonModule,
@@ -123,7 +122,7 @@ import { ChartComponent } from './components/chart/chart.component';
     FormsModule,
     AccordionModule,
     TableModule,
-    ChartComponent
+    ChartModule,
   ],
   providers: [
     provideClientHydration(),
