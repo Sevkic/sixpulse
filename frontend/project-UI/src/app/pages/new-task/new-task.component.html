@@ -1,4 +1,4 @@
-
+<app-loader></app-loader>
 <form [formGroup]="newTaskForm" (submit)="addTask()">
     <div class="container-md my-4">
         <div class="row row-cols-2">
@@ -237,85 +237,72 @@
                     </div>
                     
                 </div>
-                <div class="row round-border mt-3 row-cols-1 g-4">
-                    <div class="col my-2">
-                        <h6 class="fw-normal">Depends on:</h6>
-                        <div class="customMultiselect round-border" (click)="showMultiselect(dependsOn)">
-                            &nbsp;
-                            <mat-icon class="expandIcon">expand_more</mat-icon>
-                        </div>
-                        <div class="round-border" style="display: none;" #dependsOn>
-                            <div class="option" *ngFor="let option of dependsOnOptions"
-                                (click)="addDependsOn(option.element)">
-                                <span>{{option.element.title}}</span>
-                                <input type="checkbox" (mouseup)="addDependsOn(option.element)"
-                                    [checked]="option.checked" style="z-index: -1;">
-                            </div>
-                        </div>
-                        <div *ngIf="dependsOnSelected.length > 0">
-                            <mat-chip-set>
-                                <mat-chip-option *ngFor="let task of dependsOnSelected"
-                                    (removed)="removeDependsOn(task)" style="font-size: 13px; height: 25px;">
-                                    {{task.title}}
-                                    <button type="button" matChipRemove>
-                                        <mat-icon>cancel</mat-icon>
-                                    </button>
-                                </mat-chip-option>
-                            </mat-chip-set>
-                        </div>
-                    </div>
-
+                <div class="row my-3 bg-white rounded throw-shade">
                     <div class="col">
-                        <h6 class="fw-normal">Dependent Tasks:</h6>
-                        <div class="customMultiselect round-border" (click)="showMultiselect(dependent)">
-                            &nbsp;
-                            <mat-icon class="expandIcon">expand_more</mat-icon>
-                        </div>
-                        <div class="round-border" style="display: none;" #dependent>
-                            <div class="option" *ngFor="let option of dependentTasksOptions"
-                                (click)="addDependentTasks(option.element)">
-                                <span>{{option.element.title}}</span>
-                                <input type="checkbox" (mouseup)="addDependentTasks(option.element)"
-                                    [checked]="option.checked" style="z-index: -1;">
+                        <h6 class="fw-normal my-3">Blocked by:</h6>
+                    </div>
+                    <div class="col text-end">
+                        <button mat-raised-button class="rounded-pill bg-light-blue my-2 custom-btn" (click)="openAddTaskToBlockedByDialog()" type="button">Add</button>
+                    </div>
+                    <div class="row">
+                        <div class="col">
+                            <div class="list-group">
+                                <ng-container *ngFor="let task of blockedBy">
+                                    <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
+                                        <span  (click)="openTaskToANewTab(task.taskId)" style="cursor: pointer;">{{ task.name}}</span>
+                                        <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteTaskFromBlockingBy(task.taskId)" >delete</mat-icon>
+                                    </div>
+                                </ng-container>
+                                <div *ngIf="blockedBy.length == 0" class="pb-3">
+                                    <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to show!</span>
+                                </div>
                             </div>
-                        </div>
-                        <div *ngIf="dependentTasksSelected.length > 0">
-                            <mat-chip-set>
-                                <mat-chip-option *ngFor="let task of dependentTasksSelected"
-                                    (removed)="removeDependentTasks(task)" style="font-size: 13px; height: 25px;">
-                                    {{task.title}}
-                                    <button type="button" matChipRemove>
-                                        <mat-icon>cancel</mat-icon>
-                                    </button>
-                                </mat-chip-option>
-                            </mat-chip-set>
                         </div>
                     </div>
-
-                    <div class="col mb-4">
-                        <h6 class="fw-normal">Linked tasks:</h6>
-                        <div class="customMultiselect round-border" (click)="showMultiselect(linkedTasks)">
-                            &nbsp;
-                            <mat-icon class="expandIcon">expand_more</mat-icon>
-                        </div>
-                        <div class="round-border" style="display: none;" #linkedTasks>
-                            <div class="option" *ngFor="let option of linkedTasksOptions"
-                                (click)="addLinkedTasks(option.element)">
-                                <span>{{option.element.title}}</span>
-                                <input type="checkbox" (mouseup)="addLinkedTasks(option.element)"
-                                    [checked]="option.checked" style="z-index: -1;">
+                </div>
+                <div class="row my-3 bg-white rounded throw-shade">
+                    <div class="col">
+                        <h6 class="fw-normal my-3">Blocking:</h6>
+                    </div>
+                    <div class="col text-end">
+                        <button mat-raised-button class="rounded-pill bg-light-blue my-2 custom-btn" (click)="openAddTaskToBlockDialog()" type="button">Add</button>
+                    </div>
+                    <div class="row">
+                        <div class="col">
+                            <div class="list-group">
+                                <ng-container *ngFor="let task of blockingTasks">
+                                    <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
+                                        <span (click)="openTaskToANewTab(task.taskId)" style="cursor: pointer;">{{ task.name}}</span>
+                                        <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteTaskFromBlocking(task.taskId)" >delete</mat-icon>
+                                    </div>
+                                </ng-container>
+                                <div *ngIf="blockingTasks.length == 0" class="pb-3">
+                                    <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to show!</span>
+                                </div>
                             </div>
                         </div>
-                        <div *ngIf="linkedTasksSelected.length > 0">
-                            <mat-chip-set>
-                                <mat-chip-option *ngFor="let task of linkedTasksSelected"
-                                    (removed)="removeLinkedTasks(task)" style="font-size: 13px; height: 25px;">
-                                    {{task.title}}
-                                    <button type="button" matChipRemove>
-                                        <mat-icon>cancel</mat-icon>
-                                    </button>
-                                </mat-chip-option>
-                            </mat-chip-set>
+                    </div>
+                </div>
+                <div class="row my-3 bg-white rounded throw-shade">
+                    <div class="col">
+                        <h6 class="fw-normal my-3">Linked:</h6>
+                    </div>
+                    <div class="col text-end">
+                        <button mat-raised-button class="rounded-pill bg-light-blue my-2 custom-btn" (click)="openAddTaskToLinkDialog()" type="button">Add</button>
+                    </div>
+                    <div class="row">
+                        <div class="col">
+                            <div class="list-group">
+                                <ng-container *ngFor="let task of linkedTasks">
+                                    <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
+                                        <span (click)="openTaskToANewTab(task.taskId)" style="cursor: pointer;">{{ task.name}}</span>
+                                        <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteTaskFromLinked(task.taskId)" >delete</mat-icon>
+                                    </div>
+                                </ng-container>
+                                <div *ngIf="linkedTasks.length == 0" class="pb-3">
+                                    <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to show!</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
