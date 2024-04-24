@@ -75,7 +75,7 @@ export class TaskService {
 
   //https://localhost:5002/api/Todos/3/todos/2
   deleteTodo(taskId: number, todoId: number): Observable<any> {
-    return this.http.delete<any>(this.baseUrl + "/Todos/" + todoId + "/todos/" + taskId);
+    return this.http.put<any>(this.baseUrl + "/Todos/" + todoId + "/todos/" + taskId, {});
   }
   
   // https://localhost:5002/api/Task/tasks/3/priority
@@ -179,7 +179,7 @@ export class TaskService {
 
    // http://localhost:5002/api/Attachment/3
     deleteAttachment(AttachmentId: number) : Observable<any>{
-    return this.http.delete<any>(this.baseUrl + "/Attachment/" + AttachmentId);
+    return this.http.put<any>(this.baseUrl + "/Attachment/delete/" + AttachmentId, {});
   }
 
 

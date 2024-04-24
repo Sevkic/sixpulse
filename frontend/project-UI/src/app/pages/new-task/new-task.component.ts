@@ -19,6 +19,7 @@ import { LoadingService } from '../../services/loading.service';
 import { AddBlockedByTaskDialogComponent } from '../../components/dialogs/add-blocked-by-task-dialog/add-blocked-by-task-dialog.component';
 import { AddBlockingTaskDialogComponent } from '../../components/dialogs/add-blocking-task-dialog/add-blocking-task-dialog.component';
 import { AddLinkedTaskDialogComponent } from '../../components/dialogs/add-linked-task-dialog/add-linked-task-dialog.component';
+import { NewTodoDialogComponent } from '../../components/dialogs/new-todo-dialog/new-todo-dialog.component';
 
 
 @Component({
@@ -137,12 +138,10 @@ export class NewTaskComponent implements OnInit{
     this.addTaskRequest.title = this.newTaskForm.value.title ?? "";
     this.addTaskRequest.description = this.newTaskForm.value.description ?? "";
     this.addTaskRequest.toDos = this.todos ?? [];
-    this.addTaskRequest.urls = this.newTaskForm.value.urls ?? [];
     this.addTaskRequest.blockedBy = this.blockedBy.map(task => task.taskId);
     this.addTaskRequest.blocking = this.blockingTasks.map(task => task.taskId);
     this.addTaskRequest.linked = this.linkedTasks.map(task => task.taskId);   
     this.addTaskRequest.assignees = this.members.map(member => member.userId);
-    this.addTaskRequest.responsibleId = this.newTaskForm.value.responsible ?? 0;
     this.addTaskRequest.startTime = this.newTaskForm.value.startDate ? new Date(this.newTaskForm.value.startDate) : null;
     this.addTaskRequest.endTime = this.newTaskForm.value.endDate ? new Date(this.newTaskForm.value.endDate) : null;
 
@@ -150,9 +149,9 @@ export class NewTaskComponent implements OnInit{
     this.addTaskRequest.statusId = this.newTaskForm.value.statusId ?? null;
     this.addTaskRequest.subproject = this.newTaskForm.value.subproject;
     if(this.addTaskRequest.subproject)
-      {
-        this.addTaskRequest.projectId = this.addTaskRequest.subproject;
-      }
+    {
+      this.addTaskRequest.projectId = this.addTaskRequest.subproject;
+    }
 
     //this.loadingService.showLoader();
     this.taskService.addTaskToProject(this.addTaskRequest).subscribe(
@@ -162,6 +161,7 @@ export class NewTaskComponent implements OnInit{
         this.projectService.notifyAboutNewTask(response.taskId);
         this.router.navigate(['projects/project/'+this.projectId]);
         this.toastr.success('New task added successfully!', 'Success');
+        this.uploadFiles(response.taskId);
       },
       error: (response) => {
         console.error('Greška prilikom dodavanja zadatka:', response);
@@ -177,17 +177,20 @@ export class NewTaskComponent implements OnInit{
   /* TODOS */
   public todos: string[] = [];
 
-  public addToDo(input:HTMLInputElement, todo: string)
+  deleteTodo(index: number)
   {
-    if(todo.trim().length > 0)
-      this.todos.push(todo);
-    input.value = "";
+    this.todos.splice(index, 1);
   }
 
-  public removeToDo(todo: string)
-  {
-    let index = this.todos.indexOf(todo);
-    this.todos.splice(index, 1);
+  openAddTodoDialog(): void {
+    const dialogRef = this.dialog.open(NewTodoDialogComponent);
+  
+    dialogRef.afterClosed().subscribe(result => {
+      if(result && result.todo != '')
+      {
+        this.todos.push(result.todo);
+      }
+    });
   }
 
   /* DRAG AND DROP */
@@ -240,6 +243,35 @@ export class NewTaskComponent implements OnInit{
     }
 
     return fileArray;
+  }
+
+  uploadFiles(taskId: number)
+  {
+    for (const droppedFile of this.files) 
+      {
+        if (droppedFile.fileEntry.isFile) 
+        {
+          const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
+          fileEntry.file((file: File) => 
+          {
+            console.log(droppedFile.relativePath, file);
+            this.taskService.uploadTaskFile(taskId, file).subscribe(
+              { 
+                next: (response) => {
+                console.log('File succesfully uploaded');
+              },
+              error: (response) => {
+                console.error('File succesfully uploaded', response);
+              }}
+            );
+          });
+        } 
+        else 
+        {
+          const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
+          console.log(droppedFile.relativePath, fileEntry);
+        }
+      }
   }
 
   openAddMemberToTaskDialog(): void {

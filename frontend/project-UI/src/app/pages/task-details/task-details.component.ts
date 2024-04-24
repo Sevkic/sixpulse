@@ -267,16 +267,28 @@ export class TaskDetailsComponent implements OnInit{
     });
   
     dialogRef.afterClosed().subscribe(result => {
-      this.taskService.getTaskTodos(this.taskId).subscribe(
-        {
-          next: (todos) => {
-            this.todos = todos;
+      if(result && result.todo != '')
+      {
+        this.taskService.addTodoToTask(this.taskId, result.todo).subscribe({
+          next: (response: any) => {
+            this.toastr.success('Successfully added todo');
+            this.taskService.getTaskTodos(this.taskId).subscribe(
+              {
+                next: (todos) => {
+                  this.todos = todos;
+                },
+                error: (response) => {
+                  console.log(response);
+                }
+              }
+            );
           },
-          error: (response) => {
-            console.log(response);
+          error: (error) => {
+            this.toastr.error('Failed to add todo');
+            console.error('Error occurred while adding todo:', error);
           }
-        }
-      );
+        });
+      }
     });
   }
 

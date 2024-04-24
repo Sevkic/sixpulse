@@ -29,35 +29,35 @@
                     </div>
                 </div>
                 <div class="row my-3">
-                    <h6 class="fw-normal">To-Do:</h6>
-
-                    <div class="row p-0  mx-auto">
-                        <div class="col-11">
-                            <input type="text" class="round-border" style="width: 100%; " #newTodo>
+                    <div class="row row-cols-2 my-2">
+                        <div class="col">
+                            <h6 class="fw-normal">To-Dos</h6>
                         </div>
-                        <div class="col-1">
-                            <button type="button" class="round-border" (click)="addToDo(newTodo, newTodo.value);"
-                                id="addTodoBtn">
-                                <mat-icon class="checkIcon">
-                                    check
-                                </mat-icon>
-                            </button>
+                        <div class="col p-0">
+                            <button mat-raised-button class="float-end rounded-pill throw-shade bg-light-blue" (click)="openAddTodoDialog()" type="button">Add subtask</button>
                         </div>
                     </div>
-
-                    <div class="row p-0  mx-auto" *ngFor="let item of todos">
-                        <div class="col-11">
-                            <textarea type="text" class="round-border" id="addedTodoTextarea" #todo value="{{item}}"
-                                disabled></textarea>
-                        </div>
-                        <div class="col-1">
-                            <button type="button" class="round-border" (click)="removeToDo(todo.value)"
-                                id="removeTodoBtn">
-                                <mat-icon class="cancelIcon">close</mat-icon>
-                            </button>
+                    <div class="row mx-auto">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover throw-shade">
+                              <thead>
+                                <tr>
+                                  <th class="fw-normal">Description</th>
+                                  <th style="width: 5%;" class="fw-normal">Actions</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <tr *ngFor="let todo of todos; index as i">
+                                  <td>{{ todo }}</td>
+                                  <td style="text-align: center; cursor: pointer;" (click)="deleteTodo(i)" ><mat-icon>delete</mat-icon></td>
+                                </tr>
+                                <tr *ngIf="todos.length == 0">
+                                    <td colspan="4" style="color: rgb(179, 179, 179); text-align: center;">No todos to show :(</td>
+                                </tr>
+                              </tbody>
+                            </table>
                         </div>
                     </div>
-
                 </div>
                 <div class="row my-3">
                     <div class="row">

@@ -20,7 +20,7 @@ namespace project_api.Controllers
         }
 
         [HttpPut]
-        [Route("/delete/{Id:long}")]
+        [Route("delete/{Id:long}")]
         public async Task<IActionResult> Delete([FromRoute] long Id)
         {
             bool response = await _attachmentService.Delete(Id);
