@@ -65,6 +65,8 @@ import { NewProjectComponent } from './pages/new-project/new-project.component';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { ButtonModule } from 'primeng/button';
 import { ListboxModule } from 'primeng/listbox';
+import { TabViewModule } from 'primeng/tabview';
+
 
 @NgModule({
   declarations: [
@@ -126,7 +128,8 @@ import { ListboxModule } from 'primeng/listbox';
     DropdownModule,
     OverlayPanelModule,
     ButtonModule,
-    ListboxModule
+    ListboxModule,
+    TabViewModule
   ],
   providers: [
     provideClientHydration(),

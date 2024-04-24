@@ -11,13 +11,29 @@
         <button (click)="echo()">Echo</button>
         <p *ngFor="let m of messages">{{m}}</p> -->
 
-        <p-overlayPanel #op>
-            <p-listbox [options]="notifications" [style]="{'width':'15rem'}" [listStyle]="{'max-height': '220px'}" [(ngModel)]="selectedNotification">
-                <ng-template let-notification pTemplate="item">
-                  <div>{{ notification.title }}</div>
-                </ng-template>
-              </p-listbox>
+        <p-overlayPanel #op class="bootstrap-overlay-panel">
+            <p-tabView class="bootstrap-tab-view">
+                <p-tabPanel header="Viewed">
+                    <ul class="notification-list">
+                        <li *ngFor="let notification of ViewedNotifications" class="notification-item">
+                          <div class="notification-content">
+                            {{ notification.title }}
+                          </div>
+                        </li>
+                      </ul>
+                </p-tabPanel>
+                <p-tabPanel header="Not Viewed">
+                    <ul class="notification-list">
+                        <li *ngFor="let notification of ViewedNotifications" class="notification-item">
+                          <div class="notification-content">
+                            {{ notification.title }}
+                          </div>
+                        </li>
+                      </ul>
+                </p-tabPanel>
+            </p-tabView>
         </p-overlayPanel>
+        
 
         <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
             <div class="d-flex w-100" style="margin-left: 10px;">
