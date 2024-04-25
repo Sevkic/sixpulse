@@ -1,29 +1,18 @@
 <div class="bar-content">
     <div class="row">
-        <div class="col-md-6">
+        <div class="col-md-4">
             <div class="input-group mb-3">
                 <span class="input-group-text">Start Date</span>
                 <input type="date" class="form-control" aria-label="startDate" [(ngModel)]="startdate">
             </div>
         </div>
-        <div class="col-md-6">
-            <div class="input-group mb-3">
-                <span class="input-group-text">Status</span>
-                <select class="form-select" aria-label="status" [(ngModel)]="status">
-                    <option value="0">All</option>
-                    <option value="{{status.id}}" *ngFor="let status of statuses">{{status.name}}</option>
-                </select>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6">
+        <div class="col-md-4">
             <div class="input-group mb-3">
                 <span class="input-group-text">End Date</span>
                 <input type="date" class="form-control" aria-label="endDate" [(ngModel)]="enddate">
             </div>
         </div>
-        <div class="col-md-6">
+        <div class="col-md-4">
             <div class="input-group mb-3">
                 <span class="input-group-text">Project Manager</span>
                 <select class="form-select" aria-label="status" [(ngModel)]="managerId">
@@ -34,10 +23,10 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-md-12 d-flex justify-content-end">
+        <div class="col d-flex justify-content-end">
             <div class="button-group">
-                <a class="btn btn-secondary me-2" (click)="clearFilters()">CLEAR</a>
-                <a class="btn btn-primary" (click)="applyFilters()">APPLY FILTERS</a>
+                <button mat-raised-button class="rounded-pill me-2" (click)="clearFilters()">CLEAR</button>
+                <button mat-raised-button class="rounded-pill bg-light-gray" (click)="applyFilters()">APPLY FILTERS</button>
             </div>
         </div>
     </div>
