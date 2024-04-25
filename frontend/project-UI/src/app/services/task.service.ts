@@ -203,4 +203,8 @@ export class TaskService {
   {
     return this.http.get<ITask[]>(this.baseUrl + "/TaskStatus/project/"+ projecId +"/statuses");
   }
+  getAllTaskForUser(userId: number)
+  {
+    return this.http.get<ITask[]>(this.baseUrl + "/Task/user/" + userId + "/tasks");
+  }
 }

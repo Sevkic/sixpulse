@@ -7,20 +7,14 @@
   </div>
   <hr>
   <div class="row">
-    <!-- Leva kolona -->
     <div class="col-md-2">
       <div class="card" style="width: 100%;">
         <div class="card-body">
           <h5 class="card-title">My Projects</h5>
           <ul id="project-list">
-            <li *ngFor="let project of projects">
+            <li *ngFor="let project of projects" (click)="loadProjectData(project.id)">
               <div class="project-item">
-                  <div class="info-left">
                     {{project.name}}
-                  </div>
-                  <div class="info-right">
-                    Remaining Hours: {{ calculateRemainingHours(project.deadline) }}
-                  </div>
               </div>
               <hr>
             </li>
@@ -29,7 +23,7 @@
       </div>
     </div>
 
-    <div class="col-md-8"> <!-- Šira srednja kolona -->
+    <div class="col-md-8"> 
       <h2 id="title">PROJECT INSIGHTS</h2>
       <nav>
         <ul class="list-group" id="navList">
@@ -68,4 +62,3 @@
   </div>
 </div>
 
-<button (click)="getAllTaskFromProject(1)">Klikni me</button>
