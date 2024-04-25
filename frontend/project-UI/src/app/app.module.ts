@@ -65,6 +65,11 @@ import { NewProjectComponent } from './pages/new-project/new-project.component';
 import { PaginatorModule } from 'primeng/paginator';
 import { TaskAddedDialogComponent } from './components/task-added-dialog/task-added-dialog.component'; 
 
+import { OverlayPanelModule } from 'primeng/overlaypanel';
+import { ButtonModule } from 'primeng/button';
+import { ListboxModule } from 'primeng/listbox';
+import { TabViewModule } from 'primeng/tabview';
+
 
 @NgModule({
   declarations: [
@@ -124,9 +129,14 @@ import { TaskAddedDialogComponent } from './components/task-added-dialog/task-ad
     FormsModule,
     AccordionModule,
     TableModule,
+    PaginatorModule,
     DropdownModule,
     PaginatorModule,
     MatDialogModule,
+    OverlayPanelModule,
+    ButtonModule,
+    ListboxModule,
+    TabViewModule
   ],
   providers: [
     provideClientHydration(),

@@ -601,7 +601,7 @@ namespace project_api.Repository
                 start = new DateTimeOffset(t.StartTime).ToUnixTimeSeconds(),
                 end = new DateTimeOffset(t.EndTime).ToUnixTimeSeconds(),
                 group_id = t.Project.Id.ToString(),
-                links = t.BlockedTasks.Select(lt => lt.ToTaskId.ToString()).ToArray(),
+                //links = t.BlockedTasks.Select(lt => lt.ToTaskId.ToString()).ToArray(),
                 progress = (float?)(t.Todos.Count(todo => todo.Checked) / (float)t.Todos.Count())
             })
             .ToListAsync();

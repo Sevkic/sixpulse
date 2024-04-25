@@ -106,7 +106,7 @@ export class PeopleComponent implements OnInit{
     const dialogRef = this.dialog.open(AddUserDialogComponent)
     
     dialogRef.afterClosed().subscribe(result => {
-      this.userService.getAllUsers().subscribe(
+      this.userService.getAllUsers(this.searchQuery,this.pageNumber,this.pageSize).subscribe(
         {
           next: (users) => {
             this.users = users;
