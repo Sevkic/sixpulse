@@ -86,7 +86,7 @@ const routes: Routes = [
   {
     path: "landing",
     component: LandingComponent,
-    data: { title: "Landing page" }
+    data: { title: "Landing" }
   },
   {
     path: "login",

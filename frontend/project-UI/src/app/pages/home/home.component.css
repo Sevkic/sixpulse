@@ -10,7 +10,6 @@
 .wrapper {
     /*This part is important for centering*/
     display: grid;
-    margin-top: 15px;
     place-items: left;
 }
 

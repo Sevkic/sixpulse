@@ -1,6 +1,15 @@
 <app-loader></app-loader>
 <form [formGroup]="newTaskForm" (submit)="addTask()">
-    <div class="container-fluid px-5 my-4">
+    <div class="container-fluid px-5">
+        <div class="breadcrumb">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a routerLink="../../">Projects</a></li>
+                    <li class="breadcrumb-item"><a routerLink="../../{{projectId}}">Project <i>{{projectId}}</i></a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Create new task</li>
+                </ol>
+            </nav>
+        </div>
         <div class="row row-cols-2">
             <div class="col">
                 <h3 class="fw-light">New Task</h3>

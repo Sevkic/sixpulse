@@ -1,6 +1,13 @@
 <app-loader></app-loader>
 <div class="body-home-page">
-    <div class="container-fluid px-5 my-4">
+    <div class="container-fluid px-5">
+        <div class="breadcrumb">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item active" aria-current="page">Home</li>
+                </ol>
+            </nav>
+        </div>
         <div class="wrapper">
             <div class="typing-demo">
                 Welcome {{ currentUser?.firstName }} {{ currentUser?.lastName }}!

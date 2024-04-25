@@ -1,6 +1,15 @@
 
 <app-loader></app-loader>
-<div class="container-fluid px-5 my-4">
+<div class="container-fluid px-5">
+    <div class="breadcrumb">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a routerLink="../../">Projects</a></li>
+                <li class="breadcrumb-item"><a routerLink="../../../../../projects">Project <i>project name</i></a></li>
+                <li class="breadcrumb-item active" aria-current="page">Task <i>{{task?.name}}</i></li>
+            </ol>
+        </nav>
+    </div>
     <div class="row row-cols-2">
         <div class="col">
             <h3 class="fw-light">{{task?.name}}</h3>
