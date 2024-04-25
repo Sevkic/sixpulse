@@ -13,6 +13,7 @@ import { concat } from 'rxjs';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { IProjectTaskStatus } from '../../models/task.model';
+import { LoadingService } from '../../services/loading.service';
 
 @Component({
   selector: 'app-new-project',
@@ -46,11 +47,17 @@ export class NewProjectComponent implements OnInit{
   public subprojects: [] = [];
   alreadyExistsError: boolean = false;
 
-  constructor(private projectService: ProjectService, private userService: UserService, public matDialog: MatDialog, private router: Router, private toastr: ToastrService){
+  constructor(private projectService: ProjectService, 
+    private userService: UserService, 
+    public matDialog: MatDialog, 
+    private router: Router, 
+    private toastr: ToastrService,
+    private loadingService : LoadingService){
   }
 
   public ngOnInit()
   { 
+    this.loadingService.showLoader();
     this.userService.GetAllProjectRoles().subscribe(
       {
         next: (roles) =>
@@ -64,6 +71,7 @@ export class NewProjectComponent implements OnInit{
         }
       }
     )
+    this.loadingService.hideLoader();
   }
 
   projectId: number = 0;
@@ -77,9 +85,10 @@ export class NewProjectComponent implements OnInit{
     this.addProjectRequest.deadline = this.newProjectForm.value.endDate ?? "";
 
     console.log("ADD PROJECT REQUEST: ", this.addProjectRequest);
+    this.loadingService.showLoader();
     this.projectService.createNewProject(this.addProjectRequest).subscribe(
       {
-        next: (project: NewProjectReturn) => {
+        next: async (project: NewProjectReturn) => {
           console.log(project);
           this.projectId = project.id;
 
@@ -98,8 +107,11 @@ export class NewProjectComponent implements OnInit{
           this.addMembers();
           this.addStatuses();
 
+          await this.delay(500);
+          
           this.projectService.notifyAboutNewProject(this.projectId);
           this.router.navigate(['/projects']);
+          //this.loadingService.hideLoader();
           this.toastr.success('Project successfully added! :)');
         },
         error: (response) => {
@@ -110,6 +122,10 @@ export class NewProjectComponent implements OnInit{
         }
       }
     );
+  }
+
+  delay(ms: number) {
+    return new Promise( resolve => setTimeout(resolve, ms) );
   }
 
   addMembers()
@@ -131,9 +147,10 @@ export class NewProjectComponent implements OnInit{
 
   addStatuses()
   {
-    this.taskStatuses = this.taskStatuses.concat(this.defaultStatuses);
+    let taskStatuses2 = [];
+    taskStatuses2 = this.taskStatuses.concat(this.defaultStatuses);
 
-    for(let status of this.taskStatuses)
+    for(let status of taskStatuses2)
     {
       this.projectService.addTaskStatusToProject(this.projectId, status).subscribe(
         {
