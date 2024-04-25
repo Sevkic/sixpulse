@@ -8,7 +8,7 @@ namespace project_api.Interfaces.RepositoryInterface
     {
 
         // TASK FUNCTIONS
-
+        Models.Task GetTaskById(long taskId);
         Task<List<Models.Task>> GetAllTasksForUserAsync(long UserId, string? filterName, int pageNumber = 1, int pageSize = 1000);
         public Task<Models.Task> GetByIdAsync(long Id);
         public Task<Models.Task>? UpdateAsync(long Id, Models.Task task);

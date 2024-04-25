@@ -24,6 +24,11 @@ namespace project_api.Repository
             _projectService = projectService;
         }
 
+        public Models.Task GetTaskById(long taskId)
+        {
+            return _dataContext.Tasks.Where(t => t.TaskId == taskId).First();
+        }
+
         // TASK FUNCTIONS
 
         public async Task<List<Models.Task>> GetAllTasksForUserAsync(long UserId, string? filterName, int pageNumber = 1, int pageSize = 1000)

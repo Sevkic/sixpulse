@@ -3,6 +3,7 @@ using project_api.Interfaces.RepositoryInterface;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
 using project_api.Models.DTOs;
+using project_api.Models.userEntity;
 using project_api.Repository;
 using System.Threading.Tasks;
 
@@ -13,12 +14,14 @@ namespace project_api.Services
         private readonly ITaskRepository _taskRepository;
         private readonly ITodoRepository _todoRepository;
         private readonly IUserActivityService _userActivityService;
+        private readonly IUserService _userService;
 
-        public TaskService(ITaskRepository taskRepository, ITodoRepository todoRepository, IUserActivityService userActivityService)
+        public TaskService(ITaskRepository taskRepository, ITodoRepository todoRepository, IUserActivityService userActivityService, IUserService userService)
         {
-            this._taskRepository = taskRepository;
-            this._todoRepository = todoRepository;
+            _taskRepository = taskRepository;
+            _todoRepository = todoRepository;
             _userActivityService = userActivityService;
+            _userService = userService;
         }
 
         //TASK FUNCTIONS
@@ -40,6 +43,9 @@ namespace project_api.Services
 
         public async Task<bool> AddTodoToTask(long taskId, string todoDescription)
         {
+            UserActivity userActivity = new UserActivity();
+            userActivity.User = _userService.getUserByUsername(_userService.GetUserDetails().Username);
+            userActivity.Text = userActivity.User.Username + " added Todo to task " + _taskRepository.GetTaskById(taskId).Name;
             return await _taskRepository.AddTodoToTask(taskId,todoDescription);
         }
 
