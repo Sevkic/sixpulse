@@ -8,15 +8,18 @@
         </div>
         <div class="your-task-and-search-bar">
             <div class="your-tasks">
-                <h5 class="fw-light">Your Tasks</h5>
+                <h3 class="fw-light">Your Tasks</h3>
             </div>
+            
             <div class="searchbar">
-                <form class="d-flex" #searchForm="ngForm">
-                    <input class="form-control me-2" type="search" placeholder="Search task by title"
+                <form class="d-flex input-group" #searchForm="ngForm">
+                    <span class="input-group-text">
+                        <mat-icon>search</mat-icon>
+                    </span>
+                    <input class="form-control me-2" type="search" placeholder="Search tasks by title"
                         aria-label="Search" [(ngModel)]="searchTerm" name="searchTerm" (input)="filterTasks()">
                 </form>
             </div>
-
         </div>
         <div class="boxes">
             <div class="past-due task-boxes throw-shade" [class.selected-box]="isBoxSelected('past-due')"
@@ -55,14 +58,14 @@
                             {{ getTaskStatus(task).status }}
                         </div>
                         <div class="task-view">
-                            <button (click)="viewTask(task.taskId)" class="task-view-button">View</button>
+                            <button mat-raised-button (click)="viewTask(task.taskId)" class="rounded-pill task-view-button">view</button>
                         </div>
                     </div>
                 </ng-container>
             </ng-container>
             <ng-template #noTasks>
                 <div class="no-tasks-message">
-                    There are no tasks available!
+                    No tasks to show!
                 </div>
             </ng-template>
         </div>

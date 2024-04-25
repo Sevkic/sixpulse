@@ -112,8 +112,16 @@
     background-color: white;
 }
 
+.task-bar:nth-child(even):hover {
+    background-color: rgb(209, 209, 209);
+}
+
 .task-bar:nth-child(odd) {
     background-color: #D6E0E6;
+}
+
+.task-bar:nth-child(odd):hover {
+    background-color: #adbac2;
 }
 
 .task-name {
@@ -147,10 +155,11 @@
 
 .task-view-button {
     background-color: #F6AE2D;
-    text-transform: uppercase;
-    font-size: 13px;
-    border: none;
     cursor: pointer;
+    /*font-family: monospace;*/
+    font-variant: small-caps;
+    font-size: 0.9em;
+    height: 2em;
 }
 
 .task-subproject a {
@@ -159,16 +168,16 @@
 }
 
 .no-tasks-message {
-    font-size: 20px;
-    font-weight: bold;
-    color: #FF0000;
+    font-size: larger;
+    /*font-weight: bold;*/
+    color: #a1a1a1;
     padding-top: 20px;
-    border-top: 1px solid #86BBD8;
+    /*border-top: 1px solid #86BBD8;*/
     margin-top: 20px;
 }
 
 .your-task-and-search-bar {
-    margin-top: 50px;
+    margin-top: 20px;
     display: flex;
     width: 100%;
     justify-content: space-between;
