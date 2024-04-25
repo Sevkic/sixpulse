@@ -62,6 +62,7 @@ import { DetectFilterExpandableBarProjectsComponent } from './components/detect-
 import { DropdownModule } from 'primeng/dropdown';
 import { InviteMemberDialogComponent } from './components/invite-member-dialog/invite-member-dialog.component';
 import { NewProjectComponent } from './pages/new-project/new-project.component';
+import { PaginatorModule } from 'primeng/paginator';
 import { TaskAddedDialogComponent } from './components/task-added-dialog/task-added-dialog.component'; 
 
 
@@ -124,7 +125,7 @@ import { TaskAddedDialogComponent } from './components/task-added-dialog/task-ad
     AccordionModule,
     TableModule,
     DropdownModule,
-    DraggableModule,
+    PaginatorModule,
     MatDialogModule,
   ],
   providers: [

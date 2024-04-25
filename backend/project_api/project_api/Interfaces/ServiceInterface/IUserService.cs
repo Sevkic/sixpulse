@@ -12,11 +12,12 @@ namespace project_api.Interfaces.ServiceInterface
         Task<GlobalRole> GetGlobal(long roleId);
         void UpdateUserInfo(UserDetailsDTO dto);
         UserDetailsDTO GetUserDetails();
+        Task<int> numberOfUsers();
         Task<bool> ChangeUserPassword(string username, string newPassword);
         User getUserByUsername(string username);
         List<User> getAllProjectManagers();
 
-        List<User> GetAllUsers();
+        List<User> GetAllUsers(string? filterQuery = null, int pageNumber = 1, int pageSize = 1000);
         List<User> GetUsersNotOnProject(long projectId);
         List<User> GetUsersNotOnTask(long projectId, long taskId);
         bool deleteUser(long userId);

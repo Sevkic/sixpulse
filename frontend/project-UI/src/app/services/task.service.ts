@@ -15,6 +15,11 @@ export class TaskService {
 
   constructor(private http: HttpClient) { }
 
+  getResponsibleImage(id:number) : Observable<any>
+  {
+    return this.http.get<any>(this.baseUrl+"/Attachment/"+id)
+  }
+
   getTaskById(id: number) : Observable<TaskDto>
   {
     return this.http.get<TaskDto>(this.baseUrl + "/Task/tasks/" + id)

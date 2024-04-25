@@ -60,17 +60,21 @@ namespace project_api.Repository
             _context.SaveChanges();
         }
 
-        public List<User> GetAllUsers()
+        public List<User> GetAllUsers(string? filterQuery = null, int pageNumber = 1, int pageSize = 1000)
         {
-            var users = _context.User.Where(u => u.deleted == false).ToList();
+            IQueryable<User> query = _context.User;
+            //var users = _context.User.Where(u => u.deleted == false).ToList();
 
-            if(users == null)
+            if (!string.IsNullOrWhiteSpace(filterQuery))
             {
-                return null;
+                query = query.Where(x => (x.FirstName + " " + x.LastName).Contains(filterQuery));
             }
+
+            var users = query.Skip((pageNumber - 1) * pageSize).Take(pageSize).ToList();
 
             return users;
         }
+
 
         public List<User> GetUsersNotOnProject(long projectId)
         {
@@ -128,6 +132,11 @@ namespace project_api.Repository
             }
 
             return users;
+        }
+
+        public Task<int> numberOfUsers()
+        {
+            return _context.User.CountAsync();
         }
 
         public bool deleteUser(long userId)
