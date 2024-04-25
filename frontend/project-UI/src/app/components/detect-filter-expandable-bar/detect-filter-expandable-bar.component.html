@@ -1,5 +1,5 @@
 <p-accordion [activeIndex]="expanded ? 0 : -1" (onTabChange)="toggleExpand($event)">
-    <p-accordionTab header="Filter" [headerStyle]="{'text-decoration' : 'none','color' : 'black', 'border' : '1px solid grey'}" [selected]="expanded">
+    <p-accordionTab header="Filter" [headerStyle]="{'text-decoration' : 'none','color' : 'black', 'border' : '1px solid transparent', 'font-weight': 'normal'}" [selected]="expanded">
         <div class="bar-content">
             <div class="input-group" *ngFor="let input of config?.inputs; let i = index" [class]="'item-' + i">
                 <label [for]="input.label">{{ input.label }}:</label>

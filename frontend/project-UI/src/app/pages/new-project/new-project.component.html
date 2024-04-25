@@ -14,8 +14,8 @@
                 <h3 class="fw-light">New Project</h3>
             </div>
             <div class="col">
-                <button mat-flat-button id="createTaskBtn" type="submit" *ngIf="newProjectForm.valid">Create Project</button>
-                <button mat-flat-button id="createTaskBtn" type="submit" *ngIf="!newProjectForm.valid"
+                <button mat-raised-button id="createTaskBtn" class="border-0 rounded-pill" type="submit" *ngIf="newProjectForm.valid">Create Project</button>
+                <button mat-raised-button id="createTaskBtn" class="border-0 rounded-pill" type="submit" *ngIf="!newProjectForm.valid"
                     disabled="true">Create Project</button>
             </div>
         </div>

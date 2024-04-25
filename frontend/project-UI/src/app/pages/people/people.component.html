@@ -12,7 +12,7 @@
                 <h3 class="fw-light">People</h3>
             </div>
             <div class="col" style="text-align: right;">
-                <button mat-flat-button class="rounded-pill bg-light-blue  custom-btn" (click)="openDialog()" type="button">+Add</button>
+                <button mat-raised-button class="rounded-pill bg-light-blue  custom-btn" (click)="openDialog()" type="button">+Add</button>
             </div>
         </div>
     </div>
@@ -51,7 +51,7 @@
                         <td>{{user.email}}</td>
                         <td>{{globalRoleName(user.globalRoleId)}}</td>
                         <td class="text-center">
-                            <button class="bg-yellow rounded-pill" mat-flat-button routerLink="details">
+                            <button class="bg-yellow rounded-pill" mat-raised-button routerLink="details">
                                 VIEW
                             </button>
                         </td>
