@@ -1,7 +1,7 @@
 import { DialogRef } from '@angular/cdk/dialog';
 import { Component, Inject } from '@angular/core';
 import { TaskService } from '../../../services/task.service';
-import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { ToastrService } from 'ngx-toastr';
 import { TaskMember } from '../../../models/task.model';
 
@@ -25,7 +25,7 @@ export class AddMemberToTaskDialogComponent {
   members: TaskMember[];
 
   constructor(
-    public dialogRef: DialogRef<AddMemberToTaskDialogComponent>,
+    public dialogRef: MatDialogRef<number[]>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private toastr: ToastrService,
     private taskService: TaskService,
@@ -56,25 +56,16 @@ export class AddMemberToTaskDialogComponent {
   }
 
   addMembers() {
+    let newMembers: number[] = [];
     this.membersWithCheckStatus.map((newMember) => {
 
       if (newMember.checked == false)
         return
-
-      if (this.data.taskId !== undefined) {
-        this.taskService.addMemberToTask(newMember.id, this.data.taskId).subscribe({
-          next: (response: any) => {
-            this.toastr.success('User successfully added to task');
-            this.dialogRef.close();
-          },
-          error: (error) => {
-            this.toastr.error('Failed to user to task');
-            console.error('Error occurred while adding user to task:', error);
-          }
-        });
-
-      }
+      
+      newMembers.push(newMember.id);
     })
+    console.log("DIALOG: ", newMembers);
+    this.dialogRef.close(newMembers);
   }
 
   public search(searchInput: string) {

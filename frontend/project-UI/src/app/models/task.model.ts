@@ -72,6 +72,8 @@ export interface TaskDto {
 }
 
 export interface ITask {
+    //taskId: number;
+    //name: string;
     id: number;
     title: string;
     description: string;
@@ -133,4 +135,10 @@ export interface ISubprojectTasks
 {
     subproject: ISubproject;
     tasks: TaskDto[];
+}
+
+export interface ITaskPriority {
+    id: number;
+    name: string;
+    color:string;
 }

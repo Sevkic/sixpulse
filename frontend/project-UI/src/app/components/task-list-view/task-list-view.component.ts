@@ -32,6 +32,31 @@ export class TaskListViewComponent implements OnInit, OnChanges{
 
   ngOnInit() {
     //this.loadData();
+    this.projectService.newTaskSubject.subscribe(
+      (newTaskId) =>
+      {
+       this.taskService.getTaskById(newTaskId).subscribe(
+        {
+          next: (task) =>
+          {
+            console.log("NOVI TASK USPESNO UCITAN: ", task);
+            for(let sub of this.subprojectTaskList)
+            {
+              if(sub.subproject.id == task.projectId)
+              {
+                sub.tasks.push(task);  
+                break;
+              }
+            }
+          },
+          error: (response) =>
+          {
+            console.log("NOVI TASK NIJE UCITAN: ", response);
+          }
+        }
+       ); 
+      }
+    );
   }
 
   getTasks(){
