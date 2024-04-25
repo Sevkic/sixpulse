@@ -1,6 +1,6 @@
 .content
 {
-    background-image: url("./../../components/Images/shape.png");
+    background-image: url("./../../../assets/images/background.png");
     background-size: cover;
     background-position: center;
     height: 100%;
