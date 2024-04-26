@@ -1,11 +1,19 @@
 
-<div class="container-md my-4">
+<div class="container-fluid px-5"> <!--class="container-md my-4"-->
+    <div class="breadcrumb">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a routerLink="../../">Projects</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Project <i>{{project?.name}}</i></li>
+            </ol>
+        </nav>
+    </div>
     <div class="row row-cols-2">
         <div class="col">
             <h3 class="fw-light">{{project?.name}}</h3>
         </div>
         <div class="col">
-            <button id="projectDetailsButton" class="bg-yellow" mat-flat-button routerLink="details">
+            <button id="projectDetailsButton" class="bg-yellow" mat-raised-button routerLink="details">
                 Project details and members</button>
         </div>
     </div>
@@ -18,22 +26,21 @@
     <div class="row">
         <!--<div id="taskViewButtons" class="d-flex">-->
         <div class="col-5">
-            <button mat-flat-button class="{{(selected == 1) ? 'bg-orange text-white mx-1' : 'viewBtn mx-1'}}"
+            <button mat-raised-button class="{{(selected == 1) ? 'bg-orange text-white mx-1' : 'viewBtn mx-1'}}"
                 (click)="onClick(1)" #list class="viewButtons">List</button>
-            <button mat-flat-button class="{{(selected == 2) ? 'bg-orange text-white mx-1' : 'viewBtn mx-1'}}"
+            <button mat-raised-button class="{{(selected == 2) ? 'bg-orange text-white mx-1' : 'viewBtn mx-1'}}"
                 (click)="onClick(2)" class="viewButtons">Board</button>
-            <button mat-flat-button class="{{(selected == 3) ? 'bg-orange text-white mx-1' : 'viewBtn mx-1'}}"
+            <button mat-raised-button class="{{(selected == 3) ? 'bg-orange text-white mx-1' : 'viewBtn mx-1'}}"
                 (click)="onClick(3)" class="viewButtons">Timeline</button>
         </div>
         <div class="col-3"></div>
         <div class="col-2"></div>
         <div class="col-2">
-            <button mat-flat-button id="addButton" color="light-blue" [matMenuTriggerFor]="addButton"
+            <button mat-raised-button id="addButton" color="light-blue" [matMenuTriggerFor]="addButton"
                 class="viewButtons">+ Add</button>
 
             <mat-menu #addButton="matMenu" xPosition="before">
                 <button mat-menu-item routerLink="newTask">Task</button>
-                <button mat-menu-item>Milestone</button>
                 <button mat-menu-item (click)="openAddSubprojectDialog()">Subproject</button>
             </mat-menu>
         </div>

@@ -4,6 +4,8 @@ import { Subscription } from 'rxjs';
 import { HomeService } from '../../services/home.service';
 import { AuthService } from '../../services/auth.service';
 import { TaskDto } from '../../models/task.model';
+import { UserService } from '../../services/user-profile-service.service';
+import { LoadingService } from '../../services/loading.service';
 
 @Component({
   selector: 'app-home',
@@ -12,6 +14,7 @@ import { TaskDto } from '../../models/task.model';
 })
 export class HomeComponent implements OnInit {
 
+  currentUser: any;
   searchTerm: string = '';
   userName: string | undefined;
   selectedBox: string | null = null;
@@ -22,12 +25,15 @@ export class HomeComponent implements OnInit {
   constructor(
     private homeService: HomeService, 
     private router: Router,  
-    private authService: AuthService
+    private authService: AuthService,
+    private userService: UserService,
+    private loadingService: LoadingService
   ) {}
 
   ngOnInit(): void {
     this.fetchTasks();
     this.getUserNameFromToken();
+    this.getUserProfile();
   }
 
   getUserNameFromToken(): void {
@@ -53,6 +59,7 @@ export class HomeComponent implements OnInit {
               startTime: new Date(task.startTime),
               endTime: new Date(task.endTime)
             }));
+            this.loadingService.hideLoader();
           },
           error: (error) => {
             console.error('Error fetching tasks:', error);
@@ -77,6 +84,17 @@ export class HomeComponent implements OnInit {
     this.tasks = this.tasks.filter(task =>
         task.name.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
+  }
+
+  getUserProfile(): void {
+    this.userService.getUserDetails().subscribe({
+      next: (userData) => {
+        this.currentUser = userData;
+      },
+      error: (error) => {
+        console.error('An error occurred while fetching user profile:', error);
+      }
+    });
   }
   
   viewTask(taskId: number) {

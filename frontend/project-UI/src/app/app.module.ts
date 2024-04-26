@@ -41,7 +41,7 @@ import { BrowserAnimationsModule, provideAnimations } from '@angular/platform-br
 import { ToastrModule, provideToastr } from 'ngx-toastr';
 import { CommonModule, DatePipe } from '@angular/common';
 import { NewTodoDialogComponent } from './components/dialogs/new-todo-dialog/new-todo-dialog.component';
-import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { AddMemberToTaskDialogComponent } from './components/dialogs/add-member-to-task-dialog/add-member-to-task-dialog.component';
 import { AddBlockedByTaskDialogComponent } from './components/dialogs/add-blocked-by-task-dialog/add-blocked-by-task-dialog.component';
 import { AddBlockingTaskDialogComponent } from './components/dialogs/add-blocking-task-dialog/add-blocking-task-dialog.component';
@@ -60,7 +60,17 @@ import { AddSubprojectDialogComponent } from './components/dialogs/add-subprojec
 import { AccordionModule } from 'primeng/accordion';
 import { TableModule } from 'primeng/table';
 import { DetectFilterExpandableBarProjectsComponent } from './components/detect-filter-expandable-bar-projects/detect-filter-expandable-bar-projects.component';
+import { DropdownModule } from 'primeng/dropdown';
 import { InviteMemberDialogComponent } from './components/invite-member-dialog/invite-member-dialog.component';
+import { NewProjectComponent } from './pages/new-project/new-project.component';
+import { PaginatorModule } from 'primeng/paginator';
+import { TaskAddedDialogComponent } from './components/task-added-dialog/task-added-dialog.component'; 
+
+import { OverlayPanelModule } from 'primeng/overlaypanel';
+import { ButtonModule } from 'primeng/button';
+import { ListboxModule } from 'primeng/listbox';
+import { TabViewModule } from 'primeng/tabview';
+
 import { OverviewComponent } from './pages/overview/overview.component';
 import { ChartComponent } from './components/chart/chart.component';
 
@@ -98,6 +108,8 @@ import { ChartComponent } from './components/chart/chart.component';
     TaskListViewComponent,
     AddSubprojectDialogComponent,
     InviteMemberDialogComponent,
+    NewProjectComponent,
+    TaskAddedDialogComponent,,
     OverviewComponent,
     ChartComponent,
   ],
@@ -122,7 +134,15 @@ import { ChartComponent } from './components/chart/chart.component';
     FormsModule,
     AccordionModule,
     TableModule,
-    ChartModule,
+    ChartModule,,
+    PaginatorModule,
+    DropdownModule,
+    PaginatorModule,
+    MatDialogModule,
+    OverlayPanelModule,
+    ButtonModule,
+    ListboxModule,
+    TabViewModule
   ],
   providers: [
     provideClientHydration(),

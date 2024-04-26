@@ -17,7 +17,7 @@ export class ProjectComponent implements OnInit{
   projectId: number = 0;
   childRefresh: boolean = false;
 
-  constructor(private route: ActivatedRoute, public dialog: Dialog, private addSubProject : AddSubprojectDialogComponent){
+  constructor(private route: ActivatedRoute, public dialog: Dialog, private addSubDialog : AddSubprojectDialogComponent){
   }
 
   ngOnInit(){
@@ -37,6 +37,12 @@ export class ProjectComponent implements OnInit{
     );
 
     console.log(this.route.toString());
+  }
+
+
+  addSubProject()
+  {
+    this.addSubDialog.addSubProject();
   }
   
   selected: number = 1;

@@ -21,6 +21,7 @@ import { TaskListViewComponent } from './components/task-list-view/task-list-vie
 
 import { AddSubprojectDialogComponent } from './components/dialogs/add-subproject-dialog/add-subproject-dialog.component';
 import { OverviewComponent } from './pages/overview/overview.component';
+import { NewProjectComponent } from './pages/new-project/new-project.component';
 
 const routes: Routes = [
   {
@@ -64,6 +65,11 @@ const routes: Routes = [
         component: TaskListViewComponent
       },
       {
+        path: "projects/newProject",
+        component: NewProjectComponent,
+        title: "New Project"
+      },
+      {
         path: "projects",
         component: ProjectsComponent,
         title: "Projects"
@@ -81,6 +87,11 @@ const routes: Routes = [
         component: AddSubprojectDialogComponent
       }
     ]
+  },
+  {
+    path: "landing",
+    component: LandingComponent,
+    data: { title: "Landing" }
   },
   {
     path: "login",

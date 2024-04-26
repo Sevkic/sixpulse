@@ -2,7 +2,7 @@ import { DialogRef } from '@angular/cdk/dialog';
 import { Component, Inject } from '@angular/core';
 import { TaskService } from '../../../services/task.service';
 import { ToastrService } from 'ngx-toastr';
-import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { formatDate } from '@angular/common';
 import { TaskDto } from '../../../models/task.model';
 
@@ -27,7 +27,7 @@ export class AddBlockingTaskDialogComponent {
   totalPages: number;
 
   constructor(
-    public dialogRef: DialogRef<string>, 
+    public dialogRef: MatDialogRef<string>, 
     private taskService: TaskService,  
     @Inject(MAT_DIALOG_DATA) public data: any,
     private toastr: ToastrService
@@ -61,25 +61,17 @@ export class AddBlockingTaskDialogComponent {
     
     addBlockingTasks()
     {
-       this.tasksWithCheckStatus.map((newTask) =>
-       {
+      let addedTasks: number[] = [];
+
+      this.tasksWithCheckStatus.map((newTask) =>
+      {
         if(newTask.checked == false)
           return
 
-        if (this.data.BlockingTask !== undefined) {
-          this.taskService.blockTask(this.data.BlockingTask,newTask.id,).subscribe(
-          {
-            next: (response: any) => {
-              this.toastr.success('Successfully added task to block');
-              this.dialogRef.close();
-            },
-            error: (error) => {
-              this.toastr.success('Unsuccessfully added task to be block');
-            }
-          });
-          
-          }
-       })
+        addedTasks.push(newTask.id);
+      })
+      console.log("DIALOG: ", addedTasks);
+      this.dialogRef.close(addedTasks);
     }
 
     formatDate(date: string | undefined): string {

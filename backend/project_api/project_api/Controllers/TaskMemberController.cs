@@ -50,7 +50,7 @@ namespace project_api.Controllers
             return Ok(mapper.Map<TaskMembersInfoDto>(User));
         }
 
-        [HttpDelete]
+        [HttpPut]
         [ProducesResponseType(200, Type = typeof(TaskMembersInfoDto))]
         public async Task<IActionResult> RemoveMemberFromTask([FromBody] MemberTask requestDto)
         {

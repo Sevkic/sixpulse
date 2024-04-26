@@ -287,7 +287,7 @@ export class ProjectDetailsComponent implements OnInit {
     if (this.project !== undefined)
     {
       this.userService.getAllUsers().subscribe(
-        {
+      {
         next: (response) => {
           possible_members = response;
           
@@ -300,19 +300,45 @@ export class ProjectDetailsComponent implements OnInit {
             data: { members: possible_members, projectId : this.projectId }
           });
         
-          dialogRef.afterClosed().subscribe(result => {
-            this.projectService.getAllProjectMembers(this.projectId).subscribe(
+          dialogRef.afterClosed().subscribe(newMembers => {
+            console.log(newMembers);
+            if(newMembers)
+            {
+              newMembers.forEach((newMember: { id: number; projectRole: number; }, index: number) =>
               {
-                next: (members) => {
-                  this.members = members;
-                },
-                error: (response) => {
-                  console.log(response);
-                }
-              }
-            );
-          });
+                this.projectService.AddProjectMember(this.projectId, newMember.id, newMember.projectRole).subscribe({
+                  next: (response: any) => {
+                    console.log("Member ", index, ": ", newMember);
 
+                    if(index == newMembers.length - 1)
+                    {
+                      this.toastr.success('Successfully added member(s) to project');
+                      console.log("KRAJ NIZA NEW MEMBERES");
+
+                      this.projectService.getAllProjectMembers(this.projectId).subscribe(
+                        {
+                          next: (members) => {
+                            this.members = members;
+                          },
+                          error: (response) => {
+                            console.log(response);
+                          }
+                        }
+                      );
+                    }
+                  },
+                  error: (error) => {
+                    this.toastr.error('Failed to user to project');
+                    console.error('Error occurred while adding user to project:', error);
+                  }
+                });
+              })
+            }
+            else
+            {
+              console.log("NO NEW MEMBERS");
+            }
+          });
         },
         error: (err) => 
         {

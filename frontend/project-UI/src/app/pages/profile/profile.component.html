@@ -1,127 +1,72 @@
-<!--
-<router-outlet name="profile"></router-outlet>
-
-    <div class="wrapper">
-        <div class="box">
-            <a href="">Home</a> / <a href="">Profile settings</a>
-            <br>
-            <h3>Account information</h3>
-            <hr class="linija">
-            <span>Profile photo</span>
-            <div class="slika">
-                <img class="pic" src="assets/images/profilepic.png" alt="ne radi">
-            </div>
-            <br><br>
-
-                <div class="ime">
-                    <label for="First">First name</label>
-                    <input class="polje" type="text" name="" id="First" [disabled]="!edit" placeholder="John">
-                </div>
-                <div class="prezime">
-                    <label for="Last">Last name</label>
-                    <input class="polje" type="text" name="" id="Last" [disabled]="!edit" placeholder="Doe">
-                </div>
-
-                <br style="clear:both">
-
-                <label for="User">Username</label>
-                <input class="polje" type="text" name="" id="User" [disabled]="!edit" placeholder="john.doe">
-                <label for="Role">Account role</label>
-                <input class="polje" type="text" id="Role" disabled placeholder="Developer">
-                <div class="edit-div">
-                    <button (click)="enableEdit()"  mat-raised-button color="primary" [hidden]="edit">Edit</button>
-                </div>
-
-                <button [hidden]="!edit" (click)="disableEdit()">Cancel</button>
-                <br><br>
-                <button  mat-raised-button color="primary" [hidden]="!edit">Confirm</button>
-            <br>
-
-            <h1>Projects</h1>
-            <hr class="linija">
-            <div class="item">
-                <div class="levi">
-                    <span>Name 1</span>
-                </div>
-                <div class="desni">
-                    <span>Role in project</span>
-                </div>
-            </div>
-            <hr>
-            <div class="item">
-                <div class="levi">
-                    <span>Project 1</span>
-                </div>
-                <div class="desni">
-                    <span>Owner</span>
-                </div>
-            </div>
-            <hr>
-            <div class="item">
-                <div class="levi">
-                    <span>Project 2</span>
-                </div>
-                <div class="desni">
-                    <span>Developer</span>
-                </div>
-            </div>
-            
-        </div>
+<div class="container-fluid px-5">
+    <div class="breadcrumb">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item active" aria-current="page">Profile</li>
+            </ol>
+        </nav>
     </div>
--->
-
-<div class="container-md my-4">
     <div class="row">
         <div class="col">
-            <h3 class="fw-light">Account information</h3>
+            <h3 class="fw-normal">Account information</h3>
         </div>
     </div>
     <div class="row">
         <hr>
     </div>
     <div class="row">
-        <div class="row">
-            <span>Profile photo</span>
-        </div>
-        <div class="row">
-            <div class="slika">
-                <img class="pic" src="assets/images/profilepic.png" alt="ne radi">
+        <div class="d-flex flex-row justify-content-sm-start align-items-center mb-4">
+            <div class="profile_slika" (click)="onProfileImageClick()">
+                <img class="pic" src="assets/images/profilepic.png" alt="Profile Picture">
+                <input type="file" #fileInput style="display: none" (change)="onFileSelected($event)">
+            </div>
+
+            <div class="profile_username_name">
+                <div class="profle_name">{{ tempUser.firstName }} {{ tempUser.lastName }}</div>
+                <div class="profile_username">{{ tempUser.username }}</div>
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-2">
-            <label for="First">First name</label>
-            <input class="polje" type="text" name="" id="First" [disabled]="!edit" placeholder="John">
+    <div class="row mb-3">
+        <div class="col-3" *ngIf="user && user.firstName">
+            <label for="First">First name:</label>
+            <input type="text" class="form-control" [(ngModel)]="user.firstName">
         </div>
-        <div class="col-2">
-            <label for="Last">Last name</label>
-            <input class="polje" type="text" name="" id="Last" [disabled]="!edit" placeholder="Doe">
+        <div class="col-3">
+            <label for="Last">Last name:</label>
+            <input type="text" class="form-control" [(ngModel)]="user.lastName">
+        </div>
+    </div>
+    <div class="row mb-3">
+        <div class="col-3">
+            <label for="User">Username:</label>
+            <input type="text" class="form-control" [(ngModel)]="user.username">
+        </div>
+        <div class="col-3">
+            <label for="Email">E-mail:</label>
+            <input type="text" class="form-control" [(ngModel)]="user.email">
+        </div>
+    </div>
+    <div class="row d-flex mb-5">
+        <div class="col-3">
+            <label for="Role">Role:</label>
+            <input type="text" class="form-control" [(ngModel)]="user.globalRole" disabled>
+        </div>
+        <div class="save_button col-3">
+            <button class="save btn btn-primary" (click)="saveChanges()">SAVE</button>
         </div>
     </div>
     <div class="row">
-        <div class="col-2">
-            <label for="User">Username</label>
-            <input class="polje" type="text" name="" id="User" [disabled]="!edit" placeholder="john.doe">
-        </div>
-        <div class="col-2">
-            <label for="Role">Account role</label>
-            <input class="polje" type="text" id="Role" disabled placeholder="Developer">
+        <div class="col-3">
+            <button class="change_password btn btn-primary" (click)="changePassword()">CHANGE PASSWORD</button>
         </div>
     </div>
     <div class="row">
-        <div class="col-2">
-            <div class="edit-div">
-                <button (click)="enableEdit()" mat-raised-button color="primary" [hidden]="edit">Edit</button>
-            </div>
+        <div class="col">
+            <h3 class="fw-normal">Activity</h3>
         </div>
     </div>
     <div class="row">
-        <div class="col-2">
-            <button [hidden]="!edit" (click)="disableEdit()">Cancel</button>
-        </div>
-        <div class="col-2">
-            <button mat-raised-button color="primary" [hidden]="!edit">Confirm</button>
-        </div>
+        <hr>
     </div>
 </div>
