@@ -124,16 +124,8 @@ export class NewTaskComponent implements OnInit{
       });
     });
 
-    this.projectService.getAllSubprojects(this.projectId).subscribe(
-      (response: Project[]) => {
-        this.subprojects = response;
-      },
-      (error) => {
-        console.error('Greška prilikom dobijanja podataka:', error);
-      }
-    );
+    this.subprojects = this.projectService.getAllSubprojects(this.projectId);
   }
-  
   addTask() {
     this.addTaskRequest.title = this.newTaskForm.value.title ?? "";
     this.addTaskRequest.description = this.newTaskForm.value.description ?? "";

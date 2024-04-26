@@ -97,11 +97,6 @@ export class TaskService {
     );
   }
 
-  getAllTaskPriorities(): Observable<ITaskPriority[]> {
-    return this.http.get<number[]>(this.baseUrl + "/Task/tasks/priorities").pipe(
-      map((priorities: number[]) => this.mapPriorities(priorities))
-    );
-  }
 
   // https://softeng.pmf.kg.ac.rs:10191/api/Task/tasks/3/priority/2/set
   setTaskPriority(taskId: number, priority: number): Observable<any> {
@@ -204,23 +199,6 @@ export class TaskService {
 
   addTask(addTaskRequest: ITask){
     console.log(addTaskRequest)
-  }
-
-  mapPriorities(priorities: number[]): ITaskPriority[] {
-    return priorities.map(priority => {
-      switch (priority) {
-        case 1:
-          return { id: priority, name: 'Low', color: '#00FF00' };
-        case 2:
-          return { id: priority, name: 'Medium', color: '#FFFF00' };
-        case 3:
-          return { id: priority, name: 'High', color: '#FFA500' };
-        case 4:
-          return { id: priority, name: 'Urgent', color: '#FF0000' };
-        default:
-          return { id: priority, name: 'Unknown', color: '#000000' };
-      }
-    });
   }
 
   mapPriorities(priorities: number[]): ITaskPriority[] {

@@ -73,6 +73,8 @@ import { TabViewModule } from 'primeng/tabview';
 
 import { OverviewComponent } from './pages/overview/overview.component';
 import { ChartComponent } from './components/chart/chart.component';
+import { MatIconModule } from '@angular/material/icon';
+import { MatChipsModule } from '@angular/material/chips';
 
 @NgModule({
   declarations: [
@@ -109,7 +111,7 @@ import { ChartComponent } from './components/chart/chart.component';
     AddSubprojectDialogComponent,
     InviteMemberDialogComponent,
     NewProjectComponent,
-    TaskAddedDialogComponent,,
+    TaskAddedDialogComponent,
     OverviewComponent,
     ChartComponent,
   ],
@@ -122,8 +124,6 @@ import { ChartComponent } from './components/chart/chart.component';
     FormsModule,
     FontAwesomeModule,
     HttpClientModule,
-    FontAwesomeModule,
-    HttpClientModule,
     NgxFileDropModule,
     BrowserAnimationsModule,
     ToastrModule.forRoot(),
@@ -134,7 +134,7 @@ import { ChartComponent } from './components/chart/chart.component';
     FormsModule,
     AccordionModule,
     TableModule,
-    ChartModule,,
+    ChartModule,
     PaginatorModule,
     DropdownModule,
     PaginatorModule,
@@ -142,7 +142,9 @@ import { ChartComponent } from './components/chart/chart.component';
     OverlayPanelModule,
     ButtonModule,
     ListboxModule,
-    TabViewModule
+    TabViewModule,
+    MatIconModule,
+    MatChipsModule
   ],
   providers: [
     provideClientHydration(),

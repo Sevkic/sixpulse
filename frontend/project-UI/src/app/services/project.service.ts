@@ -14,7 +14,6 @@ export class ProjectService {
   private baseUrl = "http://softeng.pmf.kg.ac.rs:10191/api";
 
   private url = "http://softeng.pmf.kg.ac.rs:10191/api";//Task/user/3/tasks
-  private url = "http://localhost:5002/api";//Task/user/3/tasks
 
   newProjectSubject = new Subject<number>();
 

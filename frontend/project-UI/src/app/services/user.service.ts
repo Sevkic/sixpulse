@@ -8,8 +8,8 @@ import { Observable, last } from 'rxjs';
 })
 export class UserService {
   baseUrl = "http://softeng.pmf.kg.ac.rs:10191/api";
-  urlLogin = "https://localhost:7276/Auth/login";
-  urlRegister = "https://localhost:7276/Auth/register";
+  urlLogin = "https://softeng.pmf.kg.ac.rs:10191/Auth/login";
+  urlRegister = "https://softeng.pmf.kg.ac.rs:10191/Auth/register";
   protected user? : User;
 
   constructor(protected http: HttpClient) { }
@@ -61,11 +61,6 @@ export class UserService {
     return this.http.get<ProjectRole[]>(this.baseUrl + "/UserRole/globarRoleTypes");
   }
 
-  // http://localhost:5002/api/UserRole/globarRoleTypes
-  GetAllProjectRoles() : Observable<ProjectRole[]>
-  {
-    return this.http.get<ProjectRole[]>(this.baseUrl + "/UserRole/globarRoleTypes");
-  }
 
   // http://softeng.pmf.kg.ac.rs:10191/Auth/register
   registerNewUser(firstName : string,lastName : string, username : string, password : string, email :string,roleId : number) : Observable<any>

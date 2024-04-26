@@ -5118,3 +5118,8 @@ LIMIT 1
 SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`, `a`.`deleted`
 FROM `Attachments` AS `a`
 WHERE ((`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)) AND NOT (`a`.`deleted`)
+2024-04-26T07:30:30.0472431Z [Information] Now listening on: http://localhost:5002
+2024-04-26T07:30:30.0501542Z [Information] Application started. Press Ctrl+C to shut down.
+2024-04-26T07:30:30.0506451Z [Information] Hosting environment: Development
+2024-04-26T07:30:30.0508467Z [Information] Content root path: C:\Users\nikol\Documents\SiProject\sixpulse\backend\project_api\project_api
+2024-04-26T07:36:54.9155256Z [Warning] Failed to determine the https port for redirect.

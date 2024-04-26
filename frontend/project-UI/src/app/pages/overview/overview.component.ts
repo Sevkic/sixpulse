@@ -86,8 +86,14 @@ export class OverviewComponent implements OnInit {
       this.statuses = data;
     });
 
-    this.taskPriorityData = this.calculatePrioritiesCount(this.projectService.getAllProjectTasks(projectId));
-
+    this.projectService.getAllProjectTasks(projectId).subscribe(
+      (tasks: ITask[]) => {
+          this.taskPriorityData = this.calculatePrioritiesCount(tasks);
+      },
+      (error) => {
+          console.error('Greška prilikom dobijanja podataka:', error);
+      }
+  );
     this.projectService.getAllMembersForProject(this.selectedProjectId).subscribe((members: Member[]) => {
       this.projectMembers = members;
     });
