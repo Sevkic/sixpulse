@@ -3,6 +3,7 @@ using project_api.Interfaces.RepositoryInterface;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
 using project_api.Models.DTOs;
+using project_api.Models.userEntity;
 using project_api.Repository;
 
 namespace project_api.Services
@@ -11,20 +12,34 @@ namespace project_api.Services
     {
         private readonly IProjectRepository projectRepository;
         private readonly IGlobalRolesService globalRolesService;
+        private readonly IUserActivityService userActivityService;
+        private readonly IUserService userService;
 
-        public ProjectService(IProjectRepository projectRepository, IGlobalRolesService globalRolesService)
+        public ProjectService(IProjectRepository projectRepository, IGlobalRolesService globalRolesService, IUserActivityService userActivityService, IUserService userService)
         {
             this.projectRepository = projectRepository;
-            this.globalRolesService = globalRolesService;   
+            this.globalRolesService = globalRolesService;
+            this.userActivityService = userActivityService;
+            this.userService = userService;
         }
 
         // PROJECT FUNCTIONS
         public async Task<Project> CreateAsync(AddProjectRequestDto project)
         {
+            UserActivity userActivity = new UserActivity();
+            userActivity.User = userService.getUserByUsername(userService.GetUserDetails().Username);
+            userActivity.Text = userActivity.User.Username + " created project [" + project.name + "]";
+            userActivity.CreatedDate = DateTime.Now;
+            await userActivityService.SaveUserActivity(userActivity);
             return await projectRepository.CreateAsync(project);
         }
         public async Task<Project?> DeleteProjectAsync(long Id)
         {
+            UserActivity userActivity = new UserActivity();
+            userActivity.User = userService.getUserByUsername(userService.GetUserDetails().Username);
+            userActivity.Text = userActivity.User.Username + " deleted project [" + Id + "]";
+            userActivity.CreatedDate = DateTime.Now;
+            await userActivityService.SaveUserActivity(userActivity);
             return await projectRepository.DeleteProjectAsync(Id);
         }
 
@@ -40,6 +55,11 @@ namespace project_api.Services
 
         public async Task<Project>? UpdateAsync(long Id, Project project)
         {
+            UserActivity userActivity = new UserActivity();
+            userActivity.User = userService.getUserByUsername(userService.GetUserDetails().Username);
+            userActivity.Text = userActivity.User.Username + " updated project [" + project.name + "]";
+            userActivity.CreatedDate = DateTime.Now;
+            await userActivityService.SaveUserActivity(userActivity);
             return await projectRepository.UpdateAsync(Id, project);
         }
 
@@ -47,11 +67,21 @@ namespace project_api.Services
 
         public async Task<ProjectRole> AddMemberToProject(long ProjectId, long UserId, long ProjectRoleId)
         {
+            UserActivity userActivity = new UserActivity();
+            userActivity.User = userService.getUserByUsername(userService.GetUserDetails().Username);
+            userActivity.Text = userActivity.User.Username + " added member ["+UserId+"] to project [" + ProjectId + "]";
+            userActivity.CreatedDate = DateTime.Now;
+            await userActivityService.SaveUserActivity(userActivity);
             return await projectRepository.AddMemberToProject(ProjectId, UserId, ProjectRoleId);
         }
 
         public async Task<ProjectRole> DeleteMemberAsync(long projectId, long UserId)
         {
+            UserActivity userActivity = new UserActivity();
+            userActivity.User = userService.getUserByUsername(userService.GetUserDetails().Username);
+            userActivity.Text = userActivity.User.Username + " removed member [" + UserId + "] from project [" + projectId + "]";
+            userActivity.CreatedDate = DateTime.Now;
+            await userActivityService.SaveUserActivity(userActivity);
             return await projectRepository.DeleteMemberAsync(projectId, UserId);
         }
 
