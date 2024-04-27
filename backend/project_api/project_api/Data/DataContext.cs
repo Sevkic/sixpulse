@@ -22,6 +22,7 @@ namespace project_api.Data
         public DbSet<User> User { get; set; }
         public DbSet<Models.UserTask> UserTasks { get; set; }
         public DbSet<LinkedTasks> LinkedTasks { get; set; }
+        public DbSet<Link> Links { get; set; }
         public DbSet<BlockedTasks> BlockedTasks { get; set; }
         public DbSet<Models.TaskStatus> TaskStatus { get; set; }
         public DbSet<Notification> Notifications { get; set; }
@@ -34,6 +35,7 @@ namespace project_api.Data
             modelBuilder.ApplyConfiguration(new UserTasksConfiguration());
             modelBuilder.ApplyConfiguration(new LinkedTasksConfiguration());
             modelBuilder.ApplyConfiguration(new BlockedTasksConfiguration());
+            modelBuilder.ApplyConfiguration(new LinkConfiguration());
         }
     }
 }
