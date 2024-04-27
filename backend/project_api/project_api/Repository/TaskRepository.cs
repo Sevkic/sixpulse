@@ -29,6 +29,11 @@ namespace project_api.Repository
             return _dataContext.Tasks.Where(t => t.TaskId == taskId).First();
         }
 
+        public Models.TaskStatus GetTaskStatusById(long id)
+        {
+            return _dataContext.TaskStatus.Where(ts => ts.Id == id).First();
+        }
+
         // TASK FUNCTIONS
 
         public async Task<List<Models.Task>> GetAllTasksForUserAsync(long UserId, string? filterName, int pageNumber = 1, int pageSize = 1000)
