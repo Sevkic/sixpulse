@@ -5,11 +5,12 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { ToastrService } from 'ngx-toastr';
 import { ProjectService } from '../../services/project.service';
 import { InvitedMember } from '../../models/project.model';
+import { IUser } from '../../models/user.model';
 
 interface MemberWithCheckStatus {
   id: number;
   checked: boolean;
-  projectRole: number; //1 - Member, 2 - Project Manager
+  projectRole: number; //3 - Member, 2 - Project Manager
 }
 
 @Component({
@@ -20,7 +21,8 @@ interface MemberWithCheckStatus {
 export class InviteMemberDialogComponent 
 {
   membersWithCheckStatus: MemberWithCheckStatus[] = [];
-  filtered: TaskMember[] = [];
+  filtered: IUser[] = [];
+  sortOrder: number = 1; // redosled sortiranja (1 - rastući, -1 - opadajući)
 
   constructor(
     public dialogRef: MatDialogRef<InvitedMember[]>, 
@@ -28,8 +30,8 @@ export class InviteMemberDialogComponent
     @Inject(MAT_DIALOG_DATA) public data: any,
     private toastr: ToastrService
   ) { 
-    this.membersWithCheckStatus = data.members.map((member: any) => ({ id: member.userId, checked: false, projectRole: 3 }));
-    this.filtered = data.members.map((member: TaskMember) => (member));
+    this.membersWithCheckStatus = data.members.map((member: any) => ({ id: member.userId, checked: false, projectRole: member.globalRoleId == 2 ? 2 : 3 }));
+    this.filtered = data.members.map((member: IUser) => (member));
   }
   
   checkMember(userId: number): void {
@@ -60,19 +62,6 @@ export class InviteMemberDialogComponent
 
       if(newMember.checked == false)
         return
-
-        /*
-        this.projectService.AddProjectMember(this.data.projectId, newMember.id, newMember.projectRole).subscribe({
-          next: (response: any) => {
-            this.toastr.success('User successfully added to project');
-            this.dialogRef.close();
-          },
-          error: (error) => {
-            this.toastr.error('Failed to user to task');
-            console.error('Error occurred while adding user to project:', error);
-          }
-        });
-        */
         newMembers.push({id: newMember.id, projectRole: newMember.projectRole});
      })
      console.log("DIALOG: ", newMembers);
@@ -101,9 +90,9 @@ export class InviteMemberDialogComponent
 
   role(userId: number) : number
   {
-    const memberIndex = this.membersWithCheckStatus.findIndex(member => member.id === userId);
+    const memberIndex = this.data.members.findIndex((member: IUser) => member.userId === userId);
     if (memberIndex !== -1) {
-      return this.membersWithCheckStatus[memberIndex].projectRole;
+      return this.data.members[memberIndex].globalRoleId;
     }
     return 1;
   }
@@ -114,5 +103,23 @@ export class InviteMemberDialogComponent
     if (memberIndex !== -1) {
       this.membersWithCheckStatus[memberIndex].projectRole = parseInt(value);
     }
+  }
+
+  sortTable()
+  {
+    // Toggle sorting order
+    this.sortOrder = -this.sortOrder;
+
+    // Sort the 'filtered' array based on 'firstName' field
+    this.filtered.sort((a, b) => {
+      // Multiply by sortOrder to switch between ascending (1) and descending (-1) order
+      return this.sortOrder * a.firstName.localeCompare(b.firstName);
+    });
+
+    // Log sorting order and sorted array for debugging
+    console.log('Sorting order:', this.sortOrder);
+    console.log('Sorted array:', this.filtered);
+
+    return this.filtered;
   }
 }

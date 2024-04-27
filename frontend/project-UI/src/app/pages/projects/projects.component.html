@@ -15,19 +15,6 @@
     </div>
     </div>
     <hr>
-    <!--
-    <div class="header d-flex justify-content-between align-items-center">
-      <div class="filter my-3" style="width: 49%;">
-          <div class="input-group">
-              <span class="input-group-text">
-                  <mat-icon>search</mat-icon>
-              </span>
-              <input type="text" [(ngModel)]="searchTerm" class="form-control" placeholder="Search...">
-          </div>
-      </div>
-      <app-detect-filter-expandable-bar-projects (ClearEmitter)="clearTextInput($event)" (eventEmitter)="receiveDataFromFilter($event)"></app-detect-filter-expandable-bar-projects>
-    </div>
-    -->
     <div class="row mb-3">
       <div class="col col-xl-3">
           <div class="input-group">
@@ -41,13 +28,11 @@
         <app-detect-filter-expandable-bar-projects (ClearEmitter)="clearTextInput($event)" (eventEmitter)="receiveDataFromFilter($event)"></app-detect-filter-expandable-bar-projects>
       </div>
     </div>
-    <!--
-    <div class="row mb-3">
-      <app-detect-filter-expandable-bar-projects (ClearEmitter)="clearTextInput($event)" (eventEmitter)="receiveDataFromFilter($event)"></app-detect-filter-expandable-bar-projects>
-    </div>
-    -->
     <p-accordion [multiple]="true" [activeIndex]="activeIndex" *ngIf="refresh"> <!--da bi se trigger-ovao refresh HTML view-a-->
-      <p-accordionTab [headerStyle]="{'text-decoration' : 'none','color' : 'black', 'border' : '1px solid transparent', 'font-weight': 'normal'}" *ngFor="let status of statuses; let i = index" header="{{ status.name }}  ({{ getStatusProjectsCount(status.name) }})">
+      <p-accordionTab 
+        [headerStyle]="{'text-decoration' : 'none','color' : 'black', 'border' : '1px solid transparent', 'font-weight': 'normal', 'background-color': 'white'}" 
+        [contentStyle]="{'padding': '0px'}"
+        *ngFor="let status of statuses; let i = index" header="{{ status.name }}  ({{ getStatusProjectsCount(status.name) }})">
         <p-table [value]="getProjectsByStatus(status.name)" [tableStyle]="{'min-width': '60rem', 'width': '100%'}">
           <ng-template pTemplate="header">
             <tr>
