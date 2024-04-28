@@ -31,8 +31,31 @@ export interface ProjectEdit
     parentId: number;
 }
 
+export interface NewProjectReturn
+{
+    id: number;
+    name: string;
+    description: string;
+    deadline: Date;
+    startline: Date;
+    status: number;
+}
+
 export interface ISubproject
 {
     id: number;
     name: string;
+}
+
+export interface IAddProject
+{
+    name: string,
+    description: string,
+    startline: Date,
+    deadline: Date
+}
+
+export interface InvitedMember {
+    id: number,
+    projectRole: number
 }

@@ -28,7 +28,7 @@ namespace project_api.Data
         public DbSet<Models.userEntity.UserActivity> UsersActivity { get; set; }
         public DbSet<Attachment> Attachments { get; set; }
         public DbSet<Todos> Todos { get; set; }
-        public DbSet<ProjectTaskStatus> ProjectTaskStatus { get; set; }
+        public DbSet<Models.ProjectTaskStatus> ProjectTaskStatus { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfiguration(new UserTasksConfiguration());

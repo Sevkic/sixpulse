@@ -6,9 +6,8 @@ namespace project_api.Models
     {
         public long Id { get; set; }
         public string Name { get; set; }
+        public string Color { get; set; }
 
-        [JsonIgnore]
-        public List<ProjectTaskStatus> ProjectTaskStatuses { get; set; }
-
+        public bool deleted { get; set; } = false;
     }
 }

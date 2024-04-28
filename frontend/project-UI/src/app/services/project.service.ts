@@ -1,11 +1,12 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { ISubproject, Project, ProjectEdit, ProjectStatus } from '../models/project.model';
+import { IAddProject, ISubproject, NewProjectReturn, Project, ProjectEdit, ProjectStatus } from '../models/project.model';
 import { Member } from '../models/member.model';
-import { Attachment, ITask, ITaskStatus, Task, TaskDto } from '../models/task.model';
-import { Observable, map } from 'rxjs';
+import { Attachment, IProjectTaskStatus, ITask, ITaskStatus, Task, TaskDto } from '../models/task.model';
+import { Observable, Subject, map } from 'rxjs';
 import { GanttGroup, GanttItem } from '@worktile/gantt';
 import { Subproject } from '../models/subproject.model';
+import { AuthService } from './auth.service';
 
 @Injectable({
   providedIn: 'root'
@@ -15,7 +16,11 @@ export class ProjectService {
 
   private url = "http://localhost:5002/api";//Task/user/3/tasks
 
-  constructor(protected http: HttpClient) { }
+  newProjectSubject = new Subject<number>();
+
+  newTaskSubject = new Subject<number>();
+
+  constructor(protected http: HttpClient, private authService: AuthService) { }
 
   getProjectById(id: number) : Observable<Project>
   {
@@ -67,9 +72,9 @@ export class ProjectService {
     return this.http.post(this.url + "/Project/project/create",projectDetails);
   }
 
-  addTaskStatusToProject(projectId: number, statusName: string) : Observable<any>
+  addTaskStatusToProject(projectId: number, status: IProjectTaskStatus) : Observable<any>
   {
-    return this.http.post(this.url + "/TaskStatus/add", {projectId: projectId, taskStatusId: 0, taskStatusName: statusName});
+    return this.http.post(this.url + "/TaskStatus/add", {projectId: projectId, taskStatusName: status.taskStatusName, taskColor: status.taskColor});
   }
 
   removeProjectTaskStatus(projectId: number, statusId: number) : Observable<any>
@@ -79,7 +84,8 @@ export class ProjectService {
 
   // http://localhost:5002/api/Project/User/filter?UserId=1
   getAllProjects(title: string = '', startDate: string = '', endDate: string = '', projectStatusId: number = 0,managerId : number = 0): Observable<Project[]> {
-    let url = `${this.baseUrl}/Project/User/filter?UserId=1`;
+    let userId = this.authService.getCurrentUser().nameid;
+    let url = `${this.baseUrl}/Project/User/filter?UserId=` + userId;
 
     if (title) {
       url += `&Title=${title}`;
@@ -103,49 +109,7 @@ export class ProjectService {
 
   /* Ako se uopste budu potprojekti dovlacili zasebno */
   getAllSubprojects(parentProjectId: number){
-    return [
-      {
-        id: 1,
-        name: "Subproject 1",
-        startline: new Date(),
-        deadline: new Date(),
-        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
-        status: "ACTIVE",
-        leaders: [],
-        parentId: 1
-      },
-      {
-        id: 2,
-        name: "Subproject 2",
-        startline: new Date(),
-        deadline: new Date(),
-        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
-        status: "ACTIVE",
-        leaders: [],
-        parentId: 1
-      },
-      {
-        id: 3,
-        name: "Subproject 3",
-        startline: new Date(),
-        deadline: new Date(),
-        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
-        status: "ACTIVE",
-        leaders: [],
-        parentId: 1
-
-      },
-      {
-        id: 4,
-        name: "Subproject 4",
-        startline: new Date(),
-        deadline: new Date(),
-        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce convallis ex sed blandit volutpat. Nullam tempus lectus a egestas faucibus. Donec tempor ac nulla ut aliquam.",
-        status: "ACTIVE",
-        leaders: [],
-        parentId: 1
-      },
-    ];
+    return this.http.get<Project[]>(this.baseUrl + `/Project/Subproject/${parentProjectId}`)
   }
 
   // http://localhost:5002/api/Project/Subproject/1
@@ -161,60 +125,11 @@ export class ProjectService {
   }
 
   /* Ovo je za odabir povezanih taskova pri kreiranju taska, mozda treba novi interfejs ili tako nesto? */
-  getAllProjectTasks(projectId: number) : ITask[]{
-    return [
-      {
-        id: 1,
-        title: "Task 2",
-        description: "Opis taska",
-        todos: ["Todo1", "Todo2"],
-        attachments: ["pdf"],
-        assignees: [1, 3],
-        responsible: 1,
-        startDate: "23/3/2024",
-        endDate: "24/3/2024",
-        points: 3,
-        priority: 2,
-        subproject: 2,
-        dependsOn: [],
-        dependentTasks: [],
-        linkedTasks: []
-      },
-      {
-        id: 2,
-        title: "Task 4",
-        description: "Opis taska",
-        todos: ["Todo1", "Todo2"],
-        attachments: ["pdf"],
-        assignees: [1, 3],
-        responsible: 1,
-        startDate: "23/3/2024",
-        endDate: "24/3/2024",
-        points: 3,
-        priority: 2,
-        subproject: 2,
-        dependsOn: [],
-        dependentTasks: [],
-        linkedTasks: []
-      },
-      {
-        id: 3,
-        title: "Task 6",
-        description: "Opis taska",
-        todos: ["Todo1", "Todo2"],
-        attachments: ["pdf"],
-        assignees: [1, 3],
-        responsible: 1,
-        startDate: "23/3/2024",
-        endDate: "24/3/2024",
-        points: 3,
-        priority: 2,
-        subproject: 2,
-        dependsOn: [],
-        dependentTasks: [],
-        linkedTasks: []
-      }
-    ];
+  getAllProjectTasks(projectId: number): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseUrl}/Task/projects/${projectId}/tasks`)
+      .pipe(
+        map((response: any) => response) 
+      );
   }
 
 
@@ -245,6 +160,10 @@ export class ProjectService {
 
   //open i delete su isti kao u task.service
 
+
+
+  //open i delete su isti kao u task.service
+
   // http://localhost:5002/api/Attachment/3
   openAttachment(AttachmentId: number) : Observable<any>{
     return this.http.get<any>(this.baseUrl + "/Attachment/" + AttachmentId);
@@ -259,5 +178,21 @@ export class ProjectService {
   AddProjectMember(projectId: number, userId: number, projectRole: number) : Observable<any> 
   {
     return this.http.post(this.baseUrl + "/ProjectMember", {projectId: projectId, userId: userId, projectRoleId: projectRole});
+  }
+
+  createNewProject(projectRequest: IAddProject) : Observable<any>
+  {
+    console.log("CREATE NEW PROJECT: ", projectRequest);
+    return this.http.post<IAddProject>(this.baseUrl + '/Project/project/create', projectRequest);
+  }
+
+  notifyAboutNewProject(newProjectId: number)
+  {
+    this.newProjectSubject.next(newProjectId);
+  }
+
+  notifyAboutNewTask(newTaskId: number)
+  {
+    this.newTaskSubject.next(newTaskId);
   }
 }

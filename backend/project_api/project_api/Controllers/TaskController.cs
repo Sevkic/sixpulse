@@ -110,7 +110,7 @@ namespace project_api.Controllers
             fileService.SaveFile(file, path, Id, EntityAttachmentType.Task);
         }
 
-        [HttpDelete]
+        [HttpPut]
         [Route("tasks/delete/status")]
         public async Task<IActionResult> DeleteTaskStatus(long statusId)
         {
@@ -215,8 +215,8 @@ namespace project_api.Controllers
             _taskService.linkTasks(linkedTaskDto);
         }
 
-        [HttpDelete]
-        [Route("tasks/link")]
+        [HttpPost]
+        [Route("tasks/delete/link")]
         public void deleteTaskLink([FromBody] LinkedTaskDto linkedTaskDto)
         {
             _taskService.deleteTaskLink(linkedTaskDto);

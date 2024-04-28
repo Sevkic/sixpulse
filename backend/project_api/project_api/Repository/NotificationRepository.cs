@@ -47,7 +47,7 @@ namespace project_api.Repository
                 return null;
             }
 
-            dataContext.Remove(existingNotification);
+            existingNotification.deleted = true;
             await dataContext.SaveChangesAsync();
 
             return existingNotification;
@@ -63,7 +63,7 @@ namespace project_api.Repository
             }
 
             var notification = await dataContext.Notifications
-                .Where(n => n.Receiver.UserId == UserId)
+                .Where(n => n.Receiver.UserId == UserId && n.deleted == false)
                 .Include(n => n.Sender)
                 .Include(n => n.Receiver)
                 .ToListAsync();
