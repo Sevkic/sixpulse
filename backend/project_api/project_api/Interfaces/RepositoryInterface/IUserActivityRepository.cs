@@ -5,6 +5,6 @@ namespace project_api.Interfaces.RepositoryInterface
     public interface IUserActivityRepository
     {
         Task<List<UserActivity>> GetUserActivitiesAsync(long UserId);
-        Task SaveUserActivity(UserActivity userActivity)
+        Task SaveUserActivity(UserActivity userActivity);
     }
 }
