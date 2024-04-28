@@ -6,5 +6,6 @@
         public ProjectRoleType RoleType { get; set; }
         public Project project { get; set; }
         public User user { get; set; }
+        public bool deleted { get; set; } = false;
     }
 }

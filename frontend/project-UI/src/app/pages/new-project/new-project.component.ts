@@ -1,0 +1,330 @@
+import { Component, OnInit } from '@angular/core';
+import { IAddProject, NewProjectReturn, Project } from '../../models/project.model';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { ProjectService } from '../../services/project.service';
+import { NgxFileDropEntry } from 'ngx-file-drop';
+import { Member } from '../../models/member.model';
+import { MatDialog } from '@angular/material/dialog';
+import { UserService } from '../../services/user.service';
+import { InviteMemberDialogComponent } from '../../components/invite-member-dialog/invite-member-dialog.component';
+import { ProjectRole } from '../../models/user.model';
+import { response } from 'express';
+import { concat } from 'rxjs';
+import { Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
+import { IProjectTaskStatus } from '../../models/task.model';
+import { LoadingService } from '../../services/loading.service';
+
+@Component({
+  selector: 'app-new-project',
+  templateUrl: './new-project.component.html',
+  styleUrl: './new-project.component.css'
+})
+export class NewProjectComponent implements OnInit{
+
+  addProjectRequest: IAddProject = {
+    name: "",
+    description: "",
+    startline: new Date,
+    deadline: new Date
+  }
+
+  newProjectForm = new FormGroup({
+    title: new FormControl('', [Validators.required]),
+    description: new FormControl(''),
+    startDate: new FormControl(),
+    endDate: new FormControl()
+  });
+
+  //members: Member[] = [];
+  filteredMembers: MemberRole[] = [];
+  projectRoles: ProjectRole[] = [];
+  taskStatuses: IProjectTaskStatus[] = [];
+  defaultStatuses: IProjectTaskStatus[] = [
+    {projectId: 0, taskStatusName:'TO DO', taskColor: "#30abdb"}, 
+    {projectId: 0, taskStatusName:'IN PROGRESS', taskColor: "#ebf21f"}, 
+    {projectId: 0, taskStatusName:'DONE', taskColor: "#30abdb"}, ]
+  public subprojects: [] = [];
+  alreadyExistsError: boolean = false;
+
+  constructor(private projectService: ProjectService, 
+    private userService: UserService, 
+    public matDialog: MatDialog, 
+    private router: Router, 
+    private toastr: ToastrService,
+    private loadingService : LoadingService){
+  }
+
+  public ngOnInit()
+  { 
+    this.loadingService.showLoader();
+    this.userService.GetAllProjectRoles().subscribe(
+      {
+        next: (roles) =>
+        {
+          this.projectRoles = roles;
+          console.log("PROJECT ROLES: ", this.projectRoles);
+        },
+        error: (response) =>
+        {
+          console.log("Error fetching project roles: ", response);
+        }
+      }
+    )
+    this.loadingService.hideLoader();
+  }
+
+  projectId: number = 0;
+
+  addProject()
+  {
+    this.alreadyExistsError = false;
+    this.addProjectRequest.name = this.newProjectForm.value.title ?? "";
+    this.addProjectRequest.description = this.newProjectForm.value.description ?? "";
+    this.addProjectRequest.startline = this.newProjectForm.value.startDate ?? "";
+    this.addProjectRequest.deadline = this.newProjectForm.value.endDate ?? "";
+
+    console.log("ADD PROJECT REQUEST: ", this.addProjectRequest);
+    this.loadingService.showLoader();
+    this.projectService.createNewProject(this.addProjectRequest).subscribe(
+      {
+        next: async (project: NewProjectReturn) => {
+          console.log(project);
+          this.projectId = project.id;
+
+          if(this.files)
+          {
+            for(let droppedFile of this.files)
+            {
+              const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
+              fileEntry.file((file: File) => 
+              {
+                this.uploadFile(file)
+              });
+            }
+          }
+
+          this.addMembers();
+          this.addStatuses();
+
+          await this.delay(500);
+          
+          this.projectService.notifyAboutNewProject(this.projectId);
+          this.router.navigate(['/projects']);
+          //this.loadingService.hideLoader();
+          this.toastr.success('Project successfully added! :)');
+        },
+        error: (response) => {
+          console.log(response); 
+          //Ako ne prodje dodavanje, verovatno je zbog toga sto vec postoji projekat sa istim nazivom
+          // NE nego mora da se setuju title, desc, start date i end date
+          this.alreadyExistsError = true;
+        }
+      }
+    );
+  }
+
+  delay(ms: number) {
+    return new Promise( resolve => setTimeout(resolve, ms) );
+  }
+
+  addMembers()
+  {
+    for(let member of this.filteredMembers)
+    {
+      this.projectService.AddProjectMember(this.projectId, member.member.userId, member.roleId).subscribe(
+        {
+          next: (response) => {
+            console.log("Uspesno dodat clan: ", member);
+          },
+          error: (response) => {
+            console.log("Greska pri dodavanju clana: ", member);
+          }
+        }
+      );
+    }
+  }
+
+  addStatuses()
+  {
+    let taskStatuses2 = [];
+    taskStatuses2 = this.taskStatuses.concat(this.defaultStatuses);
+
+    for(let status of taskStatuses2)
+    {
+      this.projectService.addTaskStatusToProject(this.projectId, status).subscribe(
+        {
+          next: (response) => {
+            console.log("Uspesno dodat status: ", status);
+          },
+          error: (response) => {
+            console.log("Greska pri dodavanju statusa: ", status);
+          }
+        }
+      )
+    }
+  }
+
+  /* DRAG AND DROP */
+  public files: NgxFileDropEntry[] = [];
+
+  public dropped(files: NgxFileDropEntry[]) 
+  {
+    for (const droppedFile of files) 
+    {
+      if (droppedFile.fileEntry.isFile) 
+      {
+        const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
+        fileEntry.file((file: File) => 
+        {
+          console.log(droppedFile.relativePath, file);
+          this.files.push(droppedFile);
+        });
+      } 
+      else 
+      {
+        const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
+        console.log(droppedFile.relativePath, fileEntry);
+      }
+    }
+  }
+
+  public fileOver(event: Event)
+  {
+    console.log(event);
+  }
+
+  public fileLeave(event: Event)
+  {
+    console.log(event);
+  }
+
+  public removeFile(file: NgxFileDropEntry)
+  {
+    let index = this.files.indexOf(file);
+    this.files.splice(index, 1);
+  }
+
+  relativePaths() : string[]
+  {
+    let fileArray = [];
+
+    for(let file of this.files)
+    {
+      fileArray.push(file.relativePath);
+    }
+
+    return fileArray;
+  }
+
+  uploadFile(file : File)
+  {
+    this.projectService.uploadProjectFile(this.projectId, file).subscribe(
+    {
+      next: (response) => {
+        console.log('Uspesno dodat fajl: ', file);
+      },
+      error: (response) => {
+        console.error('Greska pri dodavanju fajla: ', file);
+      }
+    });
+  }
+
+  openInviteDialog(): void 
+  {
+    let possible_members: Member[] = [];
+    
+    this.userService.getAllUsers().subscribe(
+    {
+      next: (response) => {
+        possible_members = response;
+
+        possible_members = possible_members.filter(member => {
+          return this.filteredMembers.findIndex((item: MemberRole) => item.member.userId === member.userId) === -1;
+        });
+
+        const dialogRef = this.matDialog.open(InviteMemberDialogComponent, {
+          data: { members: possible_members}
+        });
+      
+        dialogRef.afterClosed().subscribe(newMembers => {
+          if(newMembers)
+          {
+            newMembers.forEach((newMember: { id: number; projectRole: number; }, index: number) =>
+            {
+              this.filteredMembers.push(
+                {
+                member: 
+                  possible_members[possible_members.findIndex((member: Member) => member.userId == newMember.id)], 
+                roleId: newMember.projectRole, 
+                roleName: this.projectRoles[this.projectRoles.findIndex(role => role.id == newMember.projectRole)]?.name
+                });
+            })
+
+            console.log("FILTERED MEMBERS: ", this.filteredMembers);
+          }
+          else
+          {
+            console.log("NO ADDED MEMBERS");
+          }
+        });
+      },
+      error: (err) => 
+      {
+        console.error('Error occurred while fetching all members: ', err);
+      }
+    });
+  }
+
+  public removeMember(index: number)
+  {
+    console.log(index);
+    this.filteredMembers.splice(index, 1);
+  }
+
+  validStatus: boolean = true;
+  public addTaskStatus(element: HTMLInputElement)
+  {
+    this.validStatus = true;
+    if(element.value.trim() != "")
+    {
+      if(this.taskStatuses.findIndex(status => status.taskStatusName.toLowerCase() == element.value.trim().toLowerCase()) == -1)
+      {
+        this.taskStatuses.push({projectId: 0, taskStatusName: element.value, taskColor: "#eeeeee"});
+        element.value = "";
+      }
+      else
+      {
+        this.validStatus = false;
+      }
+    }
+    else
+    {
+      element.value = "";
+    }
+  }
+
+  public removeTaskStatus(index: number)
+  {
+    this.taskStatuses.splice(index, 1);
+  }
+
+  public removeDefaultTaskStatus(index: number)
+  {
+    this.defaultStatuses.splice(index, 1);
+  }
+}
+
+
+export interface MultiselectOptions<T>
+{
+  element: T,
+  checked: boolean
+}
+
+export interface MemberRole
+{
+  member: Member,
+  roleId: number,
+  roleName: string
+}

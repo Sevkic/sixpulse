@@ -56,9 +56,9 @@ namespace project_api.Controllers
         }
 
         [HttpGet("getAllUsers")]
-        public async Task<IActionResult> getAllUsers()
+        public async Task<IActionResult> getAllUsers([FromQuery] string? filterQuery,[FromQuery] int PageNumber = 1, [FromQuery] int pageSize = 1000)
         {
-            var users = userService.GetAllUsers();
+            var users = userService.GetAllUsers(filterQuery,PageNumber,pageSize);
 
             if(users == null)
             {
@@ -66,6 +66,12 @@ namespace project_api.Controllers
             }
 
             return Ok(users);
+        }
+
+        [HttpGet("NumberOfUsers")]
+        public async Task<IActionResult> numberOfUsers()
+        {
+            return Ok(await userService.numberOfUsers());
         }
 
         [HttpGet("ProjectManagers")]
@@ -115,6 +121,22 @@ namespace project_api.Controllers
             String path = "..\\..\\..\\..\\Files\\User\\" + Id;
 
             fileService.SaveFile(file, path, Id, Models.EntityAttachmentType.User);
+        }
+
+        [HttpPut]
+        [Route("delete")]
+        public async Task<IActionResult> deleteUser(long userId)
+        {
+            bool deleted = userService.deleteUser(userId);
+
+            if(deleted)
+            {
+                return Ok(new { message = "User successfully deleted" });
+            }
+            else 
+            {
+                return NotFound(new {message = "User not found"});
+            }
         }
     }
 }

@@ -5,6 +5,7 @@ import { HomeService } from '../../services/home.service';
 import { AuthService } from '../../services/auth.service';
 import { TaskDto } from '../../models/task.model';
 import { UserService } from '../../services/user-profile-service.service';
+import { LoadingService } from '../../services/loading.service';
 
 @Component({
   selector: 'app-home',
@@ -25,7 +26,8 @@ export class HomeComponent implements OnInit {
     private homeService: HomeService, 
     private router: Router,  
     private authService: AuthService,
-    private userService: UserService
+    private userService: UserService,
+    private loadingService: LoadingService
   ) {}
 
   ngOnInit(): void {
@@ -57,6 +59,7 @@ export class HomeComponent implements OnInit {
               startTime: new Date(task.startTime),
               endTime: new Date(task.endTime)
             }));
+            this.loadingService.hideLoader();
           },
           error: (error) => {
             console.error('Error fetching tasks:', error);

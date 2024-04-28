@@ -4,6 +4,7 @@ import { UserLoginService } from '../../services/user-login.service';
 import { AuthService } from '../../services/auth.service';
 import { FormControl, FormGroup } from '@angular/forms';
 import { tap } from 'rxjs/operators';
+import { LoadingService } from '../../services/loading.service';
 
 @Component({
   selector: 'app-login',
@@ -14,7 +15,8 @@ export class LoginComponent {
   constructor(
     private router: Router,
     private userService: UserLoginService,
-    private authService: AuthService 
+    private authService: AuthService,
+    private loadingService: LoadingService
   ) {}
 
   loginForm = new FormGroup({
@@ -30,6 +32,7 @@ export class LoginComponent {
       .pipe(
         tap(response => {
           if (response.token) {
+            this.loadingService.showLoader();
             const token = response.token;
             // Čuvamo token u lokalnom skladištu
             this.authService.setAuthToken(token);

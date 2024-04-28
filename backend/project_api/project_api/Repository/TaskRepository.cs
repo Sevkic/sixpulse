@@ -58,6 +58,7 @@ namespace project_api.Repository
         public async Task<Models.Task?> GetByIdAsync(long Id)
         {
             return await _dataContext.Tasks
+                .Where(a => a.deleted == false)
                 .Include(a => a.Status)
                 .Include(a => a.Project)
                 .FirstOrDefaultAsync(a => a.TaskId == Id);
@@ -73,7 +74,7 @@ namespace project_api.Repository
 
             if (task != null)
             {
-                var todos = task.Todos.ToList();
+                var todos = task.Todos.Where(t => t.deleted == false).ToList();
                 return todos;
             }
 
@@ -129,8 +130,7 @@ namespace project_api.Repository
                 return false;
             }
 
-            _dataContext.Todos.Remove(todoToRemove);
-            //task.Todos.Remove(todoToRemove);
+            todoToRemove.deleted = true;
             await _dataContext.SaveChangesAsync();
 
             return true;
@@ -174,7 +174,7 @@ namespace project_api.Repository
             }
 
             var Users = await _dataContext.UserTasks
-                              .Where(t => t.Task.TaskId == Id)
+                              .Where(t => t.Task.TaskId == Id && t.deleted == false)
                               .Select(u => u.User)
                               .ToListAsync();
             return Users;
@@ -218,14 +218,14 @@ namespace project_api.Repository
         public async Task<User> DeleteMemberAsync(long UserId, long TaskId)
         {
             var existingUserTask = await _dataContext.UserTasks
-                .FirstOrDefaultAsync(ut => ut.UserId == UserId && ut.TaskId == TaskId);
+                .FirstOrDefaultAsync(ut => ut.UserId == UserId && ut.TaskId == TaskId && ut.deleted == false);
 
             if (existingUserTask == null)
             {
                 return null;
             }
 
-            _dataContext.UserTasks.Remove(existingUserTask);
+            existingUserTask.deleted = true;
             await _dataContext.SaveChangesAsync();
 
             return await _dataContext.User.FirstOrDefaultAsync(u => u.UserId == UserId);
@@ -241,7 +241,7 @@ namespace project_api.Repository
             var tasksQuery = _dataContext.Tasks
                                 .Include(t => t.Project) 
                                 .Include(t => t.Status) 
-                                .Where(t => subProjectIds.Contains(t.Project.Id));
+                                .Where(t => subProjectIds.Contains(t.Project.Id) && t.deleted == false);
 
             if (filter != null)
             {
@@ -285,7 +285,7 @@ namespace project_api.Repository
 
         public async Task<List<Models.TaskStatus>> GetAllTaskStatuses()
         {
-            return await _dataContext.TaskStatus.ToListAsync();
+            return await _dataContext.TaskStatus.Where(t => t.deleted == false).ToListAsync();
         }
 
         public async Task<bool> AddTaskStatus(string status)
@@ -324,7 +324,7 @@ namespace project_api.Repository
             if (status == null)
                 return false;
 
-            _dataContext.TaskStatus.Remove(status);
+            status.deleted = true;
             await _dataContext.SaveChangesAsync();
             return true;
         }
@@ -349,7 +349,7 @@ namespace project_api.Repository
 
         public List<Models.Task> getLinkedTasks(long taskId)
         {
-            var tasks = _dataContext.LinkedTasks.Where(x => x.FirstTaskId == taskId)
+            var tasks = _dataContext.LinkedTasks.Where(x => x.FirstTaskId == taskId && x.deleted == false)
                                                 .Include(lt => lt.FirstTask)
                                                 .Include(lt => lt.SecondTask)
                                                 .Select(y => y.SecondTask);
@@ -379,8 +379,20 @@ namespace project_api.Repository
                 SecondTask = t1
             };
 
-            _dataContext.LinkedTasks.Add(Linked1);
-            _dataContext.LinkedTasks.Add(Linked2);
+            var check = _dataContext.LinkedTasks.FirstOrDefault(l => l.FirstTaskId == linkedTask.firstTaskId && l.SecondTaskId == linkedTask.secondTaskId);
+
+            if(check is not null && check.deleted)
+            {
+                check.deleted = false;
+                check = _dataContext.LinkedTasks.FirstOrDefault(l => l.FirstTaskId == linkedTask.secondTaskId && l.SecondTaskId == linkedTask.firstTaskId);
+                check.deleted = false;
+            }
+            else
+            {
+                _dataContext.LinkedTasks.Add(Linked1);
+                _dataContext.LinkedTasks.Add(Linked2);
+            }
+
             _dataContext.SaveChanges();
         }
         public async Task<AddTaskToProjectDto> AddTaskToProjectAsync(AddTaskToProjectDto taskDto)
@@ -400,6 +412,17 @@ namespace project_api.Repository
                 }
 
                 var task = _mapper.Map<Models.Task>(taskDto);
+
+                if (taskDto.StartTime == null)
+                {
+                    task.StartTime = DateTime.UtcNow;
+                }
+                else
+                {
+                    task.StartTime = taskDto.StartTime.Value;
+                }
+
+                task.EndTime = taskDto.EndTime ?? DateTime.MinValue;
 
                 task.Project = project;
                 task.Status = status;
@@ -425,7 +448,7 @@ namespace project_api.Repository
                 if (taskDto.Linked != null && taskDto.Linked.Any())
                 {
                     var linkedTasks = await _dataContext.Tasks
-                        .Where(t => taskDto.Linked.Contains(t.TaskId))
+                        .Where(t => taskDto.Linked.Contains(t.TaskId) && t.deleted == false)
                         .ToListAsync();
 
                     foreach (var linkedTask in linkedTasks)
@@ -437,7 +460,7 @@ namespace project_api.Repository
                 if (taskDto.Blocking != null && taskDto.Blocking.Any())
                 {
                     var blocking = await _dataContext.Tasks
-                        .Where(t => taskDto.Blocking.Contains(t.TaskId))
+                        .Where(t => taskDto.Blocking.Contains(t.TaskId) && t.deleted == false)
                         .ToListAsync();
                     foreach (var blockingTask in blocking)
                     {
@@ -445,11 +468,19 @@ namespace project_api.Repository
                     }
                 }
 
+                if (taskDto.Assignees != null && taskDto.Assignees.Any())
+                {
+                    foreach (var userId in taskDto.Assignees)
+                    {
+                        _dataContext.UserTasks.Add(new UserTask { UserId = userId, Task = task });
+                    }
+                }
+
+
                 _dataContext.Tasks.Add(task);
 
                 await _dataContext.SaveChangesAsync();
 
-                // Dodaj to-do zadatke (to-dos)
                 if (taskDto.ToDos != null && taskDto.ToDos.Any())
                 {
                     foreach (var todoDescription in taskDto.ToDos)
@@ -476,8 +507,8 @@ namespace project_api.Repository
 
             if (linked != null && linked2 != null)
             {
-                _dataContext.LinkedTasks.Remove(linked);
-                _dataContext.LinkedTasks.Remove(linked2);
+                linked.deleted = true;
+                linked2.deleted = true;
                 _dataContext.SaveChanges();
             }
         }
@@ -494,7 +525,7 @@ namespace project_api.Repository
 
         public List<Models.Task> getBlockedTasks(long taskId)
         {
-            var tasks = _dataContext.BlockedTasks.Where(x => x.FromTaskId == taskId)
+            var tasks = _dataContext.BlockedTasks.Where(x => x.FromTaskId == taskId && x.deleted == false)
                                                 .Include(lt => lt.FromTask)
                                                 .Include(lt => lt.ToTask)
                                                 .Select(y => y.ToTask);
@@ -509,7 +540,7 @@ namespace project_api.Repository
 
         public List<Models.Task> getBlockedTasksBy(long taskId)
         {
-            var tasks = _dataContext.BlockedTasks.Where(x => x.ToTaskId == taskId)
+            var tasks = _dataContext.BlockedTasks.Where(x => x.ToTaskId == taskId && x.deleted == false)
                                                 .Include(lt => lt.FromTask)
                                                 .Include(lt => lt.ToTask)
                                                 .Select(y => y.FromTask);
@@ -533,7 +564,17 @@ namespace project_api.Repository
                 ToTask = ToTask
             };
 
-            _dataContext.BlockedTasks.Add(blocked);
+            var check = _dataContext.BlockedTasks.FirstOrDefault(t => t.FromTaskId == blockedTask.FromTaskId && t.ToTaskId == blockedTask.ToTaskId);
+
+            if (check is not null && check.deleted)
+            {
+                check.deleted = false;
+            }
+            else
+            {
+                _dataContext.BlockedTasks.Add(blocked);
+            }    
+            
             _dataContext.SaveChanges();
         }
 
@@ -543,7 +584,7 @@ namespace project_api.Repository
 
             if (blocked != null)
             {
-                _dataContext.BlockedTasks.Remove(blocked);
+                blocked.deleted = true;
                 _dataContext.SaveChanges();
             }
         }
@@ -570,7 +611,7 @@ namespace project_api.Repository
                 start = new DateTimeOffset(t.StartTime).ToUnixTimeSeconds(),
                 end = new DateTimeOffset(t.EndTime).ToUnixTimeSeconds(),
                 group_id = t.Project.Id.ToString(),
-                links = t.BlockedTasks.Select(lt => lt.ToTaskId.ToString()).ToArray(),
+                //links = t.BlockedTasks.Select(lt => lt.ToTaskId.ToString()).ToArray(),
                 progress = (float?)(t.Todos.Count(todo => todo.Checked) / (float)t.Todos.Count())
             })
             .ToListAsync();
@@ -653,7 +694,7 @@ namespace project_api.Repository
             var tasks = await _dataContext.Tasks
                 .Include(t => t.Status)
                 .Include(t => t.Project)
-                .Where(t => t.Status.Id == taskStatusId && t.Project.Id == projectId)
+                .Where(t => t.Status.Id == taskStatusId && t.Project.Id == projectId && t.deleted == false)
                 .ToListAsync();
 
             var taskDtos = _mapper.Map<List<TaskDto>>(tasks);

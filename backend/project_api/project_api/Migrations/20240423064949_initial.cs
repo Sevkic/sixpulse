@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace project_api.Migrations
 {
     /// <inheritdoc />
-    public partial class TaskStatusId : Migration
+    public partial class initial : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -24,7 +24,8 @@ namespace project_api.Migrations
                     EntityId = table.Column<long>(type: "bigint", nullable: false),
                     EntityType = table.Column<int>(type: "int", nullable: false),
                     Url = table.Column<string>(type: "longtext", nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4")
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    deleted = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -84,7 +85,10 @@ namespace project_api.Migrations
                     Id = table.Column<long>(type: "bigint", nullable: false)
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                     Name = table.Column<string>(type: "longtext", nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4")
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    Color = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    deleted = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -110,7 +114,8 @@ namespace project_api.Migrations
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     ProfilePhotoPath = table.Column<string>(type: "longtext", nullable: true)
                         .Annotation("MySql:CharSet", "utf8mb4"),
-                    GlobalRoleId = table.Column<long>(type: "bigint", nullable: false)
+                    GlobalRoleId = table.Column<long>(type: "bigint", nullable: false),
+                    deleted = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -137,7 +142,8 @@ namespace project_api.Migrations
                     description = table.Column<string>(type: "longtext", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     deadline = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    startline = table.Column<DateTime>(type: "datetime(6)", nullable: false)
+                    startline = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    deleted = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -169,7 +175,8 @@ namespace project_api.Migrations
                     Status = table.Column<bool>(type: "tinyint(1)", nullable: false),
                     StartTime = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     SenderUserId = table.Column<long>(type: "bigint", nullable: false),
-                    ReceiverUserId = table.Column<long>(type: "bigint", nullable: false)
+                    ReceiverUserId = table.Column<long>(type: "bigint", nullable: false),
+                    deleted = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -220,7 +227,8 @@ namespace project_api.Migrations
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                     RoleTypeId = table.Column<long>(type: "bigint", nullable: false),
                     projectId = table.Column<long>(type: "bigint", nullable: false),
-                    UserId = table.Column<long>(type: "bigint", nullable: false)
+                    UserId = table.Column<long>(type: "bigint", nullable: false),
+                    deleted = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -253,7 +261,12 @@ namespace project_api.Migrations
                     ProjectTaskStatusId = table.Column<long>(type: "bigint", nullable: false)
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                     ProjectId = table.Column<long>(type: "bigint", nullable: false),
-                    TaskStatusId = table.Column<long>(type: "bigint", nullable: true)
+                    Name = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    Color = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    TaskStatusId = table.Column<long>(type: "bigint", nullable: true),
+                    deleted = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -288,7 +301,8 @@ namespace project_api.Migrations
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     ResponsibleUserId = table.Column<long>(type: "bigint", nullable: true),
                     ProjectId = table.Column<long>(type: "bigint", nullable: false),
-                    StatusId = table.Column<long>(type: "bigint", nullable: false)
+                    StatusId = table.Column<long>(type: "bigint", nullable: false),
+                    deleted = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -313,7 +327,8 @@ namespace project_api.Migrations
                 columns: table => new
                 {
                     FromTaskId = table.Column<long>(type: "bigint", nullable: false),
-                    ToTaskId = table.Column<long>(type: "bigint", nullable: false)
+                    ToTaskId = table.Column<long>(type: "bigint", nullable: false),
+                    deleted = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -368,7 +383,8 @@ namespace project_api.Migrations
                 columns: table => new
                 {
                     FirstTaskId = table.Column<long>(type: "bigint", nullable: false),
-                    SecondTaskId = table.Column<long>(type: "bigint", nullable: false)
+                    SecondTaskId = table.Column<long>(type: "bigint", nullable: false),
+                    deleted = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -397,6 +413,7 @@ namespace project_api.Migrations
                     Description = table.Column<string>(type: "longtext", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     Checked = table.Column<bool>(type: "tinyint(1)", nullable: false),
+                    deleted = table.Column<bool>(type: "tinyint(1)", nullable: false),
                     TaskId = table.Column<long>(type: "bigint", nullable: true)
                 },
                 constraints: table =>
@@ -415,7 +432,8 @@ namespace project_api.Migrations
                 columns: table => new
                 {
                     UserId = table.Column<long>(type: "bigint", nullable: false),
-                    TaskId = table.Column<long>(type: "bigint", nullable: false)
+                    TaskId = table.Column<long>(type: "bigint", nullable: false),
+                    deleted = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
                 {
