@@ -46,6 +46,7 @@ namespace project_api.Services
             UserActivity userActivity = new UserActivity();
             userActivity.User = _userService.getUserByUsername(_userService.GetUserDetails().Username);
             userActivity.Text = userActivity.User.Username + " added Todo["+todoDescription+"] to task " + _taskRepository.GetTaskById(taskId).Name;
+            userActivity.CreatedDate = DateTime.Now;
             await _userActivityService.SaveUserActivity(userActivity);
             return await _taskRepository.AddTodoToTask(taskId,todoDescription);
         }
@@ -55,6 +56,7 @@ namespace project_api.Services
             UserActivity userActivity = new UserActivity();
             userActivity.User = _userService.getUserByUsername(_userService.GetUserDetails().Username);
             userActivity.Text = userActivity.User.Username + " deleted Todo[id=" + todoId + "] from task " + _taskRepository.GetTaskById(taskId).Name;
+            userActivity.CreatedDate = DateTime.Now;
             await _userActivityService.SaveUserActivity(userActivity);
             return await _taskRepository.RemoveTodoFromTask(taskId,todoId);
         }
@@ -64,6 +66,7 @@ namespace project_api.Services
             UserActivity userActivity = new UserActivity();
             userActivity.User = _userService.getUserByUsername(_userService.GetUserDetails().Username);
             userActivity.Text = userActivity.User.Username + " updated Todo[id=" + todoId + "] from task " + _taskRepository.GetTaskById(taskId).Name;
+            userActivity.CreatedDate = DateTime.Now;
             await _userActivityService.SaveUserActivity(userActivity);
             return await _taskRepository.UpdateTodoStatus(taskId,todoId);
         }
@@ -79,6 +82,7 @@ namespace project_api.Services
             UserActivity userActivity = new UserActivity();
             userActivity.User = _userService.getUserByUsername(_userService.GetUserDetails().Username);
             userActivity.Text = userActivity.User.Username + " added User[id=" + UserId + "] to task " + _taskRepository.GetTaskById(TaskId).Name;
+            userActivity.CreatedDate = DateTime.Now;
             await _userActivityService.SaveUserActivity(userActivity);
             return await _taskRepository.AddMemberToTask(UserId, TaskId);
         }
@@ -88,6 +92,7 @@ namespace project_api.Services
             UserActivity userActivity = new UserActivity();
             userActivity.User = _userService.getUserByUsername(_userService.GetUserDetails().Username);
             userActivity.Text = userActivity.User.Username + " removed User[id=" + UserId + "] from task " + _taskRepository.GetTaskById(TaskId).Name;
+            userActivity.CreatedDate = DateTime.Now;
             await _userActivityService.SaveUserActivity(userActivity);
             return await _taskRepository.DeleteMemberAsync(UserId, TaskId);
         }
@@ -97,6 +102,7 @@ namespace project_api.Services
             UserActivity userActivity = new UserActivity();
             userActivity.User = _userService.getUserByUsername(_userService.GetUserDetails().Username);
             userActivity.Text = userActivity.User.Username + " set User[id=" + userId + "] as responsible for task " + _taskRepository.GetTaskById(taskId).Name;
+            userActivity.CreatedDate = DateTime.Now;
             await _userActivityService.SaveUserActivity(userActivity);
             return await _taskRepository.UpdateResponsible(taskId, userId);
         }
@@ -118,6 +124,7 @@ namespace project_api.Services
             userActivity.User = _userService.getUserByUsername(_userService.GetUserDetails().Username);
             string status = _taskRepository.GetTaskStatusById(statusId).Name;
             userActivity.Text = userActivity.User.Username + " set task status " + status + " for task " + _taskRepository.GetTaskById(taskId).Name;
+            userActivity.CreatedDate = DateTime.Now;
             await _userActivityService.SaveUserActivity(userActivity);
             return await _taskRepository.SetTaskStatus(taskId, statusId);
         }
@@ -128,6 +135,7 @@ namespace project_api.Services
             userActivity.User = _userService.getUserByUsername(_userService.GetUserDetails().Username);
             string status = _taskRepository.GetTaskStatusById(statusId).Name;
             userActivity.Text = userActivity.User.Username + " deleted task status " + status;
+            userActivity.CreatedDate = DateTime.Now;
             await _userActivityService.SaveUserActivity(userActivity);
             return await _taskRepository.DeleteTaskStatus(statusId);
         }
@@ -160,6 +168,7 @@ namespace project_api.Services
             UserActivity userActivity = new UserActivity();
             userActivity.User = _userService.getUserByUsername(_userService.GetUserDetails().Username);
             userActivity.Text = userActivity.User.Username + " created task [" + taskDTO.Title+"]";
+            userActivity.CreatedDate = DateTime.Now;
             await _userActivityService.SaveUserActivity(userActivity);
             return await _taskRepository.AddTaskToProjectAsync(taskDTO);
         }
@@ -184,6 +193,7 @@ namespace project_api.Services
             UserActivity userActivity = new UserActivity();
             userActivity.User = _userService.getUserByUsername(_userService.GetUserDetails().Username);
             userActivity.Text = userActivity.User.Username + " set task [" + blockedTask.ToTaskId + "] blocked by task ["+blockedTask.FromTaskId+"]";
+            userActivity.CreatedDate = DateTime.Now;
             _userActivityService.SaveUserActivity(userActivity);
             _taskRepository.blockTask(blockedTask);
         }
@@ -193,6 +203,7 @@ namespace project_api.Services
             UserActivity userActivity = new UserActivity();
             userActivity.User = _userService.getUserByUsername(_userService.GetUserDetails().Username);
             userActivity.Text = userActivity.User.Username + " set task [" + blockedTask.ToTaskId + "] unblocked by task [" + blockedTask.FromTaskId + "]";
+            userActivity.CreatedDate = DateTime.Now;
             _userActivityService.SaveUserActivity(userActivity);
             _taskRepository.unblockTask(blockedTask);
         }
@@ -217,6 +228,7 @@ namespace project_api.Services
             UserActivity userActivity = new UserActivity();
             userActivity.User = _userService.getUserByUsername(_userService.GetUserDetails().Username);
             userActivity.Text = userActivity.User.Username + " updated task " + task.Name;
+            userActivity.CreatedDate = DateTime.Now;
             await _userActivityService.SaveUserActivity(userActivity);
             return await _taskRepository.UpdateAsync(Id, task);
         }
