@@ -601,10 +601,23 @@ namespace project_api.Repository
                 start = new DateTimeOffset(t.StartTime).ToUnixTimeSeconds(),
                 end = new DateTimeOffset(t.EndTime).ToUnixTimeSeconds(),
                 group_id = t.Project.Id.ToString(),
-                //links = t.BlockedTasks.Select(lt => lt.ToTaskId.ToString()).ToArray(),
+                links = t.Links
+                    .Where(link => link.FirstTaskId == t.TaskId)
+                    .Select(link => new GanttLink
+                    {
+                        Type = link.Type,
+                        Link = link.SecondTaskId.ToString(),
+                        Color = new GanttLinkColor
+                        {
+                            Default = "#000000",
+                            Active = "#FF0000"
+                        }
+                    })
+                    .ToArray(),
                 progress = (float?)(t.Todos.Count(todo => todo.Checked) / (float)t.Todos.Count())
             })
             .ToListAsync();
+
 
             return tasks;
         }
@@ -690,6 +703,44 @@ namespace project_api.Repository
             var taskDtos = _mapper.Map<List<TaskDto>>(tasks);
 
             return taskDtos;
+        }
+
+
+        private GanttLinkColor GetGanttLinkColor(LinkType type)
+        {
+            switch (type)
+            {
+                case LinkType.FINISH_TO_START:
+                    return new GanttLinkColor
+                    {
+                        Default = "#000000",
+                        Active = "#FF0000"
+                    };
+                case LinkType.FINISH_TO_FINISH:
+                    return new GanttLinkColor
+                    {
+                        Default = "#00FF00",
+                        Active = "#FFFF00"
+                    };
+                case LinkType.START_TO_START:
+                    return new GanttLinkColor
+                    {
+                        Default = "#0000FF",
+                        Active = "#00FFFF"
+                    };
+                case LinkType.START_TO_FINISH:
+                    return new GanttLinkColor
+                    {
+                        Default = "#FF00FF",
+                        Active = "#FFFFFF"
+                    };
+                default:
+                    return new GanttLinkColor
+                    {
+                        Default = "#000000",
+                        Active = "#000000"
+                    };
+            }
         }
     }
 }
