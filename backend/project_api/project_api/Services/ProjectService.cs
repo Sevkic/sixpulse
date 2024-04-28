@@ -14,13 +14,15 @@ namespace project_api.Services
         private readonly IGlobalRolesService globalRolesService;
         private readonly IUserActivityService userActivityService;
         private readonly IUserService userService;
+        private readonly ITaskRepository taskRepository;
 
-        public ProjectService(IProjectRepository projectRepository, IGlobalRolesService globalRolesService, IUserActivityService userActivityService, IUserService userService)
+        public ProjectService(IProjectRepository projectRepository, IGlobalRolesService globalRolesService, IUserActivityService userActivityService, IUserService userService, ITaskRepository taskRepository)
         {
             this.projectRepository = projectRepository;
             this.globalRolesService = globalRolesService;
             this.userActivityService = userActivityService;
             this.userService = userService;
+            this.taskRepository = taskRepository;
         }
 
         // PROJECT FUNCTIONS
@@ -37,7 +39,8 @@ namespace project_api.Services
         {
             UserActivity userActivity = new UserActivity();
             userActivity.User = userService.getUserByUsername(userService.GetUserDetails().Username);
-            userActivity.Text = userActivity.User.Username + " deleted project [" + Id + "]";
+            string projectTitle = GetByIdAsync(Id).Result.name;
+            userActivity.Text = userActivity.User.Username + " deleted project " + projectTitle;
             userActivity.CreatedDate = DateTime.Now;
             await userActivityService.SaveUserActivity(userActivity);
             return await projectRepository.DeleteProjectAsync(Id);
@@ -69,7 +72,9 @@ namespace project_api.Services
         {
             UserActivity userActivity = new UserActivity();
             userActivity.User = userService.getUserByUsername(userService.GetUserDetails().Username);
-            userActivity.Text = userActivity.User.Username + " added member ["+UserId+"] to project [" + ProjectId + "]";
+            string projectTitle = GetByIdAsync(ProjectId).Result.name;
+            string username = userService.getById(UserId).Username;
+            userActivity.Text = userActivity.User.Username + " added member "+ username + " to project " + projectTitle;
             userActivity.CreatedDate = DateTime.Now;
             await userActivityService.SaveUserActivity(userActivity);
             return await projectRepository.AddMemberToProject(ProjectId, UserId, ProjectRoleId);
@@ -79,7 +84,9 @@ namespace project_api.Services
         {
             UserActivity userActivity = new UserActivity();
             userActivity.User = userService.getUserByUsername(userService.GetUserDetails().Username);
-            userActivity.Text = userActivity.User.Username + " removed member [" + UserId + "] from project [" + projectId + "]";
+            string projectTitle = GetByIdAsync(projectId).Result.name;
+            string username = userService.getById(UserId).Username;
+            userActivity.Text = userActivity.User.Username + " removed member " + username + " from project " + projectTitle;
             userActivity.CreatedDate = DateTime.Now;
             await userActivityService.SaveUserActivity(userActivity);
             return await projectRepository.DeleteMemberAsync(projectId, UserId);
@@ -106,7 +113,8 @@ namespace project_api.Services
         {
             UserActivity userActivity = new UserActivity();
             userActivity.User = userService.getUserByUsername(userService.GetUserDetails().Username);
-            userActivity.Text = userActivity.User.Username + " updated status of project  [" + Id + "]";
+            string projectTitle = GetByIdAsync(Id).Result.name;
+            userActivity.Text = userActivity.User.Username + " updated status of project  " + projectTitle;
             userActivity.CreatedDate = DateTime.Now;
             await userActivityService.SaveUserActivity(userActivity);
             return await projectRepository.UpdateProjectStatusById(Id, statusId);
@@ -130,7 +138,8 @@ namespace project_api.Services
         {
             UserActivity userActivity = new UserActivity();
             userActivity.User = userService.getUserByUsername(userService.GetUserDetails().Username);
-            userActivity.Text = userActivity.User.Username + " added status [" + projectTaskStatusDto.TaskStatusName + "] to project [" + projectTaskStatusDto.ProjectId + "]";
+            string projectTitle = GetByIdAsync(projectTaskStatusDto.ProjectId).Result.name;
+            userActivity.Text = userActivity.User.Username + " added status " + projectTaskStatusDto.TaskStatusName + " to project " + projectTitle;
             userActivity.CreatedDate = DateTime.Now;
             await userActivityService.SaveUserActivity(userActivity);
             return await projectRepository.AddTaskStatusToProjectAsync(projectTaskStatusDto);
@@ -139,7 +148,9 @@ namespace project_api.Services
         {
             UserActivity userActivity = new UserActivity();
             userActivity.User = userService.getUserByUsername(userService.GetUserDetails().Username);
-            userActivity.Text = userActivity.User.Username + " removed status [" + taskStatusId + "] from project [" + projectId + "]";
+            string projectTitle = GetByIdAsync(projectId).Result.name;
+            string taskStatus = taskRepository.GetTaskStatusById(taskStatusId).Name;
+            userActivity.Text = userActivity.User.Username + " removed status " + taskStatus + " from project " + projectTitle;
             userActivity.CreatedDate = DateTime.Now;
             await userActivityService.SaveUserActivity(userActivity);
             return await projectRepository.RemoveTaskStatusFromProjectAsync(projectId, taskStatusId);

@@ -129,5 +129,10 @@ namespace project_api.Repository
 
             return users;
         }
+
+        public User getById(long id)
+        {
+            return _context.User.Where(u => u.UserId == id).First();
+        }
     }
 }
