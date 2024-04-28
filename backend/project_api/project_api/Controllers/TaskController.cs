@@ -1,13 +1,10 @@
 ﻿using AutoMapper;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using project_api.dto;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
 using project_api.Models.DTOs;
 using project_api.Services;
-using System.Runtime.CompilerServices;
-using System.Threading.Tasks;
 
 namespace project_api.Controllers
 {
@@ -32,12 +29,12 @@ namespace project_api.Controllers
         }
 
         [HttpGet]
-        [Route("user/{Id:long}/tasks")]
+        [Route("user/tasks")]
         [ProducesResponseType(200, Type = typeof(List<TaskDto>))]
-        public async Task<IActionResult> getAllTaskForUser(long Id, [FromQuery] string? filterName, int pageNumber = 1, int pageSize = 1000)
+        public async Task<IActionResult> getAllTaskForUser([FromQuery] string? filterName, int pageNumber = 1, int pageSize = 1000)
         {
             //proveriti da li User postoji,sacekati UserService
-            var domainTasks = await _taskService.GetAllTasksForUserAsync(Id, filterName,pageNumber,pageSize);
+            var domainTasks = await _taskService.GetAllTasksForUserAsync(_userService.getUserByUsername(_userService.GetUserDetails().Username).UserId, filterName,pageNumber,pageSize);
 
             if(domainTasks == null)
             {
