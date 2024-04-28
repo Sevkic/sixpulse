@@ -16,14 +16,14 @@ namespace project_api.Repository
             this.dataContext = dataContext;
         }
 
-        public void CreateLink(CreateLinkDto link)
+        public bool CreateLink(CreateLinkDto link)
         {
             var firstTask = dataContext.Tasks.FirstOrDefault(t => t.TaskId == link.FirstTaskId);
             var SecondTask = dataContext.Tasks.FirstOrDefault(t => t.TaskId == link.SecondTaskId);
 
             if(firstTask == null || SecondTask == null)
             {
-                return;
+                return false;
             }
 
             var newLink = new Link
@@ -35,17 +35,20 @@ namespace project_api.Repository
 
             dataContext.Links.Add(newLink);
             dataContext.SaveChanges();
+            return true;
         }
 
-        public void DeleteLink(DeleteLinkDto link)
+        public bool DeleteLink(DeleteLinkDto link)
         {
-            var LinkToDelete = dataContext.Links.FirstOrDefault(t => t.FirstTaskId == link.FirstTaskId && t.SecondTaskId == link.SecondTaskId);
+            var LinkToDelete = dataContext.Links.FirstOrDefault(t => t.FirstTaskId == link.FirstTaskId && t.SecondTaskId == link.SecondTaskId && t.Type == link.Type);
 
             if(LinkToDelete != null)
             {
                 dataContext.Links.Remove(LinkToDelete);
                 dataContext.SaveChanges();
+                return true;
             }
+            return false;
         }
 
         public List<LinkDto> getFirstLinksForTask(long taskId)

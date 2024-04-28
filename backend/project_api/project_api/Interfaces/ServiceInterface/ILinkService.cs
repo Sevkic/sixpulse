@@ -4,8 +4,9 @@ namespace project_api.Interfaces.ServiceInterface
 {
     public interface ILinkService
     {
-        public List<LinkDto> getLinksForTasks(long taskId);
-        public void createLink(CreateLinkDto link);
-        public void deleteLink(DeleteLinkDto link);
+        public List<LinkDto> getFirstLinksForTask(long taskId);
+        public List<LinkDto> getSecondLinksForTask(long taskId);
+        public bool CreateLink(CreateLinkDto link);
+        public bool DeleteLink(DeleteLinkDto link);
     }
 }

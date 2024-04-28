@@ -1,23 +1,36 @@
-﻿using project_api.dto;
+﻿using project_api.Data;
+using project_api.dto;
+using project_api.Interfaces.RepositoryInterface;
 using project_api.Interfaces.ServiceInterface;
 
 namespace project_api.Services
 {
     public class LinkService : ILinkService
     {
-        public void createLink(CreateLinkDto link)
+        private readonly ILinkRepository linkRepository;
+
+        public LinkService(ILinkRepository linkRepository)
         {
-            throw new NotImplementedException();
+            this.linkRepository = linkRepository;
+        }
+        public bool CreateLink(CreateLinkDto link)
+        {
+            return linkRepository.CreateLink(link);
         }
 
-        public void deleteLink(DeleteLinkDto link)
+        public bool DeleteLink(DeleteLinkDto link)
         {
-            throw new NotImplementedException();
+            return linkRepository.DeleteLink(link);
         }
 
-        public List<LinkDto> getLinksForTasks(long taskId)
+        public List<LinkDto> getFirstLinksForTask(long taskId)
         {
-            throw new NotImplementedException();
+            return linkRepository.getFirstLinksForTask(taskId);
+        }
+
+        public List<LinkDto> getSecondLinksForTask(long taskId)
+        {
+            return linkRepository.getSecondLinksForTask(taskId);
         }
     }
 }
