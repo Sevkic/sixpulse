@@ -22,15 +22,13 @@ export class TimelineViewComponent implements OnInit {
     // public items: GanttItem[] = [];
     groups : GanttGroup[] = []
 
-    example1 : GanttLink = {link : "000001", type : GanttLinkType.ff, color : {default : "yellow", active : "purple"}}
-    example2 : GanttLink = {link : "000002", type : GanttLinkType.fs,}
-    example3 : GanttLink = {link : "000003", type : GanttLinkType.sf}
-    example4 : GanttLink = {link : "000004", type : GanttLinkType.ss}
+    example1 : GanttLink = {link : "000001", type : GanttLinkType.fs,}
+    example2 : GanttLink = {link : "000000", type : GanttLinkType.sf,}
 
     items: GanttItem[] = [
-        { id: '000000', title: 'Task 0', start: 1627729997, end: 1627769997, links : [this.example1,this.example2,this.example3,this.example4] },
+        { id: '000000', title: 'Task 0', start: 1627729997, end: 1627769997, links : [this.example1] },
         // { id: '000001', title: 'Task 1', start: 1617361997, end: 1625483597, links: ['000003', '000004', '000000'],  },
-        { id: '000001', title: 'Task 1', start: 1627729997, end: 1627769997, type : GanttItemType.range},
+        { id: '000001', title: 'Task 1', start: 1627729997, end: 1627769997, links : [this.example2]},
         { id: '000002', title: 'Task 2', start: 1627729997, end: 1627769997, progress: 0.5 },
         { id: '000003', title: 'Task 3', start: 1627729997, end: 1627769997, itemDraggable: false },
         { id: '000004', title: 'Task 4', start: 1627729997 },
