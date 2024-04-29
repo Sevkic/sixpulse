@@ -26,6 +26,13 @@ namespace project_api.Repository
                 return false;
             }
 
+            var existingLink = dataContext.Links.FirstOrDefault(t => t.FirstTaskId == link.FirstTaskId && t.SecondTaskId == link.SecondTaskId);
+
+            if(existingLink != null)
+            {
+                return false;
+            }
+
             var newLink = new Link
             {
                 FirstTask = firstTask,

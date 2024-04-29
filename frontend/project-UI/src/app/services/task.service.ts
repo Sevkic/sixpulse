@@ -106,6 +106,19 @@ export class TaskService {
     return this.http.post<any>(this.baseUrl + "/Task/tasks/" + taskId + "/status/" + new_status + "/set", null);
   }
 
+  //LINKS ON GANTT
+
+  // http://localhost:5002/api/Link/tasks/createLink
+  makeLinkBetweenTasks(firstTaskId : number, secondTaskId : number, linkType : number) : Observable<any>{
+    const body = {
+      firstTaskId: firstTaskId,
+      secondTaskId: secondTaskId,
+      type: linkType
+    }
+
+    return this.http.post(this.baseUrl + `/Link/tasks/createLink`,body)
+  }
+
   // https://localhost:5002/api/Task/tasks/3/blockedBy
   getBlockedByTasks(taskId: number): Observable<TaskDto[]> {
     return this.http.get<TaskDto[]>(this.baseUrl + "/Task/tasks/" + taskId + "/blockedBy");
