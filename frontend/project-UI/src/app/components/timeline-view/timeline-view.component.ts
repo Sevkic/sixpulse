@@ -8,6 +8,7 @@ import { ToastrService } from 'ngx-toastr';
 import { TaskService } from '../../services/task.service';
 import { DeleteBlockedTaskDialogComponent } from '../dialogs/delete-blocked-task-dialog/delete-blocked-task-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
+import { AddLinkTimelineDialogComponent } from '../dialogs/add-link-timeline-dialog/add-link-timeline-dialog.component';
 
 
 @Component({
@@ -183,40 +184,33 @@ export class TimelineViewComponent implements OnInit {
     }
 
     linkDragEnded(event: GanttLinkDragEvent) {
-        const item = this.items.find((value) => value.id == event.source.id)
         
+        const item = this.items.find((value) => value.id == event.source.id)
         if (item) {
-            // Provera da li je links definisan (ako nije, inicijalizujemo ga kao prazan niz)
             if (!item.links) {
                 item.links = [];
             }
-            // Dodavanje novog linka u niz links
+            // Brisanje baga, koji vec postoji u ovom ganttu
             const new_links = item.links.filter((link) => link.link.toString() != event.target?.id.toString())
             item.links = [...new_links]
-
-            item?.links?.push({ link: event.target?.id?.toString() || "", type: GanttLinkType.ss });
-
             this.items = [...this.items, item]
         }
 
+        const dialogRef = this.dialog.open(AddLinkTimelineDialogComponent, {
+            data: { first_task: event.source, second_task : event?.target }
+        });
 
-        console.log(event.type)
-        this.toastr.success(`NOT YET IMPLEMENTED`);
-        
-        // this.taskService.blockTask(Number(event.source.id),Number(event.target.id)).subscribe(
-            //     {
-                //     next: (response) => {
-                    //         this.toastr.success(`Task ${event.source.title} is succesfully blocking ${event.target.title}`);
-                    //         console.log(response)
-                    //     },
-                    //     error: (err) => 
-                        //     {
-                            //         this.toastr.error('Link between two tasks unsuccesfully created');
-                            //         console.error('Error occurred while making link with two tasks:', err);
-                            //     }
-                            //     });
+        dialogRef.afterClosed().subscribe((result) => {
+            if (result) {
+                
+                
+
+            } else {
+                console.log('Dialog closed without result');
+            }
+        });
     }
-
+    
     print(name: string) {
         this.printService.print(name);
     }
