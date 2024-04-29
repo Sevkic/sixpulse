@@ -5,6 +5,7 @@ import { TaskService } from '../../services/task.service';
 import { Observable } from 'rxjs';
 import { Project } from '../../models/project.model';
 import { Member } from '../../models/member.model';
+import { count } from 'console';
 
 @Component({
   selector: 'app-overview',
@@ -35,9 +36,9 @@ export class OverviewComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    this.loadChartData('PROJECT PROGRESS');
     this.loadProjectData(this.selectedProjectId);
     this.getAllAvailableProjects();
+    this.loadChartData(this.selectedTab);
   }
 
   selectTab(tabName: string) {
@@ -45,13 +46,14 @@ export class OverviewComponent implements OnInit {
     this.loadChartData(tabName);
   }
 
-  loadChartData(tabName: string) {
-    if (tabName === 'PROJECT PROGRESS') {
-      this.chartData = this.userTasksCount.map(member => member.taskCount);
-      this.chartTitle = 'PROJECT PROGRESS';
-      this.chartX = this.userTasksCount.map(member => member.firstName);
-      this.chartY = 'Y axis';
-      this.chartType = 'column';
+    loadChartData(tabName: string) {
+      if (tabName === 'PROJECT PROGRESS') {
+        this.chartData = this.userTasksCount.map(member => member.taskCount);
+        this.chartTitle = 'PROJECT PROGRESS';
+        this.chartX = this.userTasksCount.map(member => member.firstName);
+        console.log(this.chartX);
+        this.chartY = 'Y axis';
+        this.chartType = 'column';
     } else if (tabName === 'TASK STATUS') {
       this.chartData = [5, 15, 25];
       this.chartTitle = 'TASK STATUS';
@@ -79,31 +81,55 @@ export class OverviewComponent implements OnInit {
     }
   }
 
-  loadProjectData(projectId: number) {
+  async loadProjectData(projectId: number) {
     this.selectedProjectId = projectId;
 
-    this.taskService.getTaskStatusesOnProject(projectId).subscribe((data: ITask[]) => {
-      this.statuses = data;
-    });
+    try {
 
-    this.projectService.getAllProjectTasks(projectId).subscribe(
-      (tasks: ITask[]) => {
-          this.taskPriorityData = this.calculatePrioritiesCount(tasks);
-      },
-      (error) => {
-          console.error('Greška prilikom dobijanja podataka:', error);
+      const statusesData = await this.taskService.getTaskStatusesOnProject(projectId).toPromise();
+      if (statusesData) {
+        this.statuses = statusesData;
+      } else {
+        console.error('Greška prilikom dohvatanja statusa: Podaci su prazni.');
+        return;
       }
-  );
-    this.projectService.getAllMembersForProject(this.selectedProjectId).subscribe((members: Member[]) => {
-      this.projectMembers = members;
-    });
+  
+      const tasksData = await this.projectService.getAllProjectTasks(projectId).toPromise();
+      if (tasksData) {
+        this.taskPriorityData = this.calculatePrioritiesCount(tasksData);
+      } else {
+        console.error('Greška prilikom dohvatanja zadataka: Podaci su prazni.');
+        return;
+      }
+  
+
+      const membersData = await this.projectService.getAllMembersForProject(projectId).toPromise();
+      if (membersData) {
+        this.projectMembers = membersData;
+      
+        this.projectMembers.forEach(async (user) => {
+          try {
+            const tasksData = await this.taskService.getAllTaskForUser(user.userId).toPromise();
+            if (tasksData) {
+              this.userTasksCount.push({ firstName: user.firstName, taskCount: tasksData.length });
+            } else {
+              console.error('Greška prilikom dohvatanja zadataka za korisnika:', user.firstName);
+            }
+          } catch (error) {
+            console.error('Greška prilikom dohvatanja zadataka za korisnika:', user.firstName, error);
+          }
+
+        });
 
 
-    this.projectMembers.forEach(user => {
-      this.taskService.getAllTaskForUser(user.userId).subscribe((tasks: ITask[]) => {
-        this.userTasksCount.push({ firstName: user.firstName, taskCount: tasks.length });
-      });
-    });
+        console.log(this.userTasksCount);
+      
+        this.loadChartData(this.selectedTab);
+  
+    }
+   } catch (error) {
+      console.error('Greška prilikom dobijanja podataka:', error);
+    }
 
   }
 

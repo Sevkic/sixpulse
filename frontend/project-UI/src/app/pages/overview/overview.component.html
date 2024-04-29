@@ -14,7 +14,7 @@
           <ul id="project-list">
             <li *ngFor="let project of projects" (click)="loadProjectData(project.id)">
               <div class="project-item">
-                    {{project.name}}
+                    {{project.id}}
               </div>
               <hr>
             </li>
@@ -34,7 +34,7 @@
           <li class="list-group-item" [ngClass]="{ 'active': selectedTab === 'DEAD LINES' }" (click)="selectTab('DEAD LINES')">DEAD LINES</li>
         </ul>           
       </nav>
-      <app-chart 
+      <app-chart
       [chartData]="chartData" 
       [chartTitle]="chartTitle"
       [chartType]="chartType"
