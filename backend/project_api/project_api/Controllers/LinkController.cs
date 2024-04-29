@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using project_api.dto;
 using project_api.Interfaces.ServiceInterface;
+using project_api.Models;
 using project_api.Models.DTOs;
 using project_api.Services;
 
@@ -36,7 +37,7 @@ namespace project_api.Controllers
         [HttpGet]
         [Route("tasks/{taskId:long}/SecondLinks")]
         [ProducesResponseType(200, Type = typeof(List<LinkDto>))]
-        public async Task<IActionResult> getSecondLinks(long taskId)
+        public async Task<IActionResult> getSecondLink(long taskId)
         {
             var tasks = linkService.getSecondLinksForTask(taskId);
 
@@ -46,6 +47,19 @@ namespace project_api.Controllers
             }
 
             return Ok(tasks);
+        }
+
+        public class TypeDto
+        {
+            public long FirstTaskId { get; set; }
+            public long SecondTaskId { get; set; }
+        }
+
+        [HttpPost]
+        [Route("tasks/LinkType")]
+        public LinkType GetLinkType([FromBody] TypeDto type)
+        {
+            return linkService.GetLinkType(type.FirstTaskId, type.SecondTaskId);
         }
 
         [HttpPost]

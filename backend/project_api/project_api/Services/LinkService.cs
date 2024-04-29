@@ -2,6 +2,7 @@
 using project_api.dto;
 using project_api.Interfaces.RepositoryInterface;
 using project_api.Interfaces.ServiceInterface;
+using project_api.Models;
 
 namespace project_api.Services
 {
@@ -26,6 +27,11 @@ namespace project_api.Services
         public List<LinkDto> getFirstLinksForTask(long taskId)
         {
             return linkRepository.getFirstLinksForTask(taskId);
+        }
+
+        public LinkType GetLinkType(long FirstTaskId, long SecondTaskid)
+        {
+            return linkRepository.GetLinkType(FirstTaskId, SecondTaskid);
         }
 
         public List<LinkDto> getSecondLinksForTask(long taskId)

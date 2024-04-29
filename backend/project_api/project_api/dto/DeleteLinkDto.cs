@@ -6,6 +6,5 @@ namespace project_api.dto
     {
         public long FirstTaskId { get; set; }
         public long SecondTaskId { get; set; }
-        public LinkType Type { get; set; }
     }
 }

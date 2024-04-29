@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild, inject } from '@angular/core';
 import { finalize, of } from 'rxjs';
 import { delay } from 'rxjs/operators';
-import { GanttBaselineItem, GanttGroup, GanttItem, GanttItemType, GanttLink, GanttLinkDragEvent, GanttLinkType, GanttPrintService, GanttSelectedEvent, GanttTableDragDroppedEvent, GanttTableDragEndedEvent, GanttTableDragStartedEvent, GanttView, GanttViewType, NgxGanttComponent } from '@worktile/gantt';
+import { GanttBaselineItem, GanttGroup, GanttItem, GanttItemType, GanttLink, GanttLinkDragEvent, GanttLinkLineType, GanttLinkType, GanttPrintService, GanttSelectedEvent, GanttTableDragDroppedEvent, GanttTableDragEndedEvent, GanttTableDragStartedEvent, GanttView, GanttViewType, NgxGanttComponent } from '@worktile/gantt';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ProjectService } from '../../services/project.service';
 import { ToastrService } from 'ngx-toastr';
@@ -108,7 +108,7 @@ export class TimelineViewComponent implements OnInit {
 
     lineClick(event: any) {
       console.log('Clicked on line', event);
-    //   this.openAddTaskToLinkDialog(event.source.id,event.target.id)
+      this.openAddTaskToLinkDialog(event.source.id,event.target.id)
     }
 
     openAddTaskToLinkDialog(first_task : number,second_task : number): void {
@@ -120,26 +120,27 @@ export class TimelineViewComponent implements OnInit {
 
         if(result)
         {
-        this.taskService.unblockTask(first_task,second_task).subscribe(
-            {
-            next: (result) => {
-                this.toastr.success("Link between tasks succesfully removed")
+            console.log(result)
+        // this.taskService.unblockTask(first_task,second_task).subscribe(
+        //     {
+        //     next: (result) => {
+        //         this.toastr.success("Link between tasks succesfully removed")
                 
-                const taskToUpdate = this.items.find(item => item.id === first_task.toString());
-                if (taskToUpdate) {
-                    if (taskToUpdate.links) {
-                        taskToUpdate.links = taskToUpdate.links.filter(linkId => linkId !== second_task.toString());
-                    }
-                    this.items = [...this.items,taskToUpdate]
-                }
+        //         const taskToUpdate = this.items.find(item => item.id === first_task.toString());
+        //         if (taskToUpdate) {
+        //             if (taskToUpdate.links) {
+        //                 taskToUpdate.links = taskToUpdate.links.filter(linkId => linkId !== second_task.toString());
+        //             }
+        //             this.items = [...this.items,taskToUpdate]
+        //         }
 
-            },
-            error: (response) => {
-                this.toastr.error("Link between tasks unsuccesfully removed")
-                console.log(response);
-            }
-            }
-            );
+        //     },
+        //     error: (response) => {
+        //         this.toastr.error("Link between tasks unsuccesfully removed")
+        //         console.log(response);
+        //     }
+        //     }
+        //     );
         }
     });
 

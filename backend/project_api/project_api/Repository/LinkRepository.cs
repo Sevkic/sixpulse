@@ -40,7 +40,7 @@ namespace project_api.Repository
 
         public bool DeleteLink(DeleteLinkDto link)
         {
-            var LinkToDelete = dataContext.Links.FirstOrDefault(t => t.FirstTaskId == link.FirstTaskId && t.SecondTaskId == link.SecondTaskId && t.Type == link.Type);
+            var LinkToDelete = dataContext.Links.FirstOrDefault(t => t.FirstTaskId == link.FirstTaskId && t.SecondTaskId == link.SecondTaskId);
 
             if(LinkToDelete != null)
             {
@@ -73,6 +73,16 @@ namespace project_api.Repository
             }
 
             return tasks;
+        }
+
+        public LinkType GetLinkType(long FirstTaskId, long SecondTaskid)
+        {
+            var type = dataContext.Links
+             .Where(l => l.FirstTaskId == FirstTaskId && l.SecondTaskId == SecondTaskid)
+             .Select(l => l.Type)
+             .FirstOrDefault();
+
+            return type;
         }
 
         public List<LinkDto> getSecondLinksForTask(long taskId)
