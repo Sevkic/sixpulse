@@ -19,7 +19,7 @@ export class AddUserDialogComponent implements OnInit{
   email: string = '';
   password: string = '';
   confirmPassword: string = '';
-  selectedRole: {id: 3, name: ''};
+  selectedRole: number = 3;
 
   public roles: GlobalRole[] = [];
 
@@ -51,7 +51,8 @@ export class AddUserDialogComponent implements OnInit{
 
       if(this.selectedRole !== undefined)
       {
-        this.userService.registerNewUser(this.firstName,this.lastName,this.username,this.password,this.email,this.selectedRole.id).subscribe({
+        console.log(this.selectedRole);
+        this.userService.registerNewUser(this.firstName,this.lastName,this.username,this.password,this.email,this.selectedRole).subscribe({
           next: (response: any) => {
             this.toastr.success('User successfully added');
             this.dialogRef.close();
@@ -66,5 +67,11 @@ export class AddUserDialogComponent implements OnInit{
     } else {
       this.toastr.error("Bad input")
     }
+  }
+
+  selectRole(roleId: string)
+  {
+    let id = parseInt(roleId);
+    this.selectedRole = id;
   }
 }
