@@ -33,3 +33,28 @@ button + button {
 ::ng-deep .p-datatable .p-datatable-tbody tr:hover {
     background-color: rgb(227, 227, 227);
 }   
+
+.cancel-btn 
+{
+    border: 1px solid transparent;
+    color: #33658A;
+}
+
+.cancel-btn:hover
+{
+    border: 1px solid #33658A;
+}
+
+.confirm-btn
+{
+    color: white;
+    background-color: #33658A;
+    border: 1px solid transparent;
+}
+
+.confirm-btn:hover
+{
+    color: #33658A;
+    background-color: transparent;
+    border: 1px solid #33658A;
+}

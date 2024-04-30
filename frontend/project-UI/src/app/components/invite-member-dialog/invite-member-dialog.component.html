@@ -16,13 +16,13 @@
                 <p-table [value]="sortTable()" styleClass="p-datatable-sm">
                     <ng-template pTemplate="header">
                       <tr>
-                        <th style="width:15%">
+                        <th style="width:15%;">
                             Select 
                         </th>
-                        <th pSortableColumn="name" style="width:50%">
+                        <th pSortableColumn="name" style="width:50%;">
                             Name <p-sortIcon field="name" (click)="sortTable()"></p-sortIcon>
                         </th>
-                        <th style="width:35%">
+                        <th style="width:35%;">
                           Project Role
                         </th>
                       </tr>
@@ -61,7 +61,8 @@
     </div>
     <div class="row text-end">
         <div class="col">
-            <button class="btn btn-sm btn-primary" [disabled]="!hasCheckedMembers()" (click)="addMembers()" type="submit" style="cursor: pointer;">Add members</button>
+            <button class="btn cancel-btn rounded-pill" (click)="dialogRef.close()" style="cursor: pointer;">Cancel</button>
+            <button class="btn confirm-btn rounded-pill" [disabled]="!hasCheckedMembers()" (click)="addMembers()" type="submit" style="cursor: pointer;">Confirm</button>
         </div>
     </div>
 </div>

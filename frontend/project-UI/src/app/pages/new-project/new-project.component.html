@@ -44,46 +44,53 @@
                         <textarea class="round-border" formControlName="description"></textarea>
                     </div>
                 </div>
-                <div class="row my-3">
-                    <div class="row row-cols-2 my-2">
-                        <div class="col">
-                            <h6 class="fw-normal">Members:</h6>
-                        </div>
-                        <div class="col p-0">
-                            <button mat-raised-button class="float-end rounded-pill bg-light-blue" type="button" (click)="openInviteDialog()">+ Invite</button>
-                        </div>
+                <div class="row row-cols-1 my-3">
+                    <div class="col my-2 d-flex justify-content-between">
+                        <h6 class="fw-normal">Members:</h6>
+                        <button mat-raised-button class="float-end rounded-pill bg-light-blue" type="button" (click)="openInviteDialog()">+ Invite</button>
                     </div>
-                    <div class="row mx-auto">
-                        <table class="table table-striped table-hover table-sm table-bordered throw-shade">
+                    <div class="col table-responsive-lg">
+                        <table class="table table-hover table-sm throw-shade" style="border-radius: 5px;">
                             <thead>
                                 <tr>
-                                    <td style="width: 40%;">Name</td>
+                                    <td style="width: 40%; border-top-left-radius: 5px;">Name</td>
                                     <td style="width: 40%;">Permission level</td>
-                                    <td style="width: 20%;">&nbsp;</td>
+                                    <td style="width: 20%; border-top-right-radius: 5px;">&nbsp;</td>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr *ngFor="let item of filteredMembers; index as i">
-                                    <td>{{item.member.firstName}} {{item.member.lastName}}</td>
-                                    <td>{{item.roleName}}</td>
-                                    <td> 
-                                        <div style="text-align: center; cursor: pointer;"
-                                        (click)="removeMember(i)"><mat-icon>delete</mat-icon>
-                                        </div>
-                                    </td>
-                                </tr>
+                                <ng-container *ngFor="let item of filteredMembers; index as i">
+                                    <tr *ngIf="i + 1 < filteredMembers.length">
+                                        <td>{{item.member.firstName}} {{item.member.lastName}}</td>
+                                        <td>{{item.roleName}}</td>
+                                        <td> 
+                                            <div style="text-align: center; cursor: pointer;"
+                                            (click)="removeMember(i)"><mat-icon>delete</mat-icon>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr *ngIf="i + 1 == filteredMembers.length">
+                                        <td style="border-bottom-left-radius: 5px;">{{item.member.firstName}} {{item.member.lastName}}</td>
+                                        <td>{{item.roleName}}</td>
+                                        <td style="border-bottom-right-radius: 5px;">
+                                            <div style="text-align: center; cursor: pointer;"
+                                            (click)="removeMember(i)"><mat-icon>delete</mat-icon>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </ng-container>
                                 <tr *ngIf="filteredMembers.length == 0">
-                                    <td colspan="3" class="text-center" style="color: rgb(179, 179, 179);">No members added :(</td>
+                                    <td colspan="3" class="text-center" style="color: rgb(179, 179, 179); border-bottom-left-radius: 5px; border-bottom-right-radius: 5px;">No members added :(</td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
-                <div class="row my-3">
-                    <div class="row">
+                <div class="row row-cols-1 my-3">
+                    <div class="col">
                         <h6 class="fw-normal">Attachments:</h6>
                     </div>
-                    <div class="row mx-auto">
+                    <div class="col mx-auto">
                         <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="dropped($event)"
                             (onFileOver)="fileOver($event)" (onFileLeave)="fileLeave($event)"
                             dropZoneClassName="myDropZone" contentClassName="myContent" style="padding-right: 0px;
@@ -96,7 +103,7 @@
                             </ng-template>
                         </ngx-file-drop>
                     </div>
-                    <div class="h-10  mx-auto">
+                    <div class="col h-10 mx-auto">
                         <div id="chips" *ngIf="files.length > 0">
                             <mat-chip-set>
                                 <mat-chip-option *ngFor="let item of files" (removed)="removeFile(item)"
@@ -141,7 +148,7 @@
                                 <input type="text" class="rounded" style="width: 100%; border: 1px solid rgb(171, 171, 171);" #newTaskStatus>
                             </div>
                             <div class="col-1">
-                                <button mat-raised-button type="button" class="rounded bg-yellow" (click)="addTaskStatus(newTaskStatus)"
+                                <button mat-raised-button type="button" class="rounded-pill bg-yellow" (click)="addTaskStatus(newTaskStatus)"
                                     style="height: 1.9em; font-size: 0.9em;">
                                     Add
                                 </button>

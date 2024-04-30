@@ -107,6 +107,7 @@ export class InviteMemberDialogComponent
 
   sortTable()
   {
+    /*
     // Toggle sorting order
     this.sortOrder = -this.sortOrder;
 
@@ -119,7 +120,8 @@ export class InviteMemberDialogComponent
     // Log sorting order and sorted array for debugging
     console.log('Sorting order:', this.sortOrder);
     console.log('Sorted array:', this.filtered);
-
+    */
     return this.filtered;
+    
   }
 }

@@ -24,7 +24,7 @@
     <div class="row">
         <div class="col-md-8">
             <div class="row my-3">
-                <h6 class="fw-normal">Description:</h6>
+                <h6 class="fw-normal">Description</h6>
                 <div class="row mx-auto">
                     <span class="round-border pt-1 pb-3">{{task?.description}}</span>
                 </div>
@@ -35,7 +35,7 @@
                         <h6 class="fw-normal">To-Dos</h6>
                     </div>
                     <div class="col p-0">
-                        <button mat-raised-button class="float-end rounded-pill throw-shade bg-light-blue" (click)="openAddTodoDialog()" type="button">Add subtask</button>
+                        <button mat-raised-button class="float-end rounded-pill throw-shade bg-light-blue" (click)="openAddTodoDialog()" type="button">Add to-do</button>
                     </div>
                 </div>
                 <div class="row mx-auto">
@@ -67,7 +67,7 @@
             </div>
             <div class="row my-3">
                 <div class="row">
-                    <h6 class="fw-normal">Attachments:</h6>
+                    <h6 class="fw-normal">Attachments</h6>
                 </div>
                 <div class="h-10  mx-auto">
                     <div id="chips" *ngIf="attachments.length > 0">
@@ -92,7 +92,7 @@
             </div>
             <div class="row my-3">
                 <div class="row">
-                    <h6 class="fw-normal">Attach file:</h6>
+                    <h6 class="fw-normal">Attach file</h6>
                 </div>
                 <div class="row mx-auto">
                     <ngx-file-drop 
@@ -120,7 +120,7 @@
             <div class="row row-cols-2 my-3 bg-white rounded throw-shade">
                 <div class="col py-2">
                     <div id="div1">
-                        <h6 class="fw-normal">Start Date:</h6>
+                        <h6 class="fw-normal">Start Date</h6>
                     </div>
                     <div id="div2">
                         <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">
@@ -129,7 +129,7 @@
                 </div>
                 <div class="col py-2" style="border-left: 1px solid rgb(174, 174, 174);">
                     <div id="div1">
-                        <h6 class="fw-normal">End Date:</h6>
+                        <h6 class="fw-normal">End Date</h6>
                     </div>
                     <div id="div2">
                         <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">{{
@@ -149,7 +149,7 @@
             <div class="row row-cols-2 bg-white rounded throw-shade">
                 <!-- Status dropdown -->
                 <div class="col py-2">
-                    <h6 class="fw-normal d-inline" style="margin-right: 3%;">Status:</h6>
+                    <h6 class="fw-normal d-inline" style="margin-right: 3%;">Status</h6>
                     <div class="btn-group dropdown">
                         <ng-container *ngIf="status">
                         <button type="button" 
@@ -173,7 +173,7 @@
                 </div>
                 <!-- Priority dropdown -->
                 <div class="col py-2" style="border-left: 1px solid rgb(172, 172, 172);">
-                    <h6 class="fw-normal d-inline" style="margin-right: 20%;">Priority:</h6>
+                    <h6 class="fw-normal d-inline" style="margin-right: 20%;">Priority</h6>
                 
                     <div class="btn-group dropdown image-container">
                         <button type="button" 
@@ -252,7 +252,7 @@
             </div>
             <div class="row my-3 bg-white rounded throw-shade">
                 <div class="col">
-                    <h6 class="fw-normal my-3">Blocked by:</h6>
+                    <h6 class="fw-normal my-3">Blocked by</h6>
                 </div>
                 <div class="col text-end">
                     <button mat-raised-button class="rounded-pill bg-light-blue my-2 custom-btn" (click)="openAddTaskToBlockedByDialog()" type="button">Add</button>
@@ -275,7 +275,7 @@
             </div>
             <div class="row my-3 bg-white rounded throw-shade">
                 <div class="col">
-                    <h6 class="fw-normal my-3">Blocking:</h6>
+                    <h6 class="fw-normal my-3">Blocking</h6>
                 </div>
                 <div class="col text-end">
                     <button mat-raised-button class="rounded-pill bg-light-blue my-2 custom-btn" (click)="openAddTaskToBlockDialog()" type="button">Add</button>
@@ -298,7 +298,7 @@
             </div>
             <div class="row my-3 bg-white rounded throw-shade">
                 <div class="col">
-                    <h6 class="fw-normal my-3">Linked:</h6>
+                    <h6 class="fw-normal my-3">Linked</h6>
                 </div>
                 <div class="col text-end">
                     <button mat-raised-button class="rounded-pill bg-light-blue my-2 custom-btn" (click)="openAddTaskToLinkDialog()" type="button">Add</button>
