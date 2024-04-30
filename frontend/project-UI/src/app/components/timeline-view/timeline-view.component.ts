@@ -69,7 +69,6 @@ export class TimelineViewComponent implements OnInit {
         this.projectService.getAllTasksProjectGantt(this.projectId).subscribe({
             next: (tasks) => {
                 this.items = tasks;
-                console.log(tasks);
             },
             error: (response) => {
                 console.log(response);
@@ -128,27 +127,18 @@ export class TimelineViewComponent implements OnInit {
 
         if(result)
         {
-            console.log(result)
-        // this.taskService.unblockTask(first_task,second_task).subscribe(
-        //     {
-        //     next: (result) => {
-        //         this.toastr.success("Link between tasks succesfully removed")
-                
-        //         const taskToUpdate = this.items.find(item => item.id === first_task.toString());
-        //         if (taskToUpdate) {
-        //             if (taskToUpdate.links) {
-        //                 taskToUpdate.links = taskToUpdate.links.filter(linkId => linkId !== second_task.toString());
-        //             }
-        //             this.items = [...this.items,taskToUpdate]
-        //         }
-
-        //     },
-        //     error: (response) => {
-        //         this.toastr.error("Link between tasks unsuccesfully removed")
-        //         console.log(response);
-        //     }
-        //     }
-        //     );
+        this.taskService.removeLinkBetweenTasks(first_task,second_task).subscribe(
+            {
+            next: (result) => {
+                this.toastr.success("Link between tasks succesfully removed")
+                this.getAllProjectTasks()
+            },
+            error: (response) => {
+                this.toastr.error("Link between tasks unsuccesfully removed")
+                console.log(response);
+            }
+            }
+            );
         }
     });
 
@@ -216,6 +206,7 @@ export class TimelineViewComponent implements OnInit {
                         this.toastr.success("Successfully link created!")
                     },
                     error: (error) => {
+                        this.getAllProjectTasks()
                         console.log(error);
                         this.toastr.error("Unsuccessfully link created!")
                     }
@@ -223,6 +214,7 @@ export class TimelineViewComponent implements OnInit {
             } 
             else
             {
+                this.getAllProjectTasks()
                 console.log('Dialog closed without result');
             }
         });

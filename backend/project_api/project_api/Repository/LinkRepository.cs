@@ -26,7 +26,7 @@ namespace project_api.Repository
                 return false;
             }
 
-            var existingLink = dataContext.Links.FirstOrDefault(t => t.FirstTaskId == link.FirstTaskId && t.SecondTaskId == link.SecondTaskId);
+            var existingLink = dataContext.Links.FirstOrDefault(t => t.FirstTaskId == link.FirstTaskId && t.SecondTaskId == link.SecondTaskId || t.FirstTaskId == link.SecondTaskId && t.SecondTaskId == link.FirstTaskId);
 
             if(existingLink != null)
             {

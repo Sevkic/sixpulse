@@ -115,9 +115,20 @@ export class TaskService {
       secondTaskId: secondTaskId,
       type: linkType
     }
-
+    
     return this.http.post(this.baseUrl + `/Link/tasks/createLink`,body)
   }
+  
+  // http://localhost:5002/api/Link/tasks/deleteLink
+  removeLinkBetweenTasks(firstTaskId : number, secondTaskId : number) : Observable<any>{
+    const data = {
+      firstTaskId: firstTaskId,
+      secondTaskId: secondTaskId
+    }
+
+    return this.http.post(this.baseUrl + `/Link/tasks/deleteLink`,data)
+  }
+  
 
   // https://localhost:5002/api/Task/tasks/3/blockedBy
   getBlockedByTasks(taskId: number): Observable<TaskDto[]> {
