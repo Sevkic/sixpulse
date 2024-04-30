@@ -183,11 +183,6 @@ namespace project_api.Repository
 
             var alreadyExist = await _dataContext.UserTasks.FirstOrDefaultAsync(ut => ut.User.UserId == User.UserId && ut.Task.TaskId == Task.TaskId);
 
-            if (alreadyExist != null)
-            {
-                return null;
-            }
-
             // PRAVI GRESKU
             //var projectCheck = await _dataContext.ProjectRole
             //                        .AnyAsync(pr => pr.user.UserId == User.UserId && pr.project.Id == Task.Project.Id);
@@ -197,9 +192,16 @@ namespace project_api.Repository
             //    return null;
             //}
 
-            var UserTask = new UserTask { User = User, Task = Task };
-
-            await _dataContext.UserTasks.AddAsync(UserTask);
+            if (alreadyExist != null && alreadyExist.deleted)
+            {
+                alreadyExist.deleted = false;
+            }
+            else
+            {
+                var UserTask = new UserTask { User = User, Task = Task };
+                await _dataContext.UserTasks.AddAsync(UserTask);
+            }
+            
             await _dataContext.SaveChangesAsync();
 
             return User;

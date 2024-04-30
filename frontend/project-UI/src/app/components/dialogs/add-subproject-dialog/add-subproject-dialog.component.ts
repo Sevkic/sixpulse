@@ -80,4 +80,9 @@ export class AddSubprojectDialogComponent {
         }
     } 
   }
+
+  emptyInput()
+  {
+    return this.projectDetails.name.trim() == '';
+  }
 }

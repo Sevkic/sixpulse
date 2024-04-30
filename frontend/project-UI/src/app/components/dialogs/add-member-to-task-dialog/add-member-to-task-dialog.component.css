@@ -5,10 +5,6 @@
     padding: 30px;
 }
 
-input {
-    margin: 8px 0;
-}
-
 button + button {
     margin-left: 8px;
 }
@@ -18,11 +14,43 @@ button + button {
   }
 
 .small-pic {
-    max-width: 35%;
-    max-height: 35%;
+    max-width: 7%;
+    max-height: 7%;
 }
 
-.disabled-btn {
-    border: none;
-    cursor: not-allowed;
+::ng-deep .p-datatable .p-datatable-tbody tr {
+    height: 30px;
+}   
+
+::ng-deep .p-datatable .p-datatable-tbody tr:hover {
+    transition: background-color 0.2s;
+}   
+
+::ng-deep .p-datatable .p-datatable-tbody tr:hover {
+    background-color: rgb(227, 227, 227);
+}   
+
+.cancel-btn 
+{
+    border: 1px solid transparent;
+    color: #33658A;
+}
+
+.cancel-btn:hover
+{
+    border: 1px solid #33658A;
+}
+
+.confirm-btn
+{
+    color: white;
+    background-color: #33658A;
+    border: 1px solid transparent;
+}
+
+.confirm-btn:hover
+{
+    color: #33658A;
+    background-color: transparent;
+    border: 1px solid #33658A;
 }

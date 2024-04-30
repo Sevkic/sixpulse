@@ -58,7 +58,7 @@ export class TaskService {
       taskId: taskId
     }
 
-    return this.http.delete<any>(`${this.baseUrl}/TaskMember`, { body: body });
+    return this.http.put<any>(`${this.baseUrl}/TaskMember`, body);
   }
 
 

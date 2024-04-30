@@ -59,6 +59,8 @@
   font-style: italic;
   font-weight: normal;
   color: rgb(141, 141, 141);
+  width: 100%;
+  
 }
 
 .image-container img

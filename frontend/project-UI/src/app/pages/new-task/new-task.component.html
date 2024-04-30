@@ -200,7 +200,7 @@
                 </div>
                 <div class="row my-3 bg-white rounded throw-shade row-cols-1">
                     <div class="col d-flex justify-content-between">
-                        <h6 class="fw-normal py-3" style="display: inline;">Assignees</h6>
+                        <h6 class="fw-normal my-3" style="display: inline;">Assignees</h6>
                         <button mat-raised-button class="rounded-pill custom-btn bg-light-blue my-2" (click)="openAddMemberToTaskDialog()" type="button">Add</button>
                     </div>
                     <div class="col">
@@ -225,7 +225,7 @@
                                 </ng-container>
                             </ng-container>
                             <ng-container *ngIf="members.length == 0">
-                                <span style="color: rgb(179, 179, 179); text-align: center; margin-bottom: 20px;">No assignees in sight :(</span>
+                                <span class="pb-3" style="color: rgb(179, 179, 179); text-align: start;">No assignees to show!</span>
                             </ng-container>
                         </div>
                     </div>
