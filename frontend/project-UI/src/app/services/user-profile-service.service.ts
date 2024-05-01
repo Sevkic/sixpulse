@@ -13,7 +13,7 @@ export class UserService {
   constructor(
     private http: HttpClient,
     private authService: AuthService
-  ) {}
+  ) { }
 
   getUserDetails(): Observable<any> {
     const token = this.authService.getAuthToken();
@@ -26,7 +26,7 @@ export class UserService {
       'Authorization': `Bearer ${token}`
     });
 
-  
+
     return this.http.get<any>(this.baseUrl, { headers }).pipe(
       catchError(error => {
         return new Observable((observer) => {
@@ -59,14 +59,13 @@ export class UserService {
       })
     );
   }
-  
-  uploadProfileImage(userId: string, formData: FormData) {
+
+  uploadProfileImage(formData: FormData) {
     const token = this.authService.getAuthToken();
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${token}`,
     });
-    const uploadUrl = `${this.baseUrl}/user/${userId}/upload`;
-     // Ovde je upload URL sa korisničkim ID-om
-    return this.http.post(uploadUrl, formData, { headers }); 
+    const uploadUrl = `${this.baseUrl}/user/upload`;
+    return this.http.post(uploadUrl, formData, { headers });
   }
 }
