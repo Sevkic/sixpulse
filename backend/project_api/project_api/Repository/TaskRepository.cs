@@ -611,10 +611,19 @@ namespace project_api.Repository
                 start = new DateTimeOffset(t.StartTime).ToUnixTimeSeconds(),
                 end = new DateTimeOffset(t.EndTime).ToUnixTimeSeconds(),
                 group_id = t.Project.Id.ToString(),
-                //links = t.BlockedTasks.Select(lt => lt.ToTaskId.ToString()).ToArray(),
+                links = t.Links
+                    .Where(link => link.FirstTaskId == t.TaskId)
+                    .Select(link => new GanttLink
+                    {
+                        Type = link.Type,
+                        Link = link.SecondTaskId.ToString(),
+                        Color = GetGanttLinkColor(link.Type)
+                    })
+                    .ToArray(),
                 progress = (float?)(t.Todos.Count(todo => todo.Checked) / (float)t.Todos.Count())
             })
             .ToListAsync();
+
 
             return tasks;
         }
@@ -701,5 +710,39 @@ namespace project_api.Repository
 
             return taskDtos;
         }
+
+
+        public static GanttLinkColor GetGanttLinkColor(LinkType type)
+        {
+            return type switch
+            {
+                LinkType.FINISH_TO_START => new GanttLinkColor
+                {
+                    Default = "red",
+                    Active = "salmon"
+                },
+                LinkType.FINISH_TO_FINISH => new GanttLinkColor
+                {
+                    Default = "darkgray",
+                    Active = "lightgrey"
+                },
+                LinkType.START_TO_START => new GanttLinkColor
+                {
+                    Default = "blue",
+                    Active = "lightblue"
+                },
+                LinkType.START_TO_FINISH => new GanttLinkColor
+                {
+                    Default = "green",
+                    Active = "lightgreen"
+                },
+                _ => new GanttLinkColor
+                {
+                    Default = "black",
+                    Active = "black"
+                },
+            };
+        }
+
     }
 }

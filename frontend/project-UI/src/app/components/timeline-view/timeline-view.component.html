@@ -1,5 +1,32 @@
 <div class="container-fluid mt-4">
     <div class="row">
+        <div class="row align-items-center justify-content-end" style="margin-right: 0; padding-right: 0;"> <!-- Dodata klasa justify-content-end -->
+            <!-- Badgeovi za linkove -->
+            <div class="col text-center mb-2">
+                <span class="badge bg-primary rounded-pill mx-2 shadow-sm">Start to Start</span>
+                <span class="badge bg-secondary rounded-pill mx-2 shadow-sm">Finish to Finish</span>
+                <span class="badge bg-success rounded-pill mx-2 shadow-sm">Start to Finish</span>
+                <span class="badge bg-danger rounded-pill mx-2 shadow-sm">Finish to Start</span>
+            </div>
+            
+            <!-- Dugme za otvaranje videa -->
+            <div class="col-auto" style="margin-right: 0; padding-right: 0;">
+                <button type="button" style="margin-right: 0; padding-right: 0;" pButton (click)="showVideoModal()" label="Need help?" class="btn btn-link"></button>
+            </div>
+        </div>
+    
+        <!-- Dialog za video -->
+        <p-dialog header="Video tutorial" [(visible)]="displayVideoModal" [style]="{ 'width': '60%' }">
+            <div class="modal-body">
+                <!-- Embed your video here -->
+                <video width="100%" height="450" controls>
+                    <source src="../../../assets/videos/tutorial.mp4" type="video/mp4">
+                    <!-- Dodajte subtitle track -->
+                    <track src="../../../assets/videos/subtitle..vtt" kind="subtitles" srclang="en" label="English">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </p-dialog>
         <div class="btn-group" role="group" aria-label="View Buttons">
             <button type="button" 
                     class="btn btn-outline-secondary btn-sm" 
@@ -12,7 +39,7 @@
                 Scroll to today
             </button>
         </div>
-        <div class="col-12">
+        <div class="col-12 mb-2">
             <div class="table-responsive" style="height: 70vh;">
                 <ngx-gantt
                     #gantt
@@ -34,6 +61,7 @@
                     (dragEnded)="dragEnded($event)"
                     (selectedChange)="selectedChange($event)"
                     (linkDragEnded)="linkDragEnded($event)"
+                    (linkDragStarted)="linkDragStarted($event)"
                 >
                     <ngx-gantt-table
                         [draggable]="true"
