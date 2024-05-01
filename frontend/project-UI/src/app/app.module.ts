@@ -70,6 +70,7 @@ import { ButtonModule } from 'primeng/button';
 import { ListboxModule } from 'primeng/listbox';
 import { TabViewModule } from 'primeng/tabview';
 import { AddLinkTimelineDialogComponent } from './components/dialogs/add-link-timeline-dialog/add-link-timeline-dialog.component';
+import { DialogModule } from 'primeng/dialog';
 
 
 @NgModule({
@@ -138,7 +139,8 @@ import { AddLinkTimelineDialogComponent } from './components/dialogs/add-link-ti
     OverlayPanelModule,
     ButtonModule,
     ListboxModule,
-    TabViewModule
+    TabViewModule,
+    DialogModule
   ],
   providers: [
     provideClientHydration(),

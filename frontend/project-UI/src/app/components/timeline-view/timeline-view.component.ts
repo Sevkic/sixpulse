@@ -9,6 +9,7 @@ import { TaskService } from '../../services/task.service';
 import { DeleteBlockedTaskDialogComponent } from '../dialogs/delete-blocked-task-dialog/delete-blocked-task-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
 import { AddLinkTimelineDialogComponent } from '../dialogs/add-link-timeline-dialog/add-link-timeline-dialog.component';
+import { DialogModule } from 'primeng/dialog';
 
 
 @Component({
@@ -26,6 +27,11 @@ export class TimelineViewComponent implements OnInit {
     private projectService : ProjectService = inject(ProjectService);
     private taskService: TaskService = inject(TaskService);
 
+    displayVideoModal: boolean = false;
+
+    showVideoModal() {
+        this.displayVideoModal = true;
+    }
 
     views = [
         { name: 'Day', value: GanttViewType.day },
