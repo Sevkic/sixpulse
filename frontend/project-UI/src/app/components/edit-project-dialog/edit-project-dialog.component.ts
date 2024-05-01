@@ -6,6 +6,7 @@ import { MaterialModule } from '../../material/material.module';
 import { Project, ProjectEdit } from '../../models/project.model';
 import { FormsModule } from '@angular/forms';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { LoadingService } from '../../services/loading.service';
 
 @Component({
   selector: 'app-edit-project-dialog',
@@ -27,7 +28,7 @@ export class EditProjectDialogComponent implements OnInit {
 
   private projectService: ProjectService = inject(ProjectService);
 
-  constructor(public dialogRef: DialogRef, @Inject(DIALOG_DATA) public data: Project) 
+  constructor(public dialogRef: DialogRef, @Inject(DIALOG_DATA) public data: Project, private loadingService: LoadingService) 
   {}
 
   ngOnInit(): void {
@@ -45,7 +46,8 @@ export class EditProjectDialogComponent implements OnInit {
       this.projectService.editProject(this.projectId, this.project!).subscribe(
         {
           next: (response) => {
-            this.dialogRef.close();
+            this.loadingService.showLoader();
+            this.dialogRef.close({result: true});
             //toast
           },
           error: (response) => {

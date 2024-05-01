@@ -5,6 +5,7 @@ import { ISubprojectTasks, ITaskStatus, TaskDto } from '../../models/task.model'
 import { ProjectService } from '../../services/project.service';
 import { ISubproject, Project } from '../../models/project.model';
 import { response } from 'express';
+import { LoadingService } from '../../services/loading.service';
 
 @Component({
   selector: 'app-task-list-view',
@@ -25,7 +26,8 @@ export class TaskListViewComponent implements OnInit, OnChanges{
     private taskService: TaskService, 
     private projectService: ProjectService, 
     private route: ActivatedRoute,
-    private router : Router) {
+    private router : Router,
+    private loadingService: LoadingService) {
   }
 
   filterName : string = "";
@@ -45,6 +47,7 @@ export class TaskListViewComponent implements OnInit, OnChanges{
               if(sub.subproject.id == task.projectId)
               {
                 sub.tasks.push(task);  
+                this.loadingService.hideLoader(); ///////// 
                 break;
               }
             }

@@ -340,6 +340,7 @@ export class TaskDetailsComponent implements OnInit{
                         {
                           next: (members) => {
                             this.members = members;
+                            this.loadingService.hideLoader();
                           },
                           error: (response) => {
                             console.log(response);

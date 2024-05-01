@@ -4,6 +4,7 @@ import { NgForm } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { UserService } from '../../../services/user.service';
 import { GlobalRole } from '../../../models/user.model';
+import { LoadingService } from '../../../services/loading.service';
 
 @Component({
   selector: 'app-add-user-dialog',
@@ -25,7 +26,7 @@ export class AddUserDialogComponent implements OnInit{
 
   private userService: UserService = inject(UserService);
 
-  constructor(public dialogRef: DialogRef,public toastr : ToastrService)
+  constructor(public dialogRef: DialogRef,public toastr : ToastrService, private loadingService: LoadingService)
   {
 
   }
@@ -51,6 +52,7 @@ export class AddUserDialogComponent implements OnInit{
 
       if(this.selectedRole !== undefined)
       {
+        this.loadingService.showLoader();
         console.log(this.selectedRole);
         this.userService.registerNewUser(this.firstName,this.lastName,this.username,this.password,this.email,this.selectedRole).subscribe({
           next: (response: any) => {
@@ -60,6 +62,7 @@ export class AddUserDialogComponent implements OnInit{
           error: (error) => {
             this.toastr.error('Failed to add user');
             console.error('Error occurred while adding user:', error);
+            this.loadingService.hideLoader();
           }
         });
       }

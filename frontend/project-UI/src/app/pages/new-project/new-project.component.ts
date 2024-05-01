@@ -262,6 +262,7 @@ export class NewProjectComponent implements OnInit{
             })
 
             console.log("FILTERED MEMBERS: ", this.filteredMembers);
+            this.loadingService.hideLoader();
           }
           else
           {

@@ -153,7 +153,7 @@ export class NewTaskComponent implements OnInit{
       this.addTaskRequest.projectId = this.addTaskRequest.subproject;
     }
 
-    //this.loadingService.showLoader();
+    this.loadingService.showLoader();
     this.taskService.addTaskToProject(this.addTaskRequest).subscribe(
       { next: (response) => {
         console.log('Odgovor od servera:', response);
@@ -165,6 +165,7 @@ export class NewTaskComponent implements OnInit{
       },
       error: (response) => {
         console.error('Greška prilikom dodavanja zadatka:', response);
+        this.loadingService.hideLoader();
       }}
     );  
   }
@@ -314,6 +315,7 @@ export class NewTaskComponent implements OnInit{
               })
   
               console.log("MEMBERS: ", this.members);
+              this.loadingService.hideLoader();
             }
             else
             {

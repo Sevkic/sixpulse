@@ -69,6 +69,7 @@ export class AddMemberToTaskDialogComponent {
   }
 
   public search(searchInput: string) {
+    this.currentPage = 1
     if (searchInput.trim() != "") {
       this.filtered = [];
       let regex = new RegExp(searchInput.trim(), "i");

@@ -8,6 +8,8 @@ import { Dialog, DialogRef } from '@angular/cdk/dialog';
 import { Subproject } from '../../../models/subproject.model';
 import { Router } from '@angular/router';
 import { ActivatedRoute } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
+import { LoadingService } from '../../../services/loading.service';
 
 
 
@@ -37,6 +39,8 @@ export class AddSubprojectDialogComponent {
     private router: Router,
     private route: ActivatedRoute,
     @Inject(MAT_DIALOG_DATA) public data: any,
+    private toastService: ToastrService,
+    private loadingService: LoadingService
   ) {}
 
   ngOnInit(): void {
@@ -47,10 +51,12 @@ export class AddSubprojectDialogComponent {
 
   addSubProject(): void {
     console.log(this.projectDetails);
+    this.loadingService.showLoader();
     this.projectService.addSubProject(this.projectDetails).subscribe(
       (response) => {
         console.log('Novi podprojekat uspešno dodat:', response);
         this.dialogRef.close(true);
+        this.toastService.success("You've successfully added the subproject! :)");
       }
     );
   }

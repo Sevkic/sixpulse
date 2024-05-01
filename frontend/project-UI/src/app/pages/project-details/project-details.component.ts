@@ -13,6 +13,7 @@ import { response } from 'express';
 import { ToastrService } from 'ngx-toastr';
 import { UserService } from '../../services/user.service';
 import { MatDialog } from '@angular/material/dialog';
+import { LoadingService } from '../../services/loading.service';
 
 @Component({
   selector: 'app-project-details',
@@ -32,11 +33,12 @@ export class ProjectDetailsComponent implements OnInit {
   public taskStatus: ITaskStatus[] = [];
   public attachments : Attachment[] = [];
 
-  constructor(private route: ActivatedRoute, public matDialog: MatDialog, public dialog: Dialog, private toastr: ToastrService)
+  constructor(private route: ActivatedRoute, public matDialog: MatDialog, public dialog: Dialog, private toastr: ToastrService, private loadingService: LoadingService)
   {}
 
   public ngOnInit()
   {
+    this.loadingService.showLoader();
     this.projectId = Number(this.route.snapshot.paramMap.get('id'));
     console.log("Projekat: ", this.route.snapshot.paramMap.get('id'));
     this.projectService.getProjectById(this.projectId).subscribe(
@@ -72,6 +74,7 @@ export class ProjectDetailsComponent implements OnInit {
             {
               next: (members) => {
                 this.members = members;
+                this.loadingService.hideLoader();
               },
               error: (response) => {
                 console.log(response);
@@ -120,6 +123,7 @@ export class ProjectDetailsComponent implements OnInit {
       {
         next: (project) => {
           this.project = project;
+          this.loadingService.hideLoader();
         },
         error: (response) => {
           console.log(response);
@@ -169,11 +173,11 @@ export class ProjectDetailsComponent implements OnInit {
           }
         );
 
-        this.toastr.success('File succesfully uploaded');
+        this.toastr.success('File succesfully uploaded!');
       },
       error: (response) => {
-        console.error('File succesfully uploaded', response);
-        this.toastr.error('File succesfully uploaded');
+        console.error('File was not uploaded!', response);
+        this.toastr.error('File was not uploaded!');
       }
     });
   }
@@ -194,7 +198,7 @@ export class ProjectDetailsComponent implements OnInit {
     this.projectService.deleteAttachment(attachmentId).subscribe(
     {
       next: (response) => {
-        this.toastr.success('File succesfully deleted');
+        this.toastr.success('File succesfully deleted!');
         this.projectService.getAllFilesForProject(this.projectId).subscribe(
           {
             next: (files) => {
@@ -205,6 +209,10 @@ export class ProjectDetailsComponent implements OnInit {
             }
           }
         );
+      },
+      error: (response) => {
+        console.log(response);
+        this.toastr.error('File was not deleted!');
       }
     });
   }
@@ -232,6 +240,7 @@ export class ProjectDetailsComponent implements OnInit {
                   this.status = status;
                   console.log(this.status);
                   this.styleStatus();
+                  this.toastr.success("You've successfully updated project status!");
                 },
                 error: (response) => {
                   console.log(response);
@@ -242,6 +251,7 @@ export class ProjectDetailsComponent implements OnInit {
           },
           error: () => {
             console.log("GRESKA - change project status");
+            this.toastr.success('Something went wrong! We were unable to update project status!');
           }
         }
       );
@@ -273,9 +283,11 @@ export class ProjectDetailsComponent implements OnInit {
       next: (response) => {
         console.log(response);
         this.getProjectTaskStatus();
+        this.toastr.success("You've successfully removed task status! :)");
       },
       error: (response) => {
         console.log(response);
+        this.toastr.error('Something went wrong! We were unable to remove task status. :(');
       }
     });
   }
@@ -312,13 +324,14 @@ export class ProjectDetailsComponent implements OnInit {
 
                     if(index == newMembers.length - 1)
                     {
-                      this.toastr.success('Successfully added member(s) to project');
+                      this.toastr.success("You've successfully added member(s) to the project! :)");
                       console.log("KRAJ NIZA NEW MEMBERES");
 
                       this.projectService.getAllProjectMembers(this.projectId).subscribe(
                         {
                           next: (members) => {
                             this.members = members;
+                            this.loadingService.hideLoader();
                           },
                           error: (response) => {
                             console.log(response);
@@ -328,7 +341,7 @@ export class ProjectDetailsComponent implements OnInit {
                     }
                   },
                   error: (error) => {
-                    this.toastr.error('Failed to user to project');
+                    this.toastr.error('Something went wrong! We were unable to add member(s) to the project. :(');
                     console.error('Error occurred while adding user to project:', error);
                   }
                 });
@@ -361,8 +374,12 @@ export class ProjectDetailsComponent implements OnInit {
     const dialogRef = this.dialog.open<string>(EditProjectDialogComponent, {data: this.project});
 
     dialogRef.closed.subscribe(result => {
+      if(result != undefined)
+      {
+        this.getProject();
+        this.toastr.success("You've successfully edited the project! :)");
+      }
       console.log('The edit dialog was closed');
-      this.getProject();
     });
   }
 }

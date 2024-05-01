@@ -6,6 +6,7 @@ import { ToastrService } from 'ngx-toastr';
 import { ProjectService } from '../../services/project.service';
 import { InvitedMember } from '../../models/project.model';
 import { IUser } from '../../models/user.model';
+import { LoadingService } from '../../services/loading.service';
 
 interface MemberWithCheckStatus {
   id: number;
@@ -28,7 +29,8 @@ export class InviteMemberDialogComponent
     public dialogRef: MatDialogRef<InvitedMember[]>, 
     private projectService: ProjectService,  
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    private loadingService: LoadingService
   ) { 
     this.membersWithCheckStatus = data.members.map((member: any) => ({ id: member.userId, checked: false, projectRole: member.globalRoleId == 2 ? 2 : 3 }));
     this.filtered = data.members.map((member: IUser) => (member));
@@ -56,13 +58,13 @@ export class InviteMemberDialogComponent
 
   addMembers()
   {
+    this.loadingService.showLoader();
     let newMembers: InvitedMember[] = [];
      this.membersWithCheckStatus.map((newMember) =>
      {
-
       if(newMember.checked == false)
         return
-        newMembers.push({id: newMember.id, projectRole: newMember.projectRole});
+      newMembers.push({id: newMember.id, projectRole: newMember.projectRole});
      })
      console.log("DIALOG: ", newMembers);
      this.dialogRef.close(newMembers);

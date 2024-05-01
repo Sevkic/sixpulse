@@ -54,3 +54,8 @@ button + button {
     background-color: transparent;
     border: 1px solid #33658A;
 }
+
+.disabled-btn
+{
+    color: rgb(222, 222, 222)
+}
