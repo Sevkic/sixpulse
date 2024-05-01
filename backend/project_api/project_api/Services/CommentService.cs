@@ -16,5 +16,20 @@ namespace project_api.Services
         {
             return await repository.GetComments(taskId);
         }
+
+        public void deleteComment(long commentId)
+        {
+            repository.deleteComment(commentId);
+        }
+
+        public async System.Threading.Tasks.Task Save(Comment comment)
+        {
+            await repository.save(comment);
+        }
+
+        public async System.Threading.Tasks.Task update(Comment comment)
+        {
+            await repository.update(comment);
+        }
     }
 }

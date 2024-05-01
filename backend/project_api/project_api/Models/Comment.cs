@@ -7,6 +7,7 @@
         public DateTime StartTime { get; set; }
         public long UserId { get; set; }
         public long TaskId { get; set; }
+        public bool Deleted { get; set; }
 
     }
 }

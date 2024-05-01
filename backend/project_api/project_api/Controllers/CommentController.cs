@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using project_api.Models;
 using project_api.Services;
 
 namespace project_api.Controllers
@@ -21,6 +22,24 @@ namespace project_api.Controllers
         public async Task<IActionResult> getCommentsForTask(long taskId)
         {
             return await service.GetCommentsForTask(taskId) != null ? Ok(service.GetCommentsForTask(taskId)) : BadRequest();
+        }
+
+        [HttpDelete]
+        public void deleteComment(long commentId)
+        {
+            service.deleteComment(commentId);
+        }
+
+        [HttpPost]
+        public async System.Threading.Tasks.Task saveCommentForTask(Comment comment)
+        {
+            await service.Save(comment);
+        }
+
+        [HttpPut]
+        public async System.Threading.Tasks.Task updateComment(Comment comment)
+        {
+            await service.update(comment);
         }
     }
 }
