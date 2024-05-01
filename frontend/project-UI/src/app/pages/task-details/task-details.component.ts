@@ -17,6 +17,7 @@ import { AddLinkedTaskDialogComponent } from '../../components/dialogs/add-linke
 import { FileSystemDirectoryEntry, FileSystemFileEntry, NgxFileDropEntry } from 'ngx-file-drop';
 import { EditTaskDialogComponent } from '../../components/dialogs/edit-task-dialog/edit-task-dialog.component';
 import { first, last } from 'rxjs';
+import { IMainProject, Project } from '../../models/project.model';
 
 interface Assignee {
   userId: number;
@@ -52,13 +53,14 @@ export class TaskDetailsComponent implements OnInit{
   public BlockingBy: TaskDto[] = [];
   public LinkedTasks: TaskDto[] = [];
   
+  public mainProject: IMainProject = {id: 0, name: ""};
 
   constructor(private route: ActivatedRoute, public dialog: MatDialog,private loadingService : LoadingService,private toastr: ToastrService)
   {}
 
   public ngOnInit()
   {
-     this.loadingService.showLoader();
+    this.loadingService.showLoader();
 
     this.taskId = Number(this.route.snapshot.paramMap.get('id'));
 
@@ -167,6 +169,20 @@ export class TaskDetailsComponent implements OnInit{
         }
       }
     );
+
+    this.taskService.getMainProject(this.taskId).subscribe(
+      {
+        next: (project) => {
+          this.mainProject.id = project.id;
+          this.mainProject.name = project.name;
+
+          console.log('MAIN PROJECT: ', this.mainProject);
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    )
   }
 
   ChangeTaskPriority(taskId: number | undefined, new_priority: number): void {

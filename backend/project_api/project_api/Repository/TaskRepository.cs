@@ -8,6 +8,7 @@ using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
 using project_api.Models.DTOs;
 using System.Diagnostics;
+using System.Text;
 
 namespace project_api.Repository
 {
@@ -692,6 +693,34 @@ namespace project_api.Repository
             var taskDtos = _mapper.Map<List<TaskDto>>(tasks);
 
             return taskDtos;
+        }
+
+        // TASK PROJECT
+
+        public async Task<string> getProjectName(long id)
+        {
+            var project = await _dataContext.Project.FirstOrDefaultAsync(p => p.Id == id);
+
+            if (project == null)
+            {
+                return null;
+            }
+
+            return project.name;
+        }
+
+        public async Task<Project> GetMainProject(long id)
+        {
+            //var project = await _dataContext.Project.FirstOrDefaultAsync(p => p.Id == id);
+            var projects = await _dataContext.Project.Where(p => p.Id == id).Include(p => p.parent).ToListAsync();
+
+            if (projects == null || projects.Count == 0)
+                return null;
+
+            if (projects[0].parent == null)
+                return projects[0];
+
+            return projects[0].parent;
         }
     }
 }

@@ -66,6 +66,10 @@ namespace project_api.Controllers
 
             var taskDto = mapper.Map<TaskDto>(domainTask);
 
+            var taskProjectName = await _taskService.getProjectName(taskDto.ProjectId);
+
+            taskDto.ProjectTitle = taskProjectName;
+
             return Ok(taskDto);
         }
 
@@ -314,6 +318,28 @@ namespace project_api.Controllers
         public Task<List<TaskDto>> getTasksByTaskStatus(long taskStatusId, long projectId)
         {
             return _taskService.GetTasksByTaskStatusId(taskStatusId, projectId);
+        }
+
+        // TASK PROJECT
+
+        [HttpGet]
+        [Route("getMainProject/{Id:long}")]
+        [ProducesResponseType(200, Type = typeof(Project))]
+        public async Task<IActionResult> getMainProject([FromRoute] long Id)
+        {
+            //uzeti task model iz baze
+            var domainTask = await _taskService.GetByIdAsync(Id);
+            if (domainTask == null)
+            {
+                return NotFound();
+            }
+            //mapirati ti ga u dto
+
+            var taskDto = mapper.Map<TaskDto>(domainTask);
+
+            var mainProject = await _taskService.GetMainProject(taskDto.ProjectId);
+
+            return Ok(mainProject);
         }
     }
 }

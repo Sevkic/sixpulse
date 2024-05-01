@@ -5,7 +5,7 @@ import { TaskService } from '../../services/task.service';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ProjectService } from '../../services/project.service';
 import { Member } from '../../models/member.model';
-import { Project } from '../../models/project.model';
+import { IMainProject, Project } from '../../models/project.model';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AddTaskToProjectDto } from '../../models/addTaskToProjectDto';
 import { link } from 'fs';
@@ -78,6 +78,8 @@ export class NewTaskComponent implements OnInit{
   public members: TaskMember[] = [];
   public priorities : number[] = [1,2,3];
 
+  public mainProject: IMainProject = {id: 0, name: ""};
+
   constructor(private taskService: TaskService, 
     private projectService: ProjectService, 
     private route: ActivatedRoute,
@@ -132,6 +134,20 @@ export class NewTaskComponent implements OnInit{
         console.error('Greška prilikom dobijanja podataka:', error);
       }
     );
+
+    this.projectService.getProjectById(this.projectId).subscribe(
+      {
+        next: (project) => {
+          this.mainProject.id = project.id;
+          this.mainProject.name = project.name;
+
+          console.log('MAIN PROJECT: ', this.mainProject);
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    )
   }
   
   addTask() {
