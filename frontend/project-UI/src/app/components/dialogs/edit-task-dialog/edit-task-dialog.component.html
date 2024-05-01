@@ -21,14 +21,14 @@
                 <label>Start Date</label>
             </div>
             <div class="col">
-                <input type="date" class="form-control" name="startline" [(ngModel)]="update.startline">
+                <input type="date" class="form-control" name="startline" value="{{formatSpecifiedDate(update.startline)}}" (change)="changeStart(startdate.value)" #startdate>
             </div>
 
             <div class="col">
                 <label>End Date</label>
             </div>
             <div class="col">
-                <input type="date" class="form-control" name="deadline" [(ngModel)]="update.deadline">
+                <input type="date" class="form-control" name="deadline" value="{{formatSpecifiedDate(update.deadline)}}" (change)="changeEnd(enddate.value)" #enddate>
             </div>
             <div class="col text-end mt-3">
                 <button class="btn cancel-btn rounded-pill" (click)="dialogRef.close()" style="cursor: pointer;">Cancel</button>

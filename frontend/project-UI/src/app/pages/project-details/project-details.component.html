@@ -106,7 +106,7 @@
                     </div>
                     <div id="div2">
                         <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">
-                            {{project?.startline | date: "shortDate"}}</p>
+                            {{ formatSpecifiedDate(project?.startline) }}</p>
                     </div>
                 </div>
                 <div class="col py-2" style="border-left: 1px solid gray;">
@@ -115,7 +115,7 @@
                     </div>
                     <div id="div2">
                         <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">
-                            {{project?.deadline | date: "shortDate"}}</p>
+                            {{ formatSpecifiedDate(project?.deadline) }}</p>
                     </div>
                 </div>
             </div>

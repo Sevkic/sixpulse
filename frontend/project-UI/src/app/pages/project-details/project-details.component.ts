@@ -14,6 +14,7 @@ import { ToastrService } from 'ngx-toastr';
 import { UserService } from '../../services/user.service';
 import { MatDialog } from '@angular/material/dialog';
 import { LoadingService } from '../../services/loading.service';
+import { formatDate } from '@angular/common';
 
 @Component({
   selector: 'app-project-details',
@@ -381,5 +382,9 @@ export class ProjectDetailsComponent implements OnInit {
       }
       console.log('The edit dialog was closed');
     });
+  }
+
+  formatSpecifiedDate(date: Date | undefined): string {
+    return date ? formatDate(date, 'yyyy-MM-dd', 'en-US') : '';
   }
 }

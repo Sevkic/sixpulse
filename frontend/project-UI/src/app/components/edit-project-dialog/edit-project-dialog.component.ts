@@ -7,6 +7,7 @@ import { Project, ProjectEdit } from '../../models/project.model';
 import { FormsModule } from '@angular/forms';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { LoadingService } from '../../services/loading.service';
+import { formatDate } from '@angular/common';
 
 @Component({
   selector: 'app-edit-project-dialog',
@@ -56,5 +57,23 @@ export class EditProjectDialogComponent implements OnInit {
         }
       );
     }
+  }
+  
+  formatSpecifiedDate(date: Date | undefined): string {
+    return date ? formatDate(date, 'yyyy-MM-dd', 'en-US') : '';
+  }
+
+  changeStart(date: string)
+  {
+    console.log(date);
+    this.project.startline = new Date(date);
+    console.log(this.project.startline);
+  }
+
+  changeEnd(date: string)
+  {
+    console.log(date);
+    this.project.deadline = new Date(date);
+    console.log(this.project.deadline);
   }
 }

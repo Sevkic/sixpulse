@@ -5,6 +5,7 @@ import { FormControl, FormGroup } from '@angular/forms';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { ToastrService } from 'ngx-toastr';
 import { TaskDto, ITaskEdit } from '../../../models/task.model';
+import { formatDate } from '@angular/common';
 
 @Component({
   selector: 'app-edit-task-dialog',
@@ -49,5 +50,23 @@ export class EditTaskDialogComponent implements OnInit {
         }
       );
     }
+  }
+
+  formatSpecifiedDate(date: Date | undefined): string {
+    return date ? formatDate(date, 'yyyy-MM-dd', 'en-US') : '';
+  }
+
+  changeStart(date: string)
+  {
+    console.log(date);
+    this.update.startline = new Date(date);
+    console.log(this.update.startline);
+  }
+
+  changeEnd(date: string)
+  {
+    console.log(date);
+    this.update.deadline = new Date(date);
+    console.log(this.update.deadline);
   }
 }
