@@ -251,70 +251,87 @@
                 </div>
             </div>
             <div class="row my-3 bg-white rounded throw-shade">
-                <div class="col">
-                    <h6 class="fw-normal my-3">Blocked by:</h6>
-                </div>
-                <div class="col text-end">
-                    <button mat-raised-button class="rounded-pill bg-light-blue my-2 custom-btn" (click)="openAddTaskToBlockedByDialog()" type="button">Add</button>
-                </div>
-                <div class="row">
-                    <div class="col">
-                        <div class="list-group">
-                            <ng-container *ngFor="let task of BlockingBy">
-                                <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
-                                    <span  (click)="openTaskToANewTab(task.taskId)" style="cursor: pointer;">{{ task.name}}</span>
-                                    <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteTaskFromBlockingBy(task.taskId)" >delete</mat-icon>
-                                </div>
-                            </ng-container>
-                            <div *ngIf="BlockingBy.length == 0" class="pb-3">
-                                <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to show!</span>
+                <div class="col" style="overflow-y: auto;">
+                    <div class="list-group">
+                        <div class="col">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h6 class="fw-normal my-3">Start to Start</h6>
+                                <mat-icon (click)="openAddTaskToBlockedByDialog()" style="cursor: pointer;">add_circle_outline</mat-icon>
                             </div>
+                        </div>
+                        <ng-container *ngFor="let link of SecondStartToStart">
+                            <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
+                                <span (click)="openTaskToANewTab(link.taskId)" style="cursor: pointer;"
+                                      [matTooltip]="link.name.length > 15 ? link.name : ''">
+                                    {{ link.name.length > 15 ? link.name.slice(0, 15) + '...' : link.name }}
+                                </span>
+                                <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteTaskFromBlockingBy(link.taskId)" >delete</mat-icon>
+                            </div>
+                        </ng-container>
+                        <div *ngIf="SecondStartToStart.length == 0" class="pb-3">
+                            <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to show!</span>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="col">
+                    <div class="list-group">
+                        <div class="col">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h6 class="fw-normal my-3">Finish to Finish</h6>
+                                <mat-icon (click)="openAddTaskToBlockedByDialog()" style="cursor: pointer;">add_circle_outline</mat-icon>
+                            </div>
+                        </div>
+                        <ng-container *ngFor="let task of BlockingBy">
+                            <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
+                                <span  (click)="openTaskToANewTab(task.taskId)" style="cursor: pointer;">{{ task.name}}</span>
+                                <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteTaskFromBlockingBy(task.taskId)" >delete</mat-icon>
+                            </div>
+                        </ng-container>
+                        <div *ngIf="BlockingBy.length == 0" class="pb-3">
+                            <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to show!</span>
                         </div>
                     </div>
                 </div>
             </div>
+            
             <div class="row my-3 bg-white rounded throw-shade">
                 <div class="col">
-                    <h6 class="fw-normal my-3">Blocking:</h6>
-                </div>
-                <div class="col text-end">
-                    <button mat-raised-button class="rounded-pill bg-light-blue my-2 custom-btn" (click)="openAddTaskToBlockDialog()" type="button">Add</button>
-                </div>
-                <div class="row">
-                    <div class="col">
-                        <div class="list-group">
-                            <ng-container *ngFor="let task of BlockingTasks">
-                                <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
-                                    <span (click)="openTaskToANewTab(task.taskId)" style="cursor: pointer;">{{ task.name}}</span>
-                                    <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteTaskFromBlocking(task.taskId)" >delete</mat-icon>
-                                </div>
-                            </ng-container>
-                            <div *ngIf="BlockingTasks.length == 0" class="pb-3">
-                                <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to show!</span>
+                    <div class="list-group">
+                        <div class="col">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h6 class="fw-normal my-3">Start to Finish</h6>
+                                <mat-icon (click)="openAddTaskToBlockedByDialog()" style="cursor: pointer;">add_circle_outline</mat-icon>
                             </div>
+                        </div>
+                        <ng-container *ngFor="let task of BlockingBy">
+                            <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
+                                <span  (click)="openTaskToANewTab(task.taskId)" style="cursor: pointer;">{{ task.name}}</span>
+                                <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteTaskFromBlockingBy(task.taskId)" >delete</mat-icon>
+                            </div>
+                        </ng-container>
+                        <div *ngIf="BlockingBy.length == 0" class="pb-3">
+                            <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to show!</span>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="row my-3 bg-white rounded throw-shade">
+            
                 <div class="col">
-                    <h6 class="fw-normal my-3">Linked:</h6>
-                </div>
-                <div class="col text-end">
-                    <button mat-raised-button class="rounded-pill bg-light-blue my-2 custom-btn" (click)="openAddTaskToLinkDialog()" type="button">Add</button>
-                </div>
-                <div class="row">
-                    <div class="col">
-                        <div class="list-group">
-                            <ng-container *ngFor="let task of LinkedTasks">
-                                <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
-                                    <span (click)="openTaskToANewTab(task.taskId)" style="cursor: pointer;">{{ task.name}}</span>
-                                    <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteTaskFromLinked(task.taskId)" >delete</mat-icon>
-                                </div>
-                            </ng-container>
-                            <div *ngIf="LinkedTasks.length == 0" class="pb-3">
-                                <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to show!</span>
+                    <div class="list-group">
+                        <div class="col">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h6 class="fw-normal my-3">Finish to Start</h6>
+                                <mat-icon (click)="openAddTaskToBlockedByDialog()" style="cursor: pointer;">add_circle_outline</mat-icon>
                             </div>
+                        </div>
+                        <ng-container *ngFor="let task of BlockingBy">
+                            <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
+                                <span  (click)="openTaskToANewTab(task.taskId)" style="cursor: pointer;">{{ task.name}}</span>
+                                <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteTaskFromBlockingBy(task.taskId)" >delete</mat-icon>
+                            </div>
+                        </ng-container>
+                        <div *ngIf="BlockingBy.length == 0" class="pb-3">
+                            <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to show!</span>
                         </div>
                     </div>
                 </div>

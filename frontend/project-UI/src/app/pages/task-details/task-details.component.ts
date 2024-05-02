@@ -16,7 +16,8 @@ import { AddBlockingTaskDialogComponent } from '../../components/dialogs/add-blo
 import { AddLinkedTaskDialogComponent } from '../../components/dialogs/add-linked-task-dialog/add-linked-task-dialog.component';
 import { FileSystemDirectoryEntry, FileSystemFileEntry, NgxFileDropEntry } from 'ngx-file-drop';
 import { EditTaskDialogComponent } from '../../components/dialogs/edit-task-dialog/edit-task-dialog.component';
-import { first, last } from 'rxjs';
+import { AccordionModule } from 'primeng/accordion';
+
 
 interface Assignee {
   userId: number;
@@ -26,6 +27,21 @@ interface Assignee {
   profilePhotoPath: string;
 }
 
+export enum TYPE {
+  FINISH_TO_START = 1,
+  FINISH_TO_FINISH = 2,
+  START_TO_START = 3,
+  START_TO_FINISH = 4
+}
+
+export interface Link{
+  taskId : number,
+  startTime : Date,
+  endTime : Date,
+  description : string,
+  name : string,
+  type : TYPE
+}
 
 @Component({
   selector: 'app-task-details',
@@ -51,7 +67,13 @@ export class TaskDetailsComponent implements OnInit{
   public BlockingTasks: TaskDto[] = [];
   public BlockingBy: TaskDto[] = [];
   public LinkedTasks: TaskDto[] = [];
+
+  public SecondStartToStart : Link[] = [];
+  public SecondFinishToFinish : Link[] = [];
+  public SecondStartToFinish : Link[] = [];
+  public SecondFinishToStart : Link[] = [];
   
+  public FirstLinks : Link[] = [];
 
   constructor(private route: ActivatedRoute, public dialog: MatDialog,private loadingService : LoadingService,private toastr: ToastrService)
   {}
@@ -128,6 +150,31 @@ export class TaskDetailsComponent implements OnInit{
       {
         next: (priority) => {
           this.priority = priority;
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
+
+    this.taskService.getSecondsLinks(this.taskId).subscribe(
+      {
+        next: (links) => {
+          this.SecondStartToStart = links.filter((link) => link.type = TYPE.START_TO_START)
+          this.SecondFinishToFinish = links.filter((link) => link.type = TYPE.FINISH_TO_FINISH)
+          this.SecondStartToFinish = links.filter((link) => link.type = TYPE.START_TO_FINISH)
+          this.SecondFinishToStart = links.filter((link) => link.type = TYPE.FINISH_TO_START)
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
+    
+    this.taskService.getFirstLinks(this.taskId).subscribe(
+      {
+        next: (links) => {
+          // this. = links;
         },
         error: (response) => {
           console.log(response);
