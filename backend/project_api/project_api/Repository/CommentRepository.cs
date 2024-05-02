@@ -15,7 +15,7 @@ namespace project_api.Repository
 
         public async Task<List<Comment>> GetComments(long taskId)
         {
-            return _dataContext.Comment.Where(c => c.TaskId == taskId).ToList();
+            return _dataContext.Comment.Where(c => c.TaskId == taskId && c.Deleted == false).ToList();
         }
 
         public void deleteComment(long id)
