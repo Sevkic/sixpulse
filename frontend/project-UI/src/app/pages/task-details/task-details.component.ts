@@ -160,10 +160,14 @@ export class TaskDetailsComponent implements OnInit{
     this.taskService.getSecondsLinks(this.taskId).subscribe(
       {
         next: (links) => {
-          this.SecondStartToStart = links.filter((link) => link.type = TYPE.START_TO_START)
-          this.SecondFinishToFinish = links.filter((link) => link.type = TYPE.FINISH_TO_FINISH)
-          this.SecondStartToFinish = links.filter((link) => link.type = TYPE.START_TO_FINISH)
-          this.SecondFinishToStart = links.filter((link) => link.type = TYPE.FINISH_TO_START)
+          this.SecondStartToStart = links.filter((link) => link.type == TYPE.START_TO_START)
+          this.SecondFinishToFinish = links.filter((link) => link.type == TYPE.FINISH_TO_FINISH)
+          this.SecondStartToFinish = links.filter((link) => link.type == TYPE.START_TO_FINISH)
+          this.SecondFinishToStart = links.filter((link) => link.type == TYPE.FINISH_TO_START)
+          console.log(this.SecondStartToStart)
+          console.log(this.SecondFinishToFinish)
+          console.log(this.SecondStartToFinish)
+          console.log(this.SecondFinishToStart)
         },
         error: (response) => {
           console.log(response);
@@ -441,27 +445,30 @@ export class TaskDetailsComponent implements OnInit{
     });
   }
 
-  deleteTaskFromBlockingBy(BlockingByTaskId : number)
+  deleteSecondLink(taskId : number)
   {
-    this.taskService.unblockTask(BlockingByTaskId, this.taskId).subscribe(
+    this.taskService.removeLinkBetweenTasks(taskId, this.taskId).subscribe(
       {
       next: (response) => {
-        this.taskService.getBlockedByTasks(this.taskId).subscribe(
+        this.taskService.getSecondsLinks(this.taskId).subscribe(
           {
-            next: (tasks) => {
-              this.BlockingBy = tasks;
+            next: (links) => {
+                this.SecondStartToStart = links.filter((link) => link.type == TYPE.START_TO_START)
+                this.SecondFinishToFinish = links.filter((link) => link.type == TYPE.FINISH_TO_FINISH)
+                this.SecondStartToFinish = links.filter((link) => link.type == TYPE.START_TO_FINISH)
+                this.SecondFinishToStart = links.filter((link) => link.type == TYPE.FINISH_TO_START)
             },
             error: (response) => {
               console.log(response);
             }
           }
         );
-        this.toastr.success('Task Succesfully removed from blocking by');
+        this.toastr.success('Link Succesfully removed! by');
       },
       error: (err) => 
       {
-        this.toastr.error('Task unsuccesfully removed from blocking by');
-        console.error('Error occurred while deleting blocked by tasks:', err);
+        this.toastr.error('Link unsuccesfully removed!');
+        console.error('Error occurred while deleting link:', err);
       }
     });
   }
