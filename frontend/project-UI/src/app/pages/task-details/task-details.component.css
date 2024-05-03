@@ -70,3 +70,8 @@
 {
   border: 1px solid gray;
 }
+
+.p-accordionTab .p-accordionTab-content {
+  padding: 0 !important;
+  margin: 0 !important;
+}
