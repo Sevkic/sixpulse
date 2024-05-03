@@ -23,3 +23,51 @@
 ::ng-deep .p-datatable .p-datatable-tbody tr:hover {
     background-color: rgb(227, 227, 227);
 }   
+
+
+.table-class
+{
+    width: 100%;
+
+    thead td
+    {
+        text-align: center;
+    }
+
+    tr
+    {
+        height: 37px;
+    }
+
+    tbody tr
+    {
+        border-top: 1px solid rgb(215, 215, 215);
+        border-bottom: 1px solid rgb(215, 215, 215);
+    }
+}
+
+.border-right
+{
+    border-right: 1px solid rgb(215, 215, 215);
+}
+
+.border-left
+{
+    border-left: 1px solid rgb(215, 215, 215);
+}
+
+.tr-data-hover
+{
+    background-color: #ffffff;
+    transition: background-color 0.2s;
+}
+
+.tr-data-hover:hover
+{
+    background-color: #f3f3f3;
+}
+
+::ng-deep .mat-sort-header-container {
+    display: flex;
+    justify-content: center;
+}
