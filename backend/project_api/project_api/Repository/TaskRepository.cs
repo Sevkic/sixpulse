@@ -15,13 +15,23 @@ namespace project_api.Repository
     {
         private readonly DataContext _dataContext;
         private readonly IMapper _mapper;
-        private readonly IProjectService _projectService;
+        private readonly IProjectRepository _projectRepository;
 
-        public TaskRepository(DataContext dataContext, IMapper mapper,IProjectService projectService)
+        public TaskRepository(DataContext dataContext, IMapper mapper, IProjectRepository projectRepository)
         {
             _dataContext = dataContext;
             _mapper = mapper;
-            _projectService = projectService;
+            _projectRepository = projectRepository;
+        }
+
+        public Models.Task GetTaskById(long taskId)
+        {
+            return _dataContext.Tasks.Where(t => t.TaskId == taskId).First();
+        }
+
+        public Models.TaskStatus GetTaskStatusById(long id)
+        {
+            return _dataContext.TaskStatus.Where(ts => ts.Id == id).First();
         }
 
         // TASK FUNCTIONS
@@ -223,7 +233,7 @@ namespace project_api.Repository
 
         public async Task<List<Models.Task>> GetTasksForProject(long projectId, TaskFilterDto filter)
         {
-            var subProjects = await this._projectService.GetSubprojectsForProject(projectId);
+            var subProjects = await this._projectRepository.getSubprojectsForProject(projectId);
 
             List<long> subProjectIds = subProjects.Select(sp => sp.Id).ToList();
             subProjectIds.Add(projectId);
