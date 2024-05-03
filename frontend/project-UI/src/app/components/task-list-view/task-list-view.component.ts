@@ -6,6 +6,7 @@ import { ProjectService } from '../../services/project.service';
 import { ISubproject, Project } from '../../models/project.model';
 import { response } from 'express';
 import { LoadingService } from '../../services/loading.service';
+import { Sort } from '@angular/material/sort';
 
 @Component({
   selector: 'app-task-list-view',
@@ -19,6 +20,7 @@ export class TaskListViewComponent implements OnInit, OnChanges{
   project: Project | undefined;
   taskStatuses: ITaskStatus[] = [];
   subprojectTaskList: ISubprojectTasks[] = [];
+  sortedData: ISubprojectTasks[] = [];
 
   @Input() refresh: boolean = false;
 
@@ -47,6 +49,16 @@ export class TaskListViewComponent implements OnInit, OnChanges{
               if(sub.subproject.id == task.projectId)
               {
                 sub.tasks.push(task);  
+                
+                for(let sub of this.sortedData)
+                {
+                  if(sub.subproject.id == task.projectId)
+                  {
+                    sub.tasks.push(task);
+                    break;
+                  }
+                }
+
                 this.loadingService.hideLoader(); ///////// 
                 break;
               }
@@ -64,19 +76,20 @@ export class TaskListViewComponent implements OnInit, OnChanges{
 
   getTasks(){
 
-    for(let list of this.subprojectTaskList)
+    this.subprojectTaskList.forEach((list, index) =>
     {
       this.taskService.getProjectTasks(list.subproject.id).subscribe(
         {
           next: (tasks) => {
             list.tasks = tasks.filter(task => task.projectId == list.subproject.id);
+            this.sortedData.push({subproject: list.subproject, tasks: list.tasks.slice()})
           },
           error: (response) => {
             console.log(response);
           }
         }
       );
-    }
+    })
     console.log("SUBPROJECT TASK LIST: ", this.subprojectTaskList);
   }
 
@@ -167,4 +180,37 @@ export class TaskListViewComponent implements OnInit, OnChanges{
     console.log("NGONCHANGES: ", this.refresh);
     this.loadData();
   }
+
+  sortData(sort: Sort) {
+    //ako se sortedData prvo inijalizuje na [], onda se zatvore accordioni
+    //mora da se radi slice za nizove, inače je samo referenca na isti niz
+    this.subprojectTaskList.forEach((list, index) =>
+      {
+        this.sortedData[index].tasks = list.tasks.slice();
+      }
+    );
+
+    if (!sort.active || sort.direction === '') {
+      return;
+    }
+  
+    for(let sub of this.sortedData)
+    {
+      sub.tasks.sort((a, b) => {
+        const isAsc = sort.direction === 'asc';
+        switch (sort.active) {
+          case 'title':
+            return compare(a.name, b.name, isAsc);
+          case 'priority':
+            return compare(a.priority, b.priority, isAsc);
+          default:
+            return 0;
+        }
+      });
+    }
+  }
+}
+
+function compare(a: number | string, b: number | string, isAsc: boolean) {
+  return (a < b ? -1 : 1) * (isAsc ? 1 : -1);
 }
