@@ -75,14 +75,21 @@ export class TaskListViewComponent implements OnInit, OnChanges{
   }
 
   getTasks(){
-
     this.subprojectTaskList.forEach((list, index) =>
     {
       this.taskService.getProjectTasks(list.subproject.id).subscribe(
         {
           next: (tasks) => {
             list.tasks = tasks.filter(task => task.projectId == list.subproject.id);
-            this.sortedData.push({subproject: list.subproject, tasks: list.tasks.slice()})
+            
+            for(let item of this.sortedData)
+            {
+              if(item.subproject.id == list.subproject.id)
+              {
+                item.tasks = list.tasks.slice();
+                break;
+              }
+            }
           },
           error: (response) => {
             console.log(response);
@@ -148,6 +155,13 @@ export class TaskListViewComponent implements OnInit, OnChanges{
                 if(this.subprojectTaskList.length != 0)
                 {
                   this.subprojectTaskList.sort((s1, s2) => s1.subproject.id < s2.subproject.id? -1 : 1);
+
+                  this.sortedData = [];
+                  for(let item of this.subprojectTaskList)
+                  {
+                    this.sortedData.push({subproject: item.subproject, tasks: []});
+                  }
+
                   this.getTasks();
                 }
               },

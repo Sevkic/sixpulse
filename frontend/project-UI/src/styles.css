@@ -305,3 +305,8 @@ div#toast-container.toast-top-right.toast-container
   user-select: none;
   cursor: default;
 }
+
+.default-cursor
+{
+  cursor: default;
+}
