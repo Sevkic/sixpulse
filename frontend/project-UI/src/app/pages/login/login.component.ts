@@ -37,7 +37,7 @@ export class LoginComponent {
     this.userService.submitLogin(username, password)
       .pipe(
         tap(response => {
-          this.loadingService.hideLoader;
+          this.loadingService.hideLoader();
           if (response.token) {
             const token = response.token;
             // Čuvamo token u lokalnom skladištu

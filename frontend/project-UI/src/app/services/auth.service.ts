@@ -1,26 +1,29 @@
 import { Injectable } from "@angular/core";
-
-import { LoadingService } from "./loading.service";
+import { BehaviorSubject, Observable } from 'rxjs';
 import { Router } from "@angular/router";
+import { LoadingService } from "./loading.service";
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
   private authTokenKey = 'authToken';
+  private isLoggedInSubject = new BehaviorSubject<boolean>(this.checkLoggedInInitially()); // Check initial login state
+
+  isLoggedIn$: Observable<boolean> = this.isLoggedInSubject.asObservable();
 
   constructor(
     private router: Router,
     private loadingService: LoadingService 
   ) {}
 
+  private checkLoggedInInitially(): boolean {
+    return !!this.getAuthToken(); // Check for token in localStorage
+  }
+
   getAuthToken(): string | null {
     try {
-      if (typeof localStorage !== 'undefined') {
-        return localStorage.getItem(this.authTokenKey);
-      } else {
-        return null;
-      }
+      return localStorage.getItem(this.authTokenKey);
     } catch (error) {
       console.error('Error accessing localStorage:', error);
       return null;
@@ -30,6 +33,7 @@ export class AuthService {
   setAuthToken(token: string): void {
     if (typeof localStorage !== 'undefined') {
       localStorage.setItem(this.authTokenKey, token);
+      this.isLoggedInSubject.next(true); // Update login state
     } else {
       console.error('localStorage is not available. set');
     }
@@ -37,17 +41,12 @@ export class AuthService {
 
   clearAuthToken(): void {
     if (typeof localStorage !== 'undefined') {
-      localStorage.removeItem(this.authTokenKey); // Očisti token
+      localStorage.removeItem(this.authTokenKey);
     }
   }
 
   isLoggedIn(): boolean {
-    if (typeof localStorage !== 'undefined') {
-      return !!this.getAuthToken();
-    } else {
-      console.error('localStorage is not available. logged');
-      return false;
-    }
+    return !!this.getAuthToken();
   }
 
   decodeToken(token: string): any {
@@ -66,20 +65,17 @@ export class AuthService {
     if (token) {
       const decodedToken = this.decodeToken(token);
       return decodedToken;
-      // Ovo bi trebalo da bude objekat sa informacijama o korisniku 
-      // iz tokena
     } else {
       return null;
     }
   }
 
   logout() {
-    this.loadingService.showLoader // Pokreni loader
-    this.clearAuthToken(); // Očisti token
+    this.loadingService.showLoader();
+    this.clearAuthToken();
+    this.isLoggedInSubject.next(false); // Update login state
     this.router.navigate(['/login']).then(() => {
-      this.loadingService.hideLoader(); // Zaustavi loader nakon preusmeravanja
+      this.loadingService.hideLoader();
     });
   }
-
-
 }

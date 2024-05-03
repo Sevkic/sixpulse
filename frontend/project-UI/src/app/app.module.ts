@@ -19,7 +19,6 @@ import { LoginComponent } from './pages/login/login.component';
 import { ProfileComponent } from './pages/profile/profile.component';
 import { LandingComponent } from './pages/landing/landing.component';
 import { RegisterComponent } from './pages/register/register.component';
-import { BaseComponent } from './pages/base/base.component';
 import { ProjectComponent } from './pages/project/project.component';
 import { ProjectDetailsComponent } from './pages/project-details/project-details.component';
 import { ListViewComponent } from './components/list-view/list-view.component';
@@ -72,7 +71,6 @@ import { InviteMemberDialogComponent } from './components/invite-member-dialog/i
     ProfileComponent,
     LandingComponent,
     RegisterComponent,
-    BaseComponent,
     ProjectComponent,
     ProjectDetailsComponent,
     ListViewComponent,
