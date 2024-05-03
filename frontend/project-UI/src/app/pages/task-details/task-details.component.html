@@ -256,7 +256,7 @@
                         <div class="col">
                             <div class="d-flex justify-content-between align-items-center">
                                 <h6 class="fw-normal my-3">Start to Start</h6>
-                                <mat-icon (click)="openAddTaskToBlockedByDialog()" style="cursor: pointer;">add_circle_outline</mat-icon>
+                                <mat-icon (click)="openAddTaskToLinkDialog(3)" style="cursor: pointer;">add_circle_outline</mat-icon>
                             </div>
                         </div>
                         <ng-container *ngFor="let link of SecondStartToStart">
@@ -279,7 +279,7 @@
                         <div class="col">
                             <div class="d-flex justify-content-between align-items-center">
                                 <h6 class="fw-normal my-3">Finish to Finish</h6>
-                                <mat-icon (click)="openAddTaskToBlockedByDialog()" style="cursor: pointer;">add_circle_outline</mat-icon>
+                                <mat-icon (click)="openAddTaskToLinkDialog(2)" style="cursor: pointer;">add_circle_outline</mat-icon>
                             </div>
                         </div>
                         <ng-container *ngFor="let link of SecondFinishToFinish">
@@ -304,7 +304,7 @@
                         <div class="col">
                             <div class="d-flex justify-content-between align-items-center">
                                 <h6 class="fw-normal my-3">Start to Finish</h6>
-                                <mat-icon (click)="openAddTaskToBlockedByDialog()" style="cursor: pointer;">add_circle_outline</mat-icon>
+                                <mat-icon (click)="openAddTaskToLinkDialog(4)" style="cursor: pointer;">add_circle_outline</mat-icon>
                             </div>
                         </div>
                         <ng-container *ngFor="let link of SecondStartToFinish">
@@ -327,7 +327,7 @@
                         <div class="col">
                             <div class="d-flex justify-content-between align-items-center">
                                 <h6 class="fw-normal my-3">Finish to Start</h6>
-                                <mat-icon (click)="openAddTaskToBlockedByDialog()" style="cursor: pointer;">add_circle_outline</mat-icon>
+                                <mat-icon (click)="openAddTaskToLinkDialog(1)" style="cursor: pointer;">add_circle_outline</mat-icon>
                             </div>
                         </div>
                         <ng-container *ngFor="let link of SecondFinishToStart">

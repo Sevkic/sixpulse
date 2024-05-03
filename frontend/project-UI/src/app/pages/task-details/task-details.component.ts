@@ -74,6 +74,7 @@ export class TaskDetailsComponent implements OnInit{
   public SecondFinishToStart : Link[] = [];
   
   public FirstLinks : Link[] = [];
+  public SecondLinks : Link[] = [];
 
   constructor(private route: ActivatedRoute, public dialog: MatDialog,private loadingService : LoadingService,private toastr: ToastrService)
   {}
@@ -164,10 +165,6 @@ export class TaskDetailsComponent implements OnInit{
           this.SecondFinishToFinish = links.filter((link) => link.type == TYPE.FINISH_TO_FINISH)
           this.SecondStartToFinish = links.filter((link) => link.type == TYPE.START_TO_FINISH)
           this.SecondFinishToStart = links.filter((link) => link.type == TYPE.FINISH_TO_START)
-          console.log(this.SecondStartToStart)
-          console.log(this.SecondFinishToFinish)
-          console.log(this.SecondStartToFinish)
-          console.log(this.SecondFinishToStart)
         },
         error: (response) => {
           console.log(response);
@@ -654,7 +651,7 @@ export class TaskDetailsComponent implements OnInit{
     }
   }
 
-  openAddTaskToLinkDialog(): void {
+  openAddTaskToLinkDialog(type : TYPE): void {
     let possible_tasks: TaskDto[] = [];
     if (this.task !== undefined)
     {
@@ -663,7 +660,12 @@ export class TaskDetailsComponent implements OnInit{
         next: (response) => {
          
           // uzeti samo u obzir koji ni nisu u nizu linked
-          possible_tasks = response.filter(task => !this.LinkedTasks.some(linkedTask => linkedTask.taskId === task.taskId));
+          possible_tasks = response.filter(task => 
+          !this.SecondStartToStart.some(link => link.taskId == task.taskId) &&
+          !this.SecondFinishToFinish.some(link => link.taskId == task.taskId) &&
+          !this.SecondStartToFinish.some(link => link.taskId == task.taskId) &&
+          !this.SecondFinishToStart.some(link => link.taskId == task.taskId)
+          )
           // Izbacite trenutni zadatak iz liste
           possible_tasks = possible_tasks.filter(task => task.taskId !== this.taskId);
 
@@ -678,17 +680,20 @@ export class TaskDetailsComponent implements OnInit{
             {
               addedTasks.forEach((taskId: number, index: number) =>
               {
-                this.taskService.linkTask(this.taskId, taskId).subscribe({
+                this.taskService.makeLinkBetweenTasks(taskId,this.taskId,type).subscribe({
                   next: (response: any) => {
                     if(index == addedTasks.length - 1)
                     {
-                      this.toastr.success('Successfully added linked tasks');
+                      this.toastr.success('Successfully added dependency');
                       console.log("KRAJ NIZA ADDED TASKS");
 
-                      this.taskService.getLinkedTasks(this.taskId).subscribe(
+                      this.taskService.getSecondsLinks(this.taskId).subscribe(
                         {
-                          next: (tasks) => {
-                            this.LinkedTasks = tasks;
+                          next: (links) => {
+                            this.SecondStartToStart = links.filter((link) => link.type == TYPE.START_TO_START)
+                            this.SecondFinishToFinish = links.filter((link) => link.type == TYPE.FINISH_TO_FINISH)
+                            this.SecondStartToFinish = links.filter((link) => link.type == TYPE.START_TO_FINISH)
+                            this.SecondFinishToStart = links.filter((link) => link.type == TYPE.FINISH_TO_START)
                           },
                           error: (response) => {
                             console.log(response);
