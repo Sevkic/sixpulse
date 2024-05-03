@@ -8,74 +8,86 @@ import { LoadingService } from "./loading.service";
 })
 export class AuthService {
   private authTokenKey = 'authToken';
-  private isLoggedInSubject = new BehaviorSubject<boolean>(this.checkLoggedInInitially()); // Check initial login state
-
-  isLoggedIn$: Observable<boolean> = this.isLoggedInSubject.asObservable();
+  private isLoggedInSubject = new BehaviorSubject<boolean>(this.checkLoggedInInitially()); // Proveri početno stanje prijave
+  public isLoggedIn$: Observable<boolean> = this.isLoggedInSubject.asObservable();
 
   constructor(
     private router: Router,
-    private loadingService: LoadingService 
+    private loadingService: LoadingService
   ) {}
 
   private checkLoggedInInitially(): boolean {
-    return !!this.getAuthToken(); // Check for token in localStorage
+    return this.isLocalStorageAvailable() && !!this.getAuthToken(); // Proveri za token
   }
 
   getAuthToken(): string | null {
-    try {
-      return localStorage.getItem(this.authTokenKey);
-    } catch (error) {
-      console.error('Error accessing localStorage:', error);
-      return null;
+    if (typeof localStorage !== 'undefined') {
+      const token = localStorage.getItem('authToken');
+      console.log('Token:', token); // Logovanje
+      return token; 
+    } else {
+      console.error('localStorage nije dostupan.');
+      return null; 
     }
   }
 
   setAuthToken(token: string): void {
-    if (typeof localStorage !== 'undefined') {
+    if (this.isLocalStorageAvailable()) {
       localStorage.setItem(this.authTokenKey, token);
-      this.isLoggedInSubject.next(true); // Update login state
+      this.isLoggedInSubject.next(true); // Ažuriraj stanje prijave
     } else {
-      console.error('localStorage is not available. set');
+      console.error('localStorage nije dostupan.');
     }
   }
 
   clearAuthToken(): void {
-    if (typeof localStorage !== 'undefined') {
-      localStorage.removeItem(this.authTokenKey);
+    if (this.isLocalStorageAvailable()) {
+      localStorage.removeItem(this.authTokenKey); // Očisti token
+      this.isLoggedInSubject.next(false); // Ažuriraj stanje prijave
     }
   }
 
   isLoggedIn(): boolean {
-    return !!this.getAuthToken();
+    return this.isLocalStorageAvailable() && !!localStorage.getItem(this.authTokenKey); // Proveri da li je prijavljen
   }
 
   decodeToken(token: string): any {
     try {
       const payloadBase64 = token.split('.')[1];
       const payloadJson = atob(payloadBase64);
-      return JSON.parse(payloadJson);
+      return JSON.parse(payloadJson); // Decode token
     } catch (error) {
       console.error('Greška prilikom dekodiranja tokena:', error);
-      return null;
+      return null; // Sigurno ponašanje
     }
   }
 
   getCurrentUser(): any {
     const token = this.getAuthToken();
     if (token) {
-      const decodedToken = this.decodeToken(token);
-      return decodedToken;
+      return this.decodeToken(token); // Vraća dekodirani token
     } else {
-      return null;
+      return null; // Ako nema tokena
     }
   }
 
-  logout() {
-    this.loadingService.showLoader();
-    this.clearAuthToken();
-    this.isLoggedInSubject.next(false); // Update login state
+  logout(): void {
+    this.loadingService.showLoader(); // Prikaz loadera
+    this.clearAuthToken(); // Očisti token
     this.router.navigate(['/login']).then(() => {
-      this.loadingService.hideLoader();
+      this.loadingService.hideLoader(); // Sakrij loader
     });
+  }
+
+  private isLocalStorageAvailable(): boolean {
+    try {
+      const test = 'localStorage_test';
+      localStorage.setItem(test, test);
+      localStorage.removeItem(test);
+      return true; // localStorage je dostupan
+    } catch (e) {
+      console.error('localStorage nije dostupan.');
+      return false; // localStorage nije dostupan
+    }
   }
 }

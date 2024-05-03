@@ -15,55 +15,60 @@ import { authGuard } from './pages/protected/auth.guard';
 
 const routes: Routes = [
   {
-    path: '', // Redirect to login if empty path
+    path: '', // Ako putanja nije specificirana, preusmerava na login
     redirectTo: '/login',
     pathMatch: 'full'
   },
   {
-    path: 'login', // Login route
+    path: 'login', // Ruta za login stranicu
     component: LoginComponent
   },
   {
-    path: 'home', // Protected route (HomeComponent)
-    component: HomeComponent,
-    canActivate: [authGuard]
-  },
-  {
-    path: 'projects', // Protected route (ProjectsComponent)
-    component: ProjectsComponent,
-    canActivate: [authGuard]
-  },
-  {
-    path: 'projects/:projectId', // Protected route with dynamic parameter (ProjectComponent)
-    component: ProjectComponent,
-    canActivate: [authGuard],
-    children: [
-      {
-        path: 'details', // Nested route (ProjectDetailsComponent)
-        component: ProjectDetailsComponent
-      },
-      {
-        path: 'newTask', // Nested route (NewTaskComponent)
-        component: NewTaskComponent
-      }
-    ]
-  },
-  {
-    path: 'profile', // Protected route (ProfileComponent)
-    component: ProfileComponent,
-    canActivate: [authGuard]
-  },
-  {
-    path: 'people', // Protected route (PeopleComponent)
-    component: PeopleComponent,
-    canActivate: [authGuard]
-  },
-  {
-    path: 'register', // Registration route (optional)
+    path: 'register', // Ruta za registraciju
     component: RegisterComponent
   },
   {
-    path: '**', // Wildcard route for unknown paths
+    path: 'home', // Osnovna ruta nakon prijave
+    component: HomeComponent,
+    canActivate: [authGuard] // Auth guard osigurava pristup
+  },
+  {
+    path: 'projects', // Projekti, zaštićena ruta
+    component: ProjectsComponent,
+    canActivate: [authGuard] // Auth guard
+  },
+  {
+    path: 'profile', // Profil, zaštićena ruta
+    component: ProfileComponent,
+    canActivate: [authGuard] // Auth guard
+  },
+  {
+    path: 'projects/project/:id/details', // Detalji projekta, zaštićena ruta
+    component: ProjectDetailsComponent,
+    canActivate: [authGuard] // Auth guard
+  },
+  {
+    path: 'projects/project/:id/newTask', // Novi zadatak, zaštićena ruta
+    component: NewTaskComponent,
+    canActivate: [authGuard] // Auth guard
+  },
+  {
+    path: 'people', // People komponenta, zaštićena ruta
+    component: PeopleComponent,
+    canActivate: [authGuard] // Auth guard
+  },
+  {
+    path: 'projects/project/:id', // Ruta za pojedinačni projekat
+    component: ProjectComponent,
+    canActivate: [authGuard] // Auth guard
+  },
+  {
+    path: 'home/tasks/task/:id/details', // Detalji zadatka, zaštićena ruta
+    component: TaskDetailsComponent,
+    canActivate: [authGuard] // Auth guard
+  },
+  {
+    path: '**', // Sve ostale rute preusmeravaju na login
     redirectTo: '/login'
   }
 ];

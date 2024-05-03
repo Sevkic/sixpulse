@@ -45,10 +45,14 @@
                 <ng-container *ngFor="let task of tasks">
                     <div class="task-bar" [style.color]="getTaskStatus(task).color" *ngIf="isTaskVisible(task)">
                         <div class="task-name">
-                            <a href="home/tasks/task/{{task.taskId}}/details">{{ task.name }}</a>
+                            <a [routerLink]="['/home/tasks/task', task.taskId, 'details']">
+                                {{ task.name }}
+                            </a>
                         </div>
                         <div class="task-subproject">
-                            <a href="home/tasks/task/{{task.taskId}}/details"> Project {{ task.projectId }}</a>
+                            <a [routerLink]="['/home/tasks/task', task.taskId, 'details']">
+                                Project {{ task.projectId }}
+                            </a>
                         </div>
                         <div class="task-duo" [style.color]="getTaskStatus(task).color">
                             <fa-icon [icon]="['fas', 'clock']"></fa-icon>
