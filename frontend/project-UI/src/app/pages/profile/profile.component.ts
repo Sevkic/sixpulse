@@ -52,39 +52,32 @@ export class ProfileComponent implements OnInit {
 
   onFileSelected(event: any) {
     if (event.target.files.length > 0) {
-        const file = event.target.files[0];
-        this.uploadProfileImage(file);
+      const file = event.target.files[0];
+      this.uploadProfileImage(file);
     }
   }
 
   uploadProfileImage(file: File) {
     const formData = new FormData();
     formData.append('file', file);
-
+  
     const currentUser = this.authService.getCurrentUser();
     if (currentUser && currentUser.nameid) {
-        const userId = currentUser.nameid;
-        this.userService.uploadProfileImage(userId, formData).subscribe({
-            next: (response: any) => {
-                console.log('Profilna slika uspešno postavljena.');
-                
-                const attachmentId = response?.attachmentId ?? null;
-
-                if (attachmentId) {
-                    this.user.attachment = { attachmentId: attachmentId };
-                } else {
-                    console.warn("Attachment ID nije pronađen u odgovoru.");
-                }
-                this.getUserProfile();
-            },
-            error: (err) => {
-                console.error("Greška pri upload-u slike:", err);
-            }
-        });
+      const userId = currentUser.nameid;
+      this.userService.uploadProfileImage(userId, formData).subscribe({
+        next: (response: any) => {
+          console.log('Profilna slika uspešno učitana.');
+          this.getUserProfile();
+        },
+        error: (err) => {
+          console.error("Greška pri upload-u slike:", err);
+          this.fileInput.nativeElement.value = ''; 
+        }
+      });
     } else {
-        console.error("Korisnički ID nije pronađen.");
+      console.error("User ID nije pronađen.");
     }
-}
+  }
 
   saveChanges() {
     this.userService.saveUserDetails(this.user).subscribe({

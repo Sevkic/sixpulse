@@ -1,12 +1,18 @@
 import { Injectable } from "@angular/core";
 
+import { LoadingService } from "./loading.service";
+import { Router } from "@angular/router";
+
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
   private authTokenKey = 'authToken';
 
-  constructor() {}
+  constructor(
+    private router: Router,
+    private loadingService: LoadingService 
+  ) {}
 
   getAuthToken(): string | null {
     try {
@@ -31,9 +37,7 @@ export class AuthService {
 
   clearAuthToken(): void {
     if (typeof localStorage !== 'undefined') {
-      localStorage.removeItem(this.authTokenKey);
-    } else {
-      console.error('localStorage is not available. clear');
+      localStorage.removeItem(this.authTokenKey); // Očisti token
     }
   }
 
@@ -67,6 +71,14 @@ export class AuthService {
     } else {
       return null;
     }
+  }
+
+  logout() {
+    this.loadingService.showLoader // Pokreni loader
+    this.clearAuthToken(); // Očisti token
+    this.router.navigate(['/login']).then(() => {
+      this.loadingService.hideLoader(); // Zaustavi loader nakon preusmeravanja
+    });
   }
 
 

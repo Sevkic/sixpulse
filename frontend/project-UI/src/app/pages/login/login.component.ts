@@ -4,6 +4,7 @@ import { UserLoginService } from '../../services/user-login.service';
 import { AuthService } from '../../services/auth.service';
 import { FormControl, FormGroup } from '@angular/forms';
 import { tap } from 'rxjs/operators';
+import { LoadingService } from '../../services/loading.service';
 
 @Component({
   selector: 'app-login',
@@ -11,10 +12,15 @@ import { tap } from 'rxjs/operators';
   styleUrls: ['./login.component.css']
 })
 export class LoginComponent {
+
+
+  isLoading = false;
+
   constructor(
     private router: Router,
     private userService: UserLoginService,
-    private authService: AuthService 
+    private authService: AuthService,
+    private loadingService: LoadingService
   ) {}
 
   loginForm = new FormGroup({
@@ -23,12 +29,15 @@ export class LoginComponent {
   });
 
   login() {
+
+    this.loadingService.showLoader();
     const username = this.loginForm.value.username ?? "";
     const password = this.loginForm.value.password ?? "";
 
     this.userService.submitLogin(username, password)
       .pipe(
         tap(response => {
+          this.loadingService.hideLoader;
           if (response.token) {
             const token = response.token;
             // Čuvamo token u lokalnom skladištu
@@ -41,6 +50,7 @@ export class LoginComponent {
       )
       .subscribe({
         error: error => {
+          this.loadingService.hideLoader();
           this.loginForm.setErrors({invalidLogin: true});
           // Obrada greške prilikom komunikacije sa serverom
         }

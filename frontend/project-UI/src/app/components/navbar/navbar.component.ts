@@ -31,8 +31,7 @@ export class NavbarComponent {
   }
 
   logout(): void {
-    this.authService.clearAuthToken();
-    this.router.navigate(['/login']);
+    this.authService.logout();
   }
 
 }
