@@ -37,35 +37,35 @@
                         <textarea class="round-border" formControlName="description"></textarea>
                     </div>
                 </div>
-                <div class="row my-3">
-                    <div class="row row-cols-2 my-2">
-                        <div class="col">
-                            <h6 class="fw-normal">To-Dos</h6>
-                        </div>
-                        <div class="col p-0">
-                            <button mat-raised-button class="float-end rounded-pill throw-shade bg-light-blue" (click)="openAddTodoDialog()" type="button">+ Add to-do</button>
-                        </div>
+                <div class="row row-cols-1 my-3">
+                    <div class="col my-2 d-flex justify-content-between align-items-center">
+                        <h6 class="fw-normal">To-Dos</h6>
+                        <button mat-raised-button class="float-end rounded-pill throw-shade bg-light-blue" (click)="openAddTodoDialog()" type="button">+ Add to-do</button>
                     </div>
-                    <div class="row mx-auto">
-                        <div class="table-responsive">
-                            <table class="table table-bordered table-hover throw-shade">
-                              <thead>
-                                <tr>
-                                  <th class="fw-normal">Description</th>
-                                  <th style="width: 5%;" class="fw-normal">Actions</th>
+                    <div class="col table-responsive rounded">
+                        <table class="table-class rounded throw-shade mt-1 mb-1">
+                            <thead>
+                                <tr class="text-center">
+                                    <td style="width: 95%; border-top-left-radius: 5px;" class="border-right not-selectable">Description</td>
+                                    <td style="width: 5%; border-top-right-radius: 5px;" class="not-selectable">&nbsp;</td>
                                 </tr>
-                              </thead>
-                              <tbody>
-                                <tr *ngFor="let todo of todos; index as i">
-                                  <td>{{ todo }}</td>
-                                  <td style="text-align: center; cursor: pointer;" (click)="deleteTodo(i)" ><mat-icon>delete</mat-icon></td>
-                                </tr>
+                            </thead>
+                            <tbody>    
+                                <ng-container *ngFor="let todo of todos; index as i">
+                                    <tr *ngIf="i + 1 < todos.length" class="tr-data-hover">
+                                        <td class="border-right px-2">{{ todo }}</td>
+                                        <td style="text-align: center; cursor: pointer;" (click)="deleteTodo(i)" ><mat-icon>delete</mat-icon></td>
+                                    </tr>
+                                    <tr *ngIf="i + 1 == todos.length" class="tr-data-hover">
+                                        <td class="border-right px-2" style="border-bottom-left-radius: 5px;">{{ todo }}</td>
+                                        <td style="text-align: center; cursor: pointer; border-bottom-right-radius: 5px;"  (click)="deleteTodo(i)" ><mat-icon>delete</mat-icon></td>
+                                    </tr>
+                                </ng-container>
                                 <tr *ngIf="todos.length == 0">
-                                    <td colspan="4" style="color: rgb(179, 179, 179); text-align: center;">No todos to show :(</td>
+                                    <td colspan="3" class="text-center" style="color: rgb(179, 179, 179); border-bottom-left-radius: 5px; border-bottom-right-radius: 5px;">No to-dos to show! :)</td>
                                 </tr>
-                              </tbody>
-                            </table>
-                        </div>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
                 <div class="row my-3">
