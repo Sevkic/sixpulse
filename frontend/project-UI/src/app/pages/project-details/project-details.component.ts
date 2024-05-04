@@ -15,6 +15,7 @@ import { UserService } from '../../services/user.service';
 import { MatDialog } from '@angular/material/dialog';
 import { LoadingService } from '../../services/loading.service';
 import { formatDate } from '@angular/common';
+import { Sort } from '@angular/material/sort';
 
 @Component({
   selector: 'app-project-details',
@@ -33,6 +34,7 @@ export class ProjectDetailsComponent implements OnInit {
   public members: Member[] = [];
   public taskStatus: ITaskStatus[] = [];
   public attachments : Attachment[] = [];
+  sortedData: Member[] = [];
 
   constructor(private route: ActivatedRoute, public matDialog: MatDialog, public dialog: Dialog, private toastr: ToastrService, private loadingService: LoadingService)
   {}
@@ -75,6 +77,7 @@ export class ProjectDetailsComponent implements OnInit {
             {
               next: (members) => {
                 this.members = members;
+                this.sortedData = this.members.slice();
                 this.loadingService.hideLoader();
               },
               error: (response) => {
@@ -332,6 +335,7 @@ export class ProjectDetailsComponent implements OnInit {
                         {
                           next: (members) => {
                             this.members = members;
+                            this.sortedData = this.members.slice();
                             this.loadingService.hideLoader();
                           },
                           error: (response) => {
@@ -387,4 +391,28 @@ export class ProjectDetailsComponent implements OnInit {
   formatSpecifiedDate(date: Date | undefined): string {
     return date ? formatDate(date, 'yyyy-MM-dd', 'en-US') : '';
   }
+
+  sortData(sort: Sort) {
+    this.sortedData = this.members.slice();
+
+    if (!sort.active || sort.direction === '') {
+      return;
+    }
+
+    this.sortedData.sort((a, b) => {
+      const isAsc = sort.direction === 'asc';
+      switch (sort.active) {
+        case 'name':
+          return compare((a.firstName + a.lastName), (b.firstName + b.lastName), isAsc);
+        case 'role':
+          return compare(a.roleName, b.roleName, isAsc);
+        default:
+          return 0;
+      }
+    });
+  }
+}
+
+function compare(a: number | string | Date, b: number | string | Date, isAsc: boolean) {
+  return (a < b ? -1 : 1) * (isAsc ? 1 : -1);
 }
