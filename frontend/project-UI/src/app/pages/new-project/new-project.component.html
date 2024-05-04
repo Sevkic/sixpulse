@@ -49,29 +49,29 @@
                         <h6 class="fw-normal">Members:</h6>
                         <button mat-raised-button class="float-end rounded-pill bg-light-blue" type="button" (click)="openInviteDialog()">+ Invite</button>
                     </div>
-                    <div class="col table-responsive-lg">
-                        <table class="table table-hover table-sm throw-shade" style="border-radius: 5px;">
+                    <div class="col table-responsive rounded">
+                        <table class="table-class rounded throw-shade mt-1 mb-1" matSort (matSortChange)="sortData($event)">
                             <thead>
-                                <tr>
-                                    <td style="width: 40%; border-top-left-radius: 5px;">Name</td>
-                                    <td style="width: 40%;">Permission level</td>
-                                    <td style="width: 20%; border-top-right-radius: 5px;">&nbsp;</td>
+                                <tr class="text-center">
+                                    <td mat-sort-header="name" style="width: 40%; border-top-left-radius: 5px;" class="border-right not-selectable">Name</td>
+                                    <td mat-sort-header="role" style="width: 40%;" class="border-right not-selectable">Permission level</td>
+                                    <td style="width: 20%; border-top-right-radius: 5px;" class="not-selectable">&nbsp;</td>
                                 </tr>
                             </thead>
-                            <tbody>
-                                <ng-container *ngFor="let item of filteredMembers; index as i">
-                                    <tr *ngIf="i + 1 < filteredMembers.length">
-                                        <td>{{item.member.firstName}} {{item.member.lastName}}</td>
-                                        <td>{{item.roleName}}</td>
+                            <tbody>    
+                                <ng-container *ngFor="let item of sortedData; index as i">
+                                    <tr *ngIf="i + 1 < sortedData.length" class="tr-data-hover">
+                                        <td class="border-right px-2">{{item.member.firstName}} {{item.member.lastName}}</td>
+                                        <td class="border-right px-2">{{item.roleName}}</td>
                                         <td> 
                                             <div style="text-align: center; cursor: pointer;"
                                             (click)="removeMember(i)"><mat-icon>delete</mat-icon>
                                             </div>
                                         </td>
                                     </tr>
-                                    <tr *ngIf="i + 1 == filteredMembers.length">
-                                        <td style="border-bottom-left-radius: 5px;">{{item.member.firstName}} {{item.member.lastName}}</td>
-                                        <td>{{item.roleName}}</td>
+                                    <tr *ngIf="i + 1 == sortedData.length" class="tr-data-hover">
+                                        <td class="border-right px-2" style="border-bottom-left-radius: 5px;">{{item.member.firstName}} {{item.member.lastName}}</td>
+                                        <td class="border-right px-2">{{item.roleName}}</td>
                                         <td style="border-bottom-right-radius: 5px;">
                                             <div style="text-align: center; cursor: pointer;"
                                             (click)="removeMember(i)"><mat-icon>delete</mat-icon>
@@ -79,7 +79,7 @@
                                         </td>
                                     </tr>
                                 </ng-container>
-                                <tr *ngIf="filteredMembers.length == 0">
+                                <tr *ngIf="sortedData.length == 0">
                                     <td colspan="3" class="text-center" style="color: rgb(179, 179, 179); border-bottom-left-radius: 5px; border-bottom-right-radius: 5px;">No members added :(</td>
                                 </tr>
                             </tbody>
