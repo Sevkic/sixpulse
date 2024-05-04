@@ -9,6 +9,7 @@ import { AuthService } from '../../services/auth.service';
 export class ProfileComponent implements OnInit {
   user: any = {};
   tempUser: any = {};
+  tempProfileImage: string | null = null;
 
   @ViewChild('fileInput') fileInput: ElementRef;
   
@@ -23,12 +24,6 @@ export class ProfileComponent implements OnInit {
   getUserProfile() {
     this.userService.getUserDetails().subscribe({
       next: (userData) => {
-        console.log('User Data:', userData);
-
-        if (!userData.attachment) {
-          userData.attachment = null;
-        }
-
         this.user = userData;
         this.tempUser = { ...this.user };
       },
@@ -39,12 +34,9 @@ export class ProfileComponent implements OnInit {
   }
 
   getProfileImage() {
-    if (this.user?.attachment?.attachmentId) {
-        const attachmentId = this.user.attachment.attachmentId;
-        return `http://localhost:5002/api/attachment/${attachmentId}`;
-    } else {
-        return 'assets/images/profilepic.png';
-    }
+    return this.tempProfileImage || (this.user?.attachment?.attachmentId ? 
+      `http://localhost:5002/api/attachment/${this.user.attachment.attachmentId}` :
+      'assets/images/profilepic.png');
   }
   onProfileImageClick() {
     this.fileInput.nativeElement.click();
@@ -53,7 +45,11 @@ export class ProfileComponent implements OnInit {
   onFileSelected(event: any) {
     if (event.target.files.length > 0) {
       const file = event.target.files[0];
-      this.uploadProfileImage(file);
+      const reader = new FileReader();
+      reader.onload = (e: any) => {
+        this.tempProfileImage = e.target.result; // ažurira privremenu sliku
+      };
+      reader.readAsDataURL(file);
     }
   }
 
@@ -67,11 +63,18 @@ export class ProfileComponent implements OnInit {
       this.userService.uploadProfileImage(userId, formData).subscribe({
         next: (response: any) => {
           console.log('Profilna slika uspešno učitana.');
+          
+          // Ako odgovor sadrži attachmentId, ažurirajte user.attachment
+          if (response?.attachmentId) {
+            this.user.attachment = { attachmentId: response.attachmentId };
+          }
+          
+          // Ponovo učitaj profil da biste osigurali ažuriranje
           this.getUserProfile();
         },
         error: (err) => {
           console.error("Greška pri upload-u slike:", err);
-          this.fileInput.nativeElement.value = ''; 
+          this.fileInput.nativeElement.value = ''; // Resetujte input nakon greške
         }
       });
     } else {
@@ -80,10 +83,34 @@ export class ProfileComponent implements OnInit {
   }
 
   saveChanges() {
+    // Ako je privremena slika postavljena, pošaljite je na backend
+    if (this.tempProfileImage) {
+      const currentUser = this.authService.getCurrentUser();
+      if (currentUser && currentUser.nameid) {
+        const userId = currentUser.nameid;
+        const formData = new FormData();
+        const imageFile = this.fileInput.nativeElement.files[0];
+        formData.append('file', imageFile);
+
+        this.userService.uploadProfileImage(userId, formData).subscribe({
+          next: (response: any) => {
+            if (response?.attachmentId) {
+              this.user.attachment = { attachmentId: response.attachmentId };
+            }
+          },
+          error: (err) => {
+            console.error("Greška pri upload-u slike:", err);
+            this.fileInput.nativeElement.value = ''; // reset
+          }
+        });
+      }
+    }
+
+    // Spremi ostale podatke
     this.userService.saveUserDetails(this.user).subscribe({
       next: (response) => {
         console.log("Promene su uspešno sačuvane.");
-        this.tempUser = { ...this.user };
+        this.tempUser = { ...this.user }; // ažuriraj tempUser
       },
       error: (err) => {
         console.error("Greška pri čuvanju promena:", err);

@@ -93,7 +93,8 @@ import { InviteMemberDialogComponent } from './components/invite-member-dialog/i
     EditTaskDialogComponent,
     TaskListViewComponent,
     AddSubprojectDialogComponent,
-    InviteMemberDialogComponent
+    InviteMemberDialogComponent,
+    
   ],
   imports: [
     CommonModule,
@@ -116,7 +117,8 @@ import { InviteMemberDialogComponent } from './components/invite-member-dialog/i
     FormsModule,
     AccordionModule,
     TableModule,
-    DropdownModule 
+    DropdownModule ,
+    
   ],
   providers: [
     provideClientHydration(),
