@@ -77,16 +77,4 @@ export class AuthService {
     });
   }
 
-  // Ako lokalStorage nije dostupan, nemoj pokušavati da ga koristiš
-  private isLocalStorageAvailable(): boolean {
-    try {
-      const test = 'localStorage_test';
-      localStorage.setItem(test, test); // Testiraj localStorage
-      localStorage.removeItem(test);
-      return true; // Ako uspe
-    } catch (e) {
-      console.error('localStorage nije dostupan.'); // Ako nije
-      return false;
-    }
-  }
 }
