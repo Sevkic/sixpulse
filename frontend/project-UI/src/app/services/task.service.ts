@@ -5,6 +5,7 @@ import { Observable } from 'rxjs';
 import { first, map } from 'rxjs/operators';
 import { AddTaskToProjectDto } from '../models/addTaskToProjectDto';
 import { Project } from '../models/project.model';
+import { Link } from '../pages/task-details/task-details.component';
 
 
 @Injectable({
@@ -107,6 +108,16 @@ export class TaskService {
   }
 
   //LINKS ON GANTT
+
+  // http://localhost:5002/api/Link/tasks/3/FirstLinks
+  getFirstLinks(taskId : number) : Observable<Link[]>{
+    return this.http.get<Link[]>(this.baseUrl + `/Link/tasks/${taskId}/FirstLinks`)
+  }
+
+  // http://localhost:5002/api/Link/tasks/3/SecondLinks
+  getSecondsLinks(taskId : number) : Observable<Link[]>{
+    return this.http.get<Link[]>(this.baseUrl + `/Link/tasks/${taskId}/SecondLinks`)
+  }
 
   // http://localhost:5002/api/Link/tasks/createLink
   makeLinkBetweenTasks(firstTaskId : number, secondTaskId : number, linkType : number) : Observable<any>{

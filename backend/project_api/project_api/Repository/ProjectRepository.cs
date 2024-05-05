@@ -300,7 +300,6 @@ namespace project_api.Repository
         {
             var projectTaskStatuses = await dataContext.ProjectTaskStatus
                 .Where(pts => pts.ProjectId == projectId && pts.deleted == false)
-                .Include(pts => pts.TaskStatus)
                 .ToListAsync();
 
             return projectTaskStatuses;
@@ -310,7 +309,6 @@ namespace project_api.Repository
         {
             var projectTaskStatuses = await dataContext.ProjectTaskStatus
                 .Where(pts => pts.ProjectId == projectId && pts.deleted == false)
-                .Include (pts => pts.TaskStatus)
                 .ToListAsync();
 
             return projectTaskStatuses;

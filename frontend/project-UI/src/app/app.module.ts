@@ -140,7 +140,7 @@ import { DialogModule } from 'primeng/dialog';
     ButtonModule,
     ListboxModule,
     TabViewModule,
-    DialogModule
+    DialogModule,
   ],
   providers: [
     provideClientHydration(),
