@@ -7,6 +7,7 @@ import { ProjectService } from '../../services/project.service';
 import { InvitedMember } from '../../models/project.model';
 import { IUser } from '../../models/user.model';
 import { LoadingService } from '../../services/loading.service';
+import { Sort } from '@angular/material/sort';
 
 interface MemberWithCheckStatus {
   id: number;
@@ -24,6 +25,7 @@ export class InviteMemberDialogComponent
   membersWithCheckStatus: MemberWithCheckStatus[] = [];
   filtered: IUser[] = [];
   sortOrder: number = 1; // redosled sortiranja (1 - rastući, -1 - opadajući)
+  sortedData: IUser[] = [];
 
   constructor(
     public dialogRef: MatDialogRef<InvitedMember[]>, 
@@ -34,6 +36,7 @@ export class InviteMemberDialogComponent
   ) { 
     this.membersWithCheckStatus = data.members.map((member: any) => ({ id: member.userId, checked: false, projectRole: member.globalRoleId == 2 ? 2 : 3 }));
     this.filtered = data.members.map((member: IUser) => (member));
+    this.sortedData = this.filtered.slice();
   }
   
   checkMember(userId: number): void {
@@ -88,6 +91,8 @@ export class InviteMemberDialogComponent
     {
       this.filtered = this.data.members.map((member: TaskMember) => (member));
     }
+
+    this.sortedData = this.filtered.slice();
   }
 
   role(userId: number) : number
@@ -107,23 +112,25 @@ export class InviteMemberDialogComponent
     }
   }
 
-  sortTable()
-  {
-    /*
-    // Toggle sorting order
-    this.sortOrder = -this.sortOrder;
+  sortData(sort: Sort) {
+    this.sortedData = this.filtered.slice();
 
-    // Sort the 'filtered' array based on 'firstName' field
-    this.filtered.sort((a, b) => {
-      // Multiply by sortOrder to switch between ascending (1) and descending (-1) order
-      return this.sortOrder * a.firstName.localeCompare(b.firstName);
+    if (!sort.active || sort.direction === '') {
+      return;
+    }
+
+    this.sortedData.sort((a, b) => {
+      const isAsc = sort.direction === 'asc';
+      switch (sort.active) {
+        case 'name':
+          return compare((a.firstName + a.lastName), (b.firstName + b.lastName), isAsc);
+        default:
+          return 0;
+      }
     });
-
-    // Log sorting order and sorted array for debugging
-    console.log('Sorting order:', this.sortOrder);
-    console.log('Sorted array:', this.filtered);
-    */
-    return this.filtered;
-    
   }
+}
+
+function compare(a: number | string | Date, b: number | string | Date, isAsc: boolean) {
+  return (a < b ? -1 : 1) * (isAsc ? 1 : -1);
 }
