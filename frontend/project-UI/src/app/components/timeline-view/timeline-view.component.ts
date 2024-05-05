@@ -242,20 +242,25 @@ export class TimelineViewComponent implements OnInit {
     }
 
     viewChange(event: GanttView) {
+        console.log("1")
         // Implementacija promene prikaza
         this.selectedViewType = event.viewType;
     }
-
-
+    
+    
     onDragDropped(event: GanttTableDragDroppedEvent) {
+        console.log("2 : " + event.source.title)
+        console.log("2 : " + event.target.group_id)
         // Implementacija završetka povlačenja
     }
-
+    
     onDragStarted(event: GanttTableDragStartedEvent) {
+        console.log("3 : " + event.source.title)
         // Implementacija početka povlačenja
     }
-
+    
     onDragEnded(event: GanttTableDragEndedEvent) {
+        console.log("4 : " + event.source.title)
         // Implementacija završetka povlačenja
     }
 }
