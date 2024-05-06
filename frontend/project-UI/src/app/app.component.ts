@@ -8,7 +8,7 @@ import { AuthService } from './services/auth.service';
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
-export class AppComponent implements OnInit{
+export class AppComponent{
   title = 'project-UI';
 
   constructor(
@@ -17,18 +17,18 @@ export class AppComponent implements OnInit{
   )
   {}
 
-  ngOnInit(): void {
-    if (!this.authService.isLoggedIn()) {
-      setTimeout(() => {
-        this.router.navigate(["login"]);
-      }, 2000);
-    } else {
-      // Postavljamo timeout na 1 sekundu
-      setTimeout(() => {
-        this.router.navigate(["home"]);
-      }, 1000);
-    }
-  }
+  // ngOnInit(): void {
+  //   if (!this.authService.isLoggedIn()) {
+  //     setTimeout(() => {
+  //       this.router.navigate(["login"]);
+  //     }, 2000);
+  //   } else {
+  //     // Postavljamo timeout na 1 sekundu
+  //     setTimeout(() => {
+  //       this.router.navigate(["home"]);
+  //     }, 1000);
+  //   }
+  // }
 
   
 }

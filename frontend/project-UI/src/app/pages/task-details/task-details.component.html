@@ -258,7 +258,7 @@
                                 <div class="col">
                                     <div class="d-flex justify-content-between align-items-center">
                                         <h6 class="fw-normal my-3">Start to Start</h6>
-                                        <mat-icon (click)="openAddTaskToLinkDialog(3)" style="cursor: pointer;">add_circle_outline</mat-icon>
+                                        <mat-icon (click)="openAddTaskToLinkDialog(3,false)" style="cursor: pointer;">add_circle_outline</mat-icon>
                                     </div>
                                 </div>
                                 <ng-container *ngFor="let link of SecondStartToStart">
@@ -281,7 +281,7 @@
                                 <div class="col">
                                     <div class="d-flex justify-content-between align-items-center">
                                         <h6 class="fw-normal my-3">Finish to Finish</h6>
-                                        <mat-icon (click)="openAddTaskToLinkDialog(2)" style="cursor: pointer;">add_circle_outline</mat-icon>
+                                        <mat-icon (click)="openAddTaskToLinkDialog(2,false)" style="cursor: pointer;">add_circle_outline</mat-icon>
                                     </div>
                                 </div>
                                 <ng-container *ngFor="let link of SecondFinishToFinish">
@@ -306,7 +306,7 @@
                                 <div class="col">
                                     <div class="d-flex justify-content-between align-items-center">
                                         <h6 class="fw-normal my-3">Start to Finish</h6>
-                                        <mat-icon (click)="openAddTaskToLinkDialog(4)" style="cursor: pointer;">add_circle_outline</mat-icon>
+                                        <mat-icon (click)="openAddTaskToLinkDialog(4,false)" style="cursor: pointer;">add_circle_outline</mat-icon>
                                     </div>
                                 </div>
                                 <ng-container *ngFor="let link of SecondStartToFinish">
@@ -329,7 +329,7 @@
                                 <div class="col">
                                     <div class="d-flex justify-content-between align-items-center">
                                         <h6 class="fw-normal my-3">Finish to Start</h6>
-                                        <mat-icon (click)="openAddTaskToLinkDialog(1)" style="cursor: pointer;">add_circle_outline</mat-icon>
+                                        <mat-icon (click)="openAddTaskToLinkDialog(1,false)" style="cursor: pointer;">add_circle_outline</mat-icon>
                                     </div>
                                 </div>
                                 <ng-container *ngFor="let link of SecondFinishToStart">
@@ -355,10 +355,10 @@
                                 <div class="col">
                                     <div class="d-flex justify-content-between align-items-center">
                                         <h6 class="fw-normal my-3">Start to Start</h6>
-                                        <mat-icon (click)="openAddTaskToLinkDialog(3)" style="cursor: pointer;">add_circle_outline</mat-icon>
+                                        <mat-icon (click)="openAddTaskToLinkDialog(3,true)" style="cursor: pointer;">add_circle_outline</mat-icon>
                                     </div>
                                 </div>
-                                <ng-container *ngFor="let link of SecondStartToStart">
+                                <ng-container *ngFor="let link of FirstStartToStart">
                                     <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
                                         <span (click)="openTaskToANewTab(link.taskId)" style="cursor: pointer;"
                                             [matTooltip]="link.name.length > 15 ? link.name : ''">
@@ -367,7 +367,7 @@
                                         <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteSecondLink(link.taskId)" >delete</mat-icon>
                                     </div>
                                 </ng-container>
-                                <div *ngIf="SecondStartToStart.length == 0" class="pb-3">
+                                <div *ngIf="FirstStartToStart.length == 0" class="pb-3">
                                     <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to show!</span>
                                 </div>
                             </div>
@@ -378,10 +378,10 @@
                                 <div class="col">
                                     <div class="d-flex justify-content-between align-items-center">
                                         <h6 class="fw-normal my-3">Finish to Finish</h6>
-                                        <mat-icon (click)="openAddTaskToLinkDialog(2)" style="cursor: pointer;">add_circle_outline</mat-icon>
+                                        <mat-icon (click)="openAddTaskToLinkDialog(2,true)" style="cursor: pointer;">add_circle_outline</mat-icon>
                                     </div>
                                 </div>
-                                <ng-container *ngFor="let link of SecondFinishToFinish">
+                                <ng-container *ngFor="let link of FirstFinishToFinish">
                                     <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
                                         <span (click)="openTaskToANewTab(link.taskId)" style="cursor: pointer;"
                                             [matTooltip]="link.name.length > 15 ? link.name : ''">
@@ -390,7 +390,7 @@
                                         <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteSecondLink(link.taskId)" >delete</mat-icon>
                                     </div>
                                 </ng-container>
-                                <div *ngIf="SecondFinishToFinish.length == 0" class="pb-3">
+                                <div *ngIf="FirstFinishToFinish.length == 0" class="pb-3">
                                     <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to show!</span>
                                 </div>
                             </div>
@@ -403,10 +403,10 @@
                                 <div class="col">
                                     <div class="d-flex justify-content-between align-items-center">
                                         <h6 class="fw-normal my-3">Start to Finish</h6>
-                                        <mat-icon (click)="openAddTaskToLinkDialog(4)" style="cursor: pointer;">add_circle_outline</mat-icon>
+                                        <mat-icon (click)="openAddTaskToLinkDialog(4,true)" style="cursor: pointer;">add_circle_outline</mat-icon>
                                     </div>
                                 </div>
-                                <ng-container *ngFor="let link of SecondStartToFinish">
+                                <ng-container *ngFor="let link of FirstStartToFinish">
                                     <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
                                         <span (click)="openTaskToANewTab(link.taskId)" style="cursor: pointer;"
                                             [matTooltip]="link.name.length > 15 ? link.name : ''">
@@ -415,7 +415,7 @@
                                         <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteSecondLink(link.taskId)" >delete</mat-icon>
                                     </div>
                                 </ng-container>
-                                <div *ngIf="SecondStartToFinish.length == 0" class="pb-3">
+                                <div *ngIf="FirstStartToFinish.length == 0" class="pb-3">
                                     <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to show!</span>
                                 </div>
                             </div>
@@ -426,10 +426,10 @@
                                 <div class="col">
                                     <div class="d-flex justify-content-between align-items-center">
                                         <h6 class="fw-normal my-3">Finish to Start</h6>
-                                        <mat-icon (click)="openAddTaskToLinkDialog(1)" style="cursor: pointer;">add_circle_outline</mat-icon>
+                                        <mat-icon (click)="openAddTaskToLinkDialog(1,true)" style="cursor: pointer;">add_circle_outline</mat-icon>
                                     </div>
                                 </div>
-                                <ng-container *ngFor="let link of SecondFinishToStart">
+                                <ng-container *ngFor="let link of FirstFinishToStart">
                                     <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
                                         <span (click)="openTaskToANewTab(link.taskId)" style="cursor: pointer;"
                                             [matTooltip]="link.name.length > 15 ? link.name : ''">
@@ -438,7 +438,7 @@
                                         <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteSecondLink(link.taskId)" >delete</mat-icon>
                                     </div>
                                 </ng-container>
-                                <div *ngIf="SecondFinishToStart.length == 0" class="pb-3">
+                                <div *ngIf="FirstFinishToStart.length == 0" class="pb-3">
                                     <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to show!</span>
                                 </div>
                             </div>
