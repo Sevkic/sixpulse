@@ -16639,3 +16639,694 @@ SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
 FROM `Attachments` AS `a`
 WHERE `a`.`AttachmentId` = @__id_0
 LIMIT 1
+2024-05-06T19:00:21.7701684Z [Information] Now listening on: http://localhost:5002
+2024-05-06T19:00:21.7852288Z [Information] Application started. Press Ctrl+C to shut down.
+2024-05-06T19:00:21.7875100Z [Information] Hosting environment: Development
+2024-05-06T19:00:21.7925474Z [Information] Content root path: D:\FAKS\2 SEMESTAR\SI\sixpulse\backend\project_api\project_api
+2024-05-06T19:01:06.2820015Z [Warning] Failed to determine the https port for redirect.
+2024-05-06T19:01:07.8250058Z [Information] Executed DbCommand (36ms) [Parameters=[@__UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`UserId` = @__UserId_0
+LIMIT 1
+2024-05-06T19:01:07.9295709Z [Information] Executed DbCommand (2ms) [Parameters=[@__UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `n`.`NotificationId`, `n`.`Content`, `n`.`ReceiverUserId`, `n`.`SenderUserId`, `n`.`StartTime`, `n`.`Status`, `n`.`Title`, `u0`.`UserId`, `u0`.`Email`, `u0`.`FirstName`, `u0`.`GlobalRoleId`, `u0`.`LastName`, `u0`.`Password`, `u0`.`ProfilePhotoPath`, `u0`.`Username`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `Notifications` AS `n`
+INNER JOIN `User` AS `u` ON `n`.`ReceiverUserId` = `u`.`UserId`
+INNER JOIN `User` AS `u0` ON `n`.`SenderUserId` = `u0`.`UserId`
+WHERE `u`.`UserId` = @__UserId_0
+2024-05-06T19:01:55.6394611Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE FALSE
+LIMIT 1
+2024-05-06T19:02:00.9671868Z [Information] Authenticating User: johndoe
+2024-05-06T19:02:01.0109994Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:02:01.2747988Z [Information] User authenticated successfully: johndoe
+2024-05-06T19:02:01.3339895Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:02:01.3380090Z [Warning] The query uses a row limiting operator ('Skip'/'Take') without an 'OrderBy' operator. This may lead to unpredictable results. If the 'Distinct' operator is used after 'OrderBy', then make sure to use the 'OrderBy' operator after 'Distinct' as the ordering would otherwise get erased.
+2024-05-06T19:02:01.3386970Z [Warning] The query uses a row limiting operator ('Skip'/'Take') without an 'OrderBy' operator. This may lead to unpredictable results. If the 'Distinct' operator is used after 'OrderBy', then make sure to use the 'OrderBy' operator after 'Distinct' as the ordering would otherwise get erased.
+2024-05-06T19:02:01.3624514Z [Information] Executed DbCommand (9ms) [Parameters=[@__UserId_0='?' (DbType = Int64), @__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `t0`.`TaskId`, `t0`.`Description`, `t0`.`EndTime`, `t0`.`Name`, `t0`.`Points`, `t0`.`Priority`, `t0`.`ProjectId`, `t0`.`ResponsibleUserId`, `t0`.`StartTime`, `t0`.`StatusId`, `t1`.`Id`, `t1`.`Name`, `p`.`Id`, `p`.`StatusId`, `p`.`deadline`, `p`.`description`, `p`.`name`, `p`.`parentId`, `p`.`startline`
+FROM (
+    SELECT `u`.`TaskId`
+    FROM `UserTasks` AS `u`
+    WHERE `u`.`UserId` = @__UserId_0
+    LIMIT @__p_2 OFFSET @__p_1
+) AS `t`
+INNER JOIN `Tasks` AS `t0` ON `t`.`TaskId` = `t0`.`TaskId`
+INNER JOIN `TaskStatus` AS `t1` ON `t0`.`StatusId` = `t1`.`Id`
+INNER JOIN `Project` AS `p` ON `t0`.`ProjectId` = `p`.`Id`
+2024-05-06T19:02:01.3652520Z [Information] Executed DbCommand (3ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:02:01.3868832Z [Information] Executed DbCommand (2ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:02:01.4080360Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:02:01.4117696Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:02:01.4145845Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:02:04.3163598Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:02:04.3209990Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:02:04.3247156Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:02:04.3444099Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-05-06T19:05:17.8582598Z [Information] Executed DbCommand (3ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:05:17.8613612Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:05:17.8778443Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:05:18.1148043Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-05-06T19:05:44.5169676Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:05:44.5237894Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:05:44.5259091Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:05:44.7867718Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-05-06T19:09:49.9476784Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:09:49.9506423Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:09:49.9545369Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:09:50.2031746Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-05-06T19:09:53.4127130Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:09:53.4187121Z [Information] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:09:53.4221139Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:09:53.7158735Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-05-06T19:10:37.3287439Z [Information] Executed DbCommand (5ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:10:37.3430440Z [Information] Executed DbCommand (3ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:10:37.3459392Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:10:37.6190371Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-05-06T19:10:49.1063397Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:10:49.1120321Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:10:49.1167084Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:10:49.4119864Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-05-06T19:10:59.6410781Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:10:59.6476197Z [Information] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:10:59.6504404Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:10:59.9416434Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-05-06T19:12:12.9114815Z [Information] Executed DbCommand (18ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:12:12.9271847Z [Information] Executed DbCommand (7ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:12:12.9346923Z [Information] Executed DbCommand (2ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:12:13.2763731Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-05-06T19:15:40.8344942Z [Information] Executed DbCommand (3ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:15:40.8473693Z [Information] Executed DbCommand (6ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:15:40.8507266Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:15:41.4541198Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-05-06T19:16:24.8761315Z [Information] Executed DbCommand (5ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:16:24.8977574Z [Information] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:16:24.9007705Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:16:25.4468206Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-05-06T19:16:51.9045432Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:16:51.9097222Z [Information] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:16:51.9173860Z [Information] Executed DbCommand (2ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:16:52.2662230Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-05-06T19:16:55.0811959Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:16:55.0851415Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:16:55.0875551Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:16:55.3790324Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-05-06T19:21:14.5625445Z [Information] Executed DbCommand (2ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:21:14.5661174Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:21:14.5713988Z [Information] Executed DbCommand (2ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:21:14.8144547Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-05-06T19:23:21.9303592Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:23:21.9410186Z [Information] Executed DbCommand (6ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:23:21.9473421Z [Information] Executed DbCommand (3ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:23:22.2288480Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-05-06T19:29:54.1103745Z [Information] Executed DbCommand (12ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:29:54.1150861Z [Information] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:29:54.1182544Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:29:54.4613527Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-05-06T19:30:12.0206420Z [Information] Executed DbCommand (2ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:30:12.0272340Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:30:12.0310608Z [Information] Executed DbCommand (2ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:30:12.3253881Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-05-06T19:30:53.3205326Z [Information] Executed DbCommand (5ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:30:53.3358497Z [Information] Executed DbCommand (7ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:30:53.3390132Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:30:53.4793151Z [Information] Executed DbCommand (2ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:30:53.4891618Z [Information] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:30:53.4947175Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:30:53.5259879Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-05-06T19:31:07.4933473Z [Information] Executed DbCommand (2ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:31:07.5008805Z [Information] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:31:07.5037140Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:31:07.8973101Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-05-06T19:31:19.0626824Z [Information] Executed DbCommand (6ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:31:19.1057725Z [Information] Executed DbCommand (14ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:31:19.1186875Z [Information] Executed DbCommand (3ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:31:19.3637868Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-05-06T19:33:32.6596283Z [Information] Executed DbCommand (3ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:33:32.6769342Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:33:32.6798260Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:33:32.9968947Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-05-06T19:34:42.2149605Z [Information] Executed DbCommand (3ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:34:42.2937369Z [Information] Executed DbCommand (14ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:34:42.2983963Z [Information] Executed DbCommand (2ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:34:42.5982596Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-05-06T19:34:58.5016953Z [Information] Executed DbCommand (2ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:34:58.5140572Z [Information] Executed DbCommand (4ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:34:58.5179074Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:34:58.9273034Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-05-06T19:35:11.9424016Z [Information] Executed DbCommand (2ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:35:11.9483206Z [Information] Executed DbCommand (3ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:35:11.9580724Z [Information] Executed DbCommand (6ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:35:12.2362133Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-05-06T19:36:03.8715024Z [Information] Executed DbCommand (4ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:36:03.8898345Z [Information] Executed DbCommand (7ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:36:03.8933075Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:36:04.1620018Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-05-06T19:36:07.0814798Z [Information] Executed DbCommand (3ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:36:07.0990205Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:36:07.1026430Z [Information] Executed DbCommand (2ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:36:07.4609010Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-05-06T19:36:22.7225190Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:36:22.7258495Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:36:22.7362129Z [Information] Executed DbCommand (8ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:36:23.0395602Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-05-06T19:36:49.9478222Z [Information] Executed DbCommand (6ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:36:49.9925591Z [Information] Executed DbCommand (7ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:36:50.0037400Z [Information] Executed DbCommand (5ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:36:50.3204132Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-05-06T19:36:58.7839469Z [Information] Executed DbCommand (2ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:36:58.7984850Z [Information] Executed DbCommand (9ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:36:58.8027022Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:36:59.1602025Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-05-06T19:37:44.8322508Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:37:44.8365759Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:37:44.8417870Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:37:45.2071039Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-05-06T19:37:53.1286658Z [Information] Executed DbCommand (2ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:37:53.1363776Z [Information] Executed DbCommand (4ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:37:53.1403195Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:37:53.4237169Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
+2024-05-06T19:38:18.8161971Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`
+FROM `User` AS `u`
+WHERE `u`.`Username` = @__username_0
+LIMIT 1
+2024-05-06T19:38:18.8243464Z [Information] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-06T19:38:18.8318955Z [Information] Executed DbCommand (2ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE (`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)
+2024-05-06T19:38:19.4551383Z [Information] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`
+FROM `Attachments` AS `a`
+WHERE `a`.`AttachmentId` = @__id_0
+LIMIT 1
