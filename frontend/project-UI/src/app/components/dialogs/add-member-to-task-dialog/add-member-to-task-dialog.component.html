@@ -13,40 +13,50 @@
             </div>
         </div>
         <div class="col text-center mb-3">    
-            <div style="height: 250px; width: 100%; overflow-y: auto;">
-                <p-table [value]="members" styleClass="p-datatable-sm">
-                    <ng-template pTemplate="header">
-                      <tr>
-                        <th style="width:15%;">
-                            Select 
-                        </th>
-                        <th pSortableColumn="name" style="width:85%;">
-                            Name <p-sortIcon field="name"></p-sortIcon>
-                        </th>
-                      </tr>
-                    </ng-template>
-                    <ng-template let-member pTemplate="body">
-                        <tr style="cursor: pointer;">
-                            <td>
-                                <div class="d-flex justify-content-center">
-                                    <input style="width: 15px; height: 15px;" type="checkbox" (change)="checkMember(member.userId)" [checked]="isChecked(member.userId) ? 'checked' : ''">
-                                </div>
-                            </td>
-                            <td (click)="checkMember(member.userId)">
-                                <img class="pic small-pic me-2" *ngIf="!member.profilePhotoPath" src="assets/images/profilepic.png" alt="Default Profile Picture">
-                                <img class="pic small-pic me-2" *ngIf="member.profilePhotoPath" [src]="member.profilePhotoPath" alt="Profile Picture">
-                                {{ member.firstName }}
-                                {{ member.lastName }}
-                            </td>
+            <div class="table-responsive" style="height: 230px; min-width: 100%; overflow-y: auto;">
+                <table class="table-class mb-1" style="width: 100%;" matSort (matSortChange)="sortData($event)">
+                    <thead>
+                        <tr class="text-center">
+                            <td class="not-selectable" style="width: 15%;">Select</td>
+                            <td mat-sort-header="name" class="not-selectable" style="width: 85%;">Name</td>
                         </tr>
-                    </ng-template>
-                    <ng-template pTemplate="emptymessage">
-                        <tr>
-                            <td class="text-center" style="color: rgb(179, 179, 179);">&nbsp;</td>
-                            <td style="color: rgb(179, 179, 179); padding-left: 15%; padding-right: 20%;">Nothing came up! :(</td>
+                    </thead>
+                    <tbody>    
+                        <ng-container *ngFor="let member of members; index as i">
+                            <tr *ngIf="i + 1 < members.length" class="tr-data-hover" style="cursor: pointer;">
+                                <td>
+                                    <div class="d-flex justify-content-center">
+                                        <input style="width: 15px; height: 15px;" type="checkbox" (change)="checkMember(member.userId)" [checked]="isChecked(member.userId) ? 'checked' : ''">
+                                    </div>
+                                </td>
+                                <td class="px-2 text-start" (click)="checkMember(member.userId)">
+                                    <img class="pic small-pic me-2" *ngIf="!member.profilePhotoPath" src="assets/images/profilepic.png" alt="Default Profile Picture">
+                                    <img class="pic small-pic me-2" *ngIf="member.profilePhotoPath" [src]="member.profilePhotoPath" alt="Profile Picture">
+                                    {{ member.firstName }}
+                                    {{ member.lastName }}
+                                </td>
+                                
+                            </tr>
+                            <tr *ngIf="i + 1 == members.length" class="tr-data-hover" style="cursor: pointer;">
+                                <td>
+                                    <div class="d-flex justify-content-center">
+                                        <input style="width: 15px; height: 15px;" type="checkbox" (change)="checkMember(member.userId)" [checked]="isChecked(member.userId) ? 'checked' : ''">
+                                    </div>
+                                </td>
+                                <td class="px-2 text-start" (click)="checkMember(member.userId)">
+                                    <img class="pic small-pic me-2" *ngIf="!member.profilePhotoPath" src="assets/images/profilepic.png" alt="Default Profile Picture">
+                                    <img class="pic small-pic me-2" *ngIf="member.profilePhotoPath" [src]="member.profilePhotoPath" alt="Profile Picture">
+                                    {{ member.firstName }}
+                                    {{ member.lastName }}
+                                </td>
+                            </tr>
+                        </ng-container>
+                        <tr *ngIf="members.length == 0" style="border: 1px solid rgb(215, 215, 215);">
+                            <td class="text-center" style="color: rgb(179, 179, 179); border: none;"> &nbsp; </td>
+                            <td class="text-center" style="padding-left: 10%; padding-right: 20%; color: rgb(179, 179, 179); border: none;">No members to show! :(</td>
                         </tr>
-                    </ng-template>
-                </p-table>
+                    </tbody>
+                </table>
             </div>
             <div class="col">
                 <button class="btn border-0 bg-white" (click)="prevPage()" [disabled]="currentPage === 1" [ngClass]="{ 'disabled-btn': currentPage === 1 }" > << </button>

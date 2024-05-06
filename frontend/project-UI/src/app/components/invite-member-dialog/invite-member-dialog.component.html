@@ -62,8 +62,10 @@
                                 </td>
                             </tr>
                         </ng-container>
-                        <tr *ngIf="sortedData.length == 0">
-                            <td colspan="3" class="text-center" style="color: rgb(179, 179, 179);">No members to show! :(</td>
+                        <tr *ngIf="sortedData.length == 0" style="border: 1px solid rgb(215, 215, 215);">
+                            <td class="text-center" style="color: rgb(179, 179, 179); border: none;"> &nbsp; </td>
+                            <td class="text-end" style="color: rgb(179, 179, 179); border: none;">No members to show! :(</td>
+                            <td class="text-center" style="color: rgb(179, 179, 179); border: none;"> &nbsp; </td>
                         </tr>
                     </tbody>
                 </table>
