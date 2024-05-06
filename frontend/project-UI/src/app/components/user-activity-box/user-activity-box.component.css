@@ -6,3 +6,18 @@
     border: 1px solid #33658A;
     border-radius: 10px;
 }
+
+.info{
+    width: 90%;
+}
+
+.ago-text {
+    width: 100px;
+    font-size: 12px;
+    color: #2F4858;
+    white-space: nowrap;
+}
+
+.name {
+    color: #1F2D36;
+}

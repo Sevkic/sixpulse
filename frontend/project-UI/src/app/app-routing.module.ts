@@ -1,21 +1,21 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { NavbarComponent } from './components/navbar/navbar.component';
-import { HomeComponent } from './pages/home/home.component'; // Replace with your HomeComponent
-import { LoginComponent } from './pages/login/login.component'; // Replace with your LoginComponent
-import { RegisterComponent } from './pages/register/register.component'; // Replace with your RegisterComponent
-import { ProfileComponent } from './pages/profile/profile.component'; // Replace with your ProfileComponent
-import { ProjectsComponent } from './pages/projects/projects.component'; // Replace with your ProjectsComponent
-import { ProjectComponent } from './pages/project/project.component'; // Replace with your ProjectComponent
-import { ProjectDetailsComponent } from './pages/project-details/project-details.component'; // Replace with your ProjectDetailsComponent
-import { NewTaskComponent } from './pages/new-task/new-task.component'; // Replace with your NewTaskComponent
-import { TaskDetailsComponent } from './pages/task-details/task-details.component'; // Replace with your TaskDetailsComponent
-import { PeopleComponent } from './pages/people/people.component'; // Replace with your PeopleComponent
+import { HomeComponent } from './pages/home/home.component';
+import { LoginComponent } from './pages/login/login.component'; 
+import { RegisterComponent } from './pages/register/register.component';
+import { ProfileComponent } from './pages/profile/profile.component'; 
+import { ProjectsComponent } from './pages/projects/projects.component';
+import { ProjectComponent } from './pages/project/project.component'; 
+import { ProjectDetailsComponent } from './pages/project-details/project-details.component';
+import { NewTaskComponent } from './pages/new-task/new-task.component'; 
+import { TaskDetailsComponent } from './pages/task-details/task-details.component'; 
+import { PeopleComponent } from './pages/people/people.component'; 
 import { authGuard } from './pages/protected/auth.guard';
 
 const routes: Routes = [
   {
-    path: '', // Ako putanja nije specificirana, preusmerava na login
+    path: '', 
     redirectTo: '/login',
     pathMatch: 'full'
   },

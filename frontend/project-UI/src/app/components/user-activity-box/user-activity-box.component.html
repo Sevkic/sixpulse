@@ -1,22 +1,24 @@
-<div class="main-container">
-    <div class="activity-box d-flex flex-row p-3 border justify-content-between">
-        <div class="user-name-picture d-flex">
-            <div class="user-picture">
+<div class="container">
+    <div *ngFor="let notification of notifications"
+        class="activity-box d-flex justify-content-between align-items-start p-3 border mb-2">
+        <div class="d-flex flex-row">
+            <div class="user-picture me-3">
                 <img src="../../../assets/images/profilepic.png" alt="Profilna slika" class="rounded-circle"
                     style="width: 35px; height: 35px;">
             </div>
-            <div class="user-info ms-3">
+            <div class="user-info">
                 <div class="username-name d-flex flex-row">
-                    <div class="name">John Doe </div>
-                    <div class="username ps-3">&#64;john.doe</div>
+                    <div class="name">{{ notification.senderUsername }}</div>
+                    <div class="username ps-3">&#64;{{ notification.senderUsername }}</div>
                 </div>
-                <div class="info">
-                    <div class="info-1 pt-3">Commented on task #12 “Do something” at Project 1
-                    </div>
-                    <div class="info-2 pt-2"> Thank you for that suggestion! I will take it into account.</div>
+                <div class="info text-wrap">
+                    <div class="info-1 pt-3">{{ notification.title }}</div>
+                    <div class="info-2 pt-2">{{ notification.content }}</div>
                 </div>
             </div>
         </div>
-        <div class="ago-text">1 day ago</div>
+        <div class="ago-text flex-shrink-0 text-end">
+            {{ getTimeAgo(notification.startTime) }}
+        </div>
     </div>
 </div>

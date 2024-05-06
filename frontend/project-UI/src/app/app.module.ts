@@ -96,7 +96,6 @@ import { UserActivityBoxComponent } from './components/user-activity-box/user-ac
     AddSubprojectDialogComponent,
     InviteMemberDialogComponent,
     UserActivityBoxComponent,
-    
   ],
   imports: [
     CommonModule,
