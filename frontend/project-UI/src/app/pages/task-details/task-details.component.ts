@@ -72,6 +72,11 @@ export class TaskDetailsComponent implements OnInit{
   public SecondFinishToFinish : Link[] = [];
   public SecondStartToFinish : Link[] = [];
   public SecondFinishToStart : Link[] = [];
+
+  public FirstStartToStart : Link[] = [];
+  public FirstFinishToFinish : Link[] = [];
+  public FirstStartToFinish : Link[] = [];
+  public FirstFinishToStart : Link[] = [];
   
   public FirstLinks : Link[] = [];
   public SecondLinks : Link[] = [];
@@ -175,7 +180,10 @@ export class TaskDetailsComponent implements OnInit{
     this.taskService.getFirstLinks(this.taskId).subscribe(
       {
         next: (links) => {
-          // this. = links;
+          this.FirstStartToStart = links.filter((link) => link.type == TYPE.START_TO_START)
+          this.FirstFinishToFinish = links.filter((link) => link.type == TYPE.FINISH_TO_FINISH)
+          this.FirstStartToFinish = links.filter((link) => link.type == TYPE.START_TO_FINISH)
+          this.FirstFinishToStart = links.filter((link) => link.type == TYPE.FINISH_TO_START)
         },
         error: (response) => {
           console.log(response);
@@ -437,23 +445,39 @@ export class TaskDetailsComponent implements OnInit{
     });
   }
 
-  openAddTaskToLinkDialog(type : TYPE): void {
+  // TRUE = FIRST LINK ------ FALSE - SECOND LINK
+  openAddTaskToLinkDialog(type : TYPE, flag : boolean): void {
     let possible_tasks: TaskDto[] = [];
     if (this.task !== undefined)
     {
       this.projectService.getAllTasksForProject(this.task.projectId).subscribe(
         {
         next: (response) => {
+
+          if(!flag)
+          {
+            // uzeti samo u obzir koji ni nisu u nizu linked
+            possible_tasks = response.filter(task => 
+            !this.SecondStartToStart.some(link => link.taskId == task.taskId) &&
+            !this.SecondFinishToFinish.some(link => link.taskId == task.taskId) &&
+            !this.SecondStartToFinish.some(link => link.taskId == task.taskId) &&
+            !this.SecondFinishToStart.some(link => link.taskId == task.taskId)
+            )
+            // Izbacite trenutni zadatak iz liste
+            possible_tasks = possible_tasks.filter(task => task.taskId !== this.taskId);
+          }
+          else
+          {
+            possible_tasks = response.filter(task => 
+            !this.FirstStartToStart.some(link => link.taskId == task.taskId) &&
+            !this.FirstFinishToFinish.some(link => link.taskId == task.taskId) &&
+            !this.FirstStartToFinish.some(link => link.taskId == task.taskId) &&
+            !this.FirstFinishToStart.some(link => link.taskId == task.taskId)
+            )
+            // Izbacite trenutni zadatak iz liste
+            possible_tasks = possible_tasks.filter(task => task.taskId !== this.taskId);
+          }
          
-          // uzeti samo u obzir koji ni nisu u nizu linked
-          possible_tasks = response.filter(task => 
-          !this.SecondStartToStart.some(link => link.taskId == task.taskId) &&
-          !this.SecondFinishToFinish.some(link => link.taskId == task.taskId) &&
-          !this.SecondStartToFinish.some(link => link.taskId == task.taskId) &&
-          !this.SecondFinishToStart.some(link => link.taskId == task.taskId)
-          )
-          // Izbacite trenutni zadatak iz liste
-          possible_tasks = possible_tasks.filter(task => task.taskId !== this.taskId);
 
 
           const dialogRef = this.dialog.open(AddLinkedTaskDialogComponent, {
@@ -461,12 +485,20 @@ export class TaskDetailsComponent implements OnInit{
           });
           
           dialogRef.afterClosed().subscribe(addedTasks => { 
-            console.log("LINKED TASK IDS FROM DIALOG: ", addedTasks);
             if(addedTasks)
             {
               addedTasks.forEach((taskId: number, index: number) =>
               {
-                this.taskService.makeLinkBetweenTasks(taskId,this.taskId,type).subscribe({
+                var firstId = taskId
+                var secondId = this.taskId
+                
+                if(flag)
+                {
+                  firstId = this.taskId
+                  secondId = taskId
+                }
+
+                this.taskService.makeLinkBetweenTasks(firstId,secondId,type).subscribe({
                   next: (response: any) => {
                     if(index == addedTasks.length - 1)
                     {
@@ -480,6 +512,19 @@ export class TaskDetailsComponent implements OnInit{
                             this.SecondFinishToFinish = links.filter((link) => link.type == TYPE.FINISH_TO_FINISH)
                             this.SecondStartToFinish = links.filter((link) => link.type == TYPE.START_TO_FINISH)
                             this.SecondFinishToStart = links.filter((link) => link.type == TYPE.FINISH_TO_START)
+                          },
+                          error: (response) => {
+                            console.log(response);
+                          }
+                        }
+                      );
+                      this.taskService.getFirstLinks(this.taskId).subscribe(
+                        {
+                          next: (links) => {
+                            this.FirstStartToStart = links.filter((link) => link.type == TYPE.START_TO_START)
+                            this.FirstFinishToFinish = links.filter((link) => link.type == TYPE.FINISH_TO_FINISH)
+                            this.FirstStartToFinish = links.filter((link) => link.type == TYPE.START_TO_FINISH)
+                            this.FirstFinishToStart = links.filter((link) => link.type == TYPE.FINISH_TO_START)
                           },
                           error: (response) => {
                             console.log(response);
