@@ -17,5 +17,6 @@ namespace project_api.Interfaces.RepositoryInterface
 
         List<User> GetUsersNotOnTask(long projectId, long taskId);
         bool deleteUser(long userId);
+        User getById(long id);
     }
 }

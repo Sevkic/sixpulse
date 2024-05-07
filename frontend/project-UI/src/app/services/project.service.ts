@@ -6,6 +6,7 @@ import { Attachment, IProjectTaskStatus, ITask, ITaskStatus, Task, TaskDto } fro
 import { Observable, Subject, map } from 'rxjs';
 import { GanttGroup, GanttItem } from '@worktile/gantt';
 import { Subproject } from '../models/subproject.model';
+import { AuthService } from './auth.service';
 
 @Injectable({
   providedIn: 'root'
@@ -19,7 +20,7 @@ export class ProjectService {
 
   newTaskSubject = new Subject<number>();
 
-  constructor(protected http: HttpClient) { }
+  constructor(protected http: HttpClient, private authService: AuthService) { }
 
   getProjectById(id: number) : Observable<Project>
   {
@@ -83,7 +84,8 @@ export class ProjectService {
 
   // http://localhost:5002/api/Project/User/filter?UserId=1
   getAllProjects(title: string = '', startDate: string = '', endDate: string = '', projectStatusId: number = 0,managerId : number = 0): Observable<Project[]> {
-    let url = `${this.baseUrl}/Project/User/filter?UserId=3`;
+    let userId = this.authService.getCurrentUser().nameid;
+    let url = `${this.baseUrl}/Project/User/filter?UserId=` + userId;
 
     if (title) {
       url += `&Title=${title}`;

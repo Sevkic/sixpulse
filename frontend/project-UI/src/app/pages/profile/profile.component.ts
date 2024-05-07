@@ -11,10 +11,10 @@ export class ProfileComponent implements OnInit {
   tempUser: any = {};
 
   @ViewChild('fileInput') fileInput: ElementRef;
-  
 
-  constructor(private userService: UserService, private authService: AuthService) {}
-  
+
+  constructor(private userService: UserService, private authService: AuthService) { }
+
   ngOnInit() {
     this.getUserProfile();
     this.tempUser = { ...this.user };
@@ -41,27 +41,26 @@ export class ProfileComponent implements OnInit {
       }
     });
   }
-  
-  
+
+
   onProfileImageClick() {
     this.fileInput.nativeElement.click();
   }
 
   onFileSelected(event: any) {
     if (event.target.files.length > 0) {
-        const file = event.target.files[0];
-        this.uploadProfileImage(file);
+      const file = event.target.files[0];
+      this.uploadProfileImage(file);
     }
   }
 
   uploadProfileImage(file: File) {
     const formData = new FormData();
     formData.append('file', file);
-  
+
     const currentUser = this.authService.getCurrentUser();
     if (currentUser && currentUser.nameid) {
-      const userId = currentUser.nameid;
-      this.userService.uploadProfileImage(userId, formData).subscribe({
+      this.userService.uploadProfileImage(formData).subscribe({
         next: (response) => {
           console.log('Profile image uploaded successfully.');
           this.getUserProfile();

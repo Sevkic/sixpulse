@@ -5,6 +5,7 @@ import { Observable } from 'rxjs';
 import { first, map } from 'rxjs/operators';
 import { AddTaskToProjectDto } from '../models/addTaskToProjectDto';
 import { IProject, Project } from '../models/project.model';
+import { Link } from '../pages/task-details/task-details.component';
 
 
 @Injectable({
@@ -105,6 +106,40 @@ export class TaskService {
   {
     return this.http.post<any>(this.baseUrl + "/Task/tasks/" + taskId + "/status/" + new_status + "/set", null);
   }
+
+  //LINKS ON GANTT
+
+  // http://localhost:5002/api/Link/tasks/3/FirstLinks
+  getFirstLinks(taskId : number) : Observable<Link[]>{
+    return this.http.get<Link[]>(this.baseUrl + `/Link/tasks/${taskId}/FirstLinks`)
+  }
+
+  // http://localhost:5002/api/Link/tasks/3/SecondLinks
+  getSecondsLinks(taskId : number) : Observable<Link[]>{
+    return this.http.get<Link[]>(this.baseUrl + `/Link/tasks/${taskId}/SecondLinks`)
+  }
+
+  // http://localhost:5002/api/Link/tasks/createLink
+  makeLinkBetweenTasks(firstTaskId : number, secondTaskId : number, linkType : number) : Observable<any>{
+    const body = {
+      firstTaskId: firstTaskId,
+      secondTaskId: secondTaskId,
+      type: linkType
+    }
+    
+    return this.http.post(this.baseUrl + `/Link/tasks/createLink`,body)
+  }
+  
+  // http://localhost:5002/api/Link/tasks/deleteLink
+  removeLinkBetweenTasks(firstTaskId : number, secondTaskId : number) : Observable<any>{
+    const data = {
+      firstTaskId: firstTaskId,
+      secondTaskId: secondTaskId
+    }
+
+    return this.http.post(this.baseUrl + `/Link/tasks/deleteLink`,data)
+  }
+  
 
   // https://localhost:5002/api/Task/tasks/3/blockedBy
   getBlockedByTasks(taskId: number): Observable<TaskDto[]> {
