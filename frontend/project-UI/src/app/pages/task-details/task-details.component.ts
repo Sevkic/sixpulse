@@ -436,6 +436,34 @@ export class TaskDetailsComponent implements OnInit{
     });
   }
 
+  deleteFirstLink(taskId : number)
+  {
+    this.taskService.removeLinkBetweenTasks(this.taskId, taskId).subscribe(
+      {
+      next: (response) => {
+        this.taskService.getFirstLinks(this.taskId).subscribe(
+          {
+            next: (links) => {
+                this.FirstStartToStart = links.filter((link) => link.type == TYPE.START_TO_START)
+                this.FirstFinishToFinish = links.filter((link) => link.type == TYPE.FINISH_TO_FINISH)
+                this.FirstStartToFinish = links.filter((link) => link.type == TYPE.START_TO_FINISH)
+                this.FirstFinishToStart = links.filter((link) => link.type == TYPE.FINISH_TO_START)
+            },
+            error: (response) => {
+              console.log(response);
+            }
+          }
+        );
+        this.toastr.success('Link Succesfully removed! by');
+      },
+      error: (err) => 
+      {
+        this.toastr.error('Link unsuccesfully removed!');
+        console.error('Error occurred while deleting link:', err);
+      }
+    });
+  }
+
   deleteSecondLink(taskId : number)
   {
     this.taskService.removeLinkBetweenTasks(taskId, this.taskId).subscribe(
@@ -472,32 +500,20 @@ export class TaskDetailsComponent implements OnInit{
       this.projectService.getAllTasksForProject(this.task.projectId).subscribe(
         {
         next: (response) => {
+          // uzeti samo u obzir koji ni nisu u nizu linked
+          possible_tasks = response.filter(task => 
+          !this.SecondStartToStart.some(link => link.taskId == task.taskId) &&
+          !this.SecondFinishToFinish.some(link => link.taskId == task.taskId) &&
+          !this.SecondStartToFinish.some(link => link.taskId == task.taskId) &&
+          !this.SecondFinishToStart.some(link => link.taskId == task.taskId) &&
+          !this.FirstStartToStart.some(link => link.taskId == task.taskId) &&
+          !this.FirstFinishToFinish.some(link => link.taskId == task.taskId) &&
+          !this.FirstStartToFinish.some(link => link.taskId == task.taskId) &&
+          !this.FirstFinishToStart.some(link => link.taskId == task.taskId)
+          )
 
-          if(!flag)
-          {
-            // uzeti samo u obzir koji ni nisu u nizu linked
-            possible_tasks = response.filter(task => 
-            !this.SecondStartToStart.some(link => link.taskId == task.taskId) &&
-            !this.SecondFinishToFinish.some(link => link.taskId == task.taskId) &&
-            !this.SecondStartToFinish.some(link => link.taskId == task.taskId) &&
-            !this.SecondFinishToStart.some(link => link.taskId == task.taskId)
-            )
-            // Izbacite trenutni zadatak iz liste
-            possible_tasks = possible_tasks.filter(task => task.taskId !== this.taskId);
-          }
-          else
-          {
-            possible_tasks = response.filter(task => 
-            !this.FirstStartToStart.some(link => link.taskId == task.taskId) &&
-            !this.FirstFinishToFinish.some(link => link.taskId == task.taskId) &&
-            !this.FirstStartToFinish.some(link => link.taskId == task.taskId) &&
-            !this.FirstFinishToStart.some(link => link.taskId == task.taskId)
-            )
-            // Izbacite trenutni zadatak iz liste
-            possible_tasks = possible_tasks.filter(task => task.taskId !== this.taskId);
-          }
-         
-
+          // Izbacite trenutni zadatak iz liste
+          possible_tasks = possible_tasks.filter(task => task.taskId !== this.taskId);
 
           const dialogRef = this.dialog.open(AddLinkedTaskDialogComponent, {
             data: { possible_tasks: possible_tasks }

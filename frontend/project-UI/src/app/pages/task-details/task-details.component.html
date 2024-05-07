@@ -401,7 +401,7 @@
                                             [matTooltip]="link.name.length > 15 ? link.name : ''">
                                             {{ link.name.length > 15 ? link.name.slice(0, 15) + '...' : link.name }}
                                         </span>
-                                        <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteSecondLink(link.taskId)" >delete</mat-icon>
+                                        <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteFirstLink(link.taskId)" >delete</mat-icon>
                                     </div>
                                 </ng-container>
                                 <div *ngIf="FirstStartToStart.length == 0" class="pb-3">
@@ -424,7 +424,7 @@
                                             [matTooltip]="link.name.length > 15 ? link.name : ''">
                                             {{ link.name.length > 15 ? link.name.slice(0, 15) + '...' : link.name }}
                                         </span>
-                                        <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteSecondLink(link.taskId)" >delete</mat-icon>
+                                        <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteFirstLink(link.taskId)" >delete</mat-icon>
                                     </div>
                                 </ng-container>
                                 <div *ngIf="FirstFinishToFinish.length == 0" class="pb-3">
@@ -449,7 +449,7 @@
                                             [matTooltip]="link.name.length > 15 ? link.name : ''">
                                             {{ link.name.length > 15 ? link.name.slice(0, 15) + '...' : link.name }}
                                         </span>
-                                        <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteSecondLink(link.taskId)" >delete</mat-icon>
+                                        <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteFirstLink(link.taskId)" >delete</mat-icon>
                                     </div>
                                 </ng-container>
                                 <div *ngIf="FirstStartToFinish.length == 0" class="pb-3">
@@ -472,7 +472,7 @@
                                             [matTooltip]="link.name.length > 15 ? link.name : ''">
                                             {{ link.name.length > 15 ? link.name.slice(0, 15) + '...' : link.name }}
                                         </span>
-                                        <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteSecondLink(link.taskId)" >delete</mat-icon>
+                                        <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteFirstLink(link.taskId)" >delete</mat-icon>
                                     </div>
                                 </ng-container>
                                 <div *ngIf="FirstFinishToStart.length == 0" class="pb-3">
