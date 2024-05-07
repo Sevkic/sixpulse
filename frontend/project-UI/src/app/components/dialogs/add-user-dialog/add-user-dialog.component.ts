@@ -4,6 +4,7 @@ import { NgForm } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { UserService } from '../../../services/user.service';
 import { GlobalRole } from '../../../models/user.model';
+import { LoadingService } from '../../../services/loading.service';
 
 @Component({
   selector: 'app-add-user-dialog',
@@ -19,13 +20,13 @@ export class AddUserDialogComponent implements OnInit{
   email: string = '';
   password: string = '';
   confirmPassword: string = '';
-  selectedRole: {id: 3, name: ''};
+  selectedRole: number = 3;
 
   public roles: GlobalRole[] = [];
 
   private userService: UserService = inject(UserService);
 
-  constructor(public dialogRef: DialogRef,public toastr : ToastrService)
+  constructor(public dialogRef: DialogRef,public toastr : ToastrService, private loadingService: LoadingService)
   {
 
   }
@@ -51,7 +52,9 @@ export class AddUserDialogComponent implements OnInit{
 
       if(this.selectedRole !== undefined)
       {
-        this.userService.registerNewUser(this.firstName,this.lastName,this.username,this.password,this.email,this.selectedRole.id).subscribe({
+        this.loadingService.showLoader();
+        console.log(this.selectedRole);
+        this.userService.registerNewUser(this.firstName,this.lastName,this.username,this.password,this.email,this.selectedRole).subscribe({
           next: (response: any) => {
             this.toastr.success('User successfully added');
             this.dialogRef.close();
@@ -59,6 +62,7 @@ export class AddUserDialogComponent implements OnInit{
           error: (error) => {
             this.toastr.error('Failed to add user');
             console.error('Error occurred while adding user:', error);
+            this.loadingService.hideLoader();
           }
         });
       }
@@ -66,5 +70,11 @@ export class AddUserDialogComponent implements OnInit{
     } else {
       this.toastr.error("Bad input")
     }
+  }
+
+  selectRole(roleId: string)
+  {
+    let id = parseInt(roleId);
+    this.selectedRole = id;
   }
 }

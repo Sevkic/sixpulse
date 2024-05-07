@@ -5,7 +5,7 @@
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">
                     <li class="breadcrumb-item"><a routerLink="../../">Projects</a></li>
-                    <li class="breadcrumb-item"><a routerLink="../../{{projectId}}">Project <i>{{projectId}}</i></a></li>
+                    <li class="breadcrumb-item"><a routerLink="../../{{projectId}}">Project <i>{{mainProject.name}}</i></a></li>
                     <li class="breadcrumb-item active" aria-current="page">Create new task</li>
                 </ol>
             </nav>
@@ -26,51 +26,51 @@
         <div class="row">
             <div class="col-md-8">
                 <div class="row">
-                    <h6 class="fw-normal">Title:</h6>
+                    <h6 class="fw-normal">Title</h6>
                     <div class="row mx-auto">
                         <input type="text" class="round-border" formControlName="title">
                     </div>
                 </div>
                 <div class="row my-3">
-                    <h6 class="fw-normal">Description:</h6>
+                    <h6 class="fw-normal">Description</h6>
                     <div class="row mx-auto">
                         <textarea class="round-border" formControlName="description"></textarea>
                     </div>
                 </div>
-                <div class="row my-3">
-                    <div class="row row-cols-2 my-2">
-                        <div class="col">
-                            <h6 class="fw-normal">To-Dos</h6>
-                        </div>
-                        <div class="col p-0">
-                            <button mat-raised-button class="float-end rounded-pill throw-shade bg-light-blue" (click)="openAddTodoDialog()" type="button">Add subtask</button>
-                        </div>
+                <div class="row row-cols-1 my-3">
+                    <div class="col my-2 d-flex justify-content-between align-items-center">
+                        <h6 class="fw-normal">To-Dos</h6>
+                        <button mat-raised-button class="float-end rounded-pill throw-shade bg-light-blue" (click)="openAddTodoDialog()" type="button">+ Add to-do</button>
                     </div>
-                    <div class="row mx-auto">
-                        <div class="table-responsive">
-                            <table class="table table-bordered table-hover throw-shade">
-                              <thead>
-                                <tr>
-                                  <th class="fw-normal">Description</th>
-                                  <th style="width: 5%;" class="fw-normal">Actions</th>
+                    <div class="col table-responsive rounded">
+                        <table class="table-class rounded throw-shade mt-1 mb-1">
+                            <thead>
+                                <tr class="text-center">
+                                    <td style="width: 95%; border-top-left-radius: 5px;" class="border-right not-selectable">Description</td>
+                                    <td style="width: 5%; border-top-right-radius: 5px;" class="not-selectable">&nbsp;</td>
                                 </tr>
-                              </thead>
-                              <tbody>
-                                <tr *ngFor="let todo of todos; index as i">
-                                  <td>{{ todo }}</td>
-                                  <td style="text-align: center; cursor: pointer;" (click)="deleteTodo(i)" ><mat-icon>delete</mat-icon></td>
-                                </tr>
+                            </thead>
+                            <tbody>    
+                                <ng-container *ngFor="let todo of todos; index as i">
+                                    <tr *ngIf="i + 1 < todos.length" class="tr-data-hover">
+                                        <td class="border-right px-2">{{ todo }}</td>
+                                        <td style="text-align: center; cursor: pointer;" (click)="deleteTodo(i)" ><mat-icon>delete</mat-icon></td>
+                                    </tr>
+                                    <tr *ngIf="i + 1 == todos.length" class="tr-data-hover">
+                                        <td class="border-right px-2" style="border-bottom-left-radius: 5px;">{{ todo }}</td>
+                                        <td style="text-align: center; cursor: pointer; border-bottom-right-radius: 5px;"  (click)="deleteTodo(i)" ><mat-icon>delete</mat-icon></td>
+                                    </tr>
+                                </ng-container>
                                 <tr *ngIf="todos.length == 0">
-                                    <td colspan="4" style="color: rgb(179, 179, 179); text-align: center;">No todos to show :(</td>
+                                    <td colspan="3" class="text-center" style="color: rgb(179, 179, 179); border-bottom-left-radius: 5px; border-bottom-right-radius: 5px;">No to-dos to show! :)</td>
                                 </tr>
-                              </tbody>
-                            </table>
-                        </div>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
                 <div class="row my-3">
                     <div class="row">
-                        <h6 class="fw-normal">Attachments:</h6>
+                        <h6 class="fw-normal">Attachments</h6>
                     </div>
                     <div class="row mx-auto">
                         <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="dropped($event)"
@@ -105,7 +105,7 @@
                 <div class="row row-cols-2 my-3 rounded throw-shade border-0">
                     <div class="col py-2">
                         <div id="div1">
-                            <h6 class="fw-normal">Start Date:</h6>
+                            <h6 class="fw-normal">Start Date</h6>
                         </div>
                         <div id="div2">
                             <input class="round-border" type="date" style="width: 100%;" formControlName="startDate">
@@ -113,7 +113,7 @@
                     </div>
                     <div class="col border-left py-2" style="border-color: rgb(179, 179, 179);">
                         <div id="div1">
-                            <h6 class="fw-normal">End Date:</h6>
+                            <h6 class="fw-normal">End Date</h6>
                         </div>
                         <div id="div2">
                             <input class="round-border" type="date" style="width: 100%;" formControlName="endDate">
@@ -123,7 +123,7 @@
                 <div class="row row-cols-sm-1 my-3">
                     <div class="col-xxl-7 col-sm-12 py-2 rounded throw-shade border-0">
                         <div class="d-inline">
-                            <h6 class="fw-normal d-inline" style="margin-right: 5%;">Points:</h6>
+                            <h6 class="fw-normal d-inline" style="margin-right: 5%;">Points</h6>
                         </div>
                         <div class="d-inline">
                             <div class="btn-group points" role="group" aria-label="Basic radio toggle button group">
@@ -154,7 +154,7 @@
                     <!-- Priority dropdown -->
                     <div class="col-xxl-4 col-sm-12 py-2 rounded throw-shade border-0">
                         <div style="display: inline;">
-                            <h6 class="fw-normal d-inline" style="margin-right: 5%;">Priority:</h6>
+                            <h6 class="fw-normal d-inline" style="margin-right: 5%;">Priority</h6>
                         </div>
                         <div class="btn-group dropdown image-container d-inline">
                             <button type="button" 
@@ -187,7 +187,7 @@
                 <div class="row mt-3 rounded throw-shade border-0">
                     <div class="col my-2">
                         <div id="div1">
-                            <h6 class="fw-normal">Subproject:</h6>
+                            <h6 class="fw-normal">Subproject</h6>
                         </div>
                         <div id="div2">
                             <select class="full-width round-border" style="height: 27.6px;"
@@ -200,8 +200,8 @@
                 </div>
                 <div class="row my-3 bg-white rounded throw-shade row-cols-1">
                     <div class="col d-flex justify-content-between">
-                        <h6 class="fw-normal py-3" style="display: inline;">Assignees</h6>
-                        <button mat-raised-button class="rounded-pill custom-btn bg-light-blue my-2" (click)="openAddMemberToTaskDialog()" type="button">Add</button>
+                        <h6 class="fw-normal my-3" style="display: inline;">Assignees</h6>
+                        <button mat-raised-button class="rounded-pill custom-btn bg-light-blue my-2" (click)="openAddMemberToTaskDialog()" type="button">+ Add</button>
                     </div>
                     <div class="col">
                         <div class="list-group">
@@ -225,7 +225,7 @@
                                 </ng-container>
                             </ng-container>
                             <ng-container *ngIf="members.length == 0">
-                                <span style="color: rgb(179, 179, 179); text-align: center; margin-bottom: 20px;">No assignees in sight :(</span>
+                                <span class="pb-3" style="color: rgb(179, 179, 179); text-align: start;">No assignees to show!</span>
                             </ng-container>
                         </div>
                     </div>
@@ -248,10 +248,10 @@
                 </div>
                 <div class="row my-3 bg-white rounded throw-shade">
                     <div class="col">
-                        <h6 class="fw-normal my-3">Blocked by:</h6>
+                        <h6 class="fw-normal my-3">Blocked by</h6>
                     </div>
                     <div class="col text-end">
-                        <button mat-raised-button class="rounded-pill bg-light-blue my-2 custom-btn" (click)="openAddTaskToBlockedByDialog()" type="button">Add</button>
+                        <button mat-raised-button class="rounded-pill bg-light-blue my-2 custom-btn" (click)="openAddTaskToBlockedByDialog()" type="button">+ Add</button>
                     </div>
                     <div class="row">
                         <div class="col">
@@ -271,10 +271,10 @@
                 </div>
                 <div class="row my-3 bg-white rounded throw-shade">
                     <div class="col">
-                        <h6 class="fw-normal my-3">Blocking:</h6>
+                        <h6 class="fw-normal my-3">Blocking</h6>
                     </div>
                     <div class="col text-end">
-                        <button mat-raised-button class="rounded-pill bg-light-blue my-2 custom-btn" (click)="openAddTaskToBlockDialog()" type="button">Add</button>
+                        <button mat-raised-button class="rounded-pill bg-light-blue my-2 custom-btn" (click)="openAddTaskToBlockDialog()" type="button">+ Add</button>
                     </div>
                     <div class="row">
                         <div class="col">
@@ -294,10 +294,10 @@
                 </div>
                 <div class="row my-3 bg-white rounded throw-shade">
                     <div class="col">
-                        <h6 class="fw-normal my-3">Linked:</h6>
+                        <h6 class="fw-normal my-3">Linked</h6>
                     </div>
                     <div class="col text-end">
-                        <button mat-raised-button class="rounded-pill bg-light-blue my-2 custom-btn" (click)="openAddTaskToLinkDialog()" type="button">Add</button>
+                        <button mat-raised-button class="rounded-pill bg-light-blue my-2 custom-btn" (click)="openAddTaskToLinkDialog()" type="button">+ Add</button>
                     </div>
                     <div class="row">
                         <div class="col">

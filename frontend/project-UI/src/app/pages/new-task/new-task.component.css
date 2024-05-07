@@ -154,3 +154,51 @@
     border: 1px solid transparent;
     color: rgb(174, 174, 174);
   }
+
+  
+.table-class
+{
+    width: 100%;
+
+    thead td
+    {
+        text-align: center;
+    }
+
+    tr
+    {
+        /*border: 1px solid rgb(215, 215, 215);*/
+        height: 37px;
+    }
+
+    tbody tr
+    {
+        border-top: 1px solid rgb(215, 215, 215);
+    }
+}
+
+.border-right
+{
+    border-right: 1px solid rgb(215, 215, 215);
+}
+
+.border-left
+{
+    border-left: 1px solid rgb(215, 215, 215);
+}
+
+.tr-data-hover
+{
+    background-color: #ffffff;
+    transition: background-color 0.2s;
+}
+
+.tr-data-hover:hover
+{
+    background-color: #f3f3f3;
+}
+
+::ng-deep .mat-sort-header-container {
+    display: flex;
+    justify-content: center;
+}

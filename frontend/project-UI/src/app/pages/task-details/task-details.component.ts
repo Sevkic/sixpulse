@@ -18,6 +18,8 @@ import { FileSystemDirectoryEntry, FileSystemFileEntry, NgxFileDropEntry } from 
 import { EditTaskDialogComponent } from '../../components/dialogs/edit-task-dialog/edit-task-dialog.component';
 import { AccordionModule } from 'primeng/accordion';
 
+import { first, last } from 'rxjs';
+import { IMainProject, Project } from '../../models/project.model';
 
 interface Assignee {
   userId: number;
@@ -80,13 +82,15 @@ export class TaskDetailsComponent implements OnInit{
   
   public FirstLinks : Link[] = [];
   public SecondLinks : Link[] = [];
+  
+  public mainProject: IMainProject = {id: 0, name: ""};
 
   constructor(private route: ActivatedRoute, public dialog: MatDialog,private loadingService : LoadingService,private toastr: ToastrService)
   {}
 
   public ngOnInit()
   {
-     this.loadingService.showLoader();
+    this.loadingService.showLoader();
 
     this.taskId = Number(this.route.snapshot.paramMap.get('id'));
 
@@ -190,6 +194,20 @@ export class TaskDetailsComponent implements OnInit{
         }
       }
     );
+
+    this.taskService.getMainProject(this.taskId).subscribe(
+      {
+        next: (project) => {
+          this.mainProject.id = project.id;
+          this.mainProject.name = project.name;
+
+          console.log('MAIN PROJECT: ', this.mainProject);
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    )
   }
 
   ChangeTaskPriority(taskId: number | undefined, new_priority: number): void {
@@ -363,6 +381,7 @@ export class TaskDetailsComponent implements OnInit{
                         {
                           next: (members) => {
                             this.members = members;
+                            this.loadingService.hideLoader();
                           },
                           error: (response) => {
                             console.log(response);

@@ -42,4 +42,8 @@ export class NewTodoDialogComponent {
       this.dialogRef.close({todo: description});
   }
   
+  emptyInput()
+  {
+    return this.newTodo.get('description')?.value?.trim() == '';
+  }
 }

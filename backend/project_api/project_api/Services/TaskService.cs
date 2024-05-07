@@ -236,5 +236,17 @@ namespace project_api.Services
         {
             return _taskRepository.GetTasksByTaskStatusId(taskStatusId, projectId);
         }
+
+        // TASK PROJECT
+
+        public Task<string> getProjectName(long id)
+        {
+            return _taskRepository.getProjectName(id);
+        }
+
+        public Task<Project> GetMainProject(long id)
+        {
+            return _taskRepository.GetMainProject(id);
+        }
     }
 }

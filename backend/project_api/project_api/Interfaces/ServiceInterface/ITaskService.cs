@@ -50,6 +50,9 @@ namespace project_api.Interfaces.ServiceInterface
         Task<List<GanntTaskDto>> getAllTasksForProjects(long id);
         Task<bool> updateDateOfTask(long taskId, long start, long end);
 
+        // TASK PROJECT
+        public Task<string> getProjectName(long id);
+        public Task<Project> GetMainProject(long id);
 
     }
 }
