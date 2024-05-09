@@ -8,16 +8,7 @@
     border: none;
     height: 15px;
 }
-
-#taskStatus
-{
-    button
-    {
-        position: relative;
-        top: 5px; 
-    }
-}
-
+ba
 .throw-shade
 {
     box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
@@ -68,4 +59,46 @@
 ::ng-deep .mat-sort-header-container {
     display: flex;
     justify-content: center;
+}
+
+.colorBtn
+{
+    width: 22px;
+    height: 22px;
+    border: 1px solid rgb(203, 203, 203);
+    border-radius: 6px;
+    margin-right: 3px;
+}
+
+.removeTaskStatus
+{
+    height: 25px; 
+    width: 25px;
+    background-color: transparent;
+    transition: background-color 0.2s;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    padding: 0px;
+    margin-right: 2px;
+}
+
+.removeTaskStatus:hover
+{
+    background-color: #e4e4e4;
+}
+
+.statusRow
+{
+    border: 1px solid rgb(203, 203, 203);
+    border-radius: 5px;
+    background-color: white;
+    transition: background-color 0.2s;
+    width: 96%;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+.statusRow:hover
+{
+    background-color: rgb(246, 246, 246);
 }

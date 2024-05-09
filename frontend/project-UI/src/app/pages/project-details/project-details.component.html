@@ -160,23 +160,28 @@
 
             <div class="row mt-3 row-cols-1 py-2 rounded throw-shade">
                 <div class="col">
-                    <div class="row">
-                        <div class="col">
-                            <h6 class="fw-normal">Project task status:</h6>
-                        </div>
-                        <div class="col">
-                            <button mat-raised-button class="float-end rounded-pill bg-light-blue" type="button" (click)="openStatusDialog()">+ Add status</button>
+                    <div class="row mb-2">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h6 class="fw-normal">Project task status</h6>
+                            <button mat-raised-button class="rounded-pill bg-light-blue" type="button" (click)="openStatusDialog()">+ Add status</button>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="row" *ngFor="let status of taskStatus">
-                            <div class="align-content-center w-100" id="taskStatus">
-                                <button class="rounded-pill border-0" style="background-color: transparent;"> <!-- <mat-icon [ngStyle]="{'color': status.color}">lens</mat-icon> --> </button> 
+                    <div class="row row-cols-1 justify-content-center">
+                        <div class="col d-flex justify-content-between  mt-1 mb-1 statusRow" *ngFor="let status of taskStatus">
+                            <div class="d-flex align-items-center">
+                                <button class="colorBtn" style="background-color: #ffffff;" disabled></button> <!-- [ngStyle]="{'background-color': status.color} -->
                                 <span>{{status.name}}</span>
-                                <button class="rounded-pill border-0" style="background-color: transparent; float: right;" (click)="removeProjectTaskStatus(status.id)"><mat-icon style="font-size: 15px; height: 20px;" class="text-slate-gray">close</mat-icon></button>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <button class="removeTaskStatus text-slate-gray" (click)="editProjectTaskStatus(status.id)">
+                                    <mat-icon style="font-size: 15px; width: 15px; height: 15px; padding-top: 1px;">edit</mat-icon>
+                                </button>
+                                <button class="removeTaskStatus text-slate-gray" (click)="removeProjectTaskStatus(status.id)">
+                                    <mat-icon style="font-size: 15px; width: 15px; height: 15px; padding-top: 1px;">close</mat-icon>
+                                </button>
                             </div>
                         </div>
-                        <div class="row" *ngIf="taskStatus.length == 0">
+                        <div class="col" *ngIf="taskStatus.length == 0">
                             <p style="color: rgb(179, 179, 179);">No task status yet :(</p>
                         </div>
                     </div>

@@ -411,6 +411,11 @@ export class ProjectDetailsComponent implements OnInit {
       }
     });
   }
+
+  public editProjectTaskStatus(statusId: number)
+  {
+    
+  }
 }
 
 function compare(a: number | string | Date, b: number | string | Date, isAsc: boolean) {
