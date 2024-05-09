@@ -9,10 +9,33 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 })
 export class EditProjectTaskStatusDialogComponent {
 
+  taskStatus: ITaskStatusFull = 
+    {
+      projectTaskStatusId: 0, 
+      projectId: 0,
+      name: "",
+      color: "",
+      deleted: false
+    };
+
   constructor(
     public dialogRef: MatDialogRef<ITaskStatusFull>,
     @Inject(MAT_DIALOG_DATA) public data: any
-  ) { }
+  ) { 
+    this.taskStatus.projectTaskStatusId = data.projectTaskStatusId;
+    this.taskStatus.color = data.color;
+    this.taskStatus.deleted = data.deleted;
+    this.taskStatus.name = data.name;
+    this.taskStatus.projectId = data.projectId;
+  }
 
-  
+  editStatus()
+  {
+
+  }
+
+  pickColor(color: string)
+  {
+    this.taskStatus.color = color;
+  }
 }
