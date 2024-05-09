@@ -5,10 +5,60 @@
     padding: 8px 16px 16px;
 }
 
-input {
-    margin: 8px 0;
-}
-
 button + button {
     margin-left: 8px;
+}
+
+input
+{
+    border: 1px solid rgb(203, 203, 203);
+    border-radius: 5px;
+    height: 30px;
+}
+
+.cancel-btn 
+{
+    border: 1px solid transparent;
+    color: #33658A;
+}
+
+.cancel-btn:hover
+{
+    border: 1px solid #33658A;
+}
+
+.confirm-btn
+{
+    color: white;
+    background-color: #33658A;
+    border: 1px solid transparent;
+}
+
+.confirm-btn:hover
+{
+    color: #33658A;
+    background-color: transparent;
+    border: 1px solid #33658A;
+}
+
+.numbering
+{
+    background-color: #33658A;
+    color: white;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.colorBtn
+{
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgb(203, 203, 203);
+    border-radius: 6px;
+    margin-right: 3px;
 }
