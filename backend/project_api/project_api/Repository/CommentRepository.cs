@@ -13,7 +13,7 @@ namespace project_api.Repository
             _dataContext = dataContext;
         }
 
-        public async Task<List<Comment>> GetComments(long taskId)
+        public List<Comment> GetComments(long taskId)
         {
             return _dataContext.Comment.Where(c => c.TaskId == taskId && c.Deleted == false).ToList();
         }

@@ -7,14 +7,14 @@ namespace project_api.Services
     {
         private readonly CommentRepository repository;
 
-        public CommentService (CommentRepository repository)
+        public CommentService(CommentRepository repository)
         {
             this.repository = repository;
         }
 
-        public async Task<List<Comment>> GetCommentsForTask(long taskId)
+        public List<Comment> GetCommentsForTask(long taskId)
         {
-            return await repository.GetComments(taskId);
+            return repository.GetComments(taskId);
         }
 
         public void deleteComment(long commentId)

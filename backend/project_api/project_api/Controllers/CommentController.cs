@@ -13,15 +13,15 @@ namespace project_api.Controllers
         private readonly CommentService service;
 
 
-        public CommentController(CommentService service) 
+        public CommentController(CommentService service)
         {
             this.service = service;
         }
 
         [HttpGet]
-        public async Task<IActionResult> getCommentsForTask(long taskId)
+        public IActionResult getCommentsForTask(long taskId)
         {
-            return await service.GetCommentsForTask(taskId) != null ? Ok(service.GetCommentsForTask(taskId)) : BadRequest();
+            return service.GetCommentsForTask(taskId) != null ? Ok(service.GetCommentsForTask(taskId)) : BadRequest();
         }
 
         [HttpDelete]
