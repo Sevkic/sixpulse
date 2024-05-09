@@ -1,6 +1,6 @@
 import { Component, OnInit, inject, numberAttribute } from '@angular/core';
 import { TaskService } from '../../services/task.service';
-import { Attachment, ITaskStatus, ITodo, Task, TaskDto, TaskMember } from '../../models/task.model';
+import { Attachment, ITaskStatus, ITaskStatusFull, ITodo, Task, TaskDto, TaskMember } from '../../models/task.model';
 import { ActivatedRoute } from '@angular/router';
 import { formatDate } from '@angular/common';
 import { LoadingService } from '../../services/loading.service';
@@ -63,8 +63,8 @@ export class TaskDetailsComponent implements OnInit{
   public todos: ITodo[] = [];
   public priority : number | undefined;
   public attachments : Attachment[] = [];
-  public taskStatus: ITaskStatus[] = [];
-  public status: ITaskStatus = {id: 0, name: ""};
+  public taskStatus: ITaskStatusFull[] = [];
+  public status: ITaskStatusFull = {projectTaskStatusId: 0, name: "", projectId: 0, color: '#ffffff', deleted: false};
 
   public BlockingTasks: TaskDto[] = [];
   public BlockingBy: TaskDto[] = [];
@@ -102,7 +102,7 @@ export class TaskDetailsComponent implements OnInit{
               {
                 next: (taskStatuses) => {
                   this.taskStatus = taskStatuses;
-                  this.status = this.taskStatus[this.taskStatus.findIndex(s => s.id === this.task!.statusId)];
+                  this.status = this.taskStatus[this.taskStatus.findIndex(s => s.projectTaskStatusId === this.task!.statusId)];
                   console.log("taskStatus: ", taskStatuses);
                   console.log("status: ", this.status);
                 },
@@ -236,7 +236,7 @@ export class TaskDetailsComponent implements OnInit{
       this.taskService.setTaskStatus(this.taskId, newStatusId).subscribe({
         next: (response) => {
           this.task!.statusId = newStatusId;
-          this.status = this.taskStatus[this.taskStatus.findIndex(s => s.id === newStatusId)];
+          this.status = this.taskStatus[this.taskStatus.findIndex(s => s.projectTaskStatusId === newStatusId)];
           this.toastr.success('Succesfully changed status for task');
         },
         error: (err) => 

@@ -4,7 +4,7 @@ import { ProjectService } from '../../services/project.service';
 import { Project, ProjectStatus } from '../../models/project.model';
 import { ActivatedRoute } from '@angular/router';
 import { Member } from '../../models/member.model';
-import { Attachment, ITaskStatus } from '../../models/task.model';
+import { Attachment, IProjectTaskStatus, ITaskStatus, ITaskStatusFull } from '../../models/task.model';
 import { Dialog, DialogConfig } from '@angular/cdk/dialog';
 import { InviteMemberDialogComponent } from '../../components/invite-member-dialog/invite-member-dialog.component';
 import { AddProjectTaskStatusDialogComponent } from '../../components/add-project-task-status-dialog/add-project-task-status-dialog.component';
@@ -16,6 +16,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { LoadingService } from '../../services/loading.service';
 import { formatDate } from '@angular/common';
 import { Sort } from '@angular/material/sort';
+import { EditProjectTaskStatusDialogComponent } from '../../components/dialogs/edit-project-task-status-dialog/edit-project-task-status-dialog.component';
 
 @Component({
   selector: 'app-project-details',
@@ -32,7 +33,7 @@ export class ProjectDetailsComponent implements OnInit {
   public projectStatusColor: string = "";
   public allProjectStatus: ProjectStatus[] = [];
   public members: Member[] = [];
-  public taskStatus: ITaskStatus[] = [];
+  public taskStatus: ITaskStatusFull[] = [];
   public attachments : Attachment[] = [];
   sortedData: Member[] = [];
 
@@ -414,7 +415,16 @@ export class ProjectDetailsComponent implements OnInit {
 
   public editProjectTaskStatus(statusId: number)
   {
-    
+    console.log(this.taskStatus.find(t => t.projectTaskStatusId == statusId));
+    const dialogRef = this.matDialog.open(EditProjectTaskStatusDialogComponent, {data: this.taskStatus.find(t => t.projectTaskStatusId == statusId)});
+
+    dialogRef.afterClosed().subscribe(result => {
+      if(result != undefined)
+      {
+        this.toastr.success("You've successfully edited project task status :)");
+      }
+      console.log('The edit dialog was closed');
+    });
   }
 }
 

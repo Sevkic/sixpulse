@@ -169,14 +169,14 @@
                     <div class="row row-cols-1 justify-content-center">
                         <div class="col d-flex justify-content-between  mt-1 mb-1 statusRow" *ngFor="let status of taskStatus">
                             <div class="d-flex align-items-center">
-                                <button class="colorBtn" style="background-color: #ffffff;" disabled></button> <!-- [ngStyle]="{'background-color': status.color} -->
+                                <button class="colorBtn" style="background-color: #ffffff;" [ngStyle]="{'background-color': status.color}" disabled></button> 
                                 <span>{{status.name}}</span>
                             </div>
                             <div class="d-flex align-items-center">
-                                <button class="removeTaskStatus text-slate-gray" (click)="editProjectTaskStatus(status.id)">
+                                <button class="removeTaskStatus text-slate-gray" (click)="editProjectTaskStatus(status.projectTaskStatusId)">
                                     <mat-icon style="font-size: 15px; width: 15px; height: 15px; padding-top: 1px;">edit</mat-icon>
                                 </button>
-                                <button class="removeTaskStatus text-slate-gray" (click)="removeProjectTaskStatus(status.id)">
+                                <button class="removeTaskStatus text-slate-gray" (click)="removeProjectTaskStatus(status.projectTaskStatusId)">
                                     <mat-icon style="font-size: 15px; width: 15px; height: 15px; padding-top: 1px;">close</mat-icon>
                                 </button>
                             </div>

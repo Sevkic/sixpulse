@@ -72,6 +72,7 @@ import { TabViewModule } from 'primeng/tabview';
 import { AddLinkTimelineDialogComponent } from './components/dialogs/add-link-timeline-dialog/add-link-timeline-dialog.component';
 import { DialogModule } from 'primeng/dialog';
 import { ColorPickerModule } from 'primeng/colorpicker';
+import { EditProjectTaskStatusDialogComponent } from './components/dialogs/edit-project-task-status-dialog/edit-project-task-status-dialog.component';
 
 @NgModule({
   declarations: [
@@ -110,6 +111,7 @@ import { ColorPickerModule } from 'primeng/colorpicker';
     NewProjectComponent,
     TaskAddedDialogComponent,
     AddLinkTimelineDialogComponent,
+    EditProjectTaskStatusDialogComponent,
   ],
   imports: [
     CommonModule,
