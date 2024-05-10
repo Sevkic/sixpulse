@@ -23,14 +23,14 @@
     <div class="row">
         <div class="col-md-8">
             <div class="row my-3">
-                <h6 class="fw-normal">Description:</h6>
+                <h6 class="fw-normal">Description</h6>
                 <div class="row mx-auto">
                     <span class="round-border pt-1 pb-3">{{project?.description}}</span>
                 </div>
             </div>
             <div class="row row-cols-1 my-3">
-                <div class="col my-2 d-flex justify-content-between">
-                    <h6 class="fw-normal">Members:</h6>
+                <div class="col my-2 d-flex justify-content-between align-items-center">
+                    <h6 class="fw-normal">Members</h6>
                     <button mat-raised-button class="float-end rounded-pill bg-light-blue" type="button" (click)="openInviteDialog()">+ Invite</button>
                 </div>
                 <div class="col table-responsive rounded">
@@ -63,7 +63,7 @@
             </div>
             <div class="row my-3">
                 <div class="row">
-                    <h6 class="fw-normal">Attachments:</h6>
+                    <h6 class="fw-normal">Attachments</h6>
                 </div>
                 <div class="h-10  mx-auto">
                     <div id="chips" *ngIf="attachments.length > 0">
@@ -88,7 +88,7 @@
             </div>
             <div class="row my-3">
                 <div class="row">
-                    <h6 class="fw-normal">Attach file:</h6>
+                    <h6 class="fw-normal">Attach file</h6>
                 </div>
                 <div class="row mx-auto">
                     <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="dropped($event)"
@@ -109,16 +109,16 @@
             <div class="row row-cols-2 my-3 rounded throw-shade">
                 <div class="col py-2">
                     <div id="div1">
-                        <h6 class="fw-normal">Start Date:</h6>
+                        <h6 class="fw-normal">Start Date</h6>
                     </div>
                     <div id="div2">
                         <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">
                             {{ formatSpecifiedDate(project?.startline) }}</p>
                     </div>
                 </div>
-                <div class="col py-2" style="border-left: 1px solid gray;">
+                <div class="col py-2" style="border-left: 1px solid rgb(172, 172, 172);">
                     <div id="div1">
-                        <h6 class="fw-normal">End Date:</h6>
+                        <h6 class="fw-normal">End Date</h6>
                     </div>
                     <div id="div2">
                         <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">
@@ -129,10 +129,10 @@
             <div class="row row-cols-2">
                 <div class="col py-2 rounded throw-shade">
                     <div id="div1">
-                        <h6 class="fw-normal d-inline" style="margin-right: 15%;">Status:</h6>
+                        <h6 class="fw-normal d-inline" style="margin-right: 15%;">Status</h6>
 
                         <div class="btn-group dropdown">
-                            <button type="button"
+                            <button mat-raised-button type="button"
                                 class="btn btn-secondary dropdown-toggle rounded-pill border-0 text-dark-slate-gray"
                                 data-bs-toggle="dropdown" #statusBtn (load)="styleStatus()"
                                 [ngStyle]="{'background-color': projectStatusColor}">
