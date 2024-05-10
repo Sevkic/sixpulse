@@ -397,7 +397,16 @@ export class TaskDetailsComponent implements OnInit{
                       this.taskService.getMembersOfTask(this.taskId).subscribe(
                         {
                           next: (members) => {
-                            this.members = members;
+                            if(this.members.length == 0)
+                            {
+                              this.members = members;
+                              this.setResponsibleMember(this.members[0].userId + '');
+                            }
+                            else
+                            {
+                              this.members = members;
+                            }
+                            
                             this.loadingService.hideLoader();
                           },
                           error: (response) => {
@@ -452,9 +461,16 @@ export class TaskDetailsComponent implements OnInit{
               {
                 next: (member) => {
                   this.members = member;
-                  if(memberId == this.task?.responsibleId && this.members.length > 1)
+                  if(memberId == this.task?.responsibleId)
                   {
-                    this.setResponsibleMember(this.members[0].userId+'');
+                    if(this.members.length > 1)
+                    {
+                      this.setResponsibleMember(this.members[0].userId+'');
+                    }
+                    else
+                    {
+                      //this.setResponsibleMember(null+'');
+                    }
                   }
                 },
                 error: (response) => {
