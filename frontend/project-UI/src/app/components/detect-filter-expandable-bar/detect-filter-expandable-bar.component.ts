@@ -19,12 +19,6 @@ export class DetectFilterExpandableBarComponent implements OnInit {
   selectedAssignee: string = '';
   selectedSubproject: string = '';
 
-  priorityOptions: any[] = [
-    { label: 'Select Priority', value: '' },
-    { label: 'Option 1', value: 'option1' },
-    { label: 'Option 2', value: 'option2' }
-  ];
-
   statusOptions: any[] = [
     { label: 'Select Status', value: '' },
     { label: 'Option A', value: 'optionA' },
@@ -41,6 +35,12 @@ export class DetectFilterExpandableBarComponent implements OnInit {
     { label: 'Select Subproject', value: '' },
     { label: 'Subproject 1', value: 'subproject1' },
     { label: 'Subproject 2', value: 'subproject2' }
+  ];
+
+  priorityOptions = [
+    { label: 'Low', value: 3 },
+    { label: 'Medium', value: 2 },
+    { label: 'High', value: 1 }
   ];
 
   constructor(private route: ActivatedRoute) {}
@@ -63,5 +63,35 @@ export class DetectFilterExpandableBarComponent implements OnInit {
     // Logic to apply filters
     console.log('Filters applied');
   }
-  
+
+
+  getImageUrl(priority: number): string {
+    switch (priority) {
+        case 1:
+            return '../../assets/images/high-priority.svg';
+        case 2:
+          return '../../assets/images/medium-priority.svg';
+        case 3:
+          return '../../assets/images/low-priority.svg';
+        //case 4:
+        //  return '../../assets/images/priority-very low.png';
+        default:
+          return "";
+    }
+  }
+
+  getPriorityLabel(priorityValue: number): string {
+    // Implement logic to return the label (e.g., "High", "Medium", "Low") based on priority value
+    // For example:
+    switch (priorityValue) {
+      case 1:
+        return 'High';
+      case 2:
+        return 'Medium';
+      case 3:
+        return 'Low';
+      default:
+        return 'Unknown';
+    }
+  }
 }
