@@ -4,7 +4,8 @@ import { Task, Priority, Status, Type, ITask, ITodo, TaskMember, TaskDto, Attach
 import { Observable } from 'rxjs';
 import { first, map } from 'rxjs/operators';
 import { AddTaskToProjectDto } from '../models/addTaskToProjectDto';
-import { Project } from '../models/project.model';
+import { IProject, Project } from '../models/project.model';
+import { Link } from '../pages/task-details/task-details.component';
 
 
 @Injectable({
@@ -55,7 +56,7 @@ export class TaskService {
       taskId: taskId
     }
 
-    return this.http.delete<any>(`${this.baseUrl}/TaskMember`, { body: body });
+    return this.http.put<any>(`${this.baseUrl}/TaskMember`, body);
   }
 
 
@@ -101,6 +102,40 @@ export class TaskService {
   setTaskStatus(taskId: number, new_status: number): Observable<any> {
     return this.http.post<any>(this.baseUrl + "/Task/tasks/" + taskId + "/status/" + new_status + "/set", null);
   }
+
+  //LINKS ON GANTT
+
+  // http://localhost:5002/api/Link/tasks/3/FirstLinks
+  getFirstLinks(taskId : number) : Observable<Link[]>{
+    return this.http.get<Link[]>(this.baseUrl + `/Link/tasks/${taskId}/FirstLinks`)
+  }
+
+  // http://localhost:5002/api/Link/tasks/3/SecondLinks
+  getSecondsLinks(taskId : number) : Observable<Link[]>{
+    return this.http.get<Link[]>(this.baseUrl + `/Link/tasks/${taskId}/SecondLinks`)
+  }
+
+  // http://localhost:5002/api/Link/tasks/createLink
+  makeLinkBetweenTasks(firstTaskId : number, secondTaskId : number, linkType : number) : Observable<any>{
+    const body = {
+      firstTaskId: firstTaskId,
+      secondTaskId: secondTaskId,
+      type: linkType
+    }
+    
+    return this.http.post(this.baseUrl + `/Link/tasks/createLink`,body)
+  }
+  
+  // http://localhost:5002/api/Link/tasks/deleteLink
+  removeLinkBetweenTasks(firstTaskId : number, secondTaskId : number) : Observable<any>{
+    const data = {
+      firstTaskId: firstTaskId,
+      secondTaskId: secondTaskId
+    }
+
+    return this.http.post(this.baseUrl + `/Link/tasks/deleteLink`,data)
+  }
+  
 
   // https://localhost:5002/api/Task/tasks/3/blockedBy
   getBlockedByTasks(taskId: number): Observable<TaskDto[]> {
@@ -228,6 +263,11 @@ export class TaskService {
 
   getProjectTasks(id: number): Observable<TaskDto[]> {
     return this.http.get<TaskDto[]>(this.baseUrl + "/Task/projects/" + id + "/tasks");
+  }
+
+  getMainProject(taskId: number): Observable<IProject>
+  {
+    return this.http.get<IProject>(this.baseUrl + "/Task/getMainProject/" + taskId);
   }
 
   getTaskComments(id: number): Observable<Comment[]> {

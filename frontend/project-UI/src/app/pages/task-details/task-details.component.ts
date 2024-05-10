@@ -16,7 +16,10 @@ import { AddBlockingTaskDialogComponent } from '../../components/dialogs/add-blo
 import { AddLinkedTaskDialogComponent } from '../../components/dialogs/add-linked-task-dialog/add-linked-task-dialog.component';
 import { FileSystemDirectoryEntry, FileSystemFileEntry, NgxFileDropEntry } from 'ngx-file-drop';
 import { EditTaskDialogComponent } from '../../components/dialogs/edit-task-dialog/edit-task-dialog.component';
+import { AccordionModule } from 'primeng/accordion';
+
 import { first, last } from 'rxjs';
+import { IMainProject, Project } from '../../models/project.model';
 
 interface Assignee {
   userId: number;
@@ -26,6 +29,21 @@ interface Assignee {
   profilePhotoPath: string;
 }
 
+export enum TYPE {
+  FINISH_TO_START = 1,
+  FINISH_TO_FINISH = 2,
+  START_TO_START = 3,
+  START_TO_FINISH = 4
+}
+
+export interface Link{
+  taskId : number,
+  startTime : Date,
+  endTime : Date,
+  description : string,
+  name : string,
+  type : TYPE
+}
 
 @Component({
   selector: 'app-task-details',
@@ -52,12 +70,28 @@ export class TaskDetailsComponent implements OnInit {
   public BlockingBy: TaskDto[] = [];
   public LinkedTasks: TaskDto[] = [];
 
+  public SecondStartToStart : Link[] = [];
+  public SecondFinishToFinish : Link[] = [];
+  public SecondStartToFinish : Link[] = [];
+  public SecondFinishToStart : Link[] = [];
+
   public comments: Comment[] = [];
 
+  public FirstStartToStart : Link[] = [];
+  public FirstFinishToFinish : Link[] = [];
+  public FirstStartToFinish : Link[] = [];
+  public FirstFinishToStart : Link[] = [];
+  
+  public FirstLinks : Link[] = [];
+  public SecondLinks : Link[] = [];
+  
+  public mainProject: IMainProject = {id: 0, name: ""};
 
-  constructor(private route: ActivatedRoute, public dialog: MatDialog, private loadingService: LoadingService, private toastr: ToastrService) { }
+  constructor(private route: ActivatedRoute, public dialog: MatDialog,private loadingService : LoadingService,private toastr: ToastrService)
+  {}
 
-  public ngOnInit() {
+  public ngOnInit()
+  {
     this.loadingService.showLoader();
 
     this.taskId = Number(this.route.snapshot.paramMap.get('id'));
@@ -135,10 +169,27 @@ export class TaskDetailsComponent implements OnInit {
       }
     );
 
-    this.taskService.getBlockedByTasks(this.taskId).subscribe(
+    this.taskService.getSecondsLinks(this.taskId).subscribe(
       {
-        next: (tasks) => {
-          this.BlockingBy = tasks;
+        next: (links) => {
+          this.SecondStartToStart = links.filter((link) => link.type == TYPE.START_TO_START)
+          this.SecondFinishToFinish = links.filter((link) => link.type == TYPE.FINISH_TO_FINISH)
+          this.SecondStartToFinish = links.filter((link) => link.type == TYPE.START_TO_FINISH)
+          this.SecondFinishToStart = links.filter((link) => link.type == TYPE.FINISH_TO_START)
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
+    
+    this.taskService.getFirstLinks(this.taskId).subscribe(
+      {
+        next: (links) => {
+          this.FirstStartToStart = links.filter((link) => link.type == TYPE.START_TO_START)
+          this.FirstFinishToFinish = links.filter((link) => link.type == TYPE.FINISH_TO_FINISH)
+          this.FirstStartToFinish = links.filter((link) => link.type == TYPE.START_TO_FINISH)
+          this.FirstFinishToStart = links.filter((link) => link.type == TYPE.FINISH_TO_START)
         },
         error: (response) => {
           console.log(response);
@@ -146,21 +197,13 @@ export class TaskDetailsComponent implements OnInit {
       }
     );
 
-    this.taskService.getBlockingTasks(this.taskId).subscribe(
+    this.taskService.getMainProject(this.taskId).subscribe(
       {
-        next: (tasks) => {
-          this.BlockingTasks = tasks;
-        },
-        error: (response) => {
-          console.log(response);
-        }
-      }
-    );
+        next: (project) => {
+          this.mainProject.id = project.id;
+          this.mainProject.name = project.name;
 
-    this.taskService.getLinkedTasks(this.taskId).subscribe(
-      {
-        next: (tasks) => {
-          this.LinkedTasks = tasks;
+          console.log('MAIN PROJECT: ', this.mainProject);
         },
         error: (response) => {
           console.log(response);
@@ -334,34 +377,37 @@ export class TaskDetailsComponent implements OnInit {
                         this.toastr.success('Successfully added member(s) to task');
                         console.log("KRAJ NIZA NEW MEMBERES");
 
-                        this.taskService.getMembersOfTask(this.taskId).subscribe(
-                          {
-                            next: (members) => {
-                              this.members = members;
-                            },
-                            error: (response) => {
-                              console.log(response);
-                            }
+                      this.taskService.getMembersOfTask(this.taskId).subscribe(
+                        {
+                          next: (members) => {
+                            this.members = members;
+                            this.loadingService.hideLoader();
+                          },
+                          error: (response) => {
+                            console.log(response);
                           }
-                        );
-                      }
-                    },
-                    error: (error) => {
-                      this.toastr.error('Failed to user to task');
-                      console.error('Error occurred while adding user to task:', error);
+                        }
+                      );
                     }
-                  });
-                })
-              }
-              else {
-                console.log("NO NEW MEMBERS");
-              }
-            });
-          },
-          error: (err) => {
-            console.error('Error occurred while fetching all tasks for project id:', err);
-          }
-        });
+                  },
+                  error: (error) => {
+                    this.toastr.error('Failed to user to task');
+                    console.error('Error occurred while adding user to task:', error);
+                  }
+                });
+              })
+            }
+            else
+            {
+              console.log("NO NEW MEMBERS");
+            }
+          });
+        },
+        error: (err) => 
+        {
+          console.error('Error occurred while fetching all tasks for project id:', err);
+        }
+      });
     }
   }
 
@@ -388,244 +434,149 @@ export class TaskDetailsComponent implements OnInit {
       });
   }
 
-  deleteTaskFromBlockingBy(BlockingByTaskId: number) {
-    this.taskService.unblockTask(BlockingByTaskId, this.taskId).subscribe(
+  deleteFirstLink(taskId : number)
+  {
+    this.taskService.removeLinkBetweenTasks(this.taskId, taskId).subscribe(
       {
-        next: (response) => {
-          this.taskService.getBlockedByTasks(this.taskId).subscribe(
-            {
-              next: (tasks) => {
-                this.BlockingBy = tasks;
-              },
-              error: (response) => {
-                console.log(response);
-              }
+      next: (response) => {
+        this.taskService.getFirstLinks(this.taskId).subscribe(
+          {
+            next: (links) => {
+                this.FirstStartToStart = links.filter((link) => link.type == TYPE.START_TO_START)
+                this.FirstFinishToFinish = links.filter((link) => link.type == TYPE.FINISH_TO_FINISH)
+                this.FirstStartToFinish = links.filter((link) => link.type == TYPE.START_TO_FINISH)
+                this.FirstFinishToStart = links.filter((link) => link.type == TYPE.FINISH_TO_START)
+            },
+            error: (response) => {
+              console.log(response);
             }
-          );
-          this.toastr.success('Task Succesfully removed from blocking by');
-        },
-        error: (err) => {
-          this.toastr.error('Task unsuccesfully removed from blocking by');
-          console.error('Error occurred while deleting blocked by tasks:', err);
-        }
-      });
-  }
-
-  deleteTaskFromBlocking(blockingTaskId: number) {
-    this.taskService.unblockTask(this.taskId, blockingTaskId).subscribe(
-      {
-        next: (response) => {
-          this.taskService.getBlockingTasks(this.taskId).subscribe(
-            {
-              next: (tasks) => {
-                this.BlockingTasks = tasks;
-              },
-              error: (response) => {
-                console.log(response);
-              }
-            }
-          );
-          this.toastr.success('Task Succesfully removed from blocking');
-        },
-        error: (err) => {
-          this.toastr.error('Task unsuccesfully removed from blocking');
-          console.error('Error occurred while deleting blocking task:', err);
-        }
-      });
-  }
-
-  deleteTaskFromLinked(LinkedTaskId: number) {
-    this.taskService.unlinkTask(this.taskId, LinkedTaskId).subscribe(
-      {
-        next: (response) => {
-          this.taskService.getLinkedTasks(this.taskId).subscribe(
-            {
-              next: (tasks) => {
-                this.LinkedTasks = tasks;
-              },
-              error: (response) => {
-                console.log(response);
-              }
-            }
-          );
-          this.toastr.success('Task Succesfully removed from linked tasks');
-        },
-        error: (err) => {
-          this.toastr.error('Task unsuccesfully removed from linked tasks');
-          console.error('Error occurred while deleting linked tasks:', err);
-        }
-      });
-  }
-
-  openAddTaskToBlockedByDialog(): void {
-    let possible_tasks: TaskDto[] = [];
-    if (this.task !== undefined) {
-      this.projectService.getAllTasksForProject(this.task.projectId).subscribe(
-        {
-          next: (response) => {
-
-            // uzeti samo u obzir koji ni nisu u nizu blocked by
-            possible_tasks = response.filter(task => !this.BlockingBy.some(blockedTask => blockedTask.taskId === task.taskId));
-            // Izbacite trenutni zadatak iz liste
-            possible_tasks = possible_tasks.filter(task => task.taskId !== this.taskId);
-
-
-            const dialogRef = this.dialog.open(AddBlockedByTaskDialogComponent, {
-              data: { possible_tasks: possible_tasks, toBeBlocked: this.taskId }
-            });
-
-            dialogRef.afterClosed().subscribe(addedTasks => {
-              console.log("BLOCKED BY TASK IDS FROM DIALOG: ", addedTasks);
-              if (addedTasks) {
-                addedTasks.forEach((taskId: number, index: number) => {
-                  this.taskService.blockTask(taskId, this.taskId).subscribe({
-                    next: (response: any) => {
-                      if (index == addedTasks.length - 1) {
-                        this.toastr.success('Successfully added blocked by tasks');
-                        console.log("KRAJ NIZA ADDED TASKS");
-
-                        this.taskService.getBlockedByTasks(this.taskId).subscribe(
-                          {
-                            next: (tasks) => {
-                              this.BlockingBy = tasks;
-                            },
-                            error: (response) => {
-                              console.log(response);
-                            }
-                          }
-                        );
-                      }
-                    },
-                    error: (error) => {
-                      this.toastr.error('Failed to add blocked by task');
-                      console.error('Error occurred while adding blocked by task:', error);
-                    }
-                  });
-                })
-              }
-              else {
-                console.log("NO NEW BLOCKING TASKS");
-              }
-            });
-
-          },
-          error: (err) => {
-            console.error('Error occurred while fetching all tasks for project id:', err);
           }
-        });
-    }
-
+        );
+        this.toastr.success('Link Succesfully removed! by');
+      },
+      error: (err) => 
+      {
+        this.toastr.error('Link unsuccesfully removed!');
+        console.error('Error occurred while deleting link:', err);
+      }
+    });
   }
 
-  openAddTaskToBlockDialog(): void {
-    let possible_tasks: TaskDto[] = [];
-    if (this.task !== undefined) {
-      this.projectService.getAllTasksForProject(this.task.projectId).subscribe(
-        {
-          next: (response) => {
-
-            // uzeti samo u obzir koji ni nisu u nizu blocking
-            possible_tasks = response.filter(task => !this.BlockingTasks.some(blockingTask => blockingTask.taskId === task.taskId));
-            // Izbacite trenutni zadatak iz liste
-            possible_tasks = possible_tasks.filter(task => task.taskId !== this.taskId);
-
-
-            const dialogRef = this.dialog.open(AddBlockingTaskDialogComponent, {
-              data: { possible_tasks: possible_tasks }
-            });
-
-            dialogRef.afterClosed().subscribe(addedTasks => {
-              console.log("BLOCKING TASK IDS FROM DIALOG: ", addedTasks);
-              if (addedTasks) {
-                addedTasks.forEach((taskId: number, index: number) => {
-                  this.taskService.blockTask(this.taskId, taskId).subscribe({
-                    next: (response: any) => {
-                      if (index == addedTasks.length - 1) {
-                        this.toastr.success('Successfully added blocking tasks');
-                        console.log("KRAJ NIZA ADDED TASKS");
-
-                        this.taskService.getBlockingTasks(this.taskId).subscribe(
-                          {
-                            next: (tasks) => {
-                              this.BlockingTasks = tasks;
-                            },
-                            error: (response) => {
-                              console.log(response);
-                            }
-                          }
-                        );
-                      }
-                    },
-                    error: (error) => {
-                      this.toastr.error('Failed to add blocking task');
-                      console.error('Error occurred while adding blocking task:', error);
-                    }
-                  });
-                })
-              }
-              else {
-                console.log("NO NEW BLOCKING TASKS");
-              }
-            });
-
-          },
-          error: (err) => {
-            console.error('Error occurred while fetching all tasks to blocking:', err);
+  deleteSecondLink(taskId : number)
+  {
+    this.taskService.removeLinkBetweenTasks(taskId, this.taskId).subscribe(
+      {
+      next: (response) => {
+        this.taskService.getSecondsLinks(this.taskId).subscribe(
+          {
+            next: (links) => {
+                this.SecondStartToStart = links.filter((link) => link.type == TYPE.START_TO_START)
+                this.SecondFinishToFinish = links.filter((link) => link.type == TYPE.FINISH_TO_FINISH)
+                this.SecondStartToFinish = links.filter((link) => link.type == TYPE.START_TO_FINISH)
+                this.SecondFinishToStart = links.filter((link) => link.type == TYPE.FINISH_TO_START)
+            },
+            error: (response) => {
+              console.log(response);
+            }
           }
-        });
-    }
+        );
+        this.toastr.success('Link Succesfully removed! by');
+      },
+      error: (err) => 
+      {
+        this.toastr.error('Link unsuccesfully removed!');
+        console.error('Error occurred while deleting link:', err);
+      }
+    });
   }
 
-  openAddTaskToLinkDialog(): void {
+  // TRUE = FIRST LINK ------ FALSE - SECOND LINK
+  openAddTaskToLinkDialog(type : TYPE, flag : boolean): void {
     let possible_tasks: TaskDto[] = [];
     if (this.task !== undefined) {
       this.projectService.getAllTasksForProject(this.task.projectId).subscribe(
         {
-          next: (response) => {
+        next: (response) => {
+          // uzeti samo u obzir koji ni nisu u nizu linked
+          possible_tasks = response.filter(task => 
+          !this.SecondStartToStart.some(link => link.taskId == task.taskId) &&
+          !this.SecondFinishToFinish.some(link => link.taskId == task.taskId) &&
+          !this.SecondStartToFinish.some(link => link.taskId == task.taskId) &&
+          !this.SecondFinishToStart.some(link => link.taskId == task.taskId) &&
+          !this.FirstStartToStart.some(link => link.taskId == task.taskId) &&
+          !this.FirstFinishToFinish.some(link => link.taskId == task.taskId) &&
+          !this.FirstStartToFinish.some(link => link.taskId == task.taskId) &&
+          !this.FirstFinishToStart.some(link => link.taskId == task.taskId)
+          )
 
-            // uzeti samo u obzir koji ni nisu u nizu linked
-            possible_tasks = response.filter(task => !this.LinkedTasks.some(linkedTask => linkedTask.taskId === task.taskId));
-            // Izbacite trenutni zadatak iz liste
-            possible_tasks = possible_tasks.filter(task => task.taskId !== this.taskId);
+          // Izbacite trenutni zadatak iz liste
+          possible_tasks = possible_tasks.filter(task => task.taskId !== this.taskId);
 
+          const dialogRef = this.dialog.open(AddLinkedTaskDialogComponent, {
+            data: { possible_tasks: possible_tasks }
+          });
+          
+          dialogRef.afterClosed().subscribe(addedTasks => { 
+            if(addedTasks)
+            {
+              addedTasks.forEach((taskId: number, index: number) =>
+              {
+                var firstId = taskId
+                var secondId = this.taskId
+                
+                if(flag)
+                {
+                  firstId = this.taskId
+                  secondId = taskId
+                }
 
-            const dialogRef = this.dialog.open(AddLinkedTaskDialogComponent, {
-              data: { possible_tasks: possible_tasks }
-            });
+                this.taskService.makeLinkBetweenTasks(firstId,secondId,type).subscribe({
+                  next: (response: any) => {
+                    if(index == addedTasks.length - 1)
+                    {
+                      this.toastr.success('Successfully added dependency');
+                      console.log("KRAJ NIZA ADDED TASKS");
 
-            dialogRef.afterClosed().subscribe(addedTasks => {
-              console.log("LINKED TASK IDS FROM DIALOG: ", addedTasks);
-              if (addedTasks) {
-                addedTasks.forEach((taskId: number, index: number) => {
-                  this.taskService.linkTask(this.taskId, taskId).subscribe({
-                    next: (response: any) => {
-                      if (index == addedTasks.length - 1) {
-                        this.toastr.success('Successfully added linked tasks');
-                        console.log("KRAJ NIZA ADDED TASKS");
-
-                        this.taskService.getLinkedTasks(this.taskId).subscribe(
-                          {
-                            next: (tasks) => {
-                              this.LinkedTasks = tasks;
-                            },
-                            error: (response) => {
-                              console.log(response);
-                            }
+                      this.taskService.getSecondsLinks(this.taskId).subscribe(
+                        {
+                          next: (links) => {
+                            this.SecondStartToStart = links.filter((link) => link.type == TYPE.START_TO_START)
+                            this.SecondFinishToFinish = links.filter((link) => link.type == TYPE.FINISH_TO_FINISH)
+                            this.SecondStartToFinish = links.filter((link) => link.type == TYPE.START_TO_FINISH)
+                            this.SecondFinishToStart = links.filter((link) => link.type == TYPE.FINISH_TO_START)
+                          },
+                          error: (response) => {
+                            console.log(response);
                           }
-                        );
-                      }
-                    },
-                    error: (error) => {
-                      this.toastr.error('Failed to add linked task');
-                      console.error('Error occurred while adding linked task:', error);
+                        }
+                      );
+                      this.taskService.getFirstLinks(this.taskId).subscribe(
+                        {
+                          next: (links) => {
+                            this.FirstStartToStart = links.filter((link) => link.type == TYPE.START_TO_START)
+                            this.FirstFinishToFinish = links.filter((link) => link.type == TYPE.FINISH_TO_FINISH)
+                            this.FirstStartToFinish = links.filter((link) => link.type == TYPE.START_TO_FINISH)
+                            this.FirstFinishToStart = links.filter((link) => link.type == TYPE.FINISH_TO_START)
+                          },
+                          error: (response) => {
+                            console.log(response);
+                          }
+                        }
+                      );
                     }
-                  });
-                })
-              }
-              else {
-                console.log("NO NEW LINKED TASKS");
-              }
-            });
+                  },
+                  error: (error) => {
+                    this.toastr.error('Failed to add linked task');
+                    console.error('Error occurred while adding linked task:', error);
+                  }
+                });
+              })
+            }
+            else
+            {
+              console.log("NO NEW LINKED TASKS");
+            }
+          });
 
           },
           error: (err) => {

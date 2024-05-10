@@ -17,5 +17,10 @@ namespace project_api.Services
         {
             return await _userActivityRepository.GetUserActivitiesAsync(userId);
         }
+
+        public async Task SaveUserActivity(UserActivity userActivity)
+        {
+            await _userActivityRepository.SaveUserActivity(userActivity);
+        }
     }
 }

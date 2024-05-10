@@ -59,6 +59,8 @@
   font-style: italic;
   font-weight: normal;
   color: rgb(141, 141, 141);
+  width: 100%;
+  
 }
 
 .image-container img
@@ -69,4 +71,64 @@
 #respBtn:hover
 {
   border: 1px solid gray;
+}
+
+.p-accordionTab .p-accordionTab-content {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+  
+.table-class
+{
+    width: 100%;
+
+    thead td
+    {
+        text-align: center;
+    }
+
+    tr
+    {
+        /*border: 1px solid rgb(215, 215, 215);*/
+        height: 37px;
+    }
+
+    tbody tr
+    {
+        border-top: 1px solid rgb(215, 215, 215);
+    }
+}
+
+.border-right
+{
+    border-right: 1px solid rgb(215, 215, 215);
+}
+
+.border-left
+{
+    border-left: 1px solid rgb(215, 215, 215);
+}
+
+.tr-data-hover
+{
+    background-color: #ffffff;
+    transition: background-color 0.2s;
+}
+
+.tr-data-hover:hover
+{
+    background-color: #f3f3f3;
+}
+
+::ng-deep .mat-sort-header-container {
+    display: flex;
+    justify-content: center;
+}
+
+::ng-deep .p-accordion-tab {
+    /* Apply box-shadow */
+    box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
+    border-radius: 5px;
+    margin-bottom: 10px;
 }

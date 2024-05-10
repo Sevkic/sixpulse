@@ -5,6 +5,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { ToastrService } from 'ngx-toastr';
 import { AddUserDialogComponent } from '../../components/dialogs/add-user-dialog/add-user-dialog.component';
 import { PaginatorModule, PaginatorState } from 'primeng/paginator'; // Dodajte ovu liniju
+import { LoadingService } from '../../services/loading.service';
 
 
 interface User{
@@ -34,10 +35,11 @@ export class PeopleComponent implements OnInit{
 
   private userService : UserService = inject(UserService)
 
-  constructor(public dialog : MatDialog,public tostr : ToastrService)
+  constructor(public dialog : MatDialog,public tostr : ToastrService, private loadingService: LoadingService)
   {}
 
   ngOnInit(): void {
+    this.loadingService.showLoader();
 
     this.userService.getNumberOfUsers().subscribe({
       next : (number) =>{
@@ -51,6 +53,7 @@ export class PeopleComponent implements OnInit{
     this.userService.getAllUsers('',1,5).subscribe({
       next : (users) =>{
         this.users = users;
+        this.loadingService.hideLoader();
       },
       error : (error) =>{
         console.log("Error while fetching all users from database: " + error)
@@ -110,6 +113,7 @@ export class PeopleComponent implements OnInit{
         {
           next: (users) => {
             this.users = users;
+            this.loadingService.hideLoader();
           },
           error: (response) => {
             console.log(response);

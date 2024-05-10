@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.000
+Welcome to the SixPulse tutorial!
+
+00:00:03.000 --> 00:00:12.000
+Activity relationship types are connections that determine the sequence and dependencies between activities in a project, guiding their execution.
+
+00:00:12.000 --> 00:00:19.000
+Finish to Start (FS): This type indicates that the successor activity cannot begin until the predecessor activity has concluded.
+
+00:00:19.000 --> 00:00:26.000
+Finish to Finish (FF): Here, the successor activity cannot finish until the predecessor activity has concluded.
+
+00:00:26.000 --> 00:00:33.000
+Start to Start (SS): In this relationship, the successor activity cannot commence until the predecessor activity has started.
+
+00:00:33.000 --> 00:00:42.000
+Start to Finish (SF): This relationship type signifies that the successor activity cannot conclude until the predecessor activity has started.
+
+00:00:42.000 --> 00:00:53.000
+Thanks for tuning in to the SixPulse tutorial! If you have any further questions or need assistance, feel free to reach out to us at sixpulsecorporation@outlook.com.
+Have a great day!

@@ -152,5 +152,10 @@ namespace project_api.Repository
             _context.SaveChanges();
             return true;
         }
+
+        public User getById(long id)
+        {
+            return _context.User.Where(u => u.UserId == id).First();
+        }
     }
 }

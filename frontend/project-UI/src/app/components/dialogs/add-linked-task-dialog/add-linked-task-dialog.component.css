@@ -5,10 +5,6 @@
     padding: 30px;
 }
 
-input {
-    margin: 8px 0;
-}
-
 button + button {
     margin-left: 8px;
 }
@@ -25,7 +21,96 @@ button + button {
   white-space: pre-line; /* Ovo će omogućiti da se tekst prelomi na novi red tamo gde ima '\n' */
 }
 
+/*
 .disabled-btn {
     border: none;
     cursor: not-allowed;
+}
+*/
+
+.table-class
+{
+    width: 100%;
+    border-radius: 5px;
+
+    thead td
+    {
+        text-align: center;
+    }
+
+    td 
+    {
+        border: 1px solid rgb(215, 215, 215);
+    }
+
+    tr
+    {
+        height: 37px;
+    }
+}
+
+.border-top
+{
+    border-right: 1px solid rgb(215, 215, 215);
+}
+
+.border-bottom
+{
+    border-right: 1px solid rgb(215, 215, 215);
+}
+
+.border-right
+{
+    border-right: 1px solid rgb(215, 215, 215);
+}
+
+.border-left
+{
+    border-left: 1px solid rgb(215, 215, 215);
+}
+
+.tr-data-hover
+{
+    background-color: #ffffff;
+    transition: background-color 0.2s;
+}
+
+.tr-data-hover:hover
+{
+    background-color: #f3f3f3;
+}
+
+::ng-deep .mat-sort-header-container {
+    display: flex;
+    justify-content: center;
+}
+
+.cancel-btn 
+{
+    border: 1px solid transparent;
+    color: #33658A;
+}
+
+.cancel-btn:hover
+{
+    border: 1px solid #33658A;
+}
+
+.confirm-btn
+{
+    color: white;
+    background-color: #33658A;
+    border: 1px solid transparent;
+}
+
+.confirm-btn:hover
+{
+    color: #33658A;
+    background-color: transparent;
+    border: 1px solid #33658A;
+}
+
+.disabled-btn
+{
+    color: rgb(222, 222, 222)
 }

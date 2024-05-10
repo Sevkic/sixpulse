@@ -7,13 +7,14 @@ import { Member } from '../../models/member.model';
 import { MatDialog } from '@angular/material/dialog';
 import { UserService } from '../../services/user.service';
 import { InviteMemberDialogComponent } from '../../components/invite-member-dialog/invite-member-dialog.component';
-import { ProjectRole } from '../../models/user.model';
+import { IUser, ProjectRole } from '../../models/user.model';
 import { response } from 'express';
 import { concat } from 'rxjs';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { IProjectTaskStatus } from '../../models/task.model';
 import { LoadingService } from '../../services/loading.service';
+import { Sort } from '@angular/material/sort';
 
 @Component({
   selector: 'app-new-project',
@@ -46,6 +47,7 @@ export class NewProjectComponent implements OnInit{
     {projectId: 0, taskStatusName:'DONE', taskColor: "#30abdb"}, ]
   public subprojects: [] = [];
   alreadyExistsError: boolean = false;
+  sortedData: MemberRole[] = [];
 
   constructor(private projectService: ProjectService, 
     private userService: UserService, 
@@ -232,7 +234,7 @@ export class NewProjectComponent implements OnInit{
 
   openInviteDialog(): void 
   {
-    let possible_members: Member[] = [];
+    let possible_members: IUser[] = [];
     
     this.userService.getAllUsers().subscribe(
     {
@@ -255,13 +257,16 @@ export class NewProjectComponent implements OnInit{
               this.filteredMembers.push(
                 {
                 member: 
-                  possible_members[possible_members.findIndex((member: Member) => member.userId == newMember.id)], 
+                  possible_members[possible_members.findIndex((user: IUser) => user.userId == newMember.id)], 
                 roleId: newMember.projectRole, 
                 roleName: this.projectRoles[this.projectRoles.findIndex(role => role.id == newMember.projectRole)]?.name
                 });
             })
+            
+            this.sortedData = this.filteredMembers.slice();
 
             console.log("FILTERED MEMBERS: ", this.filteredMembers);
+            this.loadingService.hideLoader();
           }
           else
           {
@@ -279,7 +284,9 @@ export class NewProjectComponent implements OnInit{
   public removeMember(index: number)
   {
     console.log(index);
-    this.filteredMembers.splice(index, 1);
+    this.sortedData.splice(index, 1);
+
+    this.filteredMembers = this.sortedData.slice();
   }
 
   validStatus: boolean = true;
@@ -313,6 +320,26 @@ export class NewProjectComponent implements OnInit{
   {
     this.defaultStatuses.splice(index, 1);
   }
+
+  sortData(sort: Sort) {
+    this.sortedData = this.filteredMembers.slice();
+
+    if (!sort.active || sort.direction === '') {
+      return;
+    }
+
+    this.sortedData.sort((a, b) => {
+      const isAsc = sort.direction === 'asc';
+      switch (sort.active) {
+        case 'name':
+          return compare((a.member.firstName + a.member.lastName), (b.member.firstName + b.member.lastName), isAsc);
+        case 'role':
+          return compare(a.roleId, b.roleId, isAsc);
+        default:
+          return 0;
+      }
+    });
+  }
 }
 
 
@@ -324,7 +351,11 @@ export interface MultiselectOptions<T>
 
 export interface MemberRole
 {
-  member: Member,
+  member: IUser,
   roleId: number,
   roleName: string
+}
+
+function compare(a: number | string | Date, b: number | string | Date, isAsc: boolean) {
+  return (a < b ? -1 : 1) * (isAsc ? 1 : -1);
 }
