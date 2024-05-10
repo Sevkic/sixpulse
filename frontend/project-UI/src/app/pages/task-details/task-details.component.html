@@ -198,8 +198,8 @@
                         <ul class="dropdown-menu">
                             <li *ngFor="let status of taskStatus">
                                 <a class="dropdown-item" 
-                                *ngIf="status.id != task?.statusId" 
-                                (click)="changeTaskStatus(status.id)">
+                                *ngIf="status.projectTaskStatusId != task?.statusId" 
+                                (click)="changeTaskStatus(status.projectTaskStatusId)">
                                     {{status.name}}
                                 </a>
                             </li>
