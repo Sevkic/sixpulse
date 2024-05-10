@@ -200,25 +200,41 @@ export class ProjectDetailsComponent implements OnInit {
 
   public removeFile(attachmentId : number)
   {
-    console.log(attachmentId)
-    this.projectService.deleteAttachment(attachmentId).subscribe(
-    {
-      next: (response) => {
-        this.toastr.success('File succesfully deleted!');
-        this.projectService.getAllFilesForProject(this.projectId).subscribe(
-          {
-            next: (files) => {
-              this.attachments = files;
-            },
-            error: (response) => {
-              console.log(response);
-            }
+    let item = this.attachments.find(a => a.attachmentId == attachmentId);
+
+    const dialogRef = this.matDialog.open(ConfirmDeleteDialogComponent, {
+      data: { 
+        header: "Delete attachment", 
+        content: "Permanently delete attachment '"
+        + item?.url.substring(item.url.lastIndexOf('\\') + 1) + 
+        "'? This action cannot be undone." }
+    });
+
+    dialogRef.afterClosed().subscribe(confirm => {
+      console.log(confirm);
+      if(confirm)
+      {
+        console.log(attachmentId)
+        this.projectService.deleteAttachment(attachmentId).subscribe(
+        {
+          next: (response) => {
+            this.toastr.success('File succesfully deleted!');
+            this.projectService.getAllFilesForProject(this.projectId).subscribe(
+              {
+                next: (files) => {
+                  this.attachments = files;
+                },
+                error: (response) => {
+                  console.log(response);
+                }
+              }
+            );
+          },
+          error: (response) => {
+            console.log(response);
+            this.toastr.error('File was not deleted!');
           }
-        );
-      },
-      error: (response) => {
-        console.log(response);
-        this.toastr.error('File was not deleted!');
+        });
       }
     });
   }
@@ -257,7 +273,7 @@ export class ProjectDetailsComponent implements OnInit {
           },
           error: () => {
             console.log("GRESKA - change project status");
-            this.toastr.success('Something went wrong! We were unable to update project status!');
+            this.toastr.error('Something went wrong! We were unable to update project status!');
           }
         }
       );
