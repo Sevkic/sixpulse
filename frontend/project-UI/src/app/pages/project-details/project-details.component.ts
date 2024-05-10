@@ -17,6 +17,7 @@ import { LoadingService } from '../../services/loading.service';
 import { formatDate } from '@angular/common';
 import { Sort } from '@angular/material/sort';
 import { EditProjectTaskStatusDialogComponent } from '../../components/dialogs/edit-project-task-status-dialog/edit-project-task-status-dialog.component';
+import { ConfirmDeleteDialogComponent } from '../../components/dialogs/confirm-delete-dialog/confirm-delete-dialog.component';
 
 @Component({
   selector: 'app-project-details',
@@ -283,18 +284,32 @@ export class ProjectDetailsComponent implements OnInit {
 
   public removeProjectTaskStatus(statusId: number)
   {
-    this.projectService.removeProjectTaskStatus(this.projectId, statusId).subscribe(
-    {
-      next: (response) => {
-        console.log(response);
-        this.getProjectTaskStatus();
-        this.toastr.success("You've successfully removed task status! :)");
-      },
-      error: (response) => {
-        console.log(response);
-        this.toastr.error('Something went wrong! We were unable to remove task status. :(');
-      }
+    const dialogRef = this.matDialog.open(ConfirmDeleteDialogComponent, {
+      data: { 
+        header: "Delete task status", 
+        content: "Permanently delete task status '"
+        + this.taskStatus.find(t => t.projectTaskStatusId == statusId)?.name + 
+        "'? This action cannot be undone." }
     });
+
+    dialogRef.afterClosed().subscribe(confirm => {
+      console.log(confirm);
+      if(confirm)
+      {
+        this.projectService.removeProjectTaskStatus(this.projectId, statusId).subscribe(
+        {
+          next: (response) => {
+            console.log(response);
+            this.getProjectTaskStatus();
+            this.toastr.success("You've successfully removed task status! :)");
+          },
+          error: (response) => {
+            console.log(response);
+            this.toastr.error('Something went wrong! We were unable to remove task status. :(');
+          }
+        });
+      }
+    })
   }
 
   openInviteDialog(): void 

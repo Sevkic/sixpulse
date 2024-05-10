@@ -73,6 +73,7 @@ import { AddLinkTimelineDialogComponent } from './components/dialogs/add-link-ti
 import { DialogModule } from 'primeng/dialog';
 import { ColorPickerModule } from 'primeng/colorpicker';
 import { EditProjectTaskStatusDialogComponent } from './components/dialogs/edit-project-task-status-dialog/edit-project-task-status-dialog.component';
+import { ConfirmDeleteDialogComponent } from './components/dialogs/confirm-delete-dialog/confirm-delete-dialog.component';
 
 @NgModule({
   declarations: [
@@ -112,6 +113,7 @@ import { EditProjectTaskStatusDialogComponent } from './components/dialogs/edit-
     TaskAddedDialogComponent,
     AddLinkTimelineDialogComponent,
     EditProjectTaskStatusDialogComponent,
+    ConfirmDeleteDialogComponent,
   ],
   imports: [
     CommonModule,
