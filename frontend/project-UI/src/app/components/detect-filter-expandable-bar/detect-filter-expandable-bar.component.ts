@@ -14,9 +14,7 @@ export class DetectFilterExpandableBarComponent implements OnInit {
   formGroup: FormGroup;
   expanded = false;
   projectId: number = 0;
-  title: string = '';
-  startDate: Date = new Date();
-  endDate: Date = new Date();
+  
   assigneeOptions: Member[] = [];
   subprojectOptions: ISubproject[] = [];
   priorityOptions = [

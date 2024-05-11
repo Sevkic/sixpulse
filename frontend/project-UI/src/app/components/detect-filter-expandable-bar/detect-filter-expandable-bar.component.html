@@ -22,7 +22,7 @@
                             <div class="row-md-2" style="display: flex; justify-content: space-evenly; align-items: center; gap: 5px;">
                                 <div class="input-group">
                                     <span class="input-group-text">Priority</span>
-                                    <p-dropdown formControlName="priority" [options]="priorityOptions" [style]="{'width':'100%'}" class="form-control">
+                                    <p-dropdown formControlName="priority" [options]="priorityOptions" placeholder="Select a priority" [style]="{'width':'100%'}" class="form-control">
                                         <ng-template let-item pTemplate="selectedItem">
                                             <div class="image-container">
                                                 <img [src]="getImageUrl(item.value)" alt="">
@@ -37,7 +37,7 @@
                                 </div>
                                 <div class="input-group">
                                     <span class="input-group-text">Assignee</span>
-                                    <p-dropdown formControlName="assignee" [options]="assigneeOptions" [style]="{'width':'100%'}" class="form-control">
+                                    <p-dropdown placeholder="Select an assignee" formControlName="assignee" [options]="assigneeOptions" [style]="{'width':'100%'}" class="form-control">
                                         <ng-template let-assignee pTemplate="item">
                                             <span>{{ assignee.firstName + " " + assignee.lastName }}</span>
                                         </ng-template>
@@ -47,7 +47,13 @@
                             <div class="row-md-4 mt-2" style="display: flex; justify-content: space-between; align-items: stretch;">
                                 <div class="input-group" style="width: 33%;">
                                     <span class="input-group-text">Subproject</span>
-                                    <p-dropdown formControlName="subproject" [options]="subprojectOptions" [style]="{'width':'100%'}" class="form-control"></p-dropdown>
+                                    <p-dropdown placeholder="Select a subproject" formControlName="subproject" [options]="subprojectOptions" [style]="{'width':'100%'}" class="form-control">
+                                        <ng-template let-subproject pTemplate="item">
+                                            <span>{{ subproject.name }}</span>
+                                        </ng-template>
+                                        <span *ngIf="formGroup.get('subproject')?.value" class="selected-subproject">{{ formGroup.get('subproject')?.value.name }}</span>
+
+                                    </p-dropdown>
                                 </div>
                                 <div class="button-group" style="display: flex; justify-content: flex-end; align-items: center; width: 50%;">
                                     <button type="button" pButton class="btn btn-primary" (click)="clearFilters()">CLEAR</button>
