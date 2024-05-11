@@ -165,6 +165,14 @@
                                     </div>
                                 </div>
                                 <div class="col-auto">
+                                    <div *ngIf="getUserId() == comment.userId" class="mb-2" style="text-align: center; cursor: pointer;"><mat-icon>edit</mat-icon>
+                                    </div>
+                                </div>
+                                <div class="col-auto">
+                                    <div *ngIf="getUserId() == comment.userId" class="mb-2" style="text-align: center; cursor: pointer;" (click)="deleteComment(comment.commentId)"><mat-icon>delete</mat-icon>
+                                    </div>
+                                </div>
+                                <div class="col-auto">
                                     <p>{{formatDate(comment.startTime)}}</p>
                                 </div>
                             </div>
