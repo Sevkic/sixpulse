@@ -1,11 +1,12 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Task, Priority, Status, Type, ITask, ITodo, TaskMember, TaskDto, Attachment, ITaskEdit, ITaskPriority } from '../models/task.model';
+import { Task, Priority, Status, Type, ITask, ITodo, TaskMember, TaskDto, Attachment, ITaskEdit, ITaskPriority, Comments } from '../models/task.model';
 import { Observable } from 'rxjs';
 import { first, map } from 'rxjs/operators';
 import { AddTaskToProjectDto } from '../models/addTaskToProjectDto';
 import { IProject, Project } from '../models/project.model';
 import { Link } from '../pages/task-details/task-details.component';
+import { AuthService } from './auth.service';
 
 
 @Injectable({
@@ -14,7 +15,7 @@ import { Link } from '../pages/task-details/task-details.component';
 export class TaskService {
   private baseUrl = "http://localhost:5002/api";
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient, private authService: AuthService) { }
 
   getResponsibleImage(id: number): Observable<any> {
     return this.http.get<any>(this.baseUrl + "/Attachment/" + id)
@@ -106,36 +107,36 @@ export class TaskService {
   //LINKS ON GANTT
 
   // http://localhost:5002/api/Link/tasks/3/FirstLinks
-  getFirstLinks(taskId : number) : Observable<Link[]>{
+  getFirstLinks(taskId: number): Observable<Link[]> {
     return this.http.get<Link[]>(this.baseUrl + `/Link/tasks/${taskId}/FirstLinks`)
   }
 
   // http://localhost:5002/api/Link/tasks/3/SecondLinks
-  getSecondsLinks(taskId : number) : Observable<Link[]>{
+  getSecondsLinks(taskId: number): Observable<Link[]> {
     return this.http.get<Link[]>(this.baseUrl + `/Link/tasks/${taskId}/SecondLinks`)
   }
 
   // http://localhost:5002/api/Link/tasks/createLink
-  makeLinkBetweenTasks(firstTaskId : number, secondTaskId : number, linkType : number) : Observable<any>{
+  makeLinkBetweenTasks(firstTaskId: number, secondTaskId: number, linkType: number): Observable<any> {
     const body = {
       firstTaskId: firstTaskId,
       secondTaskId: secondTaskId,
       type: linkType
     }
-    
-    return this.http.post(this.baseUrl + `/Link/tasks/createLink`,body)
+
+    return this.http.post(this.baseUrl + `/Link/tasks/createLink`, body)
   }
-  
+
   // http://localhost:5002/api/Link/tasks/deleteLink
-  removeLinkBetweenTasks(firstTaskId : number, secondTaskId : number) : Observable<any>{
+  removeLinkBetweenTasks(firstTaskId: number, secondTaskId: number): Observable<any> {
     const data = {
       firstTaskId: firstTaskId,
       secondTaskId: secondTaskId
     }
 
-    return this.http.post(this.baseUrl + `/Link/tasks/deleteLink`,data)
+    return this.http.post(this.baseUrl + `/Link/tasks/deleteLink`, data)
   }
-  
+
 
   // https://localhost:5002/api/Task/tasks/3/blockedBy
   getBlockedByTasks(taskId: number): Observable<TaskDto[]> {
@@ -265,12 +266,25 @@ export class TaskService {
     return this.http.get<TaskDto[]>(this.baseUrl + "/Task/projects/" + id + "/tasks");
   }
 
-  getMainProject(taskId: number): Observable<IProject>
-  {
+  getMainProject(taskId: number): Observable<IProject> {
     return this.http.get<IProject>(this.baseUrl + "/Task/getMainProject/" + taskId);
   }
 
-  getTaskComments(id: number): Observable<Comment[]> {
-    return this.http.get<Comment[]>(this.baseUrl + "/Comment", { params: { taskId: id } });
+  getTaskComments(id: number): Observable<Comments[]> {
+    return this.http.get<Comments[]>(this.baseUrl + "/Comment", { params: { taskId: id } });
+  }
+
+  addTaskComment(taskId: number, description: string) {
+
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    const comment = {
+      TaskId: taskId,
+      Description: description
+    }
+    return this.http.post(this.baseUrl + "/Comment", comment, { headers });
   }
 }

@@ -140,7 +140,7 @@ export interface ITaskPriority {
     color: string;
 }
 
-export interface Comment {
+export interface Comments {
     commentId: number;
     description: string;
     startTime: Date;

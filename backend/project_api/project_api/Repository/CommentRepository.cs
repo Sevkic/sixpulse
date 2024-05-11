@@ -1,5 +1,6 @@
 ﻿using project_api.Data;
 using project_api.Models;
+using project_api.dto;
 
 namespace project_api.Repository
 {
@@ -7,7 +8,7 @@ namespace project_api.Repository
     {
 
         private readonly DataContext _dataContext;
-
+        
         public CommentRepository(DataContext dataContext)
         {
             _dataContext = dataContext;
@@ -26,8 +27,15 @@ namespace project_api.Repository
             _dataContext.SaveChanges();
         }
 
-        public async System.Threading.Tasks.Task save(Comment comment)
+        public async System.Threading.Tasks.Task save(CommentDto commentDto, long userId)
         {
+            Comment comment = new Comment 
+            {
+                UserId = userId,
+                Description = commentDto.Description,
+                TaskId = commentDto.TaskId,
+                StartTime = DateTime.Now
+            };
             _dataContext.Comment.Add(comment);
             await _dataContext.SaveChangesAsync();
         }

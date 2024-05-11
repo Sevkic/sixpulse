@@ -1,15 +1,19 @@
 ﻿using project_api.Models;
 using project_api.Repository;
+using project_api.dto;
+using project_api.Interfaces.ServiceInterface;
 
 namespace project_api.Services
 {
     public class CommentService
     {
         private readonly CommentRepository repository;
+        private readonly IUserService userService;
 
-        public CommentService(CommentRepository repository)
+        public CommentService(CommentRepository repository, IUserService userService)
         {
             this.repository = repository;
+            this.userService = userService;
         }
 
         public List<Comment> GetCommentsForTask(long taskId)
@@ -22,9 +26,11 @@ namespace project_api.Services
             repository.deleteComment(commentId);
         }
 
-        public async System.Threading.Tasks.Task Save(Comment comment)
+        public async System.Threading.Tasks.Task Save(CommentDto comment)
         {
-            await repository.save(comment);
+            UserDetailsDTO userDetails = userService.GetUserDetails();
+            User user = userService.getUserByUsername(userDetails.Username);
+            await repository.save(comment, user.UserId);
         }
 
         public async System.Threading.Tasks.Task update(Comment comment)

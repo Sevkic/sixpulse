@@ -28,7 +28,7 @@ export class HomeComponent implements OnInit {
     private authService: AuthService,
     private userService: UserService,
     private loadingService: LoadingService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.fetchTasks();
@@ -50,7 +50,7 @@ export class HomeComponent implements OnInit {
 
   // http://localhost:4200/projects/project/1/details
   navigateToProjectDetails(projectId: number) {
-    this.router.navigate(['/projects/project', projectId, 'details']); 
+    this.router.navigate(['/projects/project', projectId, 'details']);
   }
 
   fetchTasks() {
