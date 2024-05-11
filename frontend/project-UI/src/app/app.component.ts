@@ -1,34 +1,46 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
-import { UserLoginService } from './services/user-login.service';
 import { AuthService } from './services/auth.service';
+import { Router } from '@angular/router';
+import { LoadingService } from './services/loading.service';
 
 @Component({
   selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css']
+  template: `
+    <app-loader></app-loader> <!-- Loader je uvek prisutan -->
+    <ng-container *ngIf="!isLoginRoute()"> <!-- Prikazuje navbar osim na login -->
+      <app-navbar></app-navbar>
+    </ng-container>
+    <router-outlet *ngIf="isReady"></router-outlet> <!-- Prikazuje sadržaj samo ako je spreman -->
+  `
 })
-export class AppComponent{
-  title = 'project-UI';
+export class AppComponent implements OnInit {
+  isReady = false; // Kontroliše kada je aplikacija spremna
 
   constructor(
-    private router: Router,
     private authService: AuthService,
-  )
-  {}
+    private router: Router,
+    private loadingService: LoadingService
+  ) {}
 
-  // ngOnInit(): void {
-  //   if (!this.authService.isLoggedIn()) {
-  //     setTimeout(() => {
-  //       this.router.navigate(["login"]);
-  //     }, 2000);
-  //   } else {
-  //     // Postavljamo timeout na 1 sekundu
-  //     setTimeout(() => {
-  //       this.router.navigate(["home"]);
-  //     }, 1000);
-  //   }
-  // }
+  ngOnInit() {
+    // Proveri stanje prijave pri inicijalizaciji
+    const isLoggedIn = this.authService.isLoggedIn();
+    if (!isLoggedIn) {
+      this.authService.logout(); // Ako nije prijavljen, preusmeri na login
+    }
+    this.loadingService.showLoader(); // Prikaži loader odmah
 
-  
+    setTimeout(() => { //  vreme da se proveri stanje
+      if (this.authService.isLoggedIn()) {
+        this.isReady = true; // Aplikacija je spremna
+        this.loadingService.hideLoader(); // Sakrij loader
+      } else {
+        this.router.navigate(['/login']); // Ako nije prijavljen, preusmeri na login
+      }
+    }, 300); 
+  }
+
+  isLoginRoute(): boolean {
+    return this.router.url === '/login'; // Proverava da li je trenutna ruta login
+  }
 }

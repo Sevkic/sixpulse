@@ -59,8 +59,7 @@ export class ProfileComponent implements OnInit {
 
     const currentUser = this.authService.getCurrentUser();
     if (currentUser && currentUser.nameid) {
-      const userId = currentUser.nameid;
-      this.userService.uploadProfileImage(userId, formData).subscribe({
+      this.userService.uploadProfileImage(formData).subscribe({
         next: (response: any) => {
           console.log('Profilna slika uspešno učitana.');
           
@@ -87,12 +86,11 @@ export class ProfileComponent implements OnInit {
     if (this.tempProfileImage) {
       const currentUser = this.authService.getCurrentUser();
       if (currentUser && currentUser.nameid) {
-        const userId = currentUser.nameid;
         const formData = new FormData();
         const imageFile = this.fileInput.nativeElement.files[0];
         formData.append('file', imageFile);
 
-        this.userService.uploadProfileImage(userId, formData).subscribe({
+        this.userService.uploadProfileImage(formData).subscribe({
           next: (response: any) => {
             if (response?.attachmentId) {
               this.user.attachment = { attachmentId: response.attachmentId };

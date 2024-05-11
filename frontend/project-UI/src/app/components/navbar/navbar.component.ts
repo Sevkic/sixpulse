@@ -3,8 +3,7 @@ import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
 import { UserService } from '../../services/user-profile-service.service';
 import { HubConnection, HubConnectionBuilder } from '@microsoft/signalr';
-import { OverlayPanelModule } from 'primeng/overlaypanel';
-import { ListboxModule } from 'primeng/listbox';
+
 
 @Component({
   selector: 'app-navbar',
