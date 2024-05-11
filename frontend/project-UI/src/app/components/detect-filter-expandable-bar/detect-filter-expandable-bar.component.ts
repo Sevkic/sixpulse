@@ -1,6 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { ExpandableBarConfig } from '../../interface/filter-bar-config.interface';
 import { ActivatedRoute } from '@angular/router';
+import { Member } from '../../models/member.model';
+import { ProjectService } from '../../services/project.service';
+import { ISubproject } from '../../models/project.model';
+import { FormGroup, FormControl } from '@angular/forms';
 
 @Component({
   selector: 'app-detect-filter-expandable-bar',
@@ -8,82 +11,88 @@ import { ActivatedRoute } from '@angular/router';
   styleUrls: ['./detect-filter-expandable-bar.component.css']
 })
 export class DetectFilterExpandableBarComponent implements OnInit {
-  config!: ExpandableBarConfig;
-  expanded = false; // Define expanded property
-  
+  formGroup: FormGroup;
+  expanded = false;
+  projectId: number = 0;
   title: string = '';
   startDate: Date = new Date();
   endDate: Date = new Date();
-  selectedPriority: string = '';
-  selectedStatus: string = '';
-  selectedAssignee: string = '';
-  selectedSubproject: string = '';
-
-  statusOptions: any[] = [
-    { label: 'Select Status', value: '' },
-    { label: 'Option A', value: 'optionA' },
-    { label: 'Option B', value: 'optionB' }
-  ];
-
-  assigneeOptions: any[] = [
-    { label: 'Select Assignee', value: '' },
-    { label: 'Option X', value: 'optionX' },
-    { label: 'Option Y', value: 'optionY' }
-  ];
-
-  subprojectOptions: any[] = [
-    { label: 'Select Subproject', value: '' },
-    { label: 'Subproject 1', value: 'subproject1' },
-    { label: 'Subproject 2', value: 'subproject2' }
-  ];
-
+  assigneeOptions: Member[] = [];
+  subprojectOptions: ISubproject[] = [];
   priorityOptions = [
+    { label: "All", value: 0 },
     { label: 'Low', value: 3 },
     { label: 'Medium', value: 2 },
     { label: 'High', value: 1 }
   ];
 
-  constructor(private route: ActivatedRoute) {}
+  constructor(private route: ActivatedRoute, private projectService: ProjectService) {
+    this.formGroup = new FormGroup({
+      priority: new FormControl(),
+      status: new FormControl(),
+      assignee: new FormControl(),
+      subproject: new FormControl(),
+      endDate: new FormControl(),
+      startDate: new FormControl(),
+      title: new FormControl()
+    });
+  }
 
   ngOnInit() {
-   
+    this.projectId = Number(this.route.snapshot.paramMap.get('id'));
+
+    this.projectService.getAllMembersForProject(this.projectId).subscribe({
+      next: (members) => {
+        this.assigneeOptions = members;
+      },
+      error: (error) => {
+        console.log(error);
+      }
+    });
+
+    this.projectService.getAllSubprojectsForProject(this.projectId).subscribe({
+      next: (subprojects) => {
+        this.subprojectOptions = subprojects;
+      },
+      error: (error) => {
+        console.log(error);
+      }
+    });
   }
 
   toggleExpand(event: Event) {
-    event.stopPropagation(); // Stop event propagation
+    event.stopPropagation();
     this.expanded = !this.expanded;
   }
 
   clearFilters() {
-    // Logic to clear filters
+    this.formGroup.reset();
     console.log('Filters cleared');
   }
 
   applyFilters() {
-    // Logic to apply filters
     console.log('Filters applied');
+    const formData = this.formGroup.value;
+    console.log('Form Data:', formData);
   }
-
 
   getImageUrl(priority: number): string {
     switch (priority) {
-        case 1:
-            return '../../assets/images/high-priority.svg';
-        case 2:
-          return '../../assets/images/medium-priority.svg';
-        case 3:
-          return '../../assets/images/low-priority.svg';
-        //case 4:
-        //  return '../../assets/images/priority-very low.png';
-        default:
-          return "";
+      case 1:
+        return '../../assets/images/high-priority.svg';
+      case 2:
+        return '../../assets/images/medium-priority.svg';
+      case 3:
+        return '../../assets/images/low-priority.svg';
+      default:
+        return '';
     }
   }
 
   getPriorityLabel(priorityValue: number): string {
-    // Implement logic to return the label (e.g., "High", "Medium", "Low") based on priority value
-    // For example:
     switch (priorityValue) {
+      case 0:
+        return 'All';
       case 1:
         return 'High';
       case 2:

@@ -1,59 +1,63 @@
-<div class="mb-3">
-  <div class="row">
-      <div class="col">
-          <p-accordion [activeIndex]="expanded ? 0 : -1" (onTabChange)="toggleExpand($event)" [style]="{'width' : '100%'}">
-              <p-accordionTab header="Filter" [selected]="expanded" [headerStyle]="{'text-decoration': 'none', 'color': 'black', 'box-shadow': '0px 2px 4px rgba(0, 0, 0, 0.1)', 'width': '100%'}">
-                  <div class="bar-content">
-                      <div class="row">
-                          <div class="row-md-4" style="display: flex; justify-content: space-evenly; align-items: center; gap: 5px;">
-                              <div class="input-group mb-2">
-                                  <span class="input-group-text">Title</span>
-                                  <input type="text" class="form-control" aria-label="Title" [(ngModel)]="title" placeholder="Search by title...">
-                              </div>
-                              <div class="input-group mb-2">
-                                  <span class="input-group-text">Start Date</span>
-                                  <input type="date" class="form-control" aria-label="startDate" [(ngModel)]="startDate">
-                              </div>
-                              <div class="input-group mb-2">
-                                  <span class="input-group-text">End Date</span>
-                                  <input type="date" class="form-control" aria-label="endDate" [(ngModel)]="endDate">
-                              </div>
-                          </div>
-                          <div class="row-md-2" style="display: flex; justify-content: space-evenly; align-items: center; gap: 5px;">
-                              <div class="input-group">
-                                <span class="input-group-text">Priority</span>
+<form [formGroup]="formGroup">
+    <div class="mb-3">
+        <div class="row">
+            <p-accordion [activeIndex]="expanded ? 0 : -1" (onTabChange)="toggleExpand($event)" [style]="{'width' : '100%'}">
+                <p-accordionTab header="Filter" [selected]="expanded" [headerStyle]="{'text-decoration': 'none', 'color': 'black', 'box-shadow': '0px 2px 4px rgba(0, 0, 0, 0.1)', 'width': '100%'}">
+                    <div class="bar-content">
+                        <div class="row">
+                            <div class="row-md-4" style="display: flex; justify-content: space-evenly; align-items: center; gap: 5px;">
+                                <div class="input-group mb-2">
+                                    <span class="input-group-text">Title</span>
+                                    <input formControlName="title" type="text" class="form-control" aria-label="Title" placeholder="Search by title...">
+                                </div>
+                                <div class="input-group mb-2">
+                                    <span class="input-group-text">Start Date</span>
+                                    <input formControlName="startDate" type="date" class="form-control" aria-label="startDate">
+                                </div>
+                                <div class="input-group mb-2">
+                                    <span class="input-group-text">End Date</span>
+                                    <input formControlName="endDate" type="date" class="form-control" aria-label="endDate">
+                                </div>
+                            </div>
+                            <div class="row-md-2" style="display: flex; justify-content: space-evenly; align-items: center; gap: 5px;">
+                                <div class="input-group">
+                                    <span class="input-group-text">Priority</span>
                                     <p-dropdown formControlName="priority" [options]="priorityOptions" [style]="{'width':'100%'}" class="form-control">
                                         <ng-template let-item pTemplate="selectedItem">
                                             <div class="image-container">
-                                                <img [src]="getImageUrl(item.value)" alt="Priority Image">
+                                                <img [src]="getImageUrl(item.value)" alt="">
                                                 <span style="margin-left: 10%;">{{ getPriorityLabel(item.value) }}</span>
                                             </div>
                                         </ng-template>
                                     </p-dropdown>
-                              </div>
-                              <div class="input-group">
-                                <span class="input-group-text">Status</span>
-                                  <p-dropdown formControlName="status" [options]="statusOptions" [style]="{'width':'100%'}" class="form-control"></p-dropdown>
-                              </div>
-                              <div class="input-group">
-                                  <span class="input-group-text">Assignee</span>
-                                  <p-dropdown formControlName="assignee" [options]="assigneeOptions" [style]="{'width':'100%'}" class="form-control"></p-dropdown>
-                              </div>
-                          </div>
-                          <div class="row-md-4 mt-2" style="display: flex; justify-content: space-between; align-items: stretch;">
-                            <div class="input-group" style="width: 33%;">
-                                <span class="input-group-text">Subproject</span>
-                                <p-dropdown formControlName="subproject" [options]="subprojectOptions" [style]="{'width':'100%'}" class="form-control"></p-dropdown>
+                                </div>
+                                <div class="input-group">
+                                    <span class="input-group-text">Status</span>
+                                    <p-dropdown formControlName="status"  [style]="{'width':'100%'}" class="form-control"></p-dropdown>
+                                </div>
+                                <div class="input-group">
+                                    <span class="input-group-text">Assignee</span>
+                                    <p-dropdown formControlName="assignee" [options]="assigneeOptions" [style]="{'width':'100%'}" class="form-control">
+                                        <ng-template let-assignee pTemplate="item">
+                                            <span>{{ assignee.firstName + " " + assignee.lastName }}</span>
+                                        </ng-template>
+                                    </p-dropdown>
+                                </div>
                             </div>
-                            <div class="button-group" style="display: flex; justify-content: flex-end; align-items: center; width: 50%;">
-                                <button type="button" pButton class="btn btn-primary" (click)="clearFilters()">CLEAR</button>
-                                <button type="button" pButton class="btn btn-primary" style="margin-left: 5px;" (click)="applyFilters()">APPLY FILTERS</button>
+                            <div class="row-md-4 mt-2" style="display: flex; justify-content: space-between; align-items: stretch;">
+                                <div class="input-group" style="width: 33%;">
+                                    <span class="input-group-text">Subproject</span>
+                                    <p-dropdown formControlName="subproject" [options]="subprojectOptions" [style]="{'width':'100%'}" class="form-control"></p-dropdown>
+                                </div>
+                                <div class="button-group" style="display: flex; justify-content: flex-end; align-items: center; width: 50%;">
+                                    <button type="button" pButton class="btn btn-primary" (click)="clearFilters()">CLEAR</button>
+                                    <button type="button" pButton class="btn btn-primary" style="margin-left: 5px;" (click)="applyFilters()">APPLY FILTERS</button>
+                                </div>
                             </div>
                         </div>
-                      </div>
-                  </div>
-              </p-accordionTab>
-          </p-accordion>
-      </div>
-  </div>
-</div>
+                    </div>
+                </p-accordionTab>
+            </p-accordion>
+        </div>
+    </div>
+</form>
