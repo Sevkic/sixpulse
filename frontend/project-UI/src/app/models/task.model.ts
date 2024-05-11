@@ -20,6 +20,7 @@ export class Task {
     priority: Priority = Priority.very_low;
     status: Status = Status.past_due;
     process: number = 0;
+    responsibleId: number = 0;
     type: Type = Type.task;
     due: number = 0;
 
@@ -68,9 +69,12 @@ export interface TaskDto {
     responsibleId: number,
     dueTime: number,
     process: number
+    projectTitle : string
 }
 
 export interface ITask {
+    //taskId: number;
+    //name: string;
     id: number;
     title: string;
     description: string;
@@ -114,6 +118,21 @@ export interface ITaskStatus {
     //color: string
 }
 
+export interface ITaskStatusFull
+{
+    projectTaskStatusId: number,
+    projectId: number,
+    name: string,
+    color: string,
+    deleted: boolean
+}
+
+export interface IProjectTaskStatus {
+    projectId: number,
+    taskStatusName: string,
+    taskColor: string
+}
+
 export interface ITaskEdit
 {
     name: string;
@@ -126,4 +145,10 @@ export interface ISubprojectTasks
 {
     subproject: ISubproject;
     tasks: TaskDto[];
+}
+
+export interface ITaskPriority {
+    id: number;
+    name: string;
+    color:string;
 }

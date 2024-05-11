@@ -1,13 +1,10 @@
 ﻿using AutoMapper;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using project_api.dto;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
 using project_api.Models.DTOs;
 using project_api.Services;
-using System.Runtime.CompilerServices;
-using System.Threading.Tasks;
 
 namespace project_api.Controllers
 {
@@ -32,12 +29,12 @@ namespace project_api.Controllers
         }
 
         [HttpGet]
-        [Route("user/{Id:long}/tasks")]
+        [Route("user/tasks")]
         [ProducesResponseType(200, Type = typeof(List<TaskDto>))]
-        public async Task<IActionResult> getAllTaskForUser(long Id, [FromQuery] string? filterName, int pageNumber = 1, int pageSize = 1000)
+        public async Task<IActionResult> getAllTaskForUser([FromQuery] string? filterName, int pageNumber = 1, int pageSize = 1000)
         {
             //proveriti da li User postoji,sacekati UserService
-            var domainTasks = await _taskService.GetAllTasksForUserAsync(Id, filterName,pageNumber,pageSize);
+            var domainTasks = await _taskService.GetAllTasksForUserAsync(_userService.getUserByUsername(_userService.GetUserDetails().Username).UserId, filterName,pageNumber,pageSize);
 
             if(domainTasks == null)
             {
@@ -65,6 +62,10 @@ namespace project_api.Controllers
             //mapirati ti ga u dto
 
             var taskDto = mapper.Map<TaskDto>(domainTask);
+
+            var taskProjectName = await _taskService.getProjectName(taskDto.ProjectId);
+
+            taskDto.ProjectTitle = taskProjectName;
 
             return Ok(taskDto);
         }
@@ -113,7 +114,7 @@ namespace project_api.Controllers
             fileService.SaveFile(file, path, Id, EntityAttachmentType.Task);
         }
 
-        [HttpDelete]
+        [HttpPut]
         [Route("tasks/delete/status")]
         public async Task<IActionResult> DeleteTaskStatus(long statusId)
         {
@@ -218,8 +219,8 @@ namespace project_api.Controllers
             _taskService.linkTasks(linkedTaskDto);
         }
 
-        [HttpDelete]
-        [Route("tasks/link")]
+        [HttpPost]
+        [Route("tasks/delete/link")]
         public void deleteTaskLink([FromBody] LinkedTaskDto linkedTaskDto)
         {
             _taskService.deleteTaskLink(linkedTaskDto);
@@ -314,6 +315,28 @@ namespace project_api.Controllers
         public Task<List<TaskDto>> getTasksByTaskStatus(long taskStatusId, long projectId)
         {
             return _taskService.GetTasksByTaskStatusId(taskStatusId, projectId);
+        }
+
+        // TASK PROJECT
+
+        [HttpGet]
+        [Route("getMainProject/{Id:long}")]
+        [ProducesResponseType(200, Type = typeof(Project))]
+        public async Task<IActionResult> getMainProject([FromRoute] long Id)
+        {
+            //uzeti task model iz baze
+            var domainTask = await _taskService.GetByIdAsync(Id);
+            if (domainTask == null)
+            {
+                return NotFound();
+            }
+            //mapirati ti ga u dto
+
+            var taskDto = mapper.Map<TaskDto>(domainTask);
+
+            var mainProject = await _taskService.GetMainProject(taskDto.ProjectId);
+
+            return Ok(mainProject);
         }
     }
 }

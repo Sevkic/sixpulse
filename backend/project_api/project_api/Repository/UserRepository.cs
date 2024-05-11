@@ -16,7 +16,7 @@ namespace project_api.Repository
         public async Task<User> Get(string username, string password)
         {
             return await _context.User
-                 .FirstOrDefaultAsync(u => u.Username == username && u.Password == password);
+                 .FirstOrDefaultAsync(u => u.Username == username && u.Password == password && u.deleted == false);
         }
 
         public async Task<User> Add(User user)
@@ -28,17 +28,17 @@ namespace project_api.Repository
 
         public async Task<User> GetByUsername(string username, string password)
         {
-            return await _context.User.FirstOrDefaultAsync(u => u.Username == username);
+            return await _context.User.FirstOrDefaultAsync(u => u.Username == username && u.deleted == false);
         }
 
         public async Task<User> GetByUsername(string username)
         {
-            return await _context.User.FirstOrDefaultAsync(u => u.Username == username);
+            return await _context.User.FirstOrDefaultAsync(u => u.Username == username && u.deleted == false);
         }
 
         public async Task<IEnumerable<User>> GetAllUsersAsync()
         {
-            return await _context.User.ToListAsync();
+            return await _context.User.Where(u => u.deleted == false).ToListAsync();
         }
 
         public async Task<User> UpdatePassword(string username, string newPassword)
@@ -60,21 +60,25 @@ namespace project_api.Repository
             _context.SaveChanges();
         }
 
-        public List<User> GetAllUsers()
+        public List<User> GetAllUsers(string? filterQuery = null, int pageNumber = 1, int pageSize = 1000)
         {
-            var users = _context.User.ToList();
+            IQueryable<User> query = _context.User;
+            //var users = _context.User.Where(u => u.deleted == false).ToList();
 
-            if(users == null)
+            if (!string.IsNullOrWhiteSpace(filterQuery))
             {
-                return null;
+                query = query.Where(x => (x.FirstName + " " + x.LastName).Contains(filterQuery));
             }
+
+            var users = query.Skip((pageNumber - 1) * pageSize).Take(pageSize).ToList();
 
             return users;
         }
 
+
         public List<User> GetUsersNotOnProject(long projectId)
         {
-            List<User> users = _context.User.ToList();
+            List<User> users = _context.User.Where(u => u.deleted == false).ToList();
 
             List<User> usersOnProject = _context.ProjectRole.Where(p => p.project.Id == projectId).Include(p => p.user).Select(p => p.user).ToList();
 
@@ -98,8 +102,8 @@ namespace project_api.Repository
 
         public List<User> GetUsersNotOnTask(long projectId, long taskId)
         {
-            List<User> usersOnProject = _context.ProjectRole.Where(p => p.project.Id == projectId).Include(p => p.user).Select(p => p.user).ToList();
-            List<User> usersOnTask = _context.UserTasks.Where(t => t.TaskId == taskId).Include(t => t.User).Select(t => t.User).ToList();
+            List<User> usersOnProject = _context.ProjectRole.Where(p => p.project.Id == projectId).Include(p => p.user).Select(p => p.user).Where(p => p.deleted == false).ToList();
+            List<User> usersOnTask = _context.UserTasks.Where(t => t.TaskId == taskId).Include(t => t.User).Select(t => t.User).Where(t => t.deleted == false).ToList();
 
             List<User> users = new List<User>();
 
@@ -120,7 +124,7 @@ namespace project_api.Repository
 
         public List<User> getAllProjectManagers()
         {
-            var users = _context.User.Where(u => u.GlobalRoleId == 2).ToList();
+            var users = _context.User.Where(u => u.GlobalRoleId == 2 && u.deleted == false).ToList();
 
             if (users == null)
             {
@@ -128,6 +132,30 @@ namespace project_api.Repository
             }
 
             return users;
+        }
+
+        public Task<int> numberOfUsers()
+        {
+            return _context.User.CountAsync();
+        }
+
+        public bool deleteUser(long userId)
+        {
+            var user = _context.User.FirstOrDefault(u => u.UserId == userId);
+
+            if(user == null)
+            {
+                return false;
+            }
+
+            user.deleted = true;
+            _context.SaveChanges();
+            return true;
+        }
+
+        public User getById(long id)
+        {
+            return _context.User.Where(u => u.UserId == id).First();
         }
     }
 }

@@ -5,6 +5,7 @@ import { ProjectService } from '../../services/project.service';
 import { Dialog } from '@angular/cdk/dialog';
 import { NewTaskDialogComponent } from '../../components/new-task-dialog/new-task-dialog.component';
 import { AddSubprojectDialogComponent } from '../../components/dialogs/add-subproject-dialog/add-subproject-dialog.component';
+import { LoadingService } from '../../services/loading.service';
 
 @Component({
   selector: 'app-project',
@@ -17,7 +18,7 @@ export class ProjectComponent implements OnInit{
   projectId: number = 0;
   childRefresh: boolean = false;
 
-  constructor(private route: ActivatedRoute, public dialog: Dialog, private addSubProject : AddSubprojectDialogComponent){
+  constructor(private route: ActivatedRoute, public dialog: Dialog, private addSubDialog : AddSubprojectDialogComponent, private loadingService: LoadingService){
   }
 
   ngOnInit(){
@@ -37,6 +38,12 @@ export class ProjectComponent implements OnInit{
     );
 
     console.log(this.route.toString());
+  }
+
+
+  addSubProject()
+  {
+    this.addSubDialog.addSubProject();
   }
   
   selected: number = 1;
@@ -64,6 +71,7 @@ export class ProjectComponent implements OnInit{
       {
         console.log('The dialog was closed YES');
         this.childRefresh = !this.childRefresh; ////////////// problematicno
+        this.loadingService.hideLoader();
       }
       else
       {

@@ -12,8 +12,8 @@ using project_api.Data;
 namespace project_api.Migrations
 {
     [DbContext(typeof(DataContext))]
-    [Migration("20240408182249_TaskStatusId")]
-    partial class TaskStatusId
+    [Migration("20240427215251_Added-Links")]
+    partial class AddedLinks
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -43,6 +43,9 @@ namespace project_api.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
+
                     b.HasKey("AttachmentId");
 
                     b.ToTable("Attachments");
@@ -55,6 +58,9 @@ namespace project_api.Migrations
 
                     b.Property<long>("ToTaskId")
                         .HasColumnType("bigint");
+
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
 
                     b.HasKey("FromTaskId", "ToTaskId");
 
@@ -110,6 +116,24 @@ namespace project_api.Migrations
                     b.ToTable("GlobalRole");
                 });
 
+            modelBuilder.Entity("project_api.Models.Link", b =>
+                {
+                    b.Property<long>("FirstTaskId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("SecondTaskId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
+
+                    b.HasKey("FirstTaskId", "SecondTaskId");
+
+                    b.HasIndex("SecondTaskId");
+
+                    b.ToTable("Links");
+                });
+
             modelBuilder.Entity("project_api.Models.LinkedTasks", b =>
                 {
                     b.Property<long>("FirstTaskId")
@@ -117,6 +141,9 @@ namespace project_api.Migrations
 
                     b.Property<long>("SecondTaskId")
                         .HasColumnType("bigint");
+
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
 
                     b.HasKey("FirstTaskId", "SecondTaskId");
 
@@ -153,6 +180,9 @@ namespace project_api.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
+
                     b.HasKey("NotificationId");
 
                     b.HasIndex("ReceiverUserId");
@@ -175,6 +205,9 @@ namespace project_api.Migrations
 
                     b.Property<DateTime>("deadline")
                         .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
 
                     b.Property<string>("description")
                         .IsRequired()
@@ -212,6 +245,9 @@ namespace project_api.Migrations
 
                     b.Property<long>("UserId")
                         .HasColumnType("bigint");
+
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
 
                     b.Property<long>("projectId")
                         .HasColumnType("bigint");
@@ -269,11 +305,22 @@ namespace project_api.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("ProjectTaskStatusId"));
 
+                    b.Property<string>("Color")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
                     b.Property<long>("ProjectId")
                         .HasColumnType("bigint");
 
                     b.Property<long?>("TaskStatusId")
                         .HasColumnType("bigint");
+
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
 
                     b.HasKey("ProjectTaskStatusId");
 
@@ -321,6 +368,9 @@ namespace project_api.Migrations
                     b.Property<long>("StatusId")
                         .HasColumnType("bigint");
 
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
+
                     b.HasKey("TaskId");
 
                     b.HasIndex("ProjectId");
@@ -338,9 +388,16 @@ namespace project_api.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
 
+                    b.Property<string>("Color")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("longtext");
+
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
 
                     b.HasKey("Id");
 
@@ -364,6 +421,9 @@ namespace project_api.Migrations
 
                     b.Property<long?>("TaskId")
                         .HasColumnType("bigint");
+
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
 
                     b.HasKey("Id");
 
@@ -406,6 +466,9 @@ namespace project_api.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
+
                     b.HasKey("UserId");
 
                     b.HasIndex("GlobalRoleId");
@@ -420,6 +483,9 @@ namespace project_api.Migrations
 
                     b.Property<long>("TaskId")
                         .HasColumnType("bigint");
+
+                    b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
 
                     b.HasKey("UserId", "TaskId");
 
@@ -489,6 +555,25 @@ namespace project_api.Migrations
                     b.Navigation("Task");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("project_api.Models.Link", b =>
+                {
+                    b.HasOne("project_api.Models.Task", "FirstTask")
+                        .WithMany("Links")
+                        .HasForeignKey("FirstTaskId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("project_api.Models.Task", "SecondTask")
+                        .WithMany()
+                        .HasForeignKey("SecondTaskId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("FirstTask");
+
+                    b.Navigation("SecondTask");
                 });
 
             modelBuilder.Entity("project_api.Models.LinkedTasks", b =>
@@ -575,17 +660,15 @@ namespace project_api.Migrations
 
             modelBuilder.Entity("project_api.Models.ProjectTaskStatus", b =>
                 {
-                    b.HasOne("project_api.Models.Project", "Project")
+                    b.HasOne("project_api.Models.Project", null)
                         .WithMany("ProjectTaskStatuses")
                         .HasForeignKey("ProjectId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("project_api.Models.TaskStatus", "TaskStatus")
-                        .WithMany("ProjectTaskStatuses")
+                        .WithMany()
                         .HasForeignKey("TaskStatusId");
-
-                    b.Navigation("Project");
 
                     b.Navigation("TaskStatus");
                 });
@@ -670,14 +753,11 @@ namespace project_api.Migrations
 
                     b.Navigation("LinkedTasks");
 
+                    b.Navigation("Links");
+
                     b.Navigation("Todos");
 
                     b.Navigation("UserTasks");
-                });
-
-            modelBuilder.Entity("project_api.Models.TaskStatus", b =>
-                {
-                    b.Navigation("ProjectTaskStatuses");
                 });
 
             modelBuilder.Entity("project_api.Models.User", b =>

@@ -39,6 +39,7 @@ export class LoginComponent {
         tap(response => {
           this.loadingService.hideLoader();
           if (response.token) {
+            this.loadingService.showLoader();
             const token = response.token;
             // Čuvamo token u lokalnom skladištu
             this.authService.setAuthToken(token);

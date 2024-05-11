@@ -1,0 +1,181 @@
+
+.checkIcon
+{
+    transform: scale(0.65);
+    color: green;
+}
+
+.cancelIcon
+{
+    transform: scale(0.75);
+    color: rgb(128, 0, 0); 
+}
+
+#addTodoBtn, #removeTodoBtn{
+    background-color: transparent;
+    border: none;
+    height: 27px;
+}
+
+#addTodoBtn:hover, #removeTodoBtn:hover{
+    background-color: rgb(184, 184, 184);
+}
+
+#addedTodoTextarea{
+    border: 1px solid gray;
+    border-radius: 4px;
+    background-color: transparent;
+    resize: none;
+    width: 100%;
+    height: fit-content;
+}
+
+/*   MULTISELECT   */
+
+.customMultiselect{
+    border: 1px solid rgb(72, 72, 72);
+    height: 27.6px;
+    display: flex;
+    justify-content: right;
+    align-content: right;
+}
+
+#customMultiselectOptions{
+    border: 1px solid rgb(72, 72, 72);
+    display: none;
+    position: absolute; /*???*/
+    z-index: 1;
+    background-color: #ffffff;
+}
+
+.expandIcon{
+    transform: scale(0.75);
+    /*
+    position: absolute;
+    right: 0px;
+    top: 3px;
+    */
+}
+
+.option{
+    padding: 3px 5px;
+    font-size: 13px;
+    position: relative;
+    margin: 3px 0px;
+
+    input[type='checkbox']{
+        position: absolute;
+        right: 0px;
+        bottom: 5px;
+        width: 30px;
+    }
+}
+
+.dateDivs{
+    margin: 10px;
+    display: flex;
+    justify-content: center;
+    align-content: center;
+
+    div{
+        display: inline;
+        
+    }
+
+    #div1{
+        width: 20%;
+    }
+
+    #div2{
+        width: 80%;
+        margin-right: 10px;
+        display: inline-flex;
+        justify-content: center;
+        align-content: center;
+        input{
+            width: 100%;
+        }
+    }
+
+    h6{
+        margin: 0px;
+    }
+}
+
+.border-left{
+    border-left: 1px solid gray;
+}
+
+#createTaskBtn{
+    float: right;
+    border: 1px solid gray;
+}
+
+.myAlert
+{
+    font-size: 0.8em;
+    text-align: center;
+    background-color: rgba(246, 174, 45, 0.2);
+    border: 1px solid rgba(242, 100, 25, 0.7);
+    color: #F26419;
+    border-top-left-radius: 0.25rem;
+    border-top-right-radius: 0.25rem;
+}
+
+.myDefault
+{
+    display: flex;
+    justify-content: center;
+    border: 1px dashed rgba(242, 100, 25, 0.7);
+    border-top: none;
+    border-bottom-left-radius: 0.25rem;
+    border-bottom-right-radius: 0.25rem;
+}
+
+
+.table-class
+{
+    width: 100%;
+
+    thead td
+    {
+        text-align: center;
+    }
+
+    tr
+    {
+        /*border: 1px solid rgb(215, 215, 215);*/
+        height: 37px;
+    }
+
+    tbody tr
+    {
+        border-top: 1px solid rgb(215, 215, 215);
+    }
+}
+
+.border-right
+{
+    border-right: 1px solid rgb(215, 215, 215);
+}
+
+.border-left
+{
+    border-left: 1px solid rgb(215, 215, 215);
+}
+
+.tr-data-hover
+{
+    background-color: #ffffff;
+    transition: background-color 0.2s;
+}
+
+.tr-data-hover:hover
+{
+    background-color: #f3f3f3;
+}
+
+::ng-deep .mat-sort-header-container {
+    display: flex;
+    justify-content: center;
+}

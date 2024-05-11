@@ -14,6 +14,9 @@ using project_api.Repository;
 using project_api.Services;
 using System.Text;
 using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.Builder;
+using project_api.Hubs;
+
 
 namespace project_api
 {
@@ -42,6 +45,7 @@ namespace project_api
             builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
             builder.Services.AddScoped<IUserActivityRepository, UserActivityRepository>();
             builder.Services.AddScoped<IAttachmentRepository, AttachmentRepository>();
+            builder.Services.AddScoped<ILinkRepository, LinkRepository>();
 
             //Services
             builder.Services.AddScoped<IUserService, UserService>();
@@ -55,6 +59,7 @@ namespace project_api
             builder.Services.AddScoped<IUserActivityService, UserActivityService>();
             builder.Services.AddScoped<IAttachmentService, AttachmentService>();
             builder.Services.AddScoped<IGlobalRolesService, GlobalRolesService>();
+            builder.Services.AddScoped<ILinkService, LinkService>();
 
             //AutoMapper
             builder.Services.AddAutoMapper(typeof(AutoMapperTask));
@@ -65,7 +70,6 @@ namespace project_api
             builder.Services.AddAutoMapper(typeof(AutoMapperTaskToProject));
 
             builder.Services.AddHttpContextAccessor();
-
 
             // Konfiguracija JWT autentifikacije
             builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -128,6 +132,22 @@ namespace project_api
             });
 
 
+            //CORS policy
+            var policyName = "defaultCorsPolicy";
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy(policyName, builder =>
+                {
+                    builder.WithOrigins("http://localhost:4200")
+                    .AllowAnyMethod()
+                    .AllowAnyHeader()
+                    .AllowCredentials();
+                });
+            });
+
+            builder.Services.AddSignalR();
+
+
             var app = builder.Build();
 
             if (args.Length == 1 && args[0].ToLower() == "seeddata")
@@ -144,19 +164,24 @@ namespace project_api
                 }
             }
 
-            //enable CORS
-            app.UseCors(c => c.AllowAnyHeader().AllowAnyOrigin().AllowAnyMethod());
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
                 app.UseSwagger();
                 app.UseSwaggerUI();
+
             }
+
+            app.UseRouting();
+
+            app.UseCors(policyName);
+            app.MapHub<NotificationHub>("/notification");
 
             app.UseHttpsRedirection();
 
             app.UseAuthorization();
+
 
 
             app.MapControllers();

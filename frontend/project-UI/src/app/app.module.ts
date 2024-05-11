@@ -39,7 +39,7 @@ import { BrowserAnimationsModule, provideAnimations } from '@angular/platform-br
 import { ToastrModule, provideToastr } from 'ngx-toastr';
 import { CommonModule } from '@angular/common';
 import { NewTodoDialogComponent } from './components/dialogs/new-todo-dialog/new-todo-dialog.component';
-import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { AddMemberToTaskDialogComponent } from './components/dialogs/add-member-to-task-dialog/add-member-to-task-dialog.component';
 import { AddBlockedByTaskDialogComponent } from './components/dialogs/add-blocked-by-task-dialog/add-blocked-by-task-dialog.component';
 import { AddBlockingTaskDialogComponent } from './components/dialogs/add-blocking-task-dialog/add-blocking-task-dialog.component';
@@ -60,7 +60,19 @@ import { TableModule } from 'primeng/table';
 import { DetectFilterExpandableBarProjectsComponent } from './components/detect-filter-expandable-bar-projects/detect-filter-expandable-bar-projects.component';
 import { DropdownModule } from 'primeng/dropdown';
 import { InviteMemberDialogComponent } from './components/invite-member-dialog/invite-member-dialog.component';
-import { UserActivityBoxComponent } from './components/user-activity-box/user-activity-box.component';
+import { NewProjectComponent } from './pages/new-project/new-project.component';
+import { PaginatorModule } from 'primeng/paginator';
+import { TaskAddedDialogComponent } from './components/task-added-dialog/task-added-dialog.component'; 
+
+import { OverlayPanelModule } from 'primeng/overlaypanel';
+import { ButtonModule } from 'primeng/button';
+import { ListboxModule } from 'primeng/listbox';
+import { TabViewModule } from 'primeng/tabview';
+import { AddLinkTimelineDialogComponent } from './components/dialogs/add-link-timeline-dialog/add-link-timeline-dialog.component';
+import { DialogModule } from 'primeng/dialog';
+import { ColorPickerModule } from 'primeng/colorpicker';
+import { EditProjectTaskStatusDialogComponent } from './components/dialogs/edit-project-task-status-dialog/edit-project-task-status-dialog.component';
+import { ConfirmDeleteDialogComponent } from './components/dialogs/confirm-delete-dialog/confirm-delete-dialog.component';
 
 @NgModule({
   declarations: [
@@ -95,7 +107,11 @@ import { UserActivityBoxComponent } from './components/user-activity-box/user-ac
     TaskListViewComponent,
     AddSubprojectDialogComponent,
     InviteMemberDialogComponent,
-    UserActivityBoxComponent,
+    NewProjectComponent,
+    TaskAddedDialogComponent,
+    AddLinkTimelineDialogComponent,
+    EditProjectTaskStatusDialogComponent,
+    ConfirmDeleteDialogComponent,
   ],
   imports: [
     CommonModule,
@@ -118,8 +134,16 @@ import { UserActivityBoxComponent } from './components/user-activity-box/user-ac
     FormsModule,
     AccordionModule,
     TableModule,
-    DropdownModule ,
-    
+    PaginatorModule,
+    DropdownModule,
+    PaginatorModule,
+    MatDialogModule,
+    OverlayPanelModule,
+    ButtonModule,
+    ListboxModule,
+    TabViewModule,
+    DialogModule,
+    ColorPickerModule
   ],
   providers: [
     provideClientHydration(),
@@ -130,7 +154,6 @@ import { UserActivityBoxComponent } from './components/user-activity-box/user-ac
     { provide: DEFAULT_DIALOG_CONFIG, useValue: { hasBackdrop: true } },
     { provide: MAT_DIALOG_DATA, useValue: {} },
     { provide: DialogRef, useValue: {} },
-
     AddSubprojectDialogComponent,
   ],
   bootstrap: [AppComponent]

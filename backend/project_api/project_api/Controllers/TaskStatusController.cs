@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models.DTOs;
+using project_api.Models;
 using project_api.Services;
 
 namespace project_api.Controllers
@@ -30,7 +31,7 @@ namespace project_api.Controllers
         public async Task<IActionResult> GetProjectTaskStatuses(long projectId)
         {
             var taskStatuses = await _projectService.getProjectTaskStatuses(projectId);
-            Console.WriteLine(taskStatuses);
+
             if(taskStatuses != null)
             {
                 return Ok(taskStatuses);
@@ -60,6 +61,20 @@ namespace project_api.Controllers
             {
                 return StatusCode(500, $"Internal server error: {ex.Message}");
             }
+        }
+
+        [HttpPut]
+        [Route("update")]
+        public async Task<IActionResult> UpdateTaskStatus([FromBody] ProjectTaskStatus projectTaskStatus)
+        {
+            var taskStatus = await _projectService.updateProjectTaskStatus(projectTaskStatus);
+
+            if(taskStatus != null) 
+            {
+                return Ok(taskStatus);
+            }
+
+            return BadRequest();
         }
     }
 }

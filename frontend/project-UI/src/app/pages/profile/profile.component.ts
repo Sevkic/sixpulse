@@ -12,10 +12,10 @@ export class ProfileComponent implements OnInit {
   tempProfileImage: string | null = null;
 
   @ViewChild('fileInput') fileInput: ElementRef;
-  
 
-  constructor(private userService: UserService, private authService: AuthService) {}
-  
+
+  constructor(private userService: UserService, private authService: AuthService) { }
+
   ngOnInit() {
     this.getUserProfile();
     this.tempUser = { ...this.user };
@@ -56,7 +56,7 @@ export class ProfileComponent implements OnInit {
   uploadProfileImage(file: File) {
     const formData = new FormData();
     formData.append('file', file);
-  
+
     const currentUser = this.authService.getCurrentUser();
     if (currentUser && currentUser.nameid) {
       const userId = currentUser.nameid;

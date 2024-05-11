@@ -1,0 +1,198 @@
+<app-loader></app-loader>
+<form [formGroup]="newProjectForm" (submit)="addProject()">
+    <div class="container-fluid px-5">
+        <div class="breadcrumb">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a routerLink="../">Projects</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Create new project</li>
+                </ol>
+            </nav>
+        </div>
+        <div class="row row-cols-2">
+            <div class="col">
+                <h3 class="fw-light">New Project</h3>
+            </div>
+            <div class="col">
+                <button mat-raised-button id="createTaskBtn" class="border-0 rounded-pill" type="submit" *ngIf="newProjectForm.valid">Create Project</button>
+                <button mat-raised-button id="createTaskBtn" class="border-0 rounded-pill" type="submit" *ngIf="!newProjectForm.valid"
+                    disabled="true">Create Project</button>
+            </div>
+        </div>
+        <div class="row">
+            <hr>
+        </div>
+        <div class="row">
+            <div class="col-md-8">
+                <div class="row">
+                    <h6 class="fw-normal">Title:</h6>
+                    <div class="row mx-auto">
+                        <input type="text" class="round-border" *ngIf="!alreadyExistsError" formControlName="title">
+                        <input type="text" 
+                        class="round-border" 
+                        *ngIf="alreadyExistsError" 
+                        formControlName="title"
+                        style="border-color: red;">
+                        <div style="padding: 0px;">
+                            <span *ngIf="alreadyExistsError" style="color: red;"><i>This project title is not available! :(</i></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row my-3">
+                    <h6 class="fw-normal">Description:</h6>
+                    <div class="row mx-auto">
+                        <textarea class="round-border" formControlName="description"></textarea>
+                    </div>
+                </div>
+                <div class="row row-cols-1 my-3">
+                    <div class="col my-2 d-flex justify-content-between">
+                        <h6 class="fw-normal">Members:</h6>
+                        <button mat-raised-button class="float-end rounded-pill bg-light-blue" type="button" (click)="openInviteDialog()">+ Invite</button>
+                    </div>
+                    <div class="col table-responsive rounded">
+                        <table class="table-class rounded throw-shade mt-1 mb-1" matSort (matSortChange)="sortData($event)">
+                            <thead>
+                                <tr class="text-center">
+                                    <td mat-sort-header="name" style="width: 40%; border-top-left-radius: 5px;" class="border-right not-selectable">Name</td>
+                                    <td mat-sort-header="role" style="width: 40%;" class="border-right not-selectable">Permission level</td>
+                                    <td style="width: 20%; border-top-right-radius: 5px;" class="not-selectable">&nbsp;</td>
+                                </tr>
+                            </thead>
+                            <tbody>    
+                                <ng-container *ngFor="let item of sortedData; index as i">
+                                    <tr *ngIf="i + 1 < sortedData.length" class="tr-data-hover">
+                                        <td class="border-right px-2">{{item.member.firstName}} {{item.member.lastName}}</td>
+                                        <td class="border-right px-2">{{item.roleName}}</td>
+                                        <td> 
+                                            <div style="text-align: center; cursor: pointer;"
+                                            (click)="removeMember(i)"><mat-icon>delete</mat-icon>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr *ngIf="i + 1 == sortedData.length" class="tr-data-hover">
+                                        <td class="border-right px-2" style="border-bottom-left-radius: 5px;">{{item.member.firstName}} {{item.member.lastName}}</td>
+                                        <td class="border-right px-2">{{item.roleName}}</td>
+                                        <td style="border-bottom-right-radius: 5px;">
+                                            <div style="text-align: center; cursor: pointer;"
+                                            (click)="removeMember(i)"><mat-icon>delete</mat-icon>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </ng-container>
+                                <tr *ngIf="sortedData.length == 0">
+                                    <td colspan="3" class="text-center" style="color: rgb(179, 179, 179); border-bottom-left-radius: 5px; border-bottom-right-radius: 5px;">No members added :(</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="row row-cols-1 my-3">
+                    <div class="col">
+                        <h6 class="fw-normal">Attachments:</h6>
+                    </div>
+                    <div class="col mx-auto">
+                        <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="dropped($event)"
+                            (onFileOver)="fileOver($event)" (onFileLeave)="fileLeave($event)"
+                            dropZoneClassName="myDropZone" contentClassName="myContent" style="padding-right: 0px;
+                    padding-left: 0px;">
+                            <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
+                                Drag and drop files or
+                                <button type="button" (click)="openFileSelector()" class="myBrowseBtn">
+                                    Click to browse
+                                </button>
+                            </ng-template>
+                        </ngx-file-drop>
+                    </div>
+                    <div class="col h-10 mx-auto">
+                        <div id="chips" *ngIf="files.length > 0">
+                            <mat-chip-set>
+                                <mat-chip-option *ngFor="let item of files" (removed)="removeFile(item)"
+                                    style="font-size: 13px; height: 25px;">
+                                    {{item.relativePath}}
+                                    <button type="button" matChipRemove>
+                                        <mat-icon>cancel</mat-icon>
+                                    </button>
+                                </mat-chip-option>
+                            </mat-chip-set>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="row row-cols-2 my-3 rounded throw-shade">
+                    <div class="col py-2">
+                        <div id="div1">
+                            <h6 class="fw-normal">Start Date:</h6>
+                        </div>
+                        <div id="div2">
+                            <input class="round-border p-1" type="date" style="width: 100%;" formControlName="startDate">
+                        </div>
+                    </div>
+                    <div class="col border-left py-2">
+                        <div id="div1">
+                            <h6 class="fw-normal">End Date:</h6>
+                        </div>
+                        <div id="div2">
+                            <input class="round-border p-1" type="date" style="width: 100%;" formControlName="endDate">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row my-3 py-2 row-cols-1 rounded throw-shade">
+                    <div class="col">
+                        <h6 class="fw-normal">Task statuses:</h6>
+                    </div>
+                    <div class="col">
+                        <div class="row row-cols-2">
+                            <div class="col-8">
+                                <input type="text" class="rounded" style="width: 100%; border: 1px solid rgb(171, 171, 171);" #newTaskStatus>
+                            </div>
+                            <div class="col-1">
+                                <button mat-raised-button type="button" class="rounded-pill bg-yellow" (click)="addTaskStatus(newTaskStatus)"
+                                    style="height: 1.9em; font-size: 0.9em;">
+                                    Add
+                                </button>
+                            </div>
+                        </div>
+                        <div class="row" *ngIf="!validStatus">
+                            <span style="color: red; font-size: 0.8em;"><i>That task status already exists!</i></span>
+                        </div>
+                    </div>
+                    <div class="col" *ngIf="defaultStatuses.length > 0">
+                        <div class="mt-2 py-2 myAlert">
+                            We added some default statuses to get you started! :)
+                        </div>
+                        <div class="py-2 myDefault" *ngIf="defaultStatuses.length > 0">
+                            <mat-chip-set>
+                                <mat-chip-option *ngFor="let item of defaultStatuses; index as i" (removed)="removeDefaultTaskStatus(i)"
+                                    style="font-size: 13px; height: 25px; background-color: rgba(242, 100, 25, 0.15)">
+                                    {{item.taskStatusName}}
+                                    <button type="button" matChipRemove>
+                                        <mat-icon>cancel</mat-icon>
+                                    </button>
+                                </mat-chip-option>
+                            </mat-chip-set>
+                        </div>
+                    </div>
+                    <div class="col" id="chips" *ngIf="taskStatuses.length > 0">
+                        <mat-chip-set>
+                            <mat-chip-option *ngFor="let item of taskStatuses; index as i" (removed)="removeTaskStatus(i)"
+                                style="font-size: 13px; height: 25px;">
+                                {{item.taskStatusName}}
+                                <button type="button" matChipRemove>
+                                    <mat-icon>cancel</mat-icon>
+                                </button>
+                            </mat-chip-option>
+                        </mat-chip-set>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="row mb-10">
+            &nbsp;<br>
+            &nbsp;<br>
+            &nbsp;<br>
+        </div>
+    </div>
+</form>

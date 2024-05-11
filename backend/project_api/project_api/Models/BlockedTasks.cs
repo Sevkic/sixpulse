@@ -8,5 +8,7 @@
 
         public Task FromTask { get; set; }
         public Task ToTask { get; set; }
+
+        public bool deleted { get; set; } = false;
     }
 }

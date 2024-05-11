@@ -82,9 +82,14 @@ h1, h2, h3, h4, h5, h6{
 
 /* TOASTIFY CSS */
 
-/* based on angular-toastr css https://github.com/Foxandxss/angular-toastr/blob/cb508fe6801d6b288d3afc525bb40fee1b101650/dist/angular-toastr.css */
+/* based on angular-toastr css */
 
 /* position */
+div#toast-container.toast-top-right.toast-container
+{
+  position: fixed;
+}
+
 .toast-center-center {
     top: 50%;
     left: 50%;
@@ -115,6 +120,7 @@ h1, h2, h3, h4, h5, h6{
     left: 12px;
   }
   .toast-top-right {
+    position: fixed;
     top: 12px;
     right: 12px;
   }
@@ -171,7 +177,6 @@ h1, h2, h3, h4, h5, h6{
   }
   .toast-container {
     pointer-events: none;
-    position: fixed;
     z-index: 999999;
   }
   .toast-container * {
@@ -228,7 +233,8 @@ h1, h2, h3, h4, h5, h6{
     pointer-events: auto;
   }
   .toast-success {
-    background-color: #51A351;
+    position: fixed;
+    background-color: #51a356;
   }
   .toast-error {
     background-color: #BD362F;
@@ -279,3 +285,27 @@ h1, h2, h3, h4, h5, h6{
   {
     box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
   }
+
+  .breadcrumb
+  {
+    margin-top: 10px;
+    ol
+    {
+      margin: 0px;
+    }
+    a
+    {
+      text-decoration: none;
+    }
+  }
+
+.not-selectable
+{
+  user-select: none;
+  cursor: default;
+}
+
+.default-cursor
+{
+  cursor: default;
+}

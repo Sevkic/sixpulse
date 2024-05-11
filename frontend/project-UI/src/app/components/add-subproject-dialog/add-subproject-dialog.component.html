@@ -1,0 +1,33 @@
+<div mat-dialog-content>
+    <form [formGroup]="addSubprojectForm" (ngSubmit)="addSubproject()">
+      <mat-form-field appearance="fill">
+        <mat-label>Name</mat-label>
+        <input matInput formControlName="name" placeholder="Enter name">
+        <mat-error *ngIf="addSubprojectForm?.get('name')">Name is required</mat-error>
+      </mat-form-field>
+  
+      <mat-form-field appearance="fill">
+        <mat-label>Description</mat-label>
+        <textarea matInput formControlName="description" placeholder="Enter description"></textarea>
+      </mat-form-field>
+  
+      <mat-form-field appearance="fill">
+        <mat-label>Deadline</mat-label>
+        <input matInput [matDatepicker]="deadlinePicker" formControlName="deadline" placeholder="Enter deadline">
+        <mat-datepicker-toggle matSuffix [for]="deadlinePicker"></mat-datepicker-toggle>
+        <mat-datepicker #deadlinePicker></mat-datepicker>
+        <mat-error *ngIf="addSubprojectForm.get('deadline')?.invalid">Invalid deadline</mat-error>
+      </mat-form-field>
+  
+      <mat-form-field appearance="fill">
+        <mat-label>Startline</mat-label>
+        <input matInput [matDatepicker]="startlinePicker" formControlName="startline" placeholder="Enter startline">
+        <mat-datepicker-toggle matSuffix [for]="startlinePicker"></mat-datepicker-toggle>
+        <mat-datepicker #startlinePicker></mat-datepicker>
+        <mat-error *ngIf="addSubprojectForm.get('startline')?.invalid">Invalid startline</mat-error>
+      </mat-form-field>
+  
+      <button mat-raised-button color="primary" type="submit" [disabled]="addSubprojectForm.invalid">Add</button>
+    </form>
+  </div>
+  

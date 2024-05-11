@@ -16,7 +16,8 @@
         public ICollection<Comment> Comments { get; set; }
         public ICollection<LinkedTasks> LinkedTasks { get; set; }
         public ICollection<BlockedTasks> BlockedTasks { get; set; }
+        public ICollection<Link> Links { get; set; }
         public ICollection<Todos> Todos { get; set; }
-        
+        public bool deleted { get; set; } = false;
     }
 }

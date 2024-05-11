@@ -1,9 +1,10 @@
 import { DialogRef } from '@angular/cdk/dialog';
 import { Component, Inject } from '@angular/core';
 import { TaskService } from '../../../services/task.service';
-import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { ToastrService } from 'ngx-toastr';
 import { TaskMember } from '../../../models/task.model';
+import { Sort } from '@angular/material/sort';
 
 interface MemberWithCheckStatus {
   id: number;
@@ -23,15 +24,17 @@ export class AddMemberToTaskDialogComponent {
   currentPage: number = 1;
   totalPages: number;
   members: TaskMember[];
+  sortedData: TaskMember[] = [];
 
   constructor(
-    public dialogRef: DialogRef<AddMemberToTaskDialogComponent>,
+    public dialogRef: MatDialogRef<number[]>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private toastr: ToastrService,
     private taskService: TaskService,
   ) {
     this.membersWithCheckStatus = this.data.members.map((member: any) => ({ id: member.userId, checked: false }));
     this.filtered = this.data.members.map((member: TaskMember) => (member));
+    this.sortedData = this.filtered.slice();
     this.totalPages = Math.ceil(this.filtered.length / this.pageSize);
     this.loadPage(this.currentPage);
   }
@@ -56,28 +59,20 @@ export class AddMemberToTaskDialogComponent {
   }
 
   addMembers() {
+    let newMembers: number[] = [];
     this.membersWithCheckStatus.map((newMember) => {
 
       if (newMember.checked == false)
         return
-
-      if (this.data.taskId !== undefined) {
-        this.taskService.addMemberToTask(newMember.id, this.data.taskId).subscribe({
-          next: (response: any) => {
-            this.toastr.success('User successfully added to task');
-            this.dialogRef.close();
-          },
-          error: (error) => {
-            this.toastr.error('Failed to user to task');
-            console.error('Error occurred while adding user to task:', error);
-          }
-        });
-
-      }
+      
+      newMembers.push(newMember.id);
     })
+    console.log("DIALOG: ", newMembers);
+    this.dialogRef.close(newMembers);
   }
 
   public search(searchInput: string) {
+    this.currentPage = 1
     if (searchInput.trim() != "") {
       this.filtered = [];
       let regex = new RegExp(searchInput.trim(), "i");
@@ -90,13 +85,15 @@ export class AddMemberToTaskDialogComponent {
     else {
       this.filtered = this.data.members.map((member: TaskMember) => (member));
     }
+
+    this.sortedData = this.filtered.slice();
     this.loadPage(this.currentPage);
   }
 
   loadPage(page: number) {
     const startIndex = (page - 1) * this.pageSize;
     const endIndex = startIndex + this.pageSize;
-    this.members = this.filtered.slice(startIndex, endIndex);
+    this.members = this.sortedData.slice(startIndex, endIndex);
   }
 
   nextPage() {
@@ -112,4 +109,29 @@ export class AddMemberToTaskDialogComponent {
         this.loadPage(this.currentPage);
     }
   }
+
+  sortData(sort: Sort) {
+    this.sortedData = this.filtered.slice();
+
+    if (!sort.active || sort.direction === '') {
+      this.loadPage(this.currentPage);
+      return;
+    }
+
+    this.sortedData.sort((a, b) => {
+      const isAsc = sort.direction === 'asc';
+      switch (sort.active) {
+        case 'name':
+          return compare((a.firstName + a.lastName), (b.firstName + b.lastName), isAsc);
+        default:
+          return 0;
+      }
+    });
+
+    this.loadPage(this.currentPage);
+  }
+}
+
+function compare(a: number | string | Date, b: number | string | Date, isAsc: boolean) {
+  return (a < b ? -1 : 1) * (isAsc ? 1 : -1);
 }

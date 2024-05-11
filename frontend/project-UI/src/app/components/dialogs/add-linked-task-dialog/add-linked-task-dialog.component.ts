@@ -1,10 +1,11 @@
 import { DialogRef } from '@angular/cdk/dialog';
 import { Component, Inject } from '@angular/core';
 import { TaskService } from '../../../services/task.service';
-import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { ToastrService } from 'ngx-toastr';
 import { formatDate } from '@angular/common';
 import { TaskDto } from '../../../models/task.model';
+import { Sort } from '@angular/material/sort';
 
 interface TasksWithCheckStatus {
   id: number;
@@ -24,9 +25,10 @@ export class AddLinkedTaskDialogComponent {
   pageSize: number = 5;
   currentPage: number = 1;
   totalPages: number;
+  sortedData: TaskDto[] = [];
 
   constructor(
-    public dialogRef: DialogRef<string>, 
+    public dialogRef: MatDialogRef<string>, 
     private taskService: TaskService,  
     @Inject(MAT_DIALOG_DATA) public data: any,
     private toastr: ToastrService
@@ -34,6 +36,7 @@ export class AddLinkedTaskDialogComponent {
     {
       this.tasksWithCheckStatus = data.possible_tasks.map((task: any) => ({ id: task.taskId, checked: false }));
       this.filtered = data.possible_tasks.map((task: TaskDto) => (task));
+      this.sortedData = this.filtered.slice();
       this.totalPages = Math.ceil(this.filtered.length / this.pageSize);
       this.loadPage(this.currentPage);
     }
@@ -60,25 +63,17 @@ export class AddLinkedTaskDialogComponent {
 
     addLinkedTasks()
     {
-       this.tasksWithCheckStatus.map((newTask) =>
-       {
+      let addedTasks: number[] = [];
+
+      this.tasksWithCheckStatus.map((newTask) =>
+      {
         if(newTask.checked == false)
           return
 
-        if (this.data.linkedTask !== undefined) {
-          this.taskService.linkTask(this.data.linkedTask,newTask.id,).subscribe(
-          {
-            next: (response: any) => {
-              this.toastr.success('Successfully added task to be linked with');
-              this.dialogRef.close();
-            },
-            error: (error) => {
-              this.toastr.success('Unuccessfully added task to be linked with');
-            }
-          });
-          
-          }
-       })
+        addedTasks.push(newTask.id);
+      })
+      console.log("DIALOG: ", addedTasks);
+      this.dialogRef.close(addedTasks);
     }
 
     formatDate(date: string | undefined): string {
@@ -127,13 +122,16 @@ export class AddLinkedTaskDialogComponent {
     {
       this.filtered = this.data.possible_tasks.map((task: TaskDto) => (task));
     }
+
+    this.sortedData = this.filtered.slice();
+    this.currentPage = 1;
     this.loadPage(this.currentPage);
   }
 
   loadPage(page: number) {
     const startIndex = (page - 1) * this.pageSize;
     const endIndex = startIndex + this.pageSize;
-    this.linked = this.filtered.slice(startIndex, endIndex);
+    this.linked = this.sortedData.slice(startIndex, endIndex);
   }
 
   nextPage() {
@@ -149,4 +147,29 @@ export class AddLinkedTaskDialogComponent {
         this.loadPage(this.currentPage);
     }
   }
+
+  sortData(sort: Sort) {
+    this.sortedData = this.filtered.slice();
+
+    if (!sort.active || sort.direction === '') {
+      this.loadPage(this.currentPage);
+      return;
+    }
+
+    this.sortedData.sort((a, b) => {
+      const isAsc = sort.direction === 'asc';
+      switch (sort.active) {
+        case 'name':
+          return compare(a.name, b.name, isAsc);
+        default:
+          return 0;
+      }
+    });
+
+    this.loadPage(this.currentPage);
+  }
+}
+
+function compare(a: number | string | Date, b: number | string | Date, isAsc: boolean) {
+  return (a < b ? -1 : 1) * (isAsc ? 1 : -1);
 }

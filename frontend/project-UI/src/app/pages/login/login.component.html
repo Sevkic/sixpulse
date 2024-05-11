@@ -1,6 +1,6 @@
+<app-loader></app-loader>
 <div class="container">
-    <app-loader></app-loader>
-    <div class="form">
+    <div class="form rounded throw-shade">
         <div class="logo"></div>
         <form (submit)="login()" class="formContainer" [formGroup]="loginForm">
             <div class="username">
@@ -16,7 +16,7 @@
             <div class="wrong-password" *ngIf="loginForm.hasError('invalidLogin')">Wrong password or username!</div>
             <div class="buttons">
                 <a href="" class="forgotPassword">Forgot password?</a>
-                <button type="submit" mat-stroked-button class="sgnButton">Sign in</button>
+                <button type="submit" mat-raised-button class="sgnButton bg-yellow">Sign in</button>
             </div>
         </form>
     </div>
