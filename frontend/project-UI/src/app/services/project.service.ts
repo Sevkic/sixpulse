@@ -54,7 +54,12 @@ export class ProjectService {
   }
 
   editProject(projectId: number, projectDetails: ProjectEdit): Observable<any> {
-    return this.http.put(this.url + "/Project/" + projectId, projectDetails);
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    return this.http.put(this.url + "/Project/" + projectId, projectDetails, { headers });
   }
 
   getAllSubProjectsForProjectGantt(projectId: number): Observable<GanttGroup[]> {
@@ -66,15 +71,30 @@ export class ProjectService {
   }
 
   addSubProject(projectDetails: Subproject) {
-    return this.http.post(this.url + "/Project/project/create", projectDetails);
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    return this.http.post(this.url + "/Project/project/create", projectDetails, { headers });
   }
 
   addTaskStatusToProject(projectId: number, status: IProjectTaskStatus): Observable<any> {
-    return this.http.post(this.url + "/TaskStatus/add", { projectId: projectId, taskStatusName: status.taskStatusName, taskColor: status.taskColor });
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    return this.http.post(this.url + "/TaskStatus/add", { projectId: projectId, taskStatusName: status.taskStatusName, taskColor: status.taskColor }, { headers });
   }
 
   removeProjectTaskStatus(projectId: number, statusId: number): Observable<any> {
-    return this.http.delete(this.url + "/ProjectTask/project/" + projectId + "/status/" + statusId + "/delete");
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    return this.http.delete(this.url + "/ProjectTask/project/" + projectId + "/status/" + statusId + "/delete", { headers });
   }
 
   // http://localhost:5002/api/Project/User/filter?UserId=1
