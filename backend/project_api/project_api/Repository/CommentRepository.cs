@@ -40,8 +40,16 @@ namespace project_api.Repository
             await _dataContext.SaveChangesAsync();
         }
 
-        public async System.Threading.Tasks.Task update(Comment comment)
+        public async System.Threading.Tasks.Task update(CommentDto commentDto, long userId)
         {
+            Comment comment = new Comment 
+            {
+                CommentId = commentDto.CommentId,
+                UserId = userId,
+                Description = commentDto.Description,
+                TaskId = commentDto.TaskId,
+                StartTime = DateTime.Now
+            };
             _dataContext.Update(comment);
             await _dataContext.SaveChangesAsync();
         }

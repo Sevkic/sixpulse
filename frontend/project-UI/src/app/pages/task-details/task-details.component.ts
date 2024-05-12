@@ -22,6 +22,7 @@ import { first, last } from 'rxjs';
 import { IMainProject, Project } from '../../models/project.model';
 import { User } from '../../models/user.model';
 import { AuthService } from '../../services/auth.service';
+import { response } from 'express';
 
 interface Assignee {
   userId: number;
@@ -79,6 +80,8 @@ export class TaskDetailsComponent implements OnInit {
 
   public comments: Comments[] = [];
   public comment : string = "";
+  public editedComment: string = "";
+  public editCommentId: number | null = null;
 
   public FirstStartToStart : Link[] = [];
   public FirstFinishToFinish : Link[] = [];
@@ -802,6 +805,24 @@ export class TaskDetailsComponent implements OnInit {
       },
       error: (response) => {
         console.log("Unsuccessful");
+      }
+    });
+  }
+
+  openEditCommentModal(comment : Comments) {
+    this.editCommentId = comment.commentId;
+    this.editedComment = comment.description;
+  }
+
+  editComment(comment: Comments) {
+    this.taskService.editComment(comment.commentId, comment.taskId, this.editedComment).subscribe({
+      next: (response) => {
+        this.editCommentId = null;
+        this.editedComment = "";
+        this.getTaskComments();
+      },
+      error: (response) => {
+        console.log("Could not edit comment");
       }
     });
   }

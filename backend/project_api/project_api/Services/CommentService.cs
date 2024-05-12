@@ -33,9 +33,11 @@ namespace project_api.Services
             await repository.save(comment, user.UserId);
         }
 
-        public async System.Threading.Tasks.Task update(Comment comment)
+        public async System.Threading.Tasks.Task update(CommentDto comment)
         {
-            await repository.update(comment);
+            UserDetailsDTO userDetails = userService.GetUserDetails();
+            User user = userService.getUserByUsername(userDetails.Username);
+            await repository.update(comment, user.UserId);
         }
     }
 }

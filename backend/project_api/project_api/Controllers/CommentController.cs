@@ -38,7 +38,7 @@ namespace project_api.Controllers
         }
 
         [HttpPut]
-        public async System.Threading.Tasks.Task updateComment(Comment comment)
+        public async System.Threading.Tasks.Task updateComment(CommentDto comment)
         {
             await service.update(comment);
         }

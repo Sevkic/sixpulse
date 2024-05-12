@@ -156,7 +156,7 @@
                                 <div class="col-auto">
                                     <img style="width: 25px;" class="pic" src="assets/images/profilepic.png">
                                 </div>
-                                <div class="col">
+                                <div *ngIf="editCommentId !== comment.commentId" class="col">
                                     <div class="row">
                                         <p class="fw-bold">{{getUsername(comment.userId)}}</p>
                                     </div>
@@ -164,8 +164,16 @@
                                         <p>{{comment.description}}</p>
                                     </div>
                                 </div>
+                                <div *ngIf="editCommentId == comment.commentId" class="col">
+                                    <div class="col">
+                                        <textarea [(ngModel)]="editedComment" type="text" class="form-control w-100"></textarea>
+                                    </div>
+                                    <div class="col">
+                                        <button (click)="editComment(comment)" type="button" class="custom-btn bg-light-blue my-2">Save</button>
+                                    </div>
+                                </div>
                                 <div class="col-auto">
-                                    <div *ngIf="getUserId() == comment.userId" class="mb-2" style="text-align: center; cursor: pointer;"><mat-icon>edit</mat-icon>
+                                    <div *ngIf="getUserId() == comment.userId" class="mb-2" style="text-align: center; cursor: pointer;" (click)="openEditCommentModal(comment)"><mat-icon>edit</mat-icon>
                                     </div>
                                 </div>
                                 <div class="col-auto">
@@ -186,7 +194,7 @@
                                 <img style="width: 25px;" class="pic" src="assets/images/profilepic.png">
                             </div>
                             <div class="col">
-                                <input [(ngModel)]="comment" type="text" class="form-control w-100" placeholder="Leave a comment">
+                                <textarea [(ngModel)]="comment" type="text" class="form-control w-100" placeholder="Leave a comment"></textarea>
                             </div>
                             <div class="col-auto">
                                 <button (click)="addComment()" type="button" class="custom-btn bg-light-blue my-2">Send</button>

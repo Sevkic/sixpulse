@@ -293,4 +293,18 @@ export class TaskService {
     return this.http.delete(this.baseUrl + "/Comment", {params: {commentId: commentId}});
   }
 
+  editComment(commentId: number, taskId: number, description: string) {
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    const comment = {
+      CommentId: commentId,
+      TaskId: taskId,
+      Description : description
+    }
+    return this.http.put(this.baseUrl + "/Comment", comment, {headers});
+  }
+
 }
