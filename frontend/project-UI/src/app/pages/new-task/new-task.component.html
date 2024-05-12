@@ -120,6 +120,9 @@
                         </div>
                     </div>
                 </div>
+                <div *ngIf="invalidDate">
+                    <p class="error">Invalid date format! Be sure that the end date is after the start date!</p>
+                </div>
                 <div class="row row-cols-sm-1 my-3">
                     <div class="col-xxl-7 col-sm-12 py-2 rounded throw-shade border-0">
                         <div class="d-inline">
