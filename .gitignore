@@ -49,3 +49,4 @@ Thumbs.db
 #log files
 /logs/
 
+/backend/project_api/project_api/logs/app-log.txt
