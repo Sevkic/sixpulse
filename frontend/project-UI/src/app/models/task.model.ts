@@ -118,6 +118,15 @@ export interface ITaskStatus {
     //color: string
 }
 
+export interface ITaskStatusFull
+{
+    projectTaskStatusId: number,
+    projectId: number,
+    name: string,
+    color: string,
+    deleted: boolean
+}
+
 export interface IProjectTaskStatus {
     projectId: number,
     taskStatusName: string,

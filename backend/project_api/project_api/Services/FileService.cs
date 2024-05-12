@@ -26,6 +26,7 @@ namespace project_api.Services
         {
             UserActivity userActivity = new UserActivity();
             userActivity.User = _userService.getUserByUsername(_userService.GetUserDetails().Username);
+            
             string entityTitle = "";
             if (entityType == EntityAttachmentType.Task)
             {
@@ -37,6 +38,7 @@ namespace project_api.Services
             userActivity.Text = userActivity.User.Username + " added attachment for "+entityType+" " + entityTitle;
             userActivity.CreatedDate = DateTime.Now;
             _userActivityService.SaveUserActivity(userActivity);
+            
             var folder = Path.Combine(Directory.GetCurrentDirectory(), path);
             if (!Directory.Exists(folder))
             {
