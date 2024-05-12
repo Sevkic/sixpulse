@@ -114,7 +114,7 @@ export class TaskService {
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${token}`
     });
-    return this.http.put<any>(this.baseUrl + "/Todos/" + todoId + "/todos/" + taskId, { headers });
+    return this.http.put(this.baseUrl + "/Todos/" + taskId + "/todos/" + todoId, null, { headers });
   }
 
   // https://localhost:5002/api/Task/tasks/3/priority
@@ -275,7 +275,7 @@ export class TaskService {
   }
 
   // http://localhost:5002/api/tasks/${taskId}/upload
-  uploadTaskFile(taskId: number, file: File) {
+  uploadTaskFile(taskId: number, file: File) : Observable<any> {
     const formData = new FormData();
     formData.append('file', file);
 
@@ -337,7 +337,12 @@ export class TaskService {
 
   //http://localhost:5002/api/Task/1
   editTask(taskId: number, taskDetails: ITaskEdit): Observable<any> {
-    return this.http.put<any>(this.baseUrl + '/Task/' + taskId, taskDetails);
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    return this.http.put<any>(this.baseUrl + '/Task/' + taskId, taskDetails, {headers: headers});
   }
 
   // http://localhost:5002/api/TaskMember/updateResponsibleAssignee
@@ -347,7 +352,12 @@ export class TaskService {
       taskId: taskId
     }
 
-    return this.http.post<any>(this.baseUrl + "/TaskMember/updateResponsibleAssignee", update)
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    return this.http.post<any>(this.baseUrl + "/TaskMember/updateResponsibleAssignee", update, {headers: headers})
   }
 
 

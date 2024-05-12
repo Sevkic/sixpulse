@@ -33,7 +33,7 @@ namespace project_api.Repository
         public void SaveAttachment(Attachment attachment)
         {
             _context.Attachments.Add(attachment);
-            _context.SaveChanges();
+            _context.SaveChangesAsync();
         }
 
         public List<Attachment> GetAttachmentsForEntity(long entityId, EntityAttachmentType type)

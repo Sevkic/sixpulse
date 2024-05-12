@@ -278,7 +278,7 @@ export class TaskDetailsComponent implements OnInit{
   deleteTodo(todoId: number, taskId: number | undefined): void {
     if (taskId !== undefined)
     {
-      this.taskService.deleteTodo(todoId, taskId).subscribe(
+      this.taskService.deleteTodo(taskId, todoId).subscribe(
         {
         next: (response) => {
           this.taskService.getTaskTodos(this.taskId).subscribe(

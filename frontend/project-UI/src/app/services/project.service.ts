@@ -94,7 +94,7 @@ export class ProjectService {
       'Authorization': `Bearer ${token}`
     });
 
-    return this.http.delete(this.url + "/ProjectTask/project/" + projectId + "/status/" + statusId + "/delete", { headers });
+    return this.http.put(this.url + "/ProjectTask/project/" + projectId + "/status/" + statusId + "/delete", null, { headers });
   }
 
   // http://localhost:5002/api/Project/User/filter?UserId=1
