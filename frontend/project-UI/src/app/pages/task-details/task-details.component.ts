@@ -1,6 +1,6 @@
 import { Component, OnInit, inject, numberAttribute } from '@angular/core';
 import { TaskService } from '../../services/task.service';
-import { Attachment, ITaskStatus, ITodo, Task, TaskDto, TaskMember } from '../../models/task.model';
+import { Attachment, ITaskStatus, ITaskStatusFull, ITodo, Task, TaskDto, TaskMember } from '../../models/task.model';
 import { ActivatedRoute } from '@angular/router';
 import { formatDate } from '@angular/common';
 import { LoadingService } from '../../services/loading.service';
@@ -16,7 +16,11 @@ import { AddBlockingTaskDialogComponent } from '../../components/dialogs/add-blo
 import { AddLinkedTaskDialogComponent } from '../../components/dialogs/add-linked-task-dialog/add-linked-task-dialog.component';
 import { FileSystemDirectoryEntry, FileSystemFileEntry, NgxFileDropEntry } from 'ngx-file-drop';
 import { EditTaskDialogComponent } from '../../components/dialogs/edit-task-dialog/edit-task-dialog.component';
+import { AccordionModule } from 'primeng/accordion';
+
 import { first, last } from 'rxjs';
+import { IMainProject, Project } from '../../models/project.model';
+import { ConfirmDeleteDialogComponent } from '../../components/dialogs/confirm-delete-dialog/confirm-delete-dialog.component';
 
 interface Assignee {
   userId: number;
@@ -26,6 +30,21 @@ interface Assignee {
   profilePhotoPath: string;
 }
 
+export enum TYPE {
+  FINISH_TO_START = 1,
+  FINISH_TO_FINISH = 2,
+  START_TO_START = 3,
+  START_TO_FINISH = 4
+}
+
+export interface Link{
+  taskId : number,
+  startTime : Date,
+  endTime : Date,
+  description : string,
+  name : string,
+  type : TYPE
+}
 
 @Component({
   selector: 'app-task-details',
@@ -45,20 +64,34 @@ export class TaskDetailsComponent implements OnInit{
   public todos: ITodo[] = [];
   public priority : number | undefined;
   public attachments : Attachment[] = [];
-  public taskStatus: ITaskStatus[] = [];
-  public status: ITaskStatus = {id: 0, name: ""};
+  public taskStatus: ITaskStatusFull[] = [];
+  public status: ITaskStatusFull = {projectTaskStatusId: 0, name: "", projectId: 0, color: '#ffffff', deleted: false};
 
   public BlockingTasks: TaskDto[] = [];
   public BlockingBy: TaskDto[] = [];
   public LinkedTasks: TaskDto[] = [];
+
+  public SecondStartToStart : Link[] = [];
+  public SecondFinishToFinish : Link[] = [];
+  public SecondStartToFinish : Link[] = [];
+  public SecondFinishToStart : Link[] = [];
+
+  public FirstStartToStart : Link[] = [];
+  public FirstFinishToFinish : Link[] = [];
+  public FirstStartToFinish : Link[] = [];
+  public FirstFinishToStart : Link[] = [];
   
+  public FirstLinks : Link[] = [];
+  public SecondLinks : Link[] = [];
+  
+  public mainProject: IMainProject = {id: 0, name: ""};
 
   constructor(private route: ActivatedRoute, public dialog: MatDialog,private loadingService : LoadingService,private toastr: ToastrService)
   {}
 
   public ngOnInit()
   {
-     this.loadingService.showLoader();
+    this.loadingService.showLoader();
 
     this.taskId = Number(this.route.snapshot.paramMap.get('id'));
 
@@ -70,7 +103,7 @@ export class TaskDetailsComponent implements OnInit{
               {
                 next: (taskStatuses) => {
                   this.taskStatus = taskStatuses;
-                  this.status = this.taskStatus[this.taskStatus.findIndex(s => s.id === this.task!.statusId)];
+                  this.status = this.taskStatus[this.taskStatus.findIndex(s => s.projectTaskStatusId === this.task!.statusId)];
                   console.log("taskStatus: ", taskStatuses);
                   console.log("status: ", this.status);
                 },
@@ -135,10 +168,27 @@ export class TaskDetailsComponent implements OnInit{
       }
     );
 
-    this.taskService.getBlockedByTasks(this.taskId).subscribe(
+    this.taskService.getSecondsLinks(this.taskId).subscribe(
       {
-        next: (tasks) => {
-          this.BlockingBy = tasks;
+        next: (links) => {
+          this.SecondStartToStart = links.filter((link) => link.type == TYPE.START_TO_START)
+          this.SecondFinishToFinish = links.filter((link) => link.type == TYPE.FINISH_TO_FINISH)
+          this.SecondStartToFinish = links.filter((link) => link.type == TYPE.START_TO_FINISH)
+          this.SecondFinishToStart = links.filter((link) => link.type == TYPE.FINISH_TO_START)
+        },
+        error: (response) => {
+          console.log(response);
+        }
+      }
+    );
+    
+    this.taskService.getFirstLinks(this.taskId).subscribe(
+      {
+        next: (links) => {
+          this.FirstStartToStart = links.filter((link) => link.type == TYPE.START_TO_START)
+          this.FirstFinishToFinish = links.filter((link) => link.type == TYPE.FINISH_TO_FINISH)
+          this.FirstStartToFinish = links.filter((link) => link.type == TYPE.START_TO_FINISH)
+          this.FirstFinishToStart = links.filter((link) => link.type == TYPE.FINISH_TO_START)
         },
         error: (response) => {
           console.log(response);
@@ -146,27 +196,19 @@ export class TaskDetailsComponent implements OnInit{
       }
     );
 
-    this.taskService.getBlockingTasks(this.taskId).subscribe(
+    this.taskService.getMainProject(this.taskId).subscribe(
       {
-        next: (tasks) => {
-          this.BlockingTasks = tasks;
-        },
-        error: (response) => {
-          console.log(response);
-        }
-      }
-    );
+        next: (project) => {
+          this.mainProject.id = project.id;
+          this.mainProject.name = project.name;
 
-    this.taskService.getLinkedTasks(this.taskId).subscribe(
-      {
-        next: (tasks) => {
-          this.LinkedTasks = tasks;
+          console.log('MAIN PROJECT: ', this.mainProject);
         },
         error: (response) => {
           console.log(response);
         }
       }
-    );
+    )
   }
 
   ChangeTaskPriority(taskId: number | undefined, new_priority: number): void {
@@ -195,7 +237,7 @@ export class TaskDetailsComponent implements OnInit{
       this.taskService.setTaskStatus(this.taskId, newStatusId).subscribe({
         next: (response) => {
           this.task!.statusId = newStatusId;
-          this.status = this.taskStatus[this.taskStatus.findIndex(s => s.id === newStatusId)];
+          this.status = this.taskStatus[this.taskStatus.findIndex(s => s.projectTaskStatusId === newStatusId)];
           this.toastr.success('Succesfully changed status for task');
         },
         error: (err) => 
@@ -235,30 +277,46 @@ export class TaskDetailsComponent implements OnInit{
   }
 
   deleteTodo(todoId: number, taskId: number | undefined): void {
-    if (taskId !== undefined)
-    {
-      this.taskService.deleteTodo(todoId, taskId).subscribe(
+    let item = this.todos.find(a => a.id == todoId);
+
+    const dialogRef = this.dialog.open(ConfirmDeleteDialogComponent, {
+      data: { 
+        header: "Delete to-do", 
+        content: "Permanently delete to-do '"
+        + item?.description + 
+        "'? This action cannot be undone." }
+    });
+
+    dialogRef.afterClosed().subscribe(confirm => {
+      console.log(confirm);
+      if(confirm)
+      {
+        if (taskId !== undefined)
         {
-        next: (response) => {
-          this.taskService.getTaskTodos(this.taskId).subscribe(
+          this.taskService.deleteTodo(todoId, taskId).subscribe(
             {
-              next: (todos) => {
-                this.todos = todos;
-              },
-              error: (response) => {
-                console.log(response);
-              }
+            next: (response) => {
+              this.taskService.getTaskTodos(this.taskId).subscribe(
+                {
+                  next: (todos) => {
+                    this.todos = todos;
+                  },
+                  error: (response) => {
+                    console.log(response);
+                  }
+                }
+              );
+              this.toastr.success('Succesfully deleted todo');
+            },
+            error: (err) => 
+            {
+              this.toastr.error('Unsuccesfully deleted todo');
+              console.error('Error occurred while deleting todo:', err);
             }
-          );
-          this.toastr.success('Succesfully deleted todo');
-        },
-        error: (err) => 
-        {
-          this.toastr.error('Unsuccesfully deleted todo');
-          console.error('Error occurred while deleting todo:', err);
+          });
         }
-      });
-    }
+      }
+    });
   }
 
   openAddTodoDialog(): void {
@@ -339,7 +397,17 @@ export class TaskDetailsComponent implements OnInit{
                       this.taskService.getMembersOfTask(this.taskId).subscribe(
                         {
                           next: (members) => {
-                            this.members = members;
+                            if(this.members.length == 0)
+                            {
+                              this.members = members;
+                              this.setResponsibleMember(this.members[0].userId + '');
+                            }
+                            else
+                            {
+                              this.members = members;
+                            }
+                            
+                            this.loadingService.hideLoader();
                           },
                           error: (response) => {
                             console.log(response);
@@ -371,270 +439,247 @@ export class TaskDetailsComponent implements OnInit{
 
   deleteMemberFromTask(memberId : number)
   {
-    this.taskService.removeMemberFromTask(memberId, this.taskId).subscribe(
-      {
-      next: (response) => {
-        this.taskService.getMembersOfTask(this.taskId).subscribe(
-          {
-            next: (member) => {
-              this.members = member;
-            },
-            error: (response) => {
-              console.log(response);
-            }
-          }
-        );
-        this.toastr.success('User Succesfully removed from task');
-      },
-      error: (err) => 
-      {
-        this.toastr.error('User unsuccesfully removed from task');
-        console.error('Error occurred while deleting todo:', err);
-      }
+    let member = this.members.find(m => m.userId == memberId);
+
+    const dialogRef = this.dialog.open(ConfirmDeleteDialogComponent, {
+      data: { 
+        header: "Delete assignee", 
+        content: "Delete assignee "
+        + member?.firstName + ' ' + member?.lastName + 
+        " from this task?" }
     });
-  }
 
-  deleteTaskFromBlockingBy(BlockingByTaskId : number)
-  {
-    this.taskService.unblockTask(BlockingByTaskId, this.taskId).subscribe(
+    dialogRef.afterClosed().subscribe(confirm => {
+      console.log(confirm);
+      if(confirm)
       {
-      next: (response) => {
-        this.taskService.getBlockedByTasks(this.taskId).subscribe(
+        this.taskService.removeMemberFromTask(memberId, this.taskId).subscribe(
           {
-            next: (tasks) => {
-              this.BlockingBy = tasks;
-            },
-            error: (response) => {
-              console.log(response);
-            }
-          }
-        );
-        this.toastr.success('Task Succesfully removed from blocking by');
-      },
-      error: (err) => 
-      {
-        this.toastr.error('Task unsuccesfully removed from blocking by');
-        console.error('Error occurred while deleting blocked by tasks:', err);
-      }
-    });
-  }
-
-  deleteTaskFromBlocking(blockingTaskId : number)
-  {
-    this.taskService.unblockTask(this.taskId,blockingTaskId).subscribe(
-      {
-      next: (response) => {
-        this.taskService.getBlockingTasks(this.taskId).subscribe(
-          {
-            next: (tasks) => {
-              this.BlockingTasks = tasks;
-            },
-            error: (response) => {
-              console.log(response);
-            }
-          }
-        );
-        this.toastr.success('Task Succesfully removed from blocking');
-      },
-      error: (err) => 
-      {
-        this.toastr.error('Task unsuccesfully removed from blocking');
-        console.error('Error occurred while deleting blocking task:', err);
-      }
-    });
-  }
-
-  deleteTaskFromLinked(LinkedTaskId : number)
-  {
-    this.taskService.unlinkTask(this.taskId, LinkedTaskId).subscribe(
-      {
-      next: (response) => {
-        this.taskService.getLinkedTasks(this.taskId).subscribe(
-          {
-            next: (tasks) => {
-              this.LinkedTasks = tasks;
-            },
-            error: (response) => {
-              console.log(response);
-            }
-          }
-        );
-        this.toastr.success('Task Succesfully removed from linked tasks');
-      },
-      error: (err) => 
-      {
-        this.toastr.error('Task unsuccesfully removed from linked tasks');
-        console.error('Error occurred while deleting linked tasks:', err);
-      }
-    });
-  }
-
-  openAddTaskToBlockedByDialog(): void {
-    let possible_tasks: TaskDto[] = [];
-    if (this.task !== undefined)
-    {
-      this.projectService.getAllTasksForProject(this.task.projectId).subscribe(
-        {
-        next: (response) => {
-         
-          // uzeti samo u obzir koji ni nisu u nizu blocked by
-          possible_tasks = response.filter(task => !this.BlockingBy.some(blockedTask => blockedTask.taskId === task.taskId));
-          // Izbacite trenutni zadatak iz liste
-          possible_tasks = possible_tasks.filter(task => task.taskId !== this.taskId);
-
-
-          const dialogRef = this.dialog.open(AddBlockedByTaskDialogComponent, {
-            data: { possible_tasks: possible_tasks, toBeBlocked : this.taskId }
-          });
-          
-          dialogRef.afterClosed().subscribe(addedTasks => { 
-            console.log("BLOCKED BY TASK IDS FROM DIALOG: ", addedTasks);
-            if(addedTasks)
-            {
-              addedTasks.forEach((taskId: number, index: number) =>
+          next: (response) => {
+            
+            this.taskService.getMembersOfTask(this.taskId).subscribe(
               {
-                this.taskService.blockTask(taskId, this.taskId).subscribe({
-                  next: (response: any) => {
-                    if(index == addedTasks.length - 1)
+                next: (member) => {
+                  this.members = member;
+                  if(memberId == this.task?.responsibleId)
+                  {
+                    if(this.members.length > 1)
                     {
-                      this.toastr.success('Successfully added blocked by tasks');
-                      console.log("KRAJ NIZA ADDED TASKS");
-
-                      this.taskService.getBlockedByTasks(this.taskId).subscribe(
-                        {
-                          next: (tasks) => {
-                            this.BlockingBy = tasks;
-                          },
-                          error: (response) => {
-                            console.log(response);
-                          }
-                        }
-                      );
+                      this.setResponsibleMember(this.members[0].userId+'');
                     }
-                  },
-                  error: (error) => {
-                    this.toastr.error('Failed to add blocked by task');
-                    console.error('Error occurred while adding blocked by task:', error);
+                    else
+                    {
+                      //this.setResponsibleMember(null+'');
+                    }
                   }
-                });
-              })
-            }
-            else
-            {
-              console.log("NO NEW BLOCKING TASKS");
-            }
-          });
+                },
+                error: (response) => {
+                  console.log(response);
+                }
+              }
+            );
+            this.toastr.success('User Succesfully removed from task');
+          },
+          error: (err) => 
+          {
+            this.toastr.error('User unsuccesfully removed from task');
+            console.error('Error occurred while deleting todo:', err);
+          }
+        });
+      }
+    });
 
-        },
-        error: (err) => 
-        {
-          console.error('Error occurred while fetching all tasks for project id:', err);
-        }
-      });
+    
+  }
+
+  deleteFirstLink(taskId : number, type: TYPE)
+  {
+    let item: Link;
+
+    switch(type)
+    {
+      case TYPE.FINISH_TO_FINISH:
+        item = this.FirstFinishToFinish.find(l => l.taskId == taskId)!;
+        break;
+      case TYPE.FINISH_TO_START:
+        item = this.FirstFinishToStart.find(l => l.taskId == taskId)!;
+        break;
+      case TYPE.START_TO_FINISH:
+        item = this.FirstStartToFinish.find(l => l.taskId == taskId)!;
+        break;
+      case TYPE.START_TO_START:
+        item = this.FirstStartToStart.find(l => l.taskId == taskId)!;
+        break;
     }
 
-  }
+    const dialogRef = this.dialog.open(ConfirmDeleteDialogComponent, {
+      data: { 
+        header: "Delete link", 
+        content: "Permanently delete link with task '"
+        + item.name + 
+        "'? This action cannot be undone." }
+    });
 
-  openAddTaskToBlockDialog(): void {
-    let possible_tasks: TaskDto[] = [];
-    if (this.task !== undefined)
-    {
-      this.projectService.getAllTasksForProject(this.task.projectId).subscribe(
-        {
-        next: (response) => {
-         
-          // uzeti samo u obzir koji ni nisu u nizu blocking
-          possible_tasks = response.filter(task => !this.BlockingTasks.some(blockingTask => blockingTask.taskId === task.taskId));
-          // Izbacite trenutni zadatak iz liste
-          possible_tasks = possible_tasks.filter(task => task.taskId !== this.taskId);
-
-
-          const dialogRef = this.dialog.open(AddBlockingTaskDialogComponent, {
-            data: { possible_tasks: possible_tasks }
-          });
-          
-          dialogRef.afterClosed().subscribe(addedTasks => { 
-            console.log("BLOCKING TASK IDS FROM DIALOG: ", addedTasks);
-            if(addedTasks)
-            {
-              addedTasks.forEach((taskId: number, index: number) =>
+    dialogRef.afterClosed().subscribe(confirm => {
+      console.log(confirm);
+      if(confirm)
+      {
+        this.taskService.removeLinkBetweenTasks(this.taskId, taskId).subscribe(
+          {
+          next: (response) => {
+            this.taskService.getFirstLinks(this.taskId).subscribe(
               {
-                this.taskService.blockTask(this.taskId, taskId).subscribe({
-                  next: (response: any) => {
-                    if(index == addedTasks.length - 1)
-                    {
-                      this.toastr.success('Successfully added blocking tasks');
-                      console.log("KRAJ NIZA ADDED TASKS");
-
-                      this.taskService.getBlockingTasks(this.taskId).subscribe(
-                        {
-                          next: (tasks) => {
-                            this.BlockingTasks = tasks;
-                          },
-                          error: (response) => {
-                            console.log(response);
-                          }
-                        }
-                      );
-                    }
-                  },
-                  error: (error) => {
-                    this.toastr.error('Failed to add blocking task');
-                    console.error('Error occurred while adding blocking task:', error);
-                  }
-                });
-              })
-            }
-            else
-            {
-              console.log("NO NEW BLOCKING TASKS");
-            }
-          });
-
-        },
-        error: (err) => 
-        {
-          console.error('Error occurred while fetching all tasks to blocking:', err);
-        }
-      });
-    }
+                next: (links) => {
+                    this.FirstStartToStart = links.filter((link) => link.type == TYPE.START_TO_START)
+                    this.FirstFinishToFinish = links.filter((link) => link.type == TYPE.FINISH_TO_FINISH)
+                    this.FirstStartToFinish = links.filter((link) => link.type == TYPE.START_TO_FINISH)
+                    this.FirstFinishToStart = links.filter((link) => link.type == TYPE.FINISH_TO_START)
+                },
+                error: (response) => {
+                  console.log(response);
+                }
+              }
+            );
+            this.toastr.success('Link Succesfully removed! by');
+          },
+          error: (err) => 
+          {
+            this.toastr.error('Link unsuccesfully removed!');
+            console.error('Error occurred while deleting link:', err);
+          }
+        });
+      }
+    });
   }
 
-  openAddTaskToLinkDialog(): void {
+  deleteSecondLink(taskId : number, type: TYPE)
+  {
+    let item: Link;
+
+    switch(type)
+    {
+      case TYPE.FINISH_TO_FINISH:
+        item = this.SecondFinishToFinish.find(l => l.taskId == taskId)!;
+        break;
+      case TYPE.FINISH_TO_START:
+        item = this.SecondFinishToStart.find(l => l.taskId == taskId)!;
+        break;
+      case TYPE.START_TO_FINISH:
+        item = this.SecondStartToFinish.find(l => l.taskId == taskId)!;
+        break;
+      case TYPE.START_TO_START:
+        item = this.SecondStartToStart.find(l => l.taskId == taskId)!;
+        break;
+    }
+
+    const dialogRef = this.dialog.open(ConfirmDeleteDialogComponent, {
+      data: { 
+        header: "Delete link", 
+        content: "Permanently delete link with task '"
+        + item.name + 
+        "'? This action cannot be undone." }
+    });
+
+    dialogRef.afterClosed().subscribe(confirm => {
+      console.log(confirm);
+      if(confirm)
+      {
+        this.taskService.removeLinkBetweenTasks(taskId, this.taskId).subscribe(
+          {
+          next: (response) => {
+            this.taskService.getSecondsLinks(this.taskId).subscribe(
+              {
+                next: (links) => {
+                    this.SecondStartToStart = links.filter((link) => link.type == TYPE.START_TO_START)
+                    this.SecondFinishToFinish = links.filter((link) => link.type == TYPE.FINISH_TO_FINISH)
+                    this.SecondStartToFinish = links.filter((link) => link.type == TYPE.START_TO_FINISH)
+                    this.SecondFinishToStart = links.filter((link) => link.type == TYPE.FINISH_TO_START)
+                },
+                error: (response) => {
+                  console.log(response);
+                }
+              }
+            );
+            this.toastr.success('Link Succesfully removed! by');
+          },
+          error: (err) => 
+          {
+            this.toastr.error('Link unsuccesfully removed!');
+            console.error('Error occurred while deleting link:', err);
+          }
+        });
+      }
+    });
+  }
+
+  // TRUE = FIRST LINK ------ FALSE - SECOND LINK
+  openAddTaskToLinkDialog(type : TYPE, flag : boolean): void {
     let possible_tasks: TaskDto[] = [];
     if (this.task !== undefined)
     {
       this.projectService.getAllTasksForProject(this.task.projectId).subscribe(
         {
         next: (response) => {
-         
           // uzeti samo u obzir koji ni nisu u nizu linked
-          possible_tasks = response.filter(task => !this.LinkedTasks.some(linkedTask => linkedTask.taskId === task.taskId));
+          possible_tasks = response.filter(task => 
+          !this.SecondStartToStart.some(link => link.taskId == task.taskId) &&
+          !this.SecondFinishToFinish.some(link => link.taskId == task.taskId) &&
+          !this.SecondStartToFinish.some(link => link.taskId == task.taskId) &&
+          !this.SecondFinishToStart.some(link => link.taskId == task.taskId) &&
+          !this.FirstStartToStart.some(link => link.taskId == task.taskId) &&
+          !this.FirstFinishToFinish.some(link => link.taskId == task.taskId) &&
+          !this.FirstStartToFinish.some(link => link.taskId == task.taskId) &&
+          !this.FirstFinishToStart.some(link => link.taskId == task.taskId)
+          )
+
           // Izbacite trenutni zadatak iz liste
           possible_tasks = possible_tasks.filter(task => task.taskId !== this.taskId);
-
 
           const dialogRef = this.dialog.open(AddLinkedTaskDialogComponent, {
             data: { possible_tasks: possible_tasks }
           });
           
           dialogRef.afterClosed().subscribe(addedTasks => { 
-            console.log("LINKED TASK IDS FROM DIALOG: ", addedTasks);
             if(addedTasks)
             {
               addedTasks.forEach((taskId: number, index: number) =>
               {
-                this.taskService.linkTask(this.taskId, taskId).subscribe({
+                var firstId = taskId
+                var secondId = this.taskId
+                
+                if(flag)
+                {
+                  firstId = this.taskId
+                  secondId = taskId
+                }
+
+                this.taskService.makeLinkBetweenTasks(firstId,secondId,type).subscribe({
                   next: (response: any) => {
                     if(index == addedTasks.length - 1)
                     {
-                      this.toastr.success('Successfully added linked tasks');
+                      this.toastr.success('Successfully added dependency');
                       console.log("KRAJ NIZA ADDED TASKS");
 
-                      this.taskService.getLinkedTasks(this.taskId).subscribe(
+                      this.taskService.getSecondsLinks(this.taskId).subscribe(
                         {
-                          next: (tasks) => {
-                            this.LinkedTasks = tasks;
+                          next: (links) => {
+                            this.SecondStartToStart = links.filter((link) => link.type == TYPE.START_TO_START)
+                            this.SecondFinishToFinish = links.filter((link) => link.type == TYPE.FINISH_TO_FINISH)
+                            this.SecondStartToFinish = links.filter((link) => link.type == TYPE.START_TO_FINISH)
+                            this.SecondFinishToStart = links.filter((link) => link.type == TYPE.FINISH_TO_START)
+                          },
+                          error: (response) => {
+                            console.log(response);
+                          }
+                        }
+                      );
+                      this.taskService.getFirstLinks(this.taskId).subscribe(
+                        {
+                          next: (links) => {
+                            this.FirstStartToStart = links.filter((link) => link.type == TYPE.START_TO_START)
+                            this.FirstFinishToFinish = links.filter((link) => link.type == TYPE.FINISH_TO_FINISH)
+                            this.FirstStartToFinish = links.filter((link) => link.type == TYPE.START_TO_FINISH)
+                            this.FirstFinishToStart = links.filter((link) => link.type == TYPE.FINISH_TO_START)
                           },
                           error: (response) => {
                             console.log(response);
@@ -725,21 +770,39 @@ export class TaskDetailsComponent implements OnInit{
 
   public removeFile(attachmentId : number)
   {
-    console.log(attachmentId)
-     this.taskService.deleteAttachment(attachmentId).subscribe(
-      response => {
-        this.toastr.success('File succesfully deleted');
-        this.taskService.getAllFilesForTask(this.taskId).subscribe(
-          {
-            next: (files) => {
-              this.attachments = files;
-            },
-            error: (response) => {
-              console.log(response);
-            }
+    let item = this.attachments.find(a => a.attachmentId == attachmentId);
+
+    const dialogRef = this.dialog.open(ConfirmDeleteDialogComponent, {
+      data: { 
+        header: "Delete attachment", 
+        content: "Permanently delete attachment '"
+        + item?.url.substring(item.url.lastIndexOf('\\') + 1) + 
+        "'? This action cannot be undone." }
+    });
+
+    dialogRef.afterClosed().subscribe(confirm => {
+      console.log(confirm);
+      if(confirm)
+      {
+        console.log(attachmentId)
+        this.taskService.deleteAttachment(attachmentId).subscribe(
+          response => {
+            this.toastr.success('File succesfully deleted');
+            this.taskService.getAllFilesForTask(this.taskId).subscribe(
+              {
+                next: (files) => {
+                  this.attachments = files;
+                },
+                error: (response) => {
+                  console.log(response);
+                }
+              }
+            );
           }
-        );
-      })
+        )
+      }
+    });
+    
   }
 
   openFileInNewTab(id: number) {
@@ -836,6 +899,7 @@ export class TaskDetailsComponent implements OnInit{
         next: (response) => {
           console.log("Successful update of responsible assignee!!!");
           this.task!.responsibleId = userId;
+          this.members = this.members.slice();
         },
         error: (response) => {
           console.log("Unsuccessful update of responsible assignee.");

@@ -4,7 +4,7 @@ import { ProjectService } from '../../services/project.service';
 import { Project, ProjectStatus } from '../../models/project.model';
 import { ActivatedRoute } from '@angular/router';
 import { Member } from '../../models/member.model';
-import { Attachment, ITaskStatus } from '../../models/task.model';
+import { Attachment, IProjectTaskStatus, ITaskStatus, ITaskStatusFull } from '../../models/task.model';
 import { Dialog, DialogConfig } from '@angular/cdk/dialog';
 import { InviteMemberDialogComponent } from '../../components/invite-member-dialog/invite-member-dialog.component';
 import { AddProjectTaskStatusDialogComponent } from '../../components/add-project-task-status-dialog/add-project-task-status-dialog.component';
@@ -13,6 +13,11 @@ import { response } from 'express';
 import { ToastrService } from 'ngx-toastr';
 import { UserService } from '../../services/user.service';
 import { MatDialog } from '@angular/material/dialog';
+import { LoadingService } from '../../services/loading.service';
+import { formatDate } from '@angular/common';
+import { Sort } from '@angular/material/sort';
+import { EditProjectTaskStatusDialogComponent } from '../../components/dialogs/edit-project-task-status-dialog/edit-project-task-status-dialog.component';
+import { ConfirmDeleteDialogComponent } from '../../components/dialogs/confirm-delete-dialog/confirm-delete-dialog.component';
 
 @Component({
   selector: 'app-project-details',
@@ -29,14 +34,16 @@ export class ProjectDetailsComponent implements OnInit {
   public projectStatusColor: string = "";
   public allProjectStatus: ProjectStatus[] = [];
   public members: Member[] = [];
-  public taskStatus: ITaskStatus[] = [];
+  public taskStatus: ITaskStatusFull[] = [];
   public attachments : Attachment[] = [];
+  sortedData: Member[] = [];
 
-  constructor(private route: ActivatedRoute, public matDialog: MatDialog, public dialog: Dialog, private toastr: ToastrService)
+  constructor(private route: ActivatedRoute, public matDialog: MatDialog, public dialog: Dialog, private toastr: ToastrService, private loadingService: LoadingService)
   {}
 
   public ngOnInit()
   {
+    this.loadingService.showLoader();
     this.projectId = Number(this.route.snapshot.paramMap.get('id'));
     console.log("Projekat: ", this.route.snapshot.paramMap.get('id'));
     this.projectService.getProjectById(this.projectId).subscribe(
@@ -72,6 +79,8 @@ export class ProjectDetailsComponent implements OnInit {
             {
               next: (members) => {
                 this.members = members;
+                this.sortedData = this.members.slice();
+                this.loadingService.hideLoader();
               },
               error: (response) => {
                 console.log(response);
@@ -120,6 +129,7 @@ export class ProjectDetailsComponent implements OnInit {
       {
         next: (project) => {
           this.project = project;
+          this.loadingService.hideLoader();
         },
         error: (response) => {
           console.log(response);
@@ -169,11 +179,11 @@ export class ProjectDetailsComponent implements OnInit {
           }
         );
 
-        this.toastr.success('File succesfully uploaded');
+        this.toastr.success('File succesfully uploaded!');
       },
       error: (response) => {
-        console.error('File succesfully uploaded', response);
-        this.toastr.error('File succesfully uploaded');
+        console.error('File was not uploaded!', response);
+        this.toastr.error('File was not uploaded!');
       }
     });
   }
@@ -190,21 +200,41 @@ export class ProjectDetailsComponent implements OnInit {
 
   public removeFile(attachmentId : number)
   {
-    console.log(attachmentId)
-    this.projectService.deleteAttachment(attachmentId).subscribe(
-    {
-      next: (response) => {
-        this.toastr.success('File succesfully deleted');
-        this.projectService.getAllFilesForProject(this.projectId).subscribe(
-          {
-            next: (files) => {
-              this.attachments = files;
-            },
-            error: (response) => {
-              console.log(response);
-            }
+    let item = this.attachments.find(a => a.attachmentId == attachmentId);
+
+    const dialogRef = this.matDialog.open(ConfirmDeleteDialogComponent, {
+      data: { 
+        header: "Delete attachment", 
+        content: "Permanently delete attachment '"
+        + item?.url.substring(item.url.lastIndexOf('\\') + 1) + 
+        "'? This action cannot be undone." }
+    });
+
+    dialogRef.afterClosed().subscribe(confirm => {
+      console.log(confirm);
+      if(confirm)
+      {
+        console.log(attachmentId)
+        this.projectService.deleteAttachment(attachmentId).subscribe(
+        {
+          next: (response) => {
+            this.toastr.success('File succesfully deleted!');
+            this.projectService.getAllFilesForProject(this.projectId).subscribe(
+              {
+                next: (files) => {
+                  this.attachments = files;
+                },
+                error: (response) => {
+                  console.log(response);
+                }
+              }
+            );
+          },
+          error: (response) => {
+            console.log(response);
+            this.toastr.error('File was not deleted!');
           }
-        );
+        });
       }
     });
   }
@@ -232,6 +262,7 @@ export class ProjectDetailsComponent implements OnInit {
                   this.status = status;
                   console.log(this.status);
                   this.styleStatus();
+                  this.toastr.success("You've successfully updated project status!");
                 },
                 error: (response) => {
                   console.log(response);
@@ -242,6 +273,7 @@ export class ProjectDetailsComponent implements OnInit {
           },
           error: () => {
             console.log("GRESKA - change project status");
+            this.toastr.error('Something went wrong! We were unable to update project status!');
           }
         }
       );
@@ -268,16 +300,32 @@ export class ProjectDetailsComponent implements OnInit {
 
   public removeProjectTaskStatus(statusId: number)
   {
-    this.projectService.removeProjectTaskStatus(this.projectId, statusId).subscribe(
-    {
-      next: (response) => {
-        console.log(response);
-        this.getProjectTaskStatus();
-      },
-      error: (response) => {
-        console.log(response);
-      }
+    const dialogRef = this.matDialog.open(ConfirmDeleteDialogComponent, {
+      data: { 
+        header: "Delete task status", 
+        content: "Permanently delete task status '"
+        + this.taskStatus.find(t => t.projectTaskStatusId == statusId)?.name + 
+        "'? This action cannot be undone." }
     });
+
+    dialogRef.afterClosed().subscribe(confirm => {
+      console.log(confirm);
+      if(confirm)
+      {
+        this.projectService.removeProjectTaskStatus(this.projectId, statusId).subscribe(
+        {
+          next: (response) => {
+            console.log(response);
+            this.getProjectTaskStatus();
+            this.toastr.success("You've successfully removed task status! :)");
+          },
+          error: (response) => {
+            console.log(response);
+            this.toastr.error('Something went wrong! We were unable to remove task status. :(');
+          }
+        });
+      }
+    })
   }
 
   openInviteDialog(): void 
@@ -312,13 +360,15 @@ export class ProjectDetailsComponent implements OnInit {
 
                     if(index == newMembers.length - 1)
                     {
-                      this.toastr.success('Successfully added member(s) to project');
+                      this.toastr.success("You've successfully added member(s) to the project! :)");
                       console.log("KRAJ NIZA NEW MEMBERES");
 
                       this.projectService.getAllProjectMembers(this.projectId).subscribe(
                         {
                           next: (members) => {
                             this.members = members;
+                            this.sortedData = this.members.slice();
+                            this.loadingService.hideLoader();
                           },
                           error: (response) => {
                             console.log(response);
@@ -328,7 +378,7 @@ export class ProjectDetailsComponent implements OnInit {
                     }
                   },
                   error: (error) => {
-                    this.toastr.error('Failed to user to project');
+                    this.toastr.error('Something went wrong! We were unable to add member(s) to the project. :(');
                     console.error('Error occurred while adding user to project:', error);
                   }
                 });
@@ -361,8 +411,54 @@ export class ProjectDetailsComponent implements OnInit {
     const dialogRef = this.dialog.open<string>(EditProjectDialogComponent, {data: this.project});
 
     dialogRef.closed.subscribe(result => {
+      if(result != undefined)
+      {
+        this.getProject();
+        this.toastr.success("You've successfully edited the project! :)");
+      }
       console.log('The edit dialog was closed');
-      this.getProject();
     });
   }
+
+  formatSpecifiedDate(date: Date | undefined): string {
+    return date ? formatDate(date, 'yyyy-MM-dd', 'en-US') : '';
+  }
+
+  sortData(sort: Sort) {
+    this.sortedData = this.members.slice();
+
+    if (!sort.active || sort.direction === '') {
+      return;
+    }
+
+    this.sortedData.sort((a, b) => {
+      const isAsc = sort.direction === 'asc';
+      switch (sort.active) {
+        case 'name':
+          return compare((a.firstName + a.lastName), (b.firstName + b.lastName), isAsc);
+        case 'role':
+          return compare(a.roleName, b.roleName, isAsc);
+        default:
+          return 0;
+      }
+    });
+  }
+
+  public editProjectTaskStatus(statusId: number)
+  {
+    console.log(this.taskStatus.find(t => t.projectTaskStatusId == statusId));
+    const dialogRef = this.matDialog.open(EditProjectTaskStatusDialogComponent, {data: this.taskStatus.find(t => t.projectTaskStatusId == statusId)});
+
+    dialogRef.afterClosed().subscribe(result => {
+      if(result != undefined)
+      {
+        this.toastr.success("You've successfully edited project task status :)");
+      }
+      console.log('The edit dialog was closed');
+    });
+  }
+}
+
+function compare(a: number | string | Date, b: number | string | Date, isAsc: boolean) {
+  return (a < b ? -1 : 1) * (isAsc ? 1 : -1);
 }

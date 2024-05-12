@@ -804,7 +804,6 @@ namespace project_api.Data
                     {
                         ProjectTaskStatusId = 1,
                         ProjectId = 1,
-                        TaskStatus = _dataContext.TaskStatus.FirstOrDefault(ts => ts.Name == "TO DO"),
                         Name = "TO DO",
                         Color = "#30abdb"
                     },
@@ -812,7 +811,6 @@ namespace project_api.Data
                     {
                         ProjectTaskStatusId = 2,
                         ProjectId = 1,
-                        TaskStatus = _dataContext.TaskStatus.FirstOrDefault(ts => ts.Name == "IN PROGRESS"),
                         Name = "IN PROGRESS",
                         Color = "#ebf21f"
                     },
@@ -820,7 +818,6 @@ namespace project_api.Data
                     {
                         ProjectTaskStatusId = 3,
                         ProjectId = 1,
-                        TaskStatus = _dataContext.TaskStatus.FirstOrDefault(ts => ts.Name == "REVIEW"),
                         Name = "REVIEW",
                         Color = "#f59b33"
                     },
@@ -828,7 +825,6 @@ namespace project_api.Data
                     {
                         ProjectTaskStatusId = 4,
                         ProjectId = 1,
-                        TaskStatus = _dataContext.TaskStatus.FirstOrDefault(ts => ts.Name == "DONE"),
                         Name = "DONE",
                         Color = "#26d42f"
                     },

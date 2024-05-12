@@ -1,4 +1,6 @@
-﻿namespace project_api.dto
+﻿using project_api.Models;
+
+namespace project_api.dto
 {
     public class GanntTaskDto
     {
@@ -7,7 +9,7 @@
         public long start { get; set; }
         public long end { get; set; }
         public string group_id { get; set; }
-        public string?[] links { get; set; }
+        public GanttLink[] links { get; set; }
         public float? progress { get; set; }
     }
 

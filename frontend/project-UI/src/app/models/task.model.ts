@@ -69,6 +69,7 @@ export interface TaskDto {
     responsibleId: number,
     dueTime: number,
     process: number
+    projectTitle : string
 }
 
 export interface ITask {
@@ -115,6 +116,15 @@ export interface ITaskStatus {
     id: number,
     name: string,
     //color: string
+}
+
+export interface ITaskStatusFull
+{
+    projectTaskStatusId: number,
+    projectId: number,
+    name: string,
+    color: string,
+    deleted: boolean
 }
 
 export interface IProjectTaskStatus {

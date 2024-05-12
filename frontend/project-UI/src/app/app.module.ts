@@ -64,7 +64,7 @@ import { DropdownModule } from 'primeng/dropdown';
 import { InviteMemberDialogComponent } from './components/invite-member-dialog/invite-member-dialog.component';
 import { NewProjectComponent } from './pages/new-project/new-project.component';
 import { PaginatorModule } from 'primeng/paginator';
-import { TaskAddedDialogComponent } from './components/task-added-dialog/task-added-dialog.component'; 
+import { TaskAddedDialogComponent } from './components/task-added-dialog/task-added-dialog.component';
 
 import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { ButtonModule } from 'primeng/button';
@@ -75,6 +75,11 @@ import { OverviewComponent } from './pages/overview/overview.component';
 import { ChartComponent } from './components/chart/chart.component';
 import { MatIconModule } from '@angular/material/icon';
 import { MatChipsModule } from '@angular/material/chips';
+import { AddLinkTimelineDialogComponent } from './components/dialogs/add-link-timeline-dialog/add-link-timeline-dialog.component';
+import { DialogModule } from 'primeng/dialog';
+import { ColorPickerModule } from 'primeng/colorpicker';
+import { EditProjectTaskStatusDialogComponent } from './components/dialogs/edit-project-task-status-dialog/edit-project-task-status-dialog.component';
+import { ConfirmDeleteDialogComponent } from './components/dialogs/confirm-delete-dialog/confirm-delete-dialog.component';
 
 @NgModule({
   declarations: [
@@ -112,6 +117,9 @@ import { MatChipsModule } from '@angular/material/chips';
     InviteMemberDialogComponent,
     NewProjectComponent,
     TaskAddedDialogComponent,
+    AddLinkTimelineDialogComponent,
+    EditProjectTaskStatusDialogComponent,
+    ConfirmDeleteDialogComponent,
     OverviewComponent,
     ChartComponent,
   ],
@@ -122,6 +130,8 @@ import { MatChipsModule } from '@angular/material/chips';
     MaterialModule,
     ReactiveFormsModule,
     FormsModule,
+    FontAwesomeModule,
+    HttpClientModule,
     FontAwesomeModule,
     HttpClientModule,
     NgxFileDropModule,
@@ -144,7 +154,9 @@ import { MatChipsModule } from '@angular/material/chips';
     ListboxModule,
     TabViewModule,
     MatIconModule,
-    MatChipsModule
+    MatChipsModule,
+    DialogModule,
+    ColorPickerModule
   ],
   providers: [
     provideClientHydration(),
@@ -156,7 +168,7 @@ import { MatChipsModule } from '@angular/material/chips';
     { provide: MAT_DIALOG_DATA, useValue: {} },
     { provide: DialogRef, useValue: {} },
     AddSubprojectDialogComponent,
-],
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule {

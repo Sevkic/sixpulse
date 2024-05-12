@@ -25,10 +25,9 @@ namespace project_api.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetUserActivities()
+        public async Task<IActionResult> GetUserActivities(string username)
         {
-            UserDetailsDTO userDetailsDTO = _userService.GetUserDetails();
-            User user = _userService.getUserByUsername(userDetailsDTO.Username);
+            User user = _userService.getUserByUsername(username);
 
             var activities = await _userActivityService.GetUserActivityAsync(user.UserId);
 

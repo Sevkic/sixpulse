@@ -168,5 +168,10 @@ namespace project_api.Services
         {
             return _userRepository.numberOfUsers();
         }
+
+        public User getById(long id)
+        {
+            return _userRepository.getById(id);
+        }
     }
 }

@@ -113,6 +113,24 @@ namespace project_api.Migrations
                     b.ToTable("GlobalRole");
                 });
 
+            modelBuilder.Entity("project_api.Models.Link", b =>
+                {
+                    b.Property<long>("FirstTaskId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("SecondTaskId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
+
+                    b.HasKey("FirstTaskId", "SecondTaskId");
+
+                    b.HasIndex("SecondTaskId");
+
+                    b.ToTable("Links");
+                });
+
             modelBuilder.Entity("project_api.Models.LinkedTasks", b =>
                 {
                     b.Property<long>("FirstTaskId")
@@ -536,6 +554,25 @@ namespace project_api.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("project_api.Models.Link", b =>
+                {
+                    b.HasOne("project_api.Models.Task", "FirstTask")
+                        .WithMany("Links")
+                        .HasForeignKey("FirstTaskId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("project_api.Models.Task", "SecondTask")
+                        .WithMany()
+                        .HasForeignKey("SecondTaskId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("FirstTask");
+
+                    b.Navigation("SecondTask");
+                });
+
             modelBuilder.Entity("project_api.Models.LinkedTasks", b =>
                 {
                     b.HasOne("project_api.Models.Task", "FirstTask")
@@ -712,6 +749,8 @@ namespace project_api.Migrations
                     b.Navigation("Comments");
 
                     b.Navigation("LinkedTasks");
+
+                    b.Navigation("Links");
 
                     b.Navigation("Todos");
 

@@ -115,12 +115,13 @@ namespace project_api.Controllers
         }
 
         [HttpPost]
-        [Route("user/{Id:long}/upload")]
-        public void uploadUserFile([FromRoute] long Id, IFormFile file)
+        [Route("user/upload")]
+        public void uploadUserFile(IFormFile file)
         {
-            String path = "..\\..\\..\\..\\Files\\User\\" + Id;
+            long id = userService.getUserByUsername(userService.GetUserDetails().Username).UserId;
+            String path = "..\\..\\..\\..\\Files\\User\\" + id;
 
-            fileService.SaveFile(file, path, Id, Models.EntityAttachmentType.User);
+            fileService.SaveFile(file, path, id, Models.EntityAttachmentType.User);
         }
 
         [HttpPut]

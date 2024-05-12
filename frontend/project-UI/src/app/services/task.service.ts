@@ -4,14 +4,15 @@ import { Task, Priority,Status,Type, ITask, ITodo, TaskMember, TaskDto, Attachme
 import { Observable } from 'rxjs';
 import { first, map } from 'rxjs/operators';
 import { AddTaskToProjectDto } from '../models/addTaskToProjectDto';
-import { Project } from '../models/project.model';
+import { IProject, Project } from '../models/project.model';
+import { Link } from '../pages/task-details/task-details.component';
 
 
 @Injectable({
   providedIn: 'root'
 })
 export class TaskService {
-  private baseUrl = "http://softeng.pmf.kg.ac.rs:10191/api";
+  private baseUrl = "http://localhost:5002/api";
 
   constructor(private http: HttpClient) { }
 
@@ -34,12 +35,12 @@ export class TaskService {
     return this.http.post<any>(this.baseUrl + "/ProjectTask/add",taskDto);
   }
 
-  // https://softeng.pmf.kg.ac.rs:10191/api/TaskMember/3
+  // https://localhost:5002/api/TaskMember/3
   getMembersOfTask(id: number): Observable<TaskMember[]> {
     return this.http.get<TaskMember[]>(this.baseUrl + "/TaskMember/" + id);
   }
 
-  // https://softeng.pmf.kg.ac.rs:10191/api/TaskMember
+  // https://localhost:5002/api/TaskMember
   addMemberToTask(userId: number, taskId: number): Observable<any> {
 
     const body = {
@@ -50,9 +51,7 @@ export class TaskService {
     return this.http.post<any>(this.baseUrl + "/TaskMember/", body);
   }
 
-
-
-  // https://softeng.pmf.kg.ac.rs:10191/api/TaskMember
+  // https://localhost:5002/api/TaskMember
   removeMemberFromTask(userId: number, taskId: number): Observable<any> {
 
     const body = {
@@ -60,32 +59,32 @@ export class TaskService {
       taskId: taskId
     }
 
-    return this.http.delete<any>(`${this.baseUrl}/TaskMember`, { body: body });
+    return this.http.put<any>(`${this.baseUrl}/TaskMember`, body);
   }
 
 
-  // https://softeng.pmf.kg.ac.rs:10191/api/Todos/3
+  // https://localhost:5002/api/Todos/3
   getTaskTodos(id: number): Observable<ITodo[]> {
     return this.http.get<ITodo[]>(this.baseUrl + "/Todos/" + id);
   }
 
-  // https://softeng.pmf.kg.ac.rs:10191/api/Todos/3/todos/1/toggle-status
+  // https://localhost:5002/api/Todos/3/todos/1/toggle-status
   togleTodoStatus(taskId: number, todoId: number): Observable<any> {
     return this.http.put<any>(this.baseUrl + "/Todos/" + todoId + "/todos/" + taskId + "/toggle-status", null);
   }
 
-  // https://softeng.pmf.kg.ac.rs:10191/api/Todos/3/todos
+  // https://localhost:5002/api/Todos/3/todos
   addTodoToTask(taskId: number, description: string): Observable<any> {
     const requestBody = { description: description };
     return this.http.post(this.baseUrl + "/Todos/" + taskId + "/todos", requestBody)
   }
 
-  //https://softeng.pmf.kg.ac.rs:10191/api/Todos/3/todos/2
+  //https://localhost:5002/api/Todos/3/todos/2
   deleteTodo(taskId: number, todoId: number): Observable<any> {
     return this.http.put<any>(this.baseUrl + "/Todos/" + todoId + "/todos/" + taskId, {});
   }
 
-  // https://softeng.pmf.kg.ac.rs:10191/api/Task/tasks/3/priority
+  // https://localhost:5002/api/Task/tasks/3/priority
   getTaskPriority(id: number): Observable<number> {
     return this.http.get<{ priority: number }>(this.baseUrl + "/Task/tasks/" + id + "/priority")
       .pipe(map((response: { priority: number }) => response.priority));
@@ -97,48 +96,81 @@ export class TaskService {
     );
   }
 
-
-  // https://softeng.pmf.kg.ac.rs:10191/api/Task/tasks/3/priority/2/set
+  // https://localhost:5002/api/Task/tasks/3/priority/2/set
   setTaskPriority(taskId: number, priority: number): Observable<any> {
     return this.http.post<any>(this.baseUrl + "/Task/tasks/" + taskId + "/priority/" + priority + "/set", null,);
   }
 
-  // http://softeng.pmf.kg.ac.rs:10191/api/Task/tasks/1/status/2/set
+  // http://localhost:5002/api/Task/tasks/1/status/2/set
   setTaskStatus(taskId: number, new_status: number) : Observable<any>
   {
     return this.http.post<any>(this.baseUrl + "/Task/tasks/" + taskId + "/status/" + new_status + "/set", null);
   }
 
-  // https://softeng.pmf.kg.ac.rs:10191/api/Task/tasks/3/blockedBy
+  //LINKS ON GANTT
+
+  // http://localhost:5002/api/Link/tasks/3/FirstLinks
+  getFirstLinks(taskId : number) : Observable<Link[]>{
+    return this.http.get<Link[]>(this.baseUrl + `/Link/tasks/${taskId}/FirstLinks`)
+  }
+
+  // http://localhost:5002/api/Link/tasks/3/SecondLinks
+  getSecondsLinks(taskId : number) : Observable<Link[]>{
+    return this.http.get<Link[]>(this.baseUrl + `/Link/tasks/${taskId}/SecondLinks`)
+  }
+
+  // http://localhost:5002/api/Link/tasks/createLink
+  makeLinkBetweenTasks(firstTaskId : number, secondTaskId : number, linkType : number) : Observable<any>{
+    const body = {
+      firstTaskId: firstTaskId,
+      secondTaskId: secondTaskId,
+      type: linkType
+    }
+
+    return this.http.post(this.baseUrl + `/Link/tasks/createLink`,body)
+  }
+
+  // http://localhost:5002/api/Link/tasks/deleteLink
+  removeLinkBetweenTasks(firstTaskId : number, secondTaskId : number) : Observable<any>{
+    const data = {
+      firstTaskId: firstTaskId,
+      secondTaskId: secondTaskId
+    }
+
+    return this.http.post(this.baseUrl + `/Link/tasks/deleteLink`,data)
+  }
+
+
+  // https://localhost:5002/api/Task/tasks/3/blockedBy
   getBlockedByTasks(taskId: number): Observable<TaskDto[]> {
     return this.http.get<TaskDto[]>(this.baseUrl + "/Task/tasks/" + taskId + "/blockedBy");
   }
 
-  // https://softeng.pmf.kg.ac.rs:10191/api/Task/tasks/4/blocked
+  // https://localhost:5002/api/Task/tasks/4/blocked
   getBlockingTasks(taskId: number): Observable<TaskDto[]> {
     return this.http.get<TaskDto[]>(this.baseUrl + "/Task/tasks/" + taskId + "/blocked");
   }
 
-  // https://softeng.pmf.kg.ac.rs:10191/api/Task/tasks/3/linked
+  // https://localhost:5002/api/Task/tasks/3/linked
   getLinkedTasks(taskId: number): Observable<TaskDto[]> {
     return this.http.get<TaskDto[]>(this.baseUrl + "/Task/tasks/" + taskId + "/linked");
   }
 
-  //https://softeng.pmf.kg.ac.rs:10191/api/Task/tasks/block
+  //https://localhost:5002/api/Task/tasks/block
   blockTask(fromTaskId: number, toTaskId: number): Observable<any> {
     const body = { fromTaskId: fromTaskId, toTaskId: toTaskId };
 
     return this.http.post<any>(this.baseUrl + "/Task/tasks/block", body);
   }
 
-  // https://softeng.pmf.kg.ac.rs:10191/api/Task/tasks/unblock
+  // https://localhost:5002/api/Task/tasks/unblock
   unblockTask(fromTaskId: number, toTaskId: number): Observable<any> {
     const body = { fromTaskId: fromTaskId, toTaskId: toTaskId };
 
     return this.http.post<any>(this.baseUrl + "/Task/tasks/unblock", body);
   }
 
-  // https://softeng.pmf.kg.ac.rs:10191/api/Task/tasks/link
+  // https://localhost:5002/api/Task/tasks/link
   linkTask(firstTaskId: number, secondTaskid: number): Observable<any> {
 
     const body = {
@@ -159,15 +191,15 @@ export class TaskService {
     return this.http.post<any>(this.baseUrl + "/Task/tasks/delete/link", send)
   }
 
-  // https://softeng.pmf.kg.ac.rs:10191/api/Gantt/Date/Task/{id}
+  // https://localhost:5002/api/Gantt/Date/Task/{id}
   updateTaskDatGantt(taskId : number,start : number,end : number) : Observable<any>
   {
     const body = { start : start, end : end};
 
-    return this.http.put<any>(this.baseUrl + "/Gantt/Date/Task/" + taskId,body);    
+    return this.http.put<any>(this.baseUrl + "/Gantt/Date/Task/" + taskId,body);
   }
 
-  // http://softeng.pmf.kg.ac.rs:10191/api/tasks/${taskId}/upload
+  // http://localhost:5002/api/tasks/${taskId}/upload
   uploadTaskFile(taskId: number, file: File) {
     const formData = new FormData();
     formData.append('file', file);
@@ -175,17 +207,17 @@ export class TaskService {
     return this.http.post(this.baseUrl + "/Task/tasks/" + taskId + "/upload", formData);
   }
 
-  // http://softeng.pmf.kg.ac.rs:10191/api/Task/2/getAllAttachments
+  // http://localhost:5002/api/Task/2/getAllAttachments
   getAllFilesForTask(taskId: number) : Observable<Attachment[]>{
     return this.http.get<Attachment[]>(this.baseUrl + "/Task/" + taskId + "/getAllAttachments");
   }
 
-  // http://softeng.pmf.kg.ac.rs:10191/api/Attachment/3
+  // http://localhost:5002/api/Attachment/3
   openAttachment(AttachmentId: number) : Observable<any>{
     return this.http.get<any>(this.baseUrl + "/Attachment/" + AttachmentId);
   }
 
-   // http://softeng.pmf.kg.ac.rs:10191/api/Attachment/3
+   // http://localhost:5002/api/Attachment/3
     deleteAttachment(AttachmentId: number) : Observable<any>{
     return this.http.put<any>(this.baseUrl + "/Attachment/delete/" + AttachmentId, {});
   }
@@ -218,13 +250,13 @@ export class TaskService {
     });
   }
 
-  //http://softeng.pmf.kg.ac.rs:10191/api/Task/1
+  //http://localhost:5002/api/Task/1
   editTask(taskId: number, taskDetails: ITaskEdit) : Observable<any>
   {
     return this.http.put<any>(this.baseUrl + '/Task/' + taskId, taskDetails);
   }
 
-  // http://softeng.pmf.kg.ac.rs:10191/api/TaskMember/updateResponsibleAssignee
+  // http://localhost:5002/api/TaskMember/updateResponsibleAssignee
   updateResponsibleAssignee(taskId: number, userId: number) : Observable<any>
   {
     const update = {
@@ -247,5 +279,10 @@ export class TaskService {
   getAllTaskForUser(userId: number)
   {
     return this.http.get<ITask[]>(this.baseUrl + "/Task/user/" + userId + "/tasks");
+  }
+
+  getMainProject(taskId: number): Observable<IProject>
+  {
+    return this.http.get<IProject>(this.baseUrl + "/Task/getMainProject/" + taskId);
   }
 }

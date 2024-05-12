@@ -1,0 +1,20 @@
+<div class="modal-content p-4 mb-3" style="width: 400px;">
+    <div class="modal-header text-center">
+      <h3 class="modal-title" style="text-align: center; margin-bottom: 10px;">Choose a dependency</h3>
+    </div>
+    <div class="modal-body">
+      <div class="mb-4">
+        <h6 class="mb-2"><strong>First Task:</strong> {{ firstTask.title }}</h6>
+        <h6 class="mb-2"><strong>Second Task:</strong> {{ secondTask.title }}</h6>
+      </div>
+      <div class="mb-4">
+        <p-dropdown [options]="linkOptions" [(ngModel)]="selectedLinkType" placeholder="Select link type" [appendTo]="'body'"></p-dropdown>
+      </div>
+      <span *ngIf="selectedLinkType" [innerHTML]="getLinkTypeDescription(selectedLinkType)"></span>
+    </div>
+    <div class="modal-footer d-flex justify-content-end">
+      <button type="button" class="btn btn-secondary me-2" (click)="onCancel()">Cancel</button>
+      <button type="button" class="btn btn-primary" (click)="onConfirm()">Confirm</button>
+    </div>
+  </div>
+  

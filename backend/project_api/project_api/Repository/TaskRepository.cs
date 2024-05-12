@@ -8,6 +8,7 @@ using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
 using project_api.Models.DTOs;
 using System.Diagnostics;
+using System.Text;
 
 namespace project_api.Repository
 {
@@ -15,13 +16,23 @@ namespace project_api.Repository
     {
         private readonly DataContext _dataContext;
         private readonly IMapper _mapper;
-        private readonly IProjectService _projectService;
+        private readonly IProjectRepository _projectRepository;
 
-        public TaskRepository(DataContext dataContext, IMapper mapper,IProjectService projectService)
+        public TaskRepository(DataContext dataContext, IMapper mapper, IProjectRepository projectRepository)
         {
             _dataContext = dataContext;
             _mapper = mapper;
-            _projectService = projectService;
+            _projectRepository = projectRepository;
+        }
+
+        public Models.Task GetTaskById(long taskId)
+        {
+            return _dataContext.Tasks.Where(t => t.TaskId == taskId).First();
+        }
+
+        public Models.TaskStatus GetTaskStatusById(long id)
+        {
+            return _dataContext.TaskStatus.Where(ts => ts.Id == id).First();
         }
 
         // TASK FUNCTIONS
@@ -183,11 +194,6 @@ namespace project_api.Repository
 
             var alreadyExist = await _dataContext.UserTasks.FirstOrDefaultAsync(ut => ut.User.UserId == User.UserId && ut.Task.TaskId == Task.TaskId);
 
-            if (alreadyExist != null)
-            {
-                return null;
-            }
-
             // PRAVI GRESKU
             //var projectCheck = await _dataContext.ProjectRole
             //                        .AnyAsync(pr => pr.user.UserId == User.UserId && pr.project.Id == Task.Project.Id);
@@ -197,9 +203,16 @@ namespace project_api.Repository
             //    return null;
             //}
 
-            var UserTask = new UserTask { User = User, Task = Task };
-
-            await _dataContext.UserTasks.AddAsync(UserTask);
+            if (alreadyExist != null && alreadyExist.deleted)
+            {
+                alreadyExist.deleted = false;
+            }
+            else
+            {
+                var UserTask = new UserTask { User = User, Task = Task };
+                await _dataContext.UserTasks.AddAsync(UserTask);
+            }
+            
             await _dataContext.SaveChangesAsync();
 
             return User;
@@ -223,7 +236,7 @@ namespace project_api.Repository
 
         public async Task<List<Models.Task>> GetTasksForProject(long projectId, TaskFilterDto filter)
         {
-            var subProjects = await this._projectService.GetSubprojectsForProject(projectId);
+            var subProjects = await this._projectRepository.getSubprojectsForProject(projectId);
 
             List<long> subProjectIds = subProjects.Select(sp => sp.Id).ToList();
             subProjectIds.Add(projectId);
@@ -601,10 +614,19 @@ namespace project_api.Repository
                 start = new DateTimeOffset(t.StartTime).ToUnixTimeSeconds(),
                 end = new DateTimeOffset(t.EndTime).ToUnixTimeSeconds(),
                 group_id = t.Project.Id.ToString(),
-                //links = t.BlockedTasks.Select(lt => lt.ToTaskId.ToString()).ToArray(),
+                links = t.Links
+                    .Where(link => link.FirstTaskId == t.TaskId)
+                    .Select(link => new GanttLink
+                    {
+                        Type = link.Type,
+                        Link = link.SecondTaskId.ToString(),
+                        Color = GetGanttLinkColor(link.Type)
+                    })
+                    .ToArray(),
                 progress = (float?)(t.Todos.Count(todo => todo.Checked) / (float)t.Todos.Count())
             })
             .ToListAsync();
+
 
             return tasks;
         }
@@ -690,6 +712,68 @@ namespace project_api.Repository
             var taskDtos = _mapper.Map<List<TaskDto>>(tasks);
 
             return taskDtos;
+        }
+
+
+        public static GanttLinkColor GetGanttLinkColor(LinkType type)
+        {
+            return type switch
+            {
+                LinkType.FINISH_TO_START => new GanttLinkColor
+                {
+                    Default = "red",
+                    Active = "salmon"
+                },
+                LinkType.FINISH_TO_FINISH => new GanttLinkColor
+                {
+                    Default = "darkgray",
+                    Active = "lightgrey"
+                },
+                LinkType.START_TO_START => new GanttLinkColor
+                {
+                    Default = "blue",
+                    Active = "lightblue"
+                },
+                LinkType.START_TO_FINISH => new GanttLinkColor
+                {
+                    Default = "green",
+                    Active = "lightgreen"
+                },
+                _ => new GanttLinkColor
+                {
+                    Default = "black",
+                    Active = "black"
+                },
+            };
+        }
+
+
+        // TASK PROJECT
+
+        public async Task<string> getProjectName(long id)
+        {
+            var project = await _dataContext.Project.FirstOrDefaultAsync(p => p.Id == id);
+
+            if (project == null)
+            {
+                return null;
+            }
+
+            return project.name;
+        }
+
+        public async Task<Project> GetMainProject(long id)
+        {
+            //var project = await _dataContext.Project.FirstOrDefaultAsync(p => p.Id == id);
+            var projects = await _dataContext.Project.Where(p => p.Id == id).Include(p => p.parent).ToListAsync();
+
+            if (projects == null || projects.Count == 0)
+                return null;
+
+            if (projects[0].parent == null)
+                return projects[0];
+
+            return projects[0].parent;
         }
     }
 }

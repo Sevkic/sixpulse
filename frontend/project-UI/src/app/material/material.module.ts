@@ -14,6 +14,7 @@ import { provideNativeDateAdapter } from '@angular/material/core';
 import { MatNativeDateModule } from '@angular/material/core';
 import {MatChipsModule} from '@angular/material/chips';
 import {MatTabsModule} from '@angular/material/tabs';
+import {MatSortModule} from '@angular/material/sort';
 
 const MaterialComponents = [
   MatToolbarModule,
@@ -29,7 +30,8 @@ const MaterialComponents = [
   MatDatepickerModule,
   MatNativeDateModule,
   MatChipsModule,
-  MatTabsModule
+  MatTabsModule,
+  MatSortModule
 ];
 
 @NgModule({
