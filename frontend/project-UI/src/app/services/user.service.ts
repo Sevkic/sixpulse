@@ -26,7 +26,7 @@ export class UserService {
     this.http.post(this.urlRegister, {"firstName": firstName, "lastName": lastName, "username": username, "password": password, "email": email, "roleId": 1}).subscribe((result)=>{console.log(result)})
   }
 
-  // http://localhost:5002/api/User/getAllUsers?filterQuery=asd&PageNumber=1&pageSize=1000
+  // https://localhost:44365/api/User/getAllUsers?filterQuery=asd&PageNumber=1&pageSize=1000
   getAllUsers(filterQuery: string = '', pageNumber: number = 1, pageSize: number = 1000): Observable<any> {
     let params = new HttpParams();
     params = params.append('filterQuery', filterQuery);
@@ -36,7 +36,7 @@ export class UserService {
     return this.http.get<any>(`${this.baseUrl}/User/getAllUsers`, { params: params });
   }
 
-  // http://localhost:5002/api/User/NumberOfUsers
+  // https://localhost:44365/api/User/NumberOfUsers
   getNumberOfUsers(): Observable<any> {
 
     return this.http.get<any>(`${this.baseUrl}/User/NumberOfUsers`);
@@ -55,7 +55,7 @@ export class UserService {
     return this.http.get<GlobalRole[]>(this.baseUrl + "/UserRole/globalRoles");
   }
 
-  // http://localhost:5002/api/UserRole/globarRoleTypes
+  // https://localhost:44365/api/UserRole/globarRoleTypes
   GetAllProjectRoles() : Observable<ProjectRole[]>
   {
     return this.http.get<ProjectRole[]>(this.baseUrl + "/UserRole/globarRoleTypes");

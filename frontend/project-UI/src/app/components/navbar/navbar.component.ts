@@ -52,13 +52,13 @@ export class NavbarComponent implements OnInit {
         this.currentUser = userData;
 
         this.hubConnection = new HubConnectionBuilder()
-        .withUrl('http://localhost:5002/notification', { accessTokenFactory: () => userData.username })
+        .withUrl('https://localhost:44365/notification', { accessTokenFactory: () => userData.username })
         .build();
-    
+
         this.hubConnection.start()
           .then(() => console.log("Connection started"))
           .catch((err) => console.log(err));
-    
+
         this.hubConnection.on("Send", (msg) => {
           this.messages.push(msg);
         });

@@ -313,17 +313,12 @@ namespace project_api.Migrations
                     b.Property<long>("ProjectId")
                         .HasColumnType("bigint");
 
-                    b.Property<long?>("TaskStatusId")
-                        .HasColumnType("bigint");
-
                     b.Property<bool>("deleted")
                         .HasColumnType("tinyint(1)");
 
                     b.HasKey("ProjectTaskStatusId");
 
                     b.HasIndex("ProjectId");
-
-                    b.HasIndex("TaskStatusId");
 
                     b.ToTable("ProjectTaskStatus");
                 });
@@ -657,17 +652,13 @@ namespace project_api.Migrations
 
             modelBuilder.Entity("project_api.Models.ProjectTaskStatus", b =>
                 {
-                    b.HasOne("project_api.Models.Project", null)
+                    b.HasOne("project_api.Models.Project", "Project")
                         .WithMany("ProjectTaskStatuses")
                         .HasForeignKey("ProjectId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("project_api.Models.TaskStatus", "TaskStatus")
-                        .WithMany()
-                        .HasForeignKey("TaskStatusId");
-
-                    b.Navigation("TaskStatus");
+                    b.Navigation("Project");
                 });
 
             modelBuilder.Entity("project_api.Models.Task", b =>

@@ -9,8 +9,8 @@ import { Task, TaskBoard } from '../models/task.model';
 })
 export class StatusService {
 
-  private baseUrl = "http://localhost:5002/api"
-  
+  private baseUrl = "https://localhost:44365/api"
+
 
   constructor(private http: HttpClient) { }
 
