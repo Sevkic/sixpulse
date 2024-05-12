@@ -23,10 +23,10 @@ namespace project_api.Repository
             return await activities.ToListAsync();
         }
 
-        public async Task SaveUserActivity(UserActivity userActivity)
+        public void SaveUserActivity(UserActivity userActivity)
         {
             _dataContext.UsersActivity.Add(userActivity);
-            await _dataContext.SaveChangesAsync();
+            _dataContext.SaveChanges();
         }
     }
 }
