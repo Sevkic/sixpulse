@@ -7,8 +7,8 @@ import { InputTextModule } from 'primeng/inputtext';
 import { error } from 'console';
 import { response } from 'express';
 import { LoadingService } from '../../services/loading.service';
-
-
+import { Sort } from '@angular/material/sort';
+import { formatDate } from '@angular/common';
 
 interface Status{
   id : number,
@@ -29,6 +29,7 @@ export class ProjectsComponent implements OnInit {
   searchTerm: string = ''; // Tekst pretrage
   activeIndex: number[] = [];
   refresh: number = 1;
+  sortedData: IStatusProject[] = [];
 
   constructor(private projectService: ProjectService, private loadingService : LoadingService){}
 
@@ -38,17 +39,22 @@ export class ProjectsComponent implements OnInit {
       {
         next: (projects) => {
           this.projects = projects;
-        },
-        error: (response) => {
-          console.log(response);
-        }
-      }
-    );
 
-    this.projectService.getAllProjectStatuses().subscribe(
-      {
-        next: (statuses) => {
-          this.statuses = statuses;
+          this.projectService.getAllProjectStatuses().subscribe(
+            {
+              next: (statuses) => {
+                this.statuses = statuses;
+
+                for(let item of statuses)
+                {
+                  this.sortedData.push({status: item, projects: this.projects.filter(p => p.status == item.name)});
+                }
+              },
+              error: (response) => {
+                console.log(response);
+              }
+            }
+          );
         },
         error: (response) => {
           console.log(response);
@@ -86,7 +92,7 @@ export class ProjectsComponent implements OnInit {
         default:
             return 0;
     }
-}
+  }
 
 
   getProjectsByStatus(status: string): any[] {
@@ -170,4 +176,39 @@ export class ProjectsComponent implements OnInit {
     this.searchTerm ? this.openAccordionTab() : this.resetAccordion()
   }
   
+  sortData(sort: Sort, index: number) {
+    this.sortedData[index].projects = this.projects.filter(p => p.status == this.sortedData[index].status.name);
+
+    if (!sort.active || sort.direction === '') {
+      return;
+    }
+
+    this.sortedData[index].projects.sort((a, b) => {
+      const isAsc = sort.direction === 'asc';
+      switch (sort.active) {
+        case 'title':
+          return compare(a.name, b.name, isAsc);
+        case 'startline':
+          return compare(a.startline, b.startline, isAsc);
+        case 'deadline':
+          return compare(a.deadline, b.deadline, isAsc);
+        default:
+          return 0;
+      }
+    });
+  }
+
+  formatSpecifiedDate(date: Date | undefined): string {
+    return date ? formatDate(date, 'yyyy-MM-dd', 'en-US') : '';
+  }
+}
+
+function compare(a: number | string | Date, b: number | string | Date, isAsc: boolean) {
+  return (a < b ? -1 : 1) * (isAsc ? 1 : -1);
+}
+
+export interface IStatusProject
+{
+  status: Status;
+  projects: Project[];
 }

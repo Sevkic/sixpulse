@@ -165,11 +165,13 @@ namespace project_api.Services
         }
         public async Task<AddTaskToProjectDto> AddTaskToProjectAsync(AddTaskToProjectDto taskDTO)
         {
+            /*
             UserActivity userActivity = new UserActivity();
             userActivity.User = _userService.getUserByUsername(_userService.GetUserDetails().Username);
             userActivity.Text = userActivity.User.Username + " created task [" + taskDTO.Title+"]";
             userActivity.CreatedDate = DateTime.Now;
             await _userActivityService.SaveUserActivity(userActivity);
+            */
             return await _taskRepository.AddTaskToProjectAsync(taskDTO);
         }
 
@@ -235,6 +237,18 @@ namespace project_api.Services
         public Task<List<TaskDto>> GetTasksByTaskStatusId(long taskStatusId, long projectId)
         {
             return _taskRepository.GetTasksByTaskStatusId(taskStatusId, projectId);
+        }
+
+        // TASK PROJECT
+
+        public Task<string> getProjectName(long id)
+        {
+            return _taskRepository.getProjectName(id);
+        }
+
+        public Task<Project> GetMainProject(long id)
+        {
+            return _taskRepository.GetMainProject(id);
         }
     }
 }

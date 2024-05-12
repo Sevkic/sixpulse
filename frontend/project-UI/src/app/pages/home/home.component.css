@@ -60,6 +60,7 @@
     height: 135px;
     background-color: #D6E0E6;
     justify-content: space-around;
+    transition: box-shadow 0.2s;
 }
 
 .task-boxes:hover {
@@ -109,6 +110,7 @@
 
 .task-bar:nth-child(even) {
     background-color: white;
+    transition: background-color 0.2s;
 }
 
 .task-bar:nth-child(even):hover {
@@ -117,6 +119,7 @@
 
 .task-bar:nth-child(odd) {
     background-color: #D6E0E6;
+    transition: background-color 0.2s;
 }
 
 .task-bar:nth-child(odd):hover {

@@ -8,6 +8,7 @@ using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
 using project_api.Models.DTOs;
 using System.Diagnostics;
+using System.Text;
 
 namespace project_api.Repository
 {
@@ -193,11 +194,6 @@ namespace project_api.Repository
 
             var alreadyExist = await _dataContext.UserTasks.FirstOrDefaultAsync(ut => ut.User.UserId == User.UserId && ut.Task.TaskId == Task.TaskId);
 
-            if (alreadyExist != null)
-            {
-                return null;
-            }
-
             // PRAVI GRESKU
             //var projectCheck = await _dataContext.ProjectRole
             //                        .AnyAsync(pr => pr.user.UserId == User.UserId && pr.project.Id == Task.Project.Id);
@@ -207,9 +203,16 @@ namespace project_api.Repository
             //    return null;
             //}
 
-            var UserTask = new UserTask { User = User, Task = Task };
-
-            await _dataContext.UserTasks.AddAsync(UserTask);
+            if (alreadyExist != null && alreadyExist.deleted)
+            {
+                alreadyExist.deleted = false;
+            }
+            else
+            {
+                var UserTask = new UserTask { User = User, Task = Task };
+                await _dataContext.UserTasks.AddAsync(UserTask);
+            }
+            
             await _dataContext.SaveChangesAsync();
 
             return User;
@@ -744,5 +747,33 @@ namespace project_api.Repository
             };
         }
 
+
+        // TASK PROJECT
+
+        public async Task<string> getProjectName(long id)
+        {
+            var project = await _dataContext.Project.FirstOrDefaultAsync(p => p.Id == id);
+
+            if (project == null)
+            {
+                return null;
+            }
+
+            return project.name;
+        }
+
+        public async Task<Project> GetMainProject(long id)
+        {
+            //var project = await _dataContext.Project.FirstOrDefaultAsync(p => p.Id == id);
+            var projects = await _dataContext.Project.Where(p => p.Id == id).Include(p => p.parent).ToListAsync();
+
+            if (projects == null || projects.Count == 0)
+                return null;
+
+            if (projects[0].parent == null)
+                return projects[0];
+
+            return projects[0].parent;
+        }
     }
 }

@@ -1,4 +1,5 @@
-<div class="container-fluid px-5 pb-5">
+<app-loader></app-loader>
+<div class="container-fluid px-5">
     <div class="breadcrumb">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
@@ -6,55 +7,62 @@
             </ol>
         </nav>
     </div>
-    <div class="container-fluid" style="border-bottom: 1px solid grey;">
-        <div class="row row-cols-2">
-            <div class="col">
-                <h3 class="fw-light">People</h3>
-            </div>
-            <div class="col" style="text-align: right;">
-                <button mat-raised-button class="rounded-pill bg-light-blue  custom-btn" (click)="openDialog()" type="button">+Add</button>
-            </div>
+    <div class="row d-flex justify-content-between align-items-center">
+        <div class="col">
+            <h3 class="fw-light">People</h3>
+        </div>
+        <div class="col" style="text-align: right;">
+            <button mat-raised-button class="rounded-pill bg-light-blue custom-btn" (click)="openDialog()" type="button">+ Add</button>
         </div>
     </div>
-    <div class="row mt-4">
-        <div class="filter my-3" style="width: 50%;">
+    <hr>
+    <div class="row">
+        <div class="col col-xl-3">
             <div class="input-group">
-                <span class="input-group-text" style="margin-left: 10px; margin-right: -10px;">
+                <span class="input-group-text">
                     <mat-icon>search</mat-icon>
                 </span>
-                <input type="text" class="form-control mx-2" placeholder="Search name..." [(ngModel)]="searchQuery" (ngModelChange)="onSearchQueryChange()">
+                <input type="text" class="form-control" placeholder="Search..." [(ngModel)]="searchQuery" (ngModelChange)="onSearchQueryChange()">
             </div>
         </div>
     </div>
-    <div class="row mx-auto mt-4">
-        <div class="table-responsive">
-            <table class="table table-bordered table-hover">
+    <div class="row row-cols-1 t-4 mt-3">
+        <div class="col table-responsive">
+            <table class="table-class rounded throw-shade mt-1 mb-1">
                 <thead>
-                    <tr>
-                        <th style="width: 5%; min-width: 100px;"></th>
-                        <th style="width: 20%; min-width: 200px;">Name</th>
-                        <th style="width: 20%; min-width: 200px;">Email</th>
-                        <th style="width: 20%; min-width: 200px;">Permission level</th>
-                        <th style="width: 15%; min-width: 150px;"></th>
+                    <tr class="text-center">
+                        <th class="fw-normal" style="width: 5%; min-width: 100px; border-top-left-radius: 5px;"></th>
+                        <th class="fw-normal" style="width: 20%; min-width: 200px;">Name</th>
+                        <th class="fw-normal" style="width: 20%; min-width: 200px;">Email</th>
+                        <th class="fw-normal" style="width: 20%; min-width: 200px;">Permission level</th>
+                        <th class="fw-normal" style="width: 15%; min-width: 150px; border-top-right-radius: 5px;"></th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor="let user of users">
-                        <td class="text-center">
+                    <tr *ngFor="let user of users; index as i" class="tr-data-hover">
+                        <td class="text-center border-right" *ngIf="i + 1 < users.length">
                             <img class="pic small-pic me-2" *ngIf="!user.profilePhotoPath" src="assets/images/profilepic.png" alt="Default Profile Picture">
                             <img class="pic small-pic me-2" *ngIf="user.profilePhotoPath" [src]="user.profilePhotoPath" alt="Profile Picture">
                         </td>
-                        <td>
+                        <td class="text-center border-right" *ngIf="i + 1 == users.length" style="border-bottom-left-radius: 5px;">
+                            <img class="pic small-pic me-2" *ngIf="!user.profilePhotoPath" src="assets/images/profilepic.png" alt="Default Profile Picture">
+                            <img class="pic small-pic me-2" *ngIf="user.profilePhotoPath" [src]="user.profilePhotoPath" alt="Profile Picture">
+                        </td>
+                        <td class="border-right px-2">
                             {{user.firstName + " " + user.lastName}}
                             <div style="font-size: 12px; color: darkblue;">{{"@" + user.username | lowercase}}</div>
                         </td>
-                        <td>{{user.email}}</td>
-                        <td>{{globalRoleName(user.globalRoleId)}}</td>
-                        <td class="text-center">
-                            <button class="bg-yellow rounded-pill" mat-raised-button routerLink="details">
-                                VIEW
-                            </button>
+                        <td class="border-right px-2">{{user.email}}</td>
+                        <td class="border-right px-2">{{globalRoleName(user.globalRoleId)}}</td>
+                        <td class="text-center" *ngIf="i + 1 < users.length">
+                            <button mat-raised-button class="rounded-pill bg-yellow" style="font-size: 0.9em; height: 1.8em;" routerLink="details">View</button>
                         </td>
+                        <td class="text-center" *ngIf="i + 1 == users.length" style="border-bottom-right-radius: 5px;">
+                            <button mat-raised-button class="rounded-pill bg-yellow" style="font-size: 0.9em; height: 1.8em;" routerLink="details">View</button>
+                        </td>
+                    </tr>
+                    <tr *ngIf="users.length == 0">
+                        <td colspan="5" class="text-center" style="color: rgb(179, 179, 179); border-bottom-left-radius: 5px; border-bottom-right-radius: 5px;">No employees to show :(</td>
                     </tr>
                 </tbody>
             </table>
