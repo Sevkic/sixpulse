@@ -161,7 +161,12 @@ export class ProjectService {
     const formData = new FormData();
     formData.append('file', file);
 
-    return this.http.post(this.baseUrl + "/Project/File/" + projectId, formData);
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    return this.http.post(this.baseUrl + "/Project/File/" + projectId, formData, { headers });
   }
 
   // http://localhost:5002/api/Project/1/getAllAttachments
@@ -182,17 +187,32 @@ export class ProjectService {
 
   // http://localhost:5002/api/Attachment/3
   deleteAttachment(AttachmentId: number): Observable<any> {
-    return this.http.delete<any>(this.baseUrl + "/Attachment/" + AttachmentId);
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+    return this.http.delete<any>(this.baseUrl + "/Attachment/" + AttachmentId, { headers });
   }
 
   // http://localhost:5002/api/Project/File/1
   AddProjectMember(projectId: number, userId: number, projectRole: number): Observable<any> {
-    return this.http.post(this.baseUrl + "/ProjectMember", { projectId: projectId, userId: userId, projectRoleId: projectRole });
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    return this.http.post(this.baseUrl + "/ProjectMember", { projectId: projectId, userId: userId, projectRoleId: projectRole }, { headers });
   }
 
   createNewProject(projectRequest: IAddProject): Observable<any> {
     console.log("CREATE NEW PROJECT: ", projectRequest);
-    return this.http.post<IAddProject>(this.baseUrl + '/Project/project/create', projectRequest);
+
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    return this.http.post<IAddProject>(this.baseUrl + '/Project/project/create', projectRequest, { headers });
   }
 
   notifyAboutNewProject(newProjectId: number) {
