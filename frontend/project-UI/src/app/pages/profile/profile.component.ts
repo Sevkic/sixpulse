@@ -28,7 +28,16 @@ export class ProfileComponent implements OnInit {
     return false;
   }
 
-  
+  checkEmail()
+  {
+    if(this.user.email != '')
+      {
+        var pom = String(this.user.email).split("@");
+        if(pom[1] != 'gmail.com' && this.user.email != '')
+          return true;
+      }
+      return false;
+  }
 
   getUserProfile() {
     this.userService.getUserDetails().subscribe({

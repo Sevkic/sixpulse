@@ -31,6 +31,9 @@
         <div *ngIf="checkParams()">
             <p class="error">All fields must be set!</p>
         </div>
+        <div *ngIf="checkEmail()">
+            <p class="error">E-mail format not valid!</p>
+        </div>
         <div class="col-3">
             <label for="First">First name:</label>
             <input type="text" class="form-control" [(ngModel)]="user.firstName">
@@ -56,7 +59,7 @@
             <input type="text" class="form-control" [(ngModel)]="user.globalRole" disabled>
         </div>
         <div class="save_button col-3">
-            <button [disabled]="checkParams()" class="save btn btn-primary" (click)="saveChanges()">SAVE</button>
+            <button [disabled]="checkParams() || checkEmail()" class="save btn btn-primary" (click)="saveChanges()">SAVE</button>
         </div>
     </div>
     <div class="row">
