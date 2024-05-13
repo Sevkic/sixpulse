@@ -592,7 +592,7 @@ namespace project_api.Repository
             }
         }
 
-        public async Task<List<GanntTaskDto>> getAllTasksForProjects(long id)
+        public async Task<List<GanntTaskDto>> getAllTasksForProjects(long id,GanttTaskFilterDto taskFilters)
         {
 
             var existingProject = await _dataContext.Project.FirstOrDefaultAsync(t => t.Id == id);
@@ -602,8 +602,22 @@ namespace project_api.Repository
                 return null;
             }
 
+            var tasksQuery = _dataContext.Tasks
+            .Include(t => t.Project)
+            .Include(t => t.LinkedTasks)
+            .Where(t => t.Project.Id == id || t.Project.parent.Id == id);
 
-            var tasks = await _dataContext.Tasks
+            if (!string.IsNullOrWhiteSpace(taskFilters.title))
+            {
+                tasksQuery = tasksQuery.Where(t => t.Name.Contains(taskFilters.title));
+            }
+
+            if (taskFilters.priority.HasValue && taskFilters.priority != 0)
+            {
+                tasksQuery = tasksQuery.Where(p => (int)p.Priority == taskFilters.priority);
+            }
+
+            var tasks = await tasksQuery
             .Include(t => t.Project)
             .Include(t => t.LinkedTasks)
             .Where(t => t.Project.Id == id || t.Project.parent.Id == id)
@@ -626,6 +640,31 @@ namespace project_api.Repository
                 progress = (float?)(t.Todos.Count(todo => todo.Checked) / (float)t.Todos.Count())
             })
             .ToListAsync();
+
+            // if (!string.IsNullOrWhiteSpace(projectFilter.Title))
+            //{
+            //    projectsQuery = projectsQuery.Where(p => p.project.name.Contains(projectFilter.Title));
+            //}
+
+            //if (projectFilter.ProjectStatusId.HasValue && projectFilter.ProjectStatusId != 0)
+            //{
+            //    projectsQuery = projectsQuery.Where(p => p.project.Status.Id == projectFilter.ProjectStatusId.Value);
+            //}
+
+            //if (projectFilter.OwnerId.HasValue && projectFilter.OwnerId != 0)
+            //{
+            //    projectsQuery = projectsQuery.Where(p => p.RoleType.Id == ownerRoleId && p.user.UserId == projectFilter.OwnerId.Value);
+            //}
+
+            //if (projectFilter.StartDate.HasValue)
+            //{
+            //    projectsQuery = projectsQuery.Where(p => p.project.startline >= projectFilter.StartDate.Value);
+            //}
+
+            //if (projectFilter.EndDate.HasValue)
+            //{
+            //    projectsQuery = projectsQuery.Where(p => p.project.deadline <= projectFilter.EndDate.Value);
+            //}
 
 
             return tasks;
