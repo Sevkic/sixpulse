@@ -1,6 +1,3 @@
-.main-container {
-    width: 100%;
-}
 
 .activity-box {
     border: 1px solid #33658A;
@@ -9,6 +6,15 @@
 
 .info{
     width: 90%;
+    font-weight: 400;
+}
+
+.info-1 {
+    color: #1F2D36;
+}
+
+.info-2 {
+    font-size: 14px;
 }
 
 .ago-text {
@@ -20,4 +26,8 @@
 
 .name {
     color: #1F2D36;
+}
+
+.username {
+    color: #33658A;
 }

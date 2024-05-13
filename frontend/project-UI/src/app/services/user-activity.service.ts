@@ -25,7 +25,6 @@ export class UserActivityService {
     const headers = new HttpHeaders({
       Authorization: `Bearer ${token}`,
     });
-
     return this.http.get<Notification[]>(`${this.apiUrl}${userId}`, { headers });
   }
 }

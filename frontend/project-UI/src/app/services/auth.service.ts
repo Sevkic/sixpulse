@@ -56,8 +56,11 @@ export class AuthService {
     if (this.isClientSide()) {
       localStorage.removeItem(this.authTokenKey);
       this.isLoggedInSubject.next(false);
-      this.currentUserSubject.next(null);
     }
+  }
+
+  clearCurrentUser(): void {
+    this.currentUserSubject.next(null);
   }
 
   isLoggedIn(): boolean {
@@ -80,10 +83,13 @@ export class AuthService {
   }
 
   logout(): void {
-    this.loadingService.showLoader();
+    this.loadingService.showLoader(); // Prikaži loader prilikom odjave
     this.clearAuthToken();
-    this.router.navigate(['/login']).then(() => {
-      this.loadingService.hideLoader();
-    });
+    this.clearCurrentUser();
+    setTimeout(() => {
+      this.router.navigate(['/login']).then(() => {
+        this.loadingService.hideLoader(); // Sakrij loader nakon navigacije na stranicu za prijavu
+      });
+    }, 200); // Dodatno kašnjenje pre nego što se navigacija izvrši, prilagodite po potrebi
   }
 }

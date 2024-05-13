@@ -6,12 +6,13 @@ import { LoadingService } from './services/loading.service';
 @Component({
   selector: 'app-root',
   template: `
-    <app-navbar *ngIf="!isLoginRoute()"></app-navbar>
+    <app-navbar *ngIf="isLoggedIn"></app-navbar>
     <router-outlet></router-outlet>
     <app-loader *ngIf="isLoading"></app-loader>
   `
 })
 export class AppComponent implements OnInit {
+  isLoggedIn = false;
   isLoading = true;
 
   constructor(
@@ -20,31 +21,41 @@ export class AppComponent implements OnInit {
     private loadingService: LoadingService
   ) {}
 
-ngOnInit() {
+  ngOnInit() {
+    // Pokažemo loader prilikom inicijalizacije
+    this.loadingService.showLoader();
+
+    // Proveravamo status prijave
+    this.isLoggedIn = this.authService.isLoggedIn();
+
+    // Ako je korisnik prijavljen, sakrijemo loader
+    if (this.isLoggedIn) {
+      this.loadingService.hideLoader();
+      this.isLoading = false;
+    }
+
+    // Pretplaćujemo se na promene u stanju prijave korisnika
+    this.authService.isLoggedIn$.subscribe(isLoggedIn => {
+      this.isLoggedIn = isLoggedIn;
+      // Ako korisnik nije prijavljen, sakrijemo loader
+      if (!isLoggedIn) {
+        this.loadingService.hideLoader();
+        this.isLoading = false;
+      }
+    });
+
+    // Pratimo događaje prilikom navigacije
     this.router.events.subscribe(event => {
       if (event instanceof NavigationStart) {
-        this.loadingService.showLoader(); // Prikaži loader prilikom početka navigacije
+        // Ako je korisnik prijavljen, ne prikazujemo loader
+        if (!this.isLoggedIn) {
+          this.isLoading = true; // Prikaži loader prilikom početka navigacije ako korisnik nije prijavljen
+        }
       } else if (event instanceof NavigationEnd || event instanceof NavigationCancel || event instanceof NavigationError) {
         // Nakon što se stranica učita, sakrij loader
-        setTimeout(() => {
-          this.loadingService.hideLoader();
-        }, 300); // Prilagodite vrijeme prema potrebi
-      }
-    });
-
-    this.authService.getCurrentUser().subscribe((user: any) => { // Precizirali smo tip 'user' kao 'any'
-      if (user || !this.authService.isLoggedIn()) {
-        // Ako je korisnik prijavljen ili ako nije prijavljen, označi da je učitavanje završeno i sakrij loader
         this.isLoading = false;
         this.loadingService.hideLoader();
-      } else {
-        // Ako korisnik nije prijavljen i nije dostupan token, prikaži loader dok se token ne dohvati
-        this.loadingService.showLoader();
       }
     });
-  }
-
-  isLoginRoute(): boolean {
-    return this.router.url === '/login';
   }
 }
