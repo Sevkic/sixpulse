@@ -26,11 +26,11 @@ namespace project_api.Services
             repository.deleteComment(commentId);
         }
 
-        public async System.Threading.Tasks.Task Save(CommentDto comment)
+        public async System.Threading.Tasks.Task<Comment> Save(CommentDto comment)
         {
             UserDetailsDTO userDetails = userService.GetUserDetails();
             User user = userService.getUserByUsername(userDetails.Username);
-            await repository.save(comment, user.UserId);
+            return await repository.save(comment, user.UserId);
         }
 
         public async System.Threading.Tasks.Task update(CommentDto comment)

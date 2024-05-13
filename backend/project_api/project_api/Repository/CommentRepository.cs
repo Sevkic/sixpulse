@@ -27,7 +27,7 @@ namespace project_api.Repository
             _dataContext.SaveChanges();
         }
 
-        public async System.Threading.Tasks.Task save(CommentDto commentDto, long userId)
+        public async System.Threading.Tasks.Task<Comment> save(CommentDto commentDto, long userId)
         {
             Comment comment = new Comment 
             {
@@ -38,6 +38,7 @@ namespace project_api.Repository
             };
             _dataContext.Comment.Add(comment);
             await _dataContext.SaveChangesAsync();
+            return comment;
         }
 
         public async System.Threading.Tasks.Task update(CommentDto commentDto, long userId)

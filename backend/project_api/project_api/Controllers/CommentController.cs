@@ -36,9 +36,9 @@ namespace project_api.Controllers
         }
 
         [HttpPost]
-        public async System.Threading.Tasks.Task saveCommentForTask(CommentDto comment)
+        public async System.Threading.Tasks.Task<Comment> saveCommentForTask(CommentDto comment)
         {
-            await service.Save(comment);
+            return await service.Save(comment);
         }
 
         [HttpPut]
@@ -53,12 +53,12 @@ namespace project_api.Controllers
             return attachmentService.GetAttachmentForComment(commentId);
         }
 
-        [HttpPost("upload/{{commentId}}")]
-        public void uploadCommentFile([FromRoute] long Id, IFormFile file)
+        [HttpPost("upload/{commentId}")]
+        public void uploadCommentFile([FromRoute] long commentId, IFormFile file)
         {
-            String path = "..\\..\\..\\..\\Files\\Comment\\" + Id;
+            String path = "..\\..\\..\\..\\Files\\Comment\\" + commentId;
 
-            fileService.SaveFile(file, path, Id, EntityAttachmentType.Comment);
+            fileService.SaveFile(file, path, commentId, EntityAttachmentType.Comment);
         }
     }
 }
