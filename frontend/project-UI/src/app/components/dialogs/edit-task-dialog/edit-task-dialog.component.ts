@@ -33,6 +33,14 @@ export class EditTaskDialogComponent implements OnInit {
     this.update.deadline = this.data.endTime;
   }
 
+  public checkTitle()
+  {
+    if(this.update.name == '')
+      return true;
+
+    return false;
+  }
+
   public editTask()
   {
     if(this.update?.name.trim() != "")
