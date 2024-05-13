@@ -33,16 +33,27 @@
                                 </div>
                                 <div class="input-group">
                                     <span class="input-group-text">Status</span>
-                                    <p-dropdown formControlName="status"  [style]="{'width':'100%'}" class="form-control"></p-dropdown>
+                                    <p-dropdown formControlName="status" placeholder="Select a status" [options]="assigneeOptions" [style]="{'width':'100%'}" class="form-control">
+                                        <ng-template let-status pTemplate="selectedItem">
+                                            <span>{{ status.firstName + " " + status.lastName }}</span>
+                                        </ng-template>
+                                        <ng-template let-status pTemplate="item">
+                                            <span>{{ status.firstName + " " + status.lastName }}</span>
+                                        </ng-template>
+                                    </p-dropdown>
                                 </div>
                                 <div class="input-group">
                                     <span class="input-group-text">Assignee</span>
                                     <p-dropdown placeholder="Select an assignee" formControlName="assignee" [options]="assigneeOptions" [style]="{'width':'100%'}" class="form-control">
+                                        <ng-template let-assignee pTemplate="selectedItem">
+                                            <span>{{ assignee.firstName + " " + assignee.lastName }}</span>
+                                        </ng-template>
                                         <ng-template let-assignee pTemplate="item">
                                             <span>{{ assignee.firstName + " " + assignee.lastName }}</span>
                                         </ng-template>
                                     </p-dropdown>
                                 </div>
+                                
                             </div>
                             <div class="row-md-4 mt-2" style="display: flex; justify-content: space-between; align-items: stretch;">
                                 <div class="input-group" style="width: 33%;">
@@ -51,8 +62,9 @@
                                         <ng-template let-subproject pTemplate="item">
                                             <span>{{ subproject.name }}</span>
                                         </ng-template>
-                                        <span *ngIf="formGroup.get('subproject')?.value" class="selected-subproject">{{ formGroup.get('subproject')?.value.name }}</span>
-
+                                        <ng-template let-subproject pTemplate="selectedItem">
+                                            <span>{{ subproject.name }}</span>
+                                        </ng-template>
                                     </p-dropdown>
                                 </div>
                                 <div class="button-group" style="display: flex; justify-content: flex-end; align-items: center; width: 50%;">

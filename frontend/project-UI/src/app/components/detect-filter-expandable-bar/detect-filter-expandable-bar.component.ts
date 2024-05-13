@@ -4,6 +4,7 @@ import { Member } from '../../models/member.model';
 import { ProjectService } from '../../services/project.service';
 import { ISubproject } from '../../models/project.model';
 import { FormGroup, FormControl } from '@angular/forms';
+import { ITaskStatusFull } from '../../models/task.model';
 
 @Component({
   selector: 'app-detect-filter-expandable-bar',
@@ -17,6 +18,7 @@ export class DetectFilterExpandableBarComponent implements OnInit {
   
   assigneeOptions: Member[] = [];
   subprojectOptions: ISubproject[] = [];
+  statusesOptions: ITaskStatusFull[] = []
   priorityOptions = [
     { label: "All", value: 0 },
     { label: 'Low', value: 3 },
@@ -42,6 +44,15 @@ export class DetectFilterExpandableBarComponent implements OnInit {
     this.projectService.getAllMembersForProject(this.projectId).subscribe({
       next: (members) => {
         this.assigneeOptions = members;
+      },
+      error: (error) => {
+        console.log(error);
+      }
+    });
+
+    this.projectService.getProjectTaskStatus(this.projectId).subscribe({
+      next: (statuses) => {
+        this.statusesOptions = statuses;
       },
       error: (error) => {
         console.log(error);
