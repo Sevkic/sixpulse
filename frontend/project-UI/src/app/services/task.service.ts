@@ -1,11 +1,12 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Task, Priority,Status,Type, ITask, ITodo, TaskMember, TaskDto, Attachment, ITaskEdit, ITaskPriority } from '../models/task.model';
+import { Task, Priority, Status, Type, ITask, ITodo, TaskMember, TaskDto, Attachment, ITaskEdit, ITaskPriority } from '../models/task.model';
 import { Observable } from 'rxjs';
 import { first, map } from 'rxjs/operators';
 import { AddTaskToProjectDto } from '../models/addTaskToProjectDto';
 import { IProject, Project } from '../models/project.model';
 import { Link } from '../pages/task-details/task-details.component';
+import { AuthService } from './auth.service';
 
 
 @Injectable({
@@ -14,25 +15,32 @@ import { Link } from '../pages/task-details/task-details.component';
 export class TaskService {
   private baseUrl = "https://localhost:44365/api";
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient, private authService: AuthService) { }
 
-  getResponsibleImage(id:number) : Observable<any>
-  {
-    return this.http.get<any>(this.baseUrl+"/Attachment/"+id)
+  getResponsibleImage(id: number): Observable<any> {
+    return this.http.get<any>(this.baseUrl + "/Attachment/" + id)
   }
 
-  getTaskById(id: number) : Observable<TaskDto>
-  {
+  getTaskById(id: number): Observable<TaskDto> {
     return this.http.get<TaskDto>(this.baseUrl + "/Task/tasks/" + id)
   }
-  addSubproject(subprojectData: any): Observable<any>{
-    return this.http.post<Project>(this.baseUrl + "/Project/project/create", subprojectData)
+  addSubproject(subprojectData: any): Observable<any> {
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    return this.http.post<Project>(this.baseUrl + "/Project/project/create", subprojectData, { headers })
   }
 
-  addTaskToProject(taskDto : AddTaskToProjectDto)
-  {
+  addTaskToProject(taskDto: AddTaskToProjectDto) {
     console.log("Evo mee");
-    return this.http.post<any>(this.baseUrl + "/ProjectTask/add",taskDto);
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    return this.http.post<any>(this.baseUrl + "/ProjectTask/add", taskDto, { headers });
   }
 
   // https://localhost:5002/api/TaskMember/3
@@ -48,7 +56,12 @@ export class TaskService {
       taskId: taskId
     }
 
-    return this.http.post<any>(this.baseUrl + "/TaskMember/", body);
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    return this.http.post<any>(this.baseUrl + "/TaskMember/", body, { headers });
   }
 
   // https://localhost:5002/api/TaskMember
@@ -59,7 +72,12 @@ export class TaskService {
       taskId: taskId
     }
 
-    return this.http.put<any>(`${this.baseUrl}/TaskMember`, body);
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    return this.http.put<any>(`${this.baseUrl}/TaskMember`, body, { headers });
   }
 
 
@@ -70,18 +88,33 @@ export class TaskService {
 
   // https://localhost:5002/api/Todos/3/todos/1/toggle-status
   togleTodoStatus(taskId: number, todoId: number): Observable<any> {
-    return this.http.put<any>(this.baseUrl + "/Todos/" + todoId + "/todos/" + taskId + "/toggle-status", null);
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    return this.http.put<any>(this.baseUrl + "/Todos/" + todoId + "/todos/" + taskId + "/toggle-status", null, { headers });
   }
 
   // https://localhost:5002/api/Todos/3/todos
   addTodoToTask(taskId: number, description: string): Observable<any> {
     const requestBody = { description: description };
-    return this.http.post(this.baseUrl + "/Todos/" + taskId + "/todos", requestBody)
+
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    return this.http.post(this.baseUrl + "/Todos/" + taskId + "/todos", requestBody, { headers })
   }
 
   //https://localhost:5002/api/Todos/3/todos/2
   deleteTodo(taskId: number, todoId: number): Observable<any> {
-    return this.http.put<any>(this.baseUrl + "/Todos/" + todoId + "/todos/" + taskId, {});
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+    return this.http.put(this.baseUrl + "/Todos/" + taskId + "/todos/" + todoId, null, { headers });
   }
 
   // https://localhost:5002/api/Task/tasks/3/priority
@@ -98,46 +131,63 @@ export class TaskService {
 
   // https://localhost:5002/api/Task/tasks/3/priority/2/set
   setTaskPriority(taskId: number, priority: number): Observable<any> {
-    return this.http.post<any>(this.baseUrl + "/Task/tasks/" + taskId + "/priority/" + priority + "/set", null,);
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+    return this.http.post<any>(this.baseUrl + "/Task/tasks/" + taskId + "/priority/" + priority + "/set", null, { headers });
   }
 
-  // https://localhost:44365/api/Task/tasks/1/status/2/set
-  setTaskStatus(taskId: number, new_status: number) : Observable<any>
-  {
-    return this.http.post<any>(this.baseUrl + "/Task/tasks/" + taskId + "/status/" + new_status + "/set", null);
+  // http://localhost:5002/api/Task/tasks/1/status/2/set
+  setTaskStatus(taskId: number, new_status: number): Observable<any> {
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+    return this.http.post<any>(this.baseUrl + "/Task/tasks/" + taskId + "/status/" + new_status + "/set", null, { headers });
   }
 
   //LINKS ON GANTT
 
-  // https://localhost:44365/api/Link/tasks/3/FirstLinks
-  getFirstLinks(taskId : number) : Observable<Link[]>{
+  // http://localhost:5002/api/Link/tasks/3/FirstLinks
+  getFirstLinks(taskId: number): Observable<Link[]> {
     return this.http.get<Link[]>(this.baseUrl + `/Link/tasks/${taskId}/FirstLinks`)
   }
 
-  // https://localhost:44365/api/Link/tasks/3/SecondLinks
-  getSecondsLinks(taskId : number) : Observable<Link[]>{
+  // http://localhost:5002/api/Link/tasks/3/SecondLinks
+  getSecondsLinks(taskId: number): Observable<Link[]> {
     return this.http.get<Link[]>(this.baseUrl + `/Link/tasks/${taskId}/SecondLinks`)
   }
 
-  // https://localhost:44365/api/Link/tasks/createLink
-  makeLinkBetweenTasks(firstTaskId : number, secondTaskId : number, linkType : number) : Observable<any>{
+  // http://localhost:5002/api/Link/tasks/createLink
+  makeLinkBetweenTasks(firstTaskId: number, secondTaskId: number, linkType: number): Observable<any> {
     const body = {
       firstTaskId: firstTaskId,
       secondTaskId: secondTaskId,
       type: linkType
     }
 
-    return this.http.post(this.baseUrl + `/Link/tasks/createLink`,body)
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    return this.http.post(this.baseUrl + `/Link/tasks/createLink`, body, { headers })
   }
 
-  // https://localhost:44365/api/Link/tasks/deleteLink
-  removeLinkBetweenTasks(firstTaskId : number, secondTaskId : number) : Observable<any>{
+  // http://localhost:5002/api/Link/tasks/deleteLink
+  removeLinkBetweenTasks(firstTaskId: number, secondTaskId: number): Observable<any> {
     const data = {
       firstTaskId: firstTaskId,
       secondTaskId: secondTaskId
     }
 
-    return this.http.post(this.baseUrl + `/Link/tasks/deleteLink`,data)
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    return this.http.post(this.baseUrl + `/Link/tasks/deleteLink`, data, { headers })
   }
 
 
@@ -160,14 +210,25 @@ export class TaskService {
   blockTask(fromTaskId: number, toTaskId: number): Observable<any> {
     const body = { fromTaskId: fromTaskId, toTaskId: toTaskId };
 
-    return this.http.post<any>(this.baseUrl + "/Task/tasks/block", body);
+
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    return this.http.post<any>(this.baseUrl + "/Task/tasks/block", body, { headers });
   }
 
   // https://localhost:5002/api/Task/tasks/unblock
   unblockTask(fromTaskId: number, toTaskId: number): Observable<any> {
     const body = { fromTaskId: fromTaskId, toTaskId: toTaskId };
 
-    return this.http.post<any>(this.baseUrl + "/Task/tasks/unblock", body);
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    return this.http.post<any>(this.baseUrl + "/Task/tasks/unblock", body, { headers });
   }
 
   // https://localhost:5002/api/Task/tasks/link
@@ -178,7 +239,12 @@ export class TaskService {
       secondTaskId: secondTaskid
     }
 
-    return this.http.post<any>(this.baseUrl + "/Task/tasks/link", body)
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    return this.http.post<any>(this.baseUrl + "/Task/tasks/link", body, { headers })
   }
 
   unlinkTask(firstTaskId: number, secondTaskid: number): Observable<any> {
@@ -188,38 +254,57 @@ export class TaskService {
       secondTaskId: secondTaskid
     }
     console.log('UNLINK TASK BODY: ', send);
-    return this.http.post<any>(this.baseUrl + "/Task/tasks/delete/link", send)
+
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+    return this.http.post<any>(this.baseUrl + "/Task/tasks/delete/link", send, { headers })
   }
 
   // https://localhost:5002/api/Gantt/Date/Task/{id}
-  updateTaskDatGantt(taskId : number,start : number,end : number) : Observable<any>
-  {
-    const body = { start : start, end : end};
+  updateTaskDatGantt(taskId: number, start: number, end: number): Observable<any> {
+    const body = { start: start, end: end };
 
-    return this.http.put<any>(this.baseUrl + "/Gantt/Date/Task/" + taskId,body);
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    return this.http.put<any>(this.baseUrl + "/Gantt/Date/Task/" + taskId, body, { headers });
   }
 
-  // https://localhost:44365/api/tasks/${taskId}/upload
-  uploadTaskFile(taskId: number, file: File) {
+  // http://localhost:5002/api/tasks/${taskId}/upload
+  uploadTaskFile(taskId: number, file: File) : Observable<any> {
     const formData = new FormData();
     formData.append('file', file);
 
-    return this.http.post(this.baseUrl + "/Task/tasks/" + taskId + "/upload", formData);
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    return this.http.post(this.baseUrl + "/Task/tasks/" + taskId + "/upload", formData, { headers });
   }
 
-  // https://localhost:44365/api/Task/2/getAllAttachments
-  getAllFilesForTask(taskId: number) : Observable<Attachment[]>{
+  // http://localhost:5002/api/Task/2/getAllAttachments
+  getAllFilesForTask(taskId: number): Observable<Attachment[]> {
     return this.http.get<Attachment[]>(this.baseUrl + "/Task/" + taskId + "/getAllAttachments");
   }
 
-  // https://localhost:44365/api/Attachment/3
-  openAttachment(AttachmentId: number) : Observable<any>{
+  // http://localhost:5002/api/Attachment/3
+  openAttachment(AttachmentId: number): Observable<any> {
     return this.http.get<any>(this.baseUrl + "/Attachment/" + AttachmentId);
   }
 
-   // https://localhost:44365/api/Attachment/3
-    deleteAttachment(AttachmentId: number) : Observable<any>{
-    return this.http.put<any>(this.baseUrl + "/Attachment/delete/" + AttachmentId, {});
+  // http://localhost:5002/api/Attachment/3
+  deleteAttachment(AttachmentId: number): Observable<any> {
+
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+    return this.http.put<any>(this.baseUrl + "/Attachment/delete/" + AttachmentId, {}, { headers });
   }
 
 
@@ -229,7 +314,7 @@ export class TaskService {
   }
   */
 
-  addTask(addTaskRequest: ITask){
+  addTask(addTaskRequest: ITask) {
     console.log(addTaskRequest)
   }
 
@@ -250,21 +335,29 @@ export class TaskService {
     });
   }
 
-  //https://localhost:44365/api/Task/1
-  editTask(taskId: number, taskDetails: ITaskEdit) : Observable<any>
-  {
-    return this.http.put<any>(this.baseUrl + '/Task/' + taskId, taskDetails);
+  //http://localhost:5002/api/Task/1
+  editTask(taskId: number, taskDetails: ITaskEdit): Observable<any> {
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    return this.http.put<any>(this.baseUrl + '/Task/' + taskId, taskDetails, {headers: headers});
   }
 
-  // https://localhost:44365/api/TaskMember/updateResponsibleAssignee
-  updateResponsibleAssignee(taskId: number, userId: number) : Observable<any>
-  {
+  // http://localhost:5002/api/TaskMember/updateResponsibleAssignee
+  updateResponsibleAssignee(taskId: number, userId: number): Observable<any> {
     const update = {
       userId: userId,
       taskId: taskId
     }
 
-    return this.http.post<any>(this.baseUrl + "/TaskMember/updateResponsibleAssignee", update)
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    return this.http.post<any>(this.baseUrl + "/TaskMember/updateResponsibleAssignee", update, {headers: headers})
   }
 
 
