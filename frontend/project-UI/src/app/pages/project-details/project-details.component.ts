@@ -4,7 +4,7 @@ import { ProjectService } from '../../services/project.service';
 import { Project, ProjectStatus } from '../../models/project.model';
 import { ActivatedRoute } from '@angular/router';
 import { Member } from '../../models/member.model';
-import { Attachment, ITaskStatus } from '../../models/task.model';
+import { Attachment, IProjectTaskStatus, ITaskStatus, ITaskStatusFull } from '../../models/task.model';
 import { Dialog, DialogConfig } from '@angular/cdk/dialog';
 import { InviteMemberDialogComponent } from '../../components/invite-member-dialog/invite-member-dialog.component';
 import { AddProjectTaskStatusDialogComponent } from '../../components/add-project-task-status-dialog/add-project-task-status-dialog.component';
@@ -16,6 +16,8 @@ import { MatDialog } from '@angular/material/dialog';
 import { LoadingService } from '../../services/loading.service';
 import { formatDate } from '@angular/common';
 import { Sort } from '@angular/material/sort';
+import { EditProjectTaskStatusDialogComponent } from '../../components/dialogs/edit-project-task-status-dialog/edit-project-task-status-dialog.component';
+import { ConfirmDeleteDialogComponent } from '../../components/dialogs/confirm-delete-dialog/confirm-delete-dialog.component';
 
 @Component({
   selector: 'app-project-details',
@@ -32,7 +34,7 @@ export class ProjectDetailsComponent implements OnInit {
   public projectStatusColor: string = "";
   public allProjectStatus: ProjectStatus[] = [];
   public members: Member[] = [];
-  public taskStatus: ITaskStatus[] = [];
+  public taskStatus: ITaskStatusFull[] = [];
   public attachments : Attachment[] = [];
   sortedData: Member[] = [];
 
@@ -198,25 +200,41 @@ export class ProjectDetailsComponent implements OnInit {
 
   public removeFile(attachmentId : number)
   {
-    console.log(attachmentId)
-    this.projectService.deleteAttachment(attachmentId).subscribe(
-    {
-      next: (response) => {
-        this.toastr.success('File succesfully deleted!');
-        this.projectService.getAllFilesForProject(this.projectId).subscribe(
-          {
-            next: (files) => {
-              this.attachments = files;
-            },
-            error: (response) => {
-              console.log(response);
-            }
+    let item = this.attachments.find(a => a.attachmentId == attachmentId);
+
+    const dialogRef = this.matDialog.open(ConfirmDeleteDialogComponent, {
+      data: { 
+        header: "Delete attachment", 
+        content: "Permanently delete attachment '"
+        + item?.url.substring(item.url.lastIndexOf('\\') + 1) + 
+        "'? This action cannot be undone." }
+    });
+
+    dialogRef.afterClosed().subscribe(confirm => {
+      console.log(confirm);
+      if(confirm)
+      {
+        console.log(attachmentId)
+        this.projectService.deleteAttachment(attachmentId).subscribe(
+        {
+          next: (response) => {
+            this.toastr.success('File succesfully deleted!');
+            this.projectService.getAllFilesForProject(this.projectId).subscribe(
+              {
+                next: (files) => {
+                  this.attachments = files;
+                },
+                error: (response) => {
+                  console.log(response);
+                }
+              }
+            );
+          },
+          error: (response) => {
+            console.log(response);
+            this.toastr.error('File was not deleted!');
           }
-        );
-      },
-      error: (response) => {
-        console.log(response);
-        this.toastr.error('File was not deleted!');
+        });
       }
     });
   }
@@ -255,7 +273,7 @@ export class ProjectDetailsComponent implements OnInit {
           },
           error: () => {
             console.log("GRESKA - change project status");
-            this.toastr.success('Something went wrong! We were unable to update project status!');
+            this.toastr.error('Something went wrong! We were unable to update project status!');
           }
         }
       );
@@ -282,18 +300,32 @@ export class ProjectDetailsComponent implements OnInit {
 
   public removeProjectTaskStatus(statusId: number)
   {
-    this.projectService.removeProjectTaskStatus(this.projectId, statusId).subscribe(
-    {
-      next: (response) => {
-        console.log(response);
-        this.getProjectTaskStatus();
-        this.toastr.success("You've successfully removed task status! :)");
-      },
-      error: (response) => {
-        console.log(response);
-        this.toastr.error('Something went wrong! We were unable to remove task status. :(');
-      }
+    const dialogRef = this.matDialog.open(ConfirmDeleteDialogComponent, {
+      data: { 
+        header: "Delete task status", 
+        content: "Permanently delete task status '"
+        + this.taskStatus.find(t => t.projectTaskStatusId == statusId)?.name + 
+        "'? This action cannot be undone." }
     });
+
+    dialogRef.afterClosed().subscribe(confirm => {
+      console.log(confirm);
+      if(confirm)
+      {
+        this.projectService.removeProjectTaskStatus(this.projectId, statusId).subscribe(
+        {
+          next: (response) => {
+            console.log(response);
+            this.getProjectTaskStatus();
+            this.toastr.success("You've successfully removed task status! :)");
+          },
+          error: (response) => {
+            console.log(response);
+            this.toastr.error('Something went wrong! We were unable to remove task status. :(');
+          }
+        });
+      }
+    })
   }
 
   openInviteDialog(): void 
@@ -409,6 +441,20 @@ export class ProjectDetailsComponent implements OnInit {
         default:
           return 0;
       }
+    });
+  }
+
+  public editProjectTaskStatus(statusId: number)
+  {
+    console.log(this.taskStatus.find(t => t.projectTaskStatusId == statusId));
+    const dialogRef = this.matDialog.open(EditProjectTaskStatusDialogComponent, {data: this.taskStatus.find(t => t.projectTaskStatusId == statusId)});
+
+    dialogRef.afterClosed().subscribe(result => {
+      if(result != undefined)
+      {
+        this.toastr.success("You've successfully edited project task status :)");
+      }
+      console.log('The edit dialog was closed');
     });
   }
 }

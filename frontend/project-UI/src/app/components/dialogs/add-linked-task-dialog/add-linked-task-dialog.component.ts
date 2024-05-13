@@ -5,6 +5,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { ToastrService } from 'ngx-toastr';
 import { formatDate } from '@angular/common';
 import { TaskDto } from '../../../models/task.model';
+import { Sort } from '@angular/material/sort';
 
 interface TasksWithCheckStatus {
   id: number;
@@ -24,6 +25,7 @@ export class AddLinkedTaskDialogComponent {
   pageSize: number = 5;
   currentPage: number = 1;
   totalPages: number;
+  sortedData: TaskDto[] = [];
 
   constructor(
     public dialogRef: MatDialogRef<string>, 
@@ -34,6 +36,7 @@ export class AddLinkedTaskDialogComponent {
     {
       this.tasksWithCheckStatus = data.possible_tasks.map((task: any) => ({ id: task.taskId, checked: false }));
       this.filtered = data.possible_tasks.map((task: TaskDto) => (task));
+      this.sortedData = this.filtered.slice();
       this.totalPages = Math.ceil(this.filtered.length / this.pageSize);
       this.loadPage(this.currentPage);
     }
@@ -119,13 +122,16 @@ export class AddLinkedTaskDialogComponent {
     {
       this.filtered = this.data.possible_tasks.map((task: TaskDto) => (task));
     }
+
+    this.sortedData = this.filtered.slice();
+    this.currentPage = 1;
     this.loadPage(this.currentPage);
   }
 
   loadPage(page: number) {
     const startIndex = (page - 1) * this.pageSize;
     const endIndex = startIndex + this.pageSize;
-    this.linked = this.filtered.slice(startIndex, endIndex);
+    this.linked = this.sortedData.slice(startIndex, endIndex);
   }
 
   nextPage() {
@@ -141,4 +147,29 @@ export class AddLinkedTaskDialogComponent {
         this.loadPage(this.currentPage);
     }
   }
+
+  sortData(sort: Sort) {
+    this.sortedData = this.filtered.slice();
+
+    if (!sort.active || sort.direction === '') {
+      this.loadPage(this.currentPage);
+      return;
+    }
+
+    this.sortedData.sort((a, b) => {
+      const isAsc = sort.direction === 'asc';
+      switch (sort.active) {
+        case 'name':
+          return compare(a.name, b.name, isAsc);
+        default:
+          return 0;
+      }
+    });
+
+    this.loadPage(this.currentPage);
+  }
+}
+
+function compare(a: number | string | Date, b: number | string | Date, isAsc: boolean) {
+  return (a < b ? -1 : 1) * (isAsc ? 1 : -1);
 }
