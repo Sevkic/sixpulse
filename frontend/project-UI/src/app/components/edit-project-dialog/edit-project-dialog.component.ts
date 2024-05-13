@@ -48,6 +48,14 @@ export class EditProjectDialogComponent implements OnInit {
     return false;
   }
 
+  public checkDate()
+  {
+    if(new Date(this.project.startline) > new Date(this.project.deadline))
+      return true;
+
+    return false;
+  }
+
   public editProject()
   {
     if(this.project?.name.trim() != "")
