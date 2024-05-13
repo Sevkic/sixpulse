@@ -7,9 +7,9 @@ import { Observable, last } from 'rxjs';
   providedIn: 'root'
 })
 export class UserService {
-  baseUrl = "http://softeng.pmf.kg.ac.rs:10191/api";
-  urlLogin = "https://softeng.pmf.kg.ac.rs:10191/Auth/login";
-  urlRegister = "https://softeng.pmf.kg.ac.rs:10191/Auth/register";
+  baseUrl = "https://localhost:44365/api";
+  urlLogin = "https://localhost:44365/Auth/login";
+  urlRegister = "https://localhost:44365/Auth/register";
   protected user? : User;
 
   constructor(protected http: HttpClient) { }
@@ -43,13 +43,13 @@ export class UserService {
   }
 
 
-  // http://softeng.pmf.kg.ac.rs:10191/api/User/ProjectManagers
+  // https://localhost:44365/api/User/ProjectManagers
   getAllManagers() : Observable<any>
   {
     return this.http.get<any>(this.baseUrl + "/User/ProjectManagers");
   }
 
-  // http://softeng.pmf.kg.ac.rs:10191/api/UserRole/globalRoles
+  // https://localhost:44365/api/UserRole/globalRoles
   GetAllGlobalRoles() : Observable<GlobalRole[]>
   {
     return this.http.get<GlobalRole[]>(this.baseUrl + "/UserRole/globalRoles");
@@ -62,7 +62,7 @@ export class UserService {
   }
 
 
-  // http://softeng.pmf.kg.ac.rs:10191/Auth/register
+  // https://localhost:44365/Auth/register
   registerNewUser(firstName : string,lastName : string, username : string, password : string, email :string,roleId : number) : Observable<any>
   {
     console.log(firstName)
@@ -81,7 +81,7 @@ export class UserService {
       roleId : roleId
     }
 
-    return this.http.post<any>("http://softeng.pmf.kg.ac.rs:10191/Auth/register",body);
+    return this.http.post<any>("https://localhost:44365/Auth/register",body);
   }
 
 }

@@ -6,5 +6,6 @@ namespace project_api.Interfaces.RepositoryInterface
     {
         Task<List<UserActivity>> GetUserActivitiesAsync(long UserId);
         void SaveUserActivity(UserActivity userActivity);
+        Task<List<UserActivity>> GetAllActivitiesOnProject(long projctId);
     }
 }

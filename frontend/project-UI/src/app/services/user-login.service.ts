@@ -10,7 +10,7 @@ export class UserLoginService {
 
   submitLogin(username: string, password: string) {
     const requestData = { username, password };
-    return this.http.post<any>('http://softeng.pmf.kg.ac.rs:10191/Auth/login', requestData);
-  
+    return this.http.post<any>('https://localhost:44365/Auth/login', requestData);
+
   }
 }

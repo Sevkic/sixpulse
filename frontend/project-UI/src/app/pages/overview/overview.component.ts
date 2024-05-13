@@ -49,12 +49,12 @@ export class OverviewComponent implements OnInit {
   }
 
     loadChartData(tabName: string) {
-      if (tabName === 'PROJECT PROGRESS') {
-        this.chartData = [1]
-        this.chartTitle = 'PROJECT PROGRESS';
-        this.chartX = [];
-        this.chartY = 'Y axis';
-        this.chartType = 'column';
+    if (tabName === 'PROJECT PROGRESS') {
+      this.chartData = [1]
+      this.chartTitle = 'PROJECT PROGRESS';
+      this.chartX = [];
+      this.chartY = 'Y axis';
+      this.chartType = 'column';
     } else if (tabName === 'TASK STATUS') {
       this.chartData = [5, 15, 25];
       this.chartTitle = 'TASK STATUS';
@@ -96,11 +96,9 @@ export class OverviewComponent implements OnInit {
 
       this.projectTasks = await this.projectService.getAllProjectTasks(projectId).toPromise();
       this.taskByStatus = {
-        done: this.projectTasks?.filter(task => task.statusId = 4).length || 0
+        done: this.projectTasks?.filter(task => task.statusId === 4).length || 0
       };
-      console.log(this.projectTasks);
       console.log(this.taskByStatus);
-      console.log("Evome");
 
       if (this.projectTasks) {
         this.taskPriorityData = this.calculatePrioritiesCount(this.projectTasks);

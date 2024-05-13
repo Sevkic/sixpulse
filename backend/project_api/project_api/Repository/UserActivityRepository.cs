@@ -28,5 +28,15 @@ namespace project_api.Repository
             _dataContext.UsersActivity.Add(userActivity);
             _dataContext.SaveChanges();
         }
+
+        public async Task<List<UserActivity>> GetAllActivitiesOnProject(long projctId)
+        {
+            var activities = _dataContext.UsersActivity
+                .Where(x => x.projectId == projctId)
+                .Include(u => u.User)
+                .ToListAsync();
+
+            return await activities;
+        }
     }
 }
