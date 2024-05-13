@@ -46,6 +46,10 @@ export class NavbarComponent implements OnInit {
 
   ngOnInit(): void {
 
+    this.authService.currentUser$.subscribe((user) => {
+      this.currentUser = user;
+    });
+
     this.userService.getUserDetails().subscribe({
       next: (userData) => {
         this.currentUser = userData;
@@ -78,6 +82,10 @@ export class NavbarComponent implements OnInit {
         console.error('An error occurred while fetching user profile:', error);
       }
     });
+  }
+
+  isLoginRoute(): boolean {
+    return this.router.url === '/login';
   }
 
   logout(): void {

@@ -20,19 +20,19 @@ export class UserActivityBoxComponent implements OnInit {
   ngOnInit(): void {
     this.token = this.authService.getAuthToken();
     const currentUser = this.authService.getCurrentUser(); 
-    console.log(currentUser);
-
+  
     if (currentUser) {
       this.userId = currentUser.nameid;
       this.loadNotifications();
     }
   }
-
+  
   loadNotifications(): void {
     if (this.userId !== null && this.token !== null) {
       this.userActivityService.getUserNotifications(this.userId, this.token).subscribe({
         next: (data: Notification[]) => {
           this.notifications = data; 
+          console.log(this.notifications);
         },
         error: (error) => {
           console.error('Greška pri dobijanju obaveštenja:', error); 
@@ -45,6 +45,7 @@ export class UserActivityBoxComponent implements OnInit {
       console.error('Nema korisničkog ID-a ili tokena');
     }
   }
+  
   
   getTimeAgo(startTime: string): string {
     const startDate = new Date(startTime);

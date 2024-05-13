@@ -1,20 +1,18 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from './services/auth.service';
-import { Router } from '@angular/router';
+import { NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Router } from '@angular/router';
 import { LoadingService } from './services/loading.service';
 
 @Component({
   selector: 'app-root',
   template: `
-    <app-loader></app-loader> <!-- Loader je uvek prisutan -->
-    <ng-container *ngIf="!isLoginRoute()"> <!-- Prikazuje navbar osim na login -->
-      <app-navbar></app-navbar>
-    </ng-container>
-    <router-outlet *ngIf="isReady"></router-outlet> <!-- Prikazuje sadržaj samo ako je spreman -->
+    <app-navbar *ngIf="!isLoginRoute()"></app-navbar>
+    <router-outlet></router-outlet>
+    <app-loader *ngIf="isLoading"></app-loader>
   `
 })
 export class AppComponent implements OnInit {
-  isReady = false; // Kontroliše kada je aplikacija spremna
+  isLoading = true;
 
   constructor(
     private authService: AuthService,
@@ -22,25 +20,31 @@ export class AppComponent implements OnInit {
     private loadingService: LoadingService
   ) {}
 
-  ngOnInit() {
-    // Proveri stanje prijave pri inicijalizaciji
-    const isLoggedIn = this.authService.isLoggedIn();
-    if (!isLoggedIn) {
-      this.authService.logout(); // Ako nije prijavljen, preusmeri na login
-    }
-    this.loadingService.showLoader(); // Prikaži loader odmah
-
-    setTimeout(() => { //  vreme da se proveri stanje
-      if (this.authService.isLoggedIn()) {
-        this.isReady = true; // Aplikacija je spremna
-        this.loadingService.hideLoader(); // Sakrij loader
-      } else {
-        this.router.navigate(['/login']); // Ako nije prijavljen, preusmeri na login
+ngOnInit() {
+    this.router.events.subscribe(event => {
+      if (event instanceof NavigationStart) {
+        this.loadingService.showLoader(); // Prikaži loader prilikom početka navigacije
+      } else if (event instanceof NavigationEnd || event instanceof NavigationCancel || event instanceof NavigationError) {
+        // Nakon što se stranica učita, sakrij loader
+        setTimeout(() => {
+          this.loadingService.hideLoader();
+        }, 300); // Prilagodite vrijeme prema potrebi
       }
-    }, 300); 
+    });
+
+    this.authService.getCurrentUser().subscribe((user: any) => { // Precizirali smo tip 'user' kao 'any'
+      if (user || !this.authService.isLoggedIn()) {
+        // Ako je korisnik prijavljen ili ako nije prijavljen, označi da je učitavanje završeno i sakrij loader
+        this.isLoading = false;
+        this.loadingService.hideLoader();
+      } else {
+        // Ako korisnik nije prijavljen i nije dostupan token, prikaži loader dok se token ne dohvati
+        this.loadingService.showLoader();
+      }
+    });
   }
 
   isLoginRoute(): boolean {
-    return this.router.url === '/login'; // Proverava da li je trenutna ruta login
+    return this.router.url === '/login';
   }
 }

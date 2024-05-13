@@ -18,21 +18,20 @@ export class UserService {
   getUserDetails(): Observable<any> {
     const token = this.authService.getAuthToken();
     if (!token) {
-      return throwError("Token nije dostupan.");
+      return throwError(() => new Error("Token nije dostupan."));
     }
   
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${token}`
     });
 
-
     return this.http.get<any>(this.baseUrl, { headers }).pipe(
       tap((response) => {
-        console.log("Podaci dobijeni od getUserDetails():", response); // Ispisuje podatke
+        console.log("Podaci dobijeni od getUserDetails():", response);
       }),
       catchError((error) => {
         console.error("Greška pri dobijanju detalja korisnika:", error);
-        return throwError(error);
+        return throwError(() => new Error(error));
       })
     );
   }
@@ -40,7 +39,7 @@ export class UserService {
   saveUserDetails(userDetails: any): Observable<any> {
     const token = this.authService.getAuthToken();
     if (!token) {
-      return throwError("Token nije dostupan.");
+      return throwError(() => new Error("Token nije dostupan."));
     }
 
     const headers = new HttpHeaders({
@@ -48,7 +47,6 @@ export class UserService {
       'Content-Type': 'application/json'
     });
 
-    // Zamena backslash-a sa forward slash-om
     const sanitizedAttachment = userDetails.attachment
       ? { ...userDetails.attachment, url: userDetails.attachment.url.replace(/\\/g, '/') }
       : null;
@@ -63,7 +61,7 @@ export class UserService {
     return this.http.put(this.baseUrl, payload, { headers }).pipe(
       catchError((error) => {
         console.error("Greška pri čuvanju promena:", error);
-        return throwError(error);
+        return throwError(() => new Error(error));
       })
     );
   }
