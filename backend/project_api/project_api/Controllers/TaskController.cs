@@ -290,7 +290,6 @@ namespace project_api.Controllers
             return attachmentService.GetAttachmentsForTask(taskId);
         }
 
-
         [HttpPut]
         [Route("{Id:long}")]
         public async Task<IActionResult> Update([FromRoute] long Id, [FromBody] UpdateTaskDto updateRequest)

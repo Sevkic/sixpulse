@@ -197,8 +197,20 @@
                                 <textarea [(ngModel)]="comment" type="text" class="form-control w-100" placeholder="Leave a comment"></textarea>
                             </div>
                             <div class="col-auto">
+                                <label class="file-upload-comment">
+                                    <input type="file" style="display: none" (change)="onFileSelected($event)" multiple #fileInput />
+                                    <mat-icon>attach_file</mat-icon>
+                                </label>                                  
+                            </div>
+                            <div class="col-auto">
                                 <button (click)="addComment()" type="button" class="custom-btn bg-light-blue my-2">Send</button>
                             </div>
+                        </div>
+                        <div class="row mt-2 align-items-center file-comment" *ngFor="let file of commentFiles">
+                            {{file.name}}
+                            <button mat-icon-button (click)="deleteCommentFile(file)">
+                                <mat-icon>clear</mat-icon>
+                            </button>
                         </div>
                     </div>
                 </div>

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using project_api.Models;
 using project_api.dto;
 using project_api.Services;
+using project_api.Interfaces.ServiceInterface;
 
 namespace project_api.Controllers
 {
@@ -12,11 +13,14 @@ namespace project_api.Controllers
     {
 
         private readonly CommentService service;
+        private readonly IAttachmentService attachmentService;
+        private readonly FileService fileService;
 
-
-        public CommentController(CommentService service)
+        public CommentController(CommentService service, FileService fileService, IAttachmentService attachmentService)
         {
             this.service = service;
+            this.fileService = fileService;
+            this.attachmentService = attachmentService;
         }
 
         [HttpGet]
@@ -41,6 +45,20 @@ namespace project_api.Controllers
         public async System.Threading.Tasks.Task updateComment(CommentDto comment)
         {
             await service.update(comment);
+        }
+
+        [HttpGet("getAllCommentAttachments/{{commentId}}")]
+        public List<Attachment> getCommentAttachments(int commentId)
+        {
+            return attachmentService.GetAttachmentForComment(commentId);
+        }
+
+        [HttpPost("upload/{{commentId}}")]
+        public void uploadCommentFile([FromRoute] long Id, IFormFile file)
+        {
+            String path = "..\\..\\..\\..\\Files\\Comment\\" + Id;
+
+            fileService.SaveFile(file, path, Id, EntityAttachmentType.Comment);
         }
     }
 }

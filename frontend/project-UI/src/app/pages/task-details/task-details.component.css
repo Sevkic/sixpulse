@@ -132,3 +132,12 @@
     border-radius: 5px;
     margin-bottom: 10px;
 }
+
+.file-upload-comment {
+    display: inline-block;
+    cursor: pointer;
+}
+
+.file-comment {
+    margin-left: 50px;
+}

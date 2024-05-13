@@ -82,6 +82,7 @@ export class TaskDetailsComponent implements OnInit {
   public comment : string = "";
   public editedComment: string = "";
   public editCommentId: number | null = null;
+  public commentFiles: File[] = [];
 
   public FirstStartToStart : Link[] = [];
   public FirstFinishToFinish : Link[] = [];
@@ -788,6 +789,7 @@ export class TaskDetailsComponent implements OnInit {
     this.taskService.addTaskComment(this.taskId, this.comment).subscribe(
       {
         next: (response) => {
+
           this.getTaskComments();
           this.comment = "";
         },
@@ -825,5 +827,27 @@ export class TaskDetailsComponent implements OnInit {
         console.log("Could not edit comment");
       }
     });
+  }
+
+  onFileSelected(event: any) {
+    const files: FileList = event.target.files;
+    if(files){
+      for(let i = 0; i < files.length; i++) {
+        if(files.item(i)){
+          this.commentFiles.push(files.item(i)!);
+        }
+      }
+    }
+  }
+
+  deleteCommentFile(file: File) {
+    const index = this.commentFiles.indexOf(file);
+    if (index !== -1) {
+      this.commentFiles.splice(index, 1);
+    }
+  }
+  
+  uploadCommentFiles() {
+
   }
 }
