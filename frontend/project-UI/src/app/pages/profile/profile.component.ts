@@ -20,6 +20,16 @@ export class ProfileComponent implements OnInit {
     this.tempUser = { ...this.user };
   }
 
+  checkParams()
+  {
+    if(this.user.firstName=='' || this.user.lastName == '' || this.user.username == '' || this.user.email == '')
+      return true;
+    
+    return false;
+  }
+
+  
+
   getUserProfile() {
     this.userService.getUserDetails().subscribe({
       next: (userData) => {

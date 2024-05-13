@@ -72,3 +72,9 @@ input, label{
 .profile_slika {
     cursor: pointer;
 }
+
+.error{
+    color: red;
+    font-size: 13px;
+    font-weight: 600;
+}
