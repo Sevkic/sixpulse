@@ -71,7 +71,9 @@ import { ListboxModule } from 'primeng/listbox';
 import { TabViewModule } from 'primeng/tabview';
 import { AddLinkTimelineDialogComponent } from './components/dialogs/add-link-timeline-dialog/add-link-timeline-dialog.component';
 import { DialogModule } from 'primeng/dialog';
-
+import { ColorPickerModule } from 'primeng/colorpicker';
+import { EditProjectTaskStatusDialogComponent } from './components/dialogs/edit-project-task-status-dialog/edit-project-task-status-dialog.component';
+import { ConfirmDeleteDialogComponent } from './components/dialogs/confirm-delete-dialog/confirm-delete-dialog.component';
 
 @NgModule({
   declarations: [
@@ -110,6 +112,8 @@ import { DialogModule } from 'primeng/dialog';
     NewProjectComponent,
     TaskAddedDialogComponent,
     AddLinkTimelineDialogComponent,
+    EditProjectTaskStatusDialogComponent,
+    ConfirmDeleteDialogComponent,
   ],
   imports: [
     CommonModule,
@@ -141,6 +145,7 @@ import { DialogModule } from 'primeng/dialog';
     ListboxModule,
     TabViewModule,
     DialogModule,
+    ColorPickerModule
   ],
   providers: [
     provideClientHydration(),

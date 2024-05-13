@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { IAddProject, ISubproject, NewProjectReturn, Project, ProjectEdit, ProjectStatus } from '../models/project.model';
 import { Member } from '../models/member.model';
-import { Attachment, IProjectTaskStatus, ITask, ITaskStatus, Task, TaskDto } from '../models/task.model';
+import { Attachment, IProjectTaskStatus, ITask, ITaskStatus, ITaskStatusFull, Task, TaskDto } from '../models/task.model';
 import { Observable, Subject, map } from 'rxjs';
 import { GanttGroup, GanttItem } from '@worktile/gantt';
 import { Subproject } from '../models/subproject.model';
@@ -134,9 +134,9 @@ export class ProjectService {
 
 
 
-  getProjectTaskStatus(projectId: number) : Observable<ITaskStatus[]>
+  getProjectTaskStatus(projectId: number) : Observable<ITaskStatusFull[]>
   {
-    return this.http.get<ITaskStatus[]>(this.url + "/ProjectStatus/projectstatus/" + projectId + "/taskstatuses");
+    return this.http.get<ITaskStatusFull[]>(this.url + "/ProjectStatus/projectstatus/" + projectId + "/taskstatuses");
   }
 
   // http://localhost:5002/api/ProjectStatus/projectstatus/get/allstatuses
