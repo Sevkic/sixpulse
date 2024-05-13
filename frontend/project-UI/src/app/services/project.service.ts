@@ -64,7 +64,7 @@ export class ProjectService {
 
   getAllTasksProjectGantt(projectId : number) : Observable<GanttItem[]>
   {
-    return this.http.post<GanttItem[]>(this.url + "/Gantt/Tasks/" + projectId,null);
+    return this.http.post<GanttItem[]>(this.url + "/Gantt/Tasks/" + projectId,{});
   }
 
   addSubProject(projectDetails: Subproject) 

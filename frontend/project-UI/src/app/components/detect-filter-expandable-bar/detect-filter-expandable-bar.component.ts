@@ -52,6 +52,8 @@ export class DetectFilterExpandableBarComponent implements OnInit {
 
     this.projectService.getProjectTaskStatus(this.projectId).subscribe({
       next: (statuses) => {
+        console.log(statuses);
+        
         this.statusesOptions = statuses;
       },
       error: (error) => {

@@ -8,5 +8,6 @@
         public long? priority { get; set; }
         public long? assigneeId { get; set; }
         public long? subprojectId { get; set; }
+        public long? statusId { get; set; }
     }
 }

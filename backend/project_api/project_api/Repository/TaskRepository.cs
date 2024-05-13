@@ -604,7 +604,7 @@ namespace project_api.Repository
 
             var tasksQuery = _dataContext.Tasks
             .Include(t => t.Project)
-            .Include(t => t.LinkedTasks)
+            .Include(t => t.UserTasks)
             .Where(t => t.Project.Id == id || t.Project.parent.Id == id);
 
             if (!string.IsNullOrWhiteSpace(taskFilters.title))
@@ -617,9 +617,33 @@ namespace project_api.Repository
                 tasksQuery = tasksQuery.Where(p => (int)p.Priority == taskFilters.priority);
             }
 
+            if (taskFilters.subprojectId.HasValue && taskFilters.subprojectId != 0)
+            {
+                tasksQuery = tasksQuery.Where(t => t.Project.Id == taskFilters.subprojectId || t.Project.parent.Id == taskFilters.subprojectId);
+            }
+
+            //if (taskFilters.assigneeId.HasValue && taskFilters.assigneeId != 0)
+            //{
+            //    tasksQuery = tasksQuery.Where(t => t.UserTasks.Any(ut => ut.UserId == taskFilters.assigneeId));
+            //}
+
+            if (taskFilters.statusId.HasValue && taskFilters.statusId != 0)
+            {
+                tasksQuery = tasksQuery.Where(p => p.Status.Id >= taskFilters.statusId);
+            }
+
+            if (taskFilters.startTime.HasValue)
+            {
+                tasksQuery = tasksQuery.Where(p => p.StartTime >= taskFilters.startTime);
+            }
+
+            if (taskFilters.endTime.HasValue)
+            {
+                tasksQuery = tasksQuery.Where(p => p.EndTime <= taskFilters.endTime);
+            }
+
             var tasks = await tasksQuery
             .Include(t => t.Project)
-            .Include(t => t.LinkedTasks)
             .Where(t => t.Project.Id == id || t.Project.parent.Id == id)
             .Select(t => new GanntTaskDto
             {
@@ -640,32 +664,6 @@ namespace project_api.Repository
                 progress = (float?)(t.Todos.Count(todo => todo.Checked) / (float)t.Todos.Count())
             })
             .ToListAsync();
-
-            // if (!string.IsNullOrWhiteSpace(projectFilter.Title))
-            //{
-            //    projectsQuery = projectsQuery.Where(p => p.project.name.Contains(projectFilter.Title));
-            //}
-
-            //if (projectFilter.ProjectStatusId.HasValue && projectFilter.ProjectStatusId != 0)
-            //{
-            //    projectsQuery = projectsQuery.Where(p => p.project.Status.Id == projectFilter.ProjectStatusId.Value);
-            //}
-
-            //if (projectFilter.OwnerId.HasValue && projectFilter.OwnerId != 0)
-            //{
-            //    projectsQuery = projectsQuery.Where(p => p.RoleType.Id == ownerRoleId && p.user.UserId == projectFilter.OwnerId.Value);
-            //}
-
-            //if (projectFilter.StartDate.HasValue)
-            //{
-            //    projectsQuery = projectsQuery.Where(p => p.project.startline >= projectFilter.StartDate.Value);
-            //}
-
-            //if (projectFilter.EndDate.HasValue)
-            //{
-            //    projectsQuery = projectsQuery.Where(p => p.project.deadline <= projectFilter.EndDate.Value);
-            //}
-
 
             return tasks;
         }

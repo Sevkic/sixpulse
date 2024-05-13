@@ -33,12 +33,12 @@
                                 </div>
                                 <div class="input-group">
                                     <span class="input-group-text">Status</span>
-                                    <p-dropdown formControlName="status" placeholder="Select a status" [options]="assigneeOptions" [style]="{'width':'100%'}" class="form-control">
+                                    <p-dropdown formControlName="status" placeholder="Select a status" [options]="statusesOptions" [style]="{'width':'100%'}" class="form-control">
                                         <ng-template let-status pTemplate="selectedItem">
-                                            <span>{{ status.firstName + " " + status.lastName }}</span>
+                                            <span>{{ status.name }}</span>
                                         </ng-template>
                                         <ng-template let-status pTemplate="item">
-                                            <span>{{ status.firstName + " " + status.lastName }}</span>
+                                            <span>{{ status.name }}</span>
                                         </ng-template>
                                     </p-dropdown>
                                 </div>
