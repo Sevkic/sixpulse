@@ -19,7 +19,7 @@ import { Sort } from '@angular/material/sort';
 import { EditProjectTaskStatusDialogComponent } from '../../components/dialogs/edit-project-task-status-dialog/edit-project-task-status-dialog.component';
 import { ConfirmDeleteDialogComponent } from '../../components/dialogs/confirm-delete-dialog/confirm-delete-dialog.component';
 import { AuthService } from '../../services/auth.service';
-import { GlobalRole } from '../../models/enums';
+import { GlobalRole, ProjectRole } from '../../models/enums';
 
 @Component({
   selector: 'app-project-details',
@@ -40,7 +40,8 @@ export class ProjectDetailsComponent implements OnInit {
   public attachments : Attachment[] = [];
   sortedData: Member[] = [];
 
-  roleEnum = GlobalRole;
+  userProjectRole: ProjectRole = ProjectRole.UNDEFINED;
+  roleEnum = ProjectRole;
 
   constructor(private route: ActivatedRoute, 
     public matDialog: MatDialog, 
@@ -109,6 +110,8 @@ export class ProjectDetailsComponent implements OnInit {
               }
             }
           );
+
+          this.userProjectRole = this.authService.getProjectRole(this.projectId);
         },
         error: (response) => {
           console.log(response);

@@ -1,7 +1,7 @@
 <div class="container-fluid containerBorder">
     <div class="row clearfix">
         <div class="col-md-12">
-            <button type="button" class="btn btn-primary btn-sm float-end" *ngIf="authService.getGlobalRole() == roleEnum.PROJECT_MANAGER">+ Add board</button>
+            <button type="button" class="btn btn-primary btn-sm float-end" *ngIf="userProjectRole == roleEnum.PROJECT_MANAGER || userProjectRole == roleEnum.OWNER">+ Add board</button>
         </div>
     </div>
     <div class="horizontal-scrollable">

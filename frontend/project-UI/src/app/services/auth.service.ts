@@ -3,7 +3,7 @@ import { BehaviorSubject, Observable } from 'rxjs';
 import { Router } from '@angular/router';
 import { LoadingService } from './loading.service';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { GlobalRole } from '../models/enums';
+import { GlobalRole, ProjectRole } from '../models/enums';
 
 @Injectable({
   providedIn: 'root'
@@ -130,5 +130,37 @@ export class AuthService {
     return this.userRole;
   }
 
-  
+  getProjectRole(projectId: Number)
+  {
+    const token = this.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    this.http.get('http://localhost:5002/api/Project/getCurrentUserProjectRole/' + projectId, { headers }).subscribe(
+      (result)=>
+        {
+          console.log('PROJECT ROLE: ', result)
+          let role = Number.parseInt(result.toString());
+          console.log('USER ROLE: ', role, ' ON PROJECT: ', projectId);
+
+          if(role == ProjectRole.OWNER)
+          {
+            console.log("OWNER");
+          }
+          if(role == ProjectRole.PROJECT_MANAGER)
+          {
+            console.log("PROJECT_MANAGER");
+          }
+          if(role == ProjectRole.BASIC_USER)
+          {
+            console.log("BASIC_USER");
+          }
+
+          return role;
+        }
+    ) 
+    
+    return 0;
+  }
 }

@@ -7,7 +7,7 @@ import { ProjectService } from '../../services/project.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { User } from '../../models/user.model';
 import { UserService } from '../../services/user-profile-service.service';
-import { GlobalRole } from '../../models/enums';
+import { GlobalRole, ProjectRole } from '../../models/enums';
 import { AuthService } from '../../services/auth.service';
 
 export interface taskStatus{
@@ -30,7 +30,8 @@ export class BoardViewComponent implements OnInit{
   user: User;
   ParentProject: Project;
 
-  roleEnum = GlobalRole;
+  userProjectRole: ProjectRole = ProjectRole.UNDEFINED;
+  roleEnum = ProjectRole;
 
   constructor(private statusService: StatusService,
               private taskService: TaskService,
@@ -40,28 +41,20 @@ export class BoardViewComponent implements OnInit{
               private router: Router,
               protected authService: AuthService) {}
 
-
-
-
-
-
   ngOnInit(){
     this.projectId = Number(this.route.snapshot.paramMap.get('id'));
+    this.userProjectRole = this.authService.getProjectRole(this.projectId);
     this.statusService.getAllStatuses().subscribe(nizStatusa => {this.statusi = nizStatusa
       this.statusi.forEach(s => {
         this.statusService.getTasksArrayByStatus(this.projectId,s.id).subscribe(niz => s.tasks = niz);
       });
-    
-      
     });
-    
   }
 
   getClass(task: Task): string
   {
     return "c"+task.priority;
   }
-
 
   //TODO odredjivanje parent projekta, slike(?) i ukloniti hardkodovanje za projekat
 

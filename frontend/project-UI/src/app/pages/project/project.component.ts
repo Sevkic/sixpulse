@@ -6,7 +6,7 @@ import { Dialog } from '@angular/cdk/dialog';
 import { NewTaskDialogComponent } from '../../components/new-task-dialog/new-task-dialog.component';
 import { AddSubprojectDialogComponent } from '../../components/dialogs/add-subproject-dialog/add-subproject-dialog.component';
 import { LoadingService } from '../../services/loading.service';
-import { GlobalRole } from '../../models/enums';
+import { ProjectRole } from '../../models/enums';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
@@ -20,7 +20,8 @@ export class ProjectComponent implements OnInit{
   projectId: number = 0;
   childRefresh: boolean = false;
 
-  roleEnum = GlobalRole;
+  userProjectRole: ProjectRole = ProjectRole.UNDEFINED;
+  roleEnum = ProjectRole;
 
   constructor(private route: ActivatedRoute, public dialog: Dialog, private addSubDialog : AddSubprojectDialogComponent, private loadingService: LoadingService, protected authService: AuthService){
   }
@@ -33,6 +34,8 @@ export class ProjectComponent implements OnInit{
       {
         next: (project) => {
           this.project = project;
+
+          this.userProjectRole = this.authService.getProjectRole(this.projectId);
         },
         error: (response) => {
           console.log("Oprem");

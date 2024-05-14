@@ -39,7 +39,7 @@
         <div class="col-2">
             <button mat-raised-button id="addButton" color="light-blue" [matMenuTriggerFor]="addButton"
                 class="viewButtons"
-                *ngIf="authService.getGlobalRole() == roleEnum.PROJECT_MANAGER"
+                *ngIf="userProjectRole == roleEnum.OWNER || userProjectRole == roleEnum.PROJECT_MANAGER"
                 >+ Add</button>
 
             <mat-menu #addButton="matMenu" xPosition="before">

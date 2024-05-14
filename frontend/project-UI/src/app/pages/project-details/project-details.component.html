@@ -17,7 +17,7 @@
         </div>
         <div class="col">
             <button mat-raised-button class="border float-end rounded-pill" type="button"
-                (click)="openProjectEditDialog()" *ngIf="authService.getGlobalRole() == roleEnum.PROJECT_MANAGER">Edit</button>
+                (click)="openProjectEditDialog()" *ngIf="userProjectRole == roleEnum.PROJECT_MANAGER || userProjectRole == roleEnum.OWNER">Edit</button>
         </div>
     </div>
     <div class="row">
@@ -35,7 +35,9 @@
                 <div class="col my-2 d-flex justify-content-between align-items-center">
                     <h6 class="fw-normal">Members</h6>
                     <button mat-raised-button class="float-end rounded-pill bg-light-blue" type="button"
-                        (click)="openInviteDialog()">+ Invite</button>
+                        (click)="openInviteDialog()"
+                        *ngIf="userProjectRole == roleEnum.PROJECT_MANAGER || userProjectRole == roleEnum.OWNER"
+                        >+ Invite</button>
                 </div>
                 <div class="col table-responsive rounded">
                     <table class="table-class rounded throw-shade mt-1 mb-1" matSort (matSortChange)="sortData($event)">
@@ -170,7 +172,9 @@
                         <div class="d-flex justify-content-between align-items-center">
                             <h6 class="fw-normal">Project task status</h6>
                             <button mat-raised-button class="rounded-pill bg-light-blue" type="button"
-                                (click)="openStatusDialog()">+ Add status</button>
+                                (click)="openStatusDialog()"
+                                *ngIf="userProjectRole == roleEnum.PROJECT_MANAGER || userProjectRole == roleEnum.OWNER"
+                                >+ Add status</button>
                         </div>
                     </div>
                     <div class="row row-cols-1 justify-content-center">
@@ -182,7 +186,7 @@
                                 &nbsp;
                                 <span>{{status.name}}</span>
                             </div>
-                            <div class="d-flex align-items-center">
+                            <div class="d-flex align-items-center" *ngIf="userProjectRole == roleEnum.PROJECT_MANAGER || userProjectRole == roleEnum.OWNER">
                                 <button class="removeTaskStatus text-slate-gray"
                                     (click)="editProjectTaskStatus(status.projectTaskStatusId)">
                                     <mat-icon
