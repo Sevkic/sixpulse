@@ -3,8 +3,7 @@ import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
 import { UserService } from '../../services/user-profile-service.service';
 import { HubConnection, HubConnectionBuilder } from '@microsoft/signalr';
-import { OverlayPanelModule } from 'primeng/overlaypanel';
-import { ListboxModule } from 'primeng/listbox';
+
 
 @Component({
   selector: 'app-navbar',
@@ -47,6 +46,10 @@ export class NavbarComponent implements OnInit {
 
   ngOnInit(): void {
 
+    this.authService.currentUser$.subscribe((user) => {
+      this.currentUser = user;
+    });
+
     this.userService.getUserDetails().subscribe({
       next: (userData) => {
         this.currentUser = userData;
@@ -81,8 +84,11 @@ export class NavbarComponent implements OnInit {
     });
   }
 
+  isLoginRoute(): boolean {
+    return this.router.url === '/login';
+  }
+
   logout(): void {
-    this.authService.clearAuthToken();
-    this.router.navigate(['/login']);
+    this.authService.logout();
   }
 }
