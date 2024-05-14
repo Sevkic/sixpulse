@@ -30,11 +30,11 @@ export class DetectFilterExpandableBarComponent implements OnInit {
   constructor(private route: ActivatedRoute, private projectService: ProjectService,private filterService: FilterServiceService) {
     this.formGroup = new FormGroup({
       priority: new FormControl(),
-      status: new FormControl(),
-      assignee: new FormControl(),
-      subproject: new FormControl(),
-      endDate: new FormControl(),
-      startDate: new FormControl(),
+      statusId: new FormControl(),
+      assigneeId: new FormControl(),
+      subprojectId: new FormControl(),
+      endTime: new FormControl(),
+      startTime: new FormControl(),
       title: new FormControl()
     });
   }
@@ -76,7 +76,7 @@ export class DetectFilterExpandableBarComponent implements OnInit {
 
   sendFilterToTables()
   {
-    this.filterService.setData(this.formGroup.value);
+    this.filterService.setFilters(this.formGroup.value);
   }
 
   toggleExpand(event: Event) {
@@ -86,12 +86,12 @@ export class DetectFilterExpandableBarComponent implements OnInit {
 
   clearFilters() {
     this.formGroup.reset();
+    this.sendFilterToTables()
     console.log('Filters cleared');
   }
 
   applyFilters() {
     const formData = this.formGroup.value;
-    console.log('Form Data:', formData);
     this.sendFilterToTables()
   }
 

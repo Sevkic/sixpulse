@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { BehaviorSubject, Observable } from 'rxjs';
 
 export interface TaskFilter{
     title: string,
@@ -14,14 +15,14 @@ export interface TaskFilter{
   providedIn: 'root'
 })
 export class FilterServiceService {
-  private data: TaskFilter;
+  private filters = new BehaviorSubject<TaskFilter | null>(null);
 
-  setData(data: TaskFilter) {
-    this.data = data;
+  setFilters(data: TaskFilter) {
+    this.filters.next(data);
   }
 
-  getData() {
-    return this.data;
+  getFilters(): Observable<TaskFilter | null> {
+    return this.filters.asObservable();
   }
 
   constructor() { }
