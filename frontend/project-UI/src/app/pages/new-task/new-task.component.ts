@@ -84,8 +84,6 @@ export class NewTaskComponent implements OnInit{
 
   public mainProject: IMainProject = {id: 0, name: ""};
 
-  public invalidDate : boolean = false;
-
   constructor(private taskService: TaskService, 
     private projectService: ProjectService, 
     private route: ActivatedRoute,
@@ -151,6 +149,22 @@ export class NewTaskComponent implements OnInit{
       }
     )
   }
+
+  checkDate()
+  {
+    if((this.newTaskForm.value.startDate != null && this.newTaskForm.value.endDate != null) && (new Date(this.newTaskForm.value.startDate) > new Date(this.newTaskForm.value.endDate)))
+      return true;
+
+    return false;
+  }
+
+  checkTitle()
+  {
+    if(this.newTaskForm.value.title == '')
+      return true;
+    
+    return false;
+  }
   
   addTask() {
     this.addTaskRequest.title = this.newTaskForm.value.title ?? "";
@@ -167,11 +181,6 @@ export class NewTaskComponent implements OnInit{
     {
       this.addTaskRequest.projectId = this.addTaskRequest.subproject;
     }
-    if((this.addTaskRequest.startTime != null && this.addTaskRequest.endTime != null) && (this.addTaskRequest.startTime > this.addTaskRequest.endTime))
-      {
-        this.invalidDate = true;
-        return;
-      }
 
     this.loadingService.showLoader();
     this.taskService.addTaskToProject(this.addTaskRequest).subscribe(

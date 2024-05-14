@@ -15,8 +15,8 @@
                 <h3 class="fw-light">New Task</h3>
             </div>
             <div class="col">
-                <button mat-raised-button id="createTaskBtn" class="border-0 rounded-pill" type="submit" *ngIf="newTaskForm.valid">Create Task</button>
-                <button mat-raised-button id="createTaskBtn" class="border-0 rounded-pill" type="submit" *ngIf="!newTaskForm.valid"
+                <button mat-raised-button id="createTaskBtn" class="border-0 rounded-pill" type="submit" *ngIf="!checkTitle() && !checkDate()">Create Task</button>
+                <button mat-raised-button id="createTaskBtn" class="border-0 rounded-pill" type="submit" *ngIf="checkTitle() || checkDate()"
                     disabled="true">Create Task</button>
             </div>
         </div>
@@ -120,7 +120,7 @@
                         </div>
                     </div>
                 </div>
-                <div *ngIf="invalidDate">
+                <div *ngIf="checkDate()">
                     <p class="error">Invalid date format! Be sure that the end date is after the start date!</p>
                 </div>
                 <div class="row row-cols-sm-1 my-3">
