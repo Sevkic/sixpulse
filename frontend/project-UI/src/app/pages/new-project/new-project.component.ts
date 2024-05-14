@@ -76,6 +76,22 @@ export class NewProjectComponent implements OnInit{
     this.loadingService.hideLoader();
   }
 
+  checkTitle()
+  {
+    if(this.newProjectForm.value.title == '')
+      return true;
+
+    return false;
+  }
+
+  checkDate()
+  {
+    if(this.newProjectForm.value.startDate > this.newProjectForm.value.endDate)
+      return true;
+
+    return false;
+  }
+
   projectId: number = 0;
 
   addProject()
