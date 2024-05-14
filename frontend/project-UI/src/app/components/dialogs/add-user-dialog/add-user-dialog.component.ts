@@ -70,6 +70,17 @@ export class AddUserDialogComponent implements OnInit{
     return false;
   }
 
+  checkEmail()
+  {
+    if(this.email != '')
+      {
+        var pom = String(this.email).split("@");
+        if(pom[1] != 'gmail.com' && this.email != '')
+          return true;
+      }
+      return false;
+  }
+
   submitForm() {
     console.log(this.selectedRole.valueOf());
     if (this.userForm.valid) {
