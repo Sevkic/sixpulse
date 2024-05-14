@@ -275,7 +275,7 @@ export class TaskService {
     return this.http.get<Comments[]>(this.baseUrl + "/Comment", { params: { taskId: id } });
   }
 
-  addTaskComment(taskId: number, description: string){
+  addTaskComment(taskId: number, description: string): Observable<Comments>{
 
     const token = this.authService.getAuthToken();
     const headers = new HttpHeaders({
@@ -286,7 +286,7 @@ export class TaskService {
       TaskId: taskId,
       Description : description
     }
-    return this.http.post(this.baseUrl + "/Comment", comment, {headers});
+    return this.http.post<Comments>(this.baseUrl + "/Comment", comment, {headers});
   }
 
   deleteComment(commentId: number) {
@@ -307,4 +307,14 @@ export class TaskService {
     return this.http.put(this.baseUrl + "/Comment", comment, {headers});
   }
 
+  uploadCommentFile(commentId: number, file : File) {
+    const formData = new FormData();
+    formData.append('file', file);
+
+    return this.http.post(this.baseUrl + "/Comment/upload/" + commentId, formData);
+  }
+
+  getFilesForComment(commentId: number): Observable<Attachment[]> {
+    return this.http.get<Attachment[]>(this.baseUrl + "/Comment/getAllCommentAttachments/" + commentId)
+  }
 }

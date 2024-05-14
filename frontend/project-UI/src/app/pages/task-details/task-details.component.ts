@@ -220,6 +220,7 @@ export class TaskDetailsComponent implements OnInit {
     );
 
     this.getTaskComments();
+
   }
 
   getTaskComments() {
@@ -933,9 +934,10 @@ export class TaskDetailsComponent implements OnInit {
     this.taskService.addTaskComment(this.taskId, this.comment).subscribe(
       {
         next: (response) => {
-
+          this.uploadCommentFiles(response.commentId);
           this.getTaskComments();
           this.comment = "";
+          this.commentFiles = [];
         },
         error: (reponse) => {
           console.log("Could not add comment");
@@ -991,7 +993,26 @@ export class TaskDetailsComponent implements OnInit {
     }
   }
   
-  uploadCommentFiles() {
+  uploadCommentFiles(commentId: number) {
+    for(let i = 0; i < this.commentFiles.length; i++) {
+      this.taskService.uploadCommentFile(commentId, this.commentFiles[i]).subscribe(
+        {
+          error : (response) => {
+            console.log("Could not add file to comment");
+          }
+        }
+      );
+    }
+  }
 
+  getAttachmentsForComment(commentId: number) {
+    let attachments: Attachment[] = [];
+    this.taskService.getFilesForComment(commentId).subscribe({
+      next: (response) => {
+        attachments = response;
+      }
+    });
+
+    return attachments;
   }
 }

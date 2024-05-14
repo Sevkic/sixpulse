@@ -47,7 +47,7 @@ namespace project_api.Controllers
             await service.update(comment);
         }
 
-        [HttpGet("getAllCommentAttachments/{{commentId}}")]
+        [HttpGet("getAllCommentAttachments/{commentId}")]
         public List<Attachment> getCommentAttachments(int commentId)
         {
             return attachmentService.GetAttachmentForComment(commentId);
