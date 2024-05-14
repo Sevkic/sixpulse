@@ -1,11 +1,12 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { ProjectService } from '../../services/project.service';
-import {ITask, Task} from '../../models/task.model';
+import {IProjectTaskStatus, ITask, ITaskStatus, ITaskStatusFull, Task} from '../../models/task.model';
 import { TaskService } from '../../services/task.service';
-import {forkJoin, Observable} from 'rxjs';
+import {forkJoin, map, Observable} from 'rxjs';
 import { Project } from '../../models/project.model';
 import { Member } from '../../models/member.model';
 import { count } from 'console';
+import {TaskStatus, taskStatus} from "../../models/ProjectTaskStatus";
 
 @Component({
   selector: 'app-overview',
@@ -22,13 +23,30 @@ export class OverviewComponent implements OnInit {
 
   selectedTab: string = 'PROJECT PROGRESS';
   selectedProject: number;
-  statuses: ITask[] = [];
+  statuses: taskStatus[] = [];
+  defaultStatuses: taskStatus[] = [
+    {
+      "id": 1,
+      "name": "ACTIVE"
+    },
+    {
+      "id": 2,
+      "name": "ON HOLD"
+    },
+    {
+      "id": 3,
+      "name": "CLOSED"
+    }
+  ]
   projects: Project[] = [];
   taskPriorityData: number[] = [];
   projectMembers: Member[] = [];
   userTasksCount: { firstName: string, taskCount: number }[] = [];
   projectTasks: any[] | undefined;
   taskByStatus: { [status: string]: number };
+  taskCountByStatus: any[] = [];
+  deadlines: {};
+  defaultDeadlines = {"PAST DUE":0,"IN PROGRESS":0,"UPCOMING":0,"UNSCHEDULED":0};
 
   constructor(
     private projectService: ProjectService,
@@ -37,8 +55,6 @@ export class OverviewComponent implements OnInit {
 
   ngOnInit() {
     this.getAllAvailableProjects();
-    this.loadChartData(this.selectedTab);
-
   }
 
 
@@ -48,57 +64,68 @@ export class OverviewComponent implements OnInit {
     this.loadChartData(tabName);
   }
 
-    loadChartData(tabName: string) {
-    if (tabName === 'PROJECT PROGRESS') {
-      this.chartData = [1]
-      this.chartTitle = 'PROJECT PROGRESS';
-      this.chartX = [];
-      this.chartY = 'Y axis';
-      this.chartType = 'column';
-    } else if (tabName === 'TASK STATUS') {
-      this.chartData = [5, 15, 25];
-      this.chartTitle = 'TASK STATUS';
-      this.chartX = [];
-      this.chartY = 'Y axis';
-      this.chartType = 'column';
-    } else if (tabName === 'TASK PRIORITY') {
-      this.chartData = this.taskPriorityData;
-      this.chartTitle = 'TASK PRIORITY';
-      this.chartX = ['Low', 'Medium', 'High'];
-      this.chartY = 'Number of tasks';
-      this.chartType = 'column';
-    } else if (tabName == 'USER TASK LOAD') {
-      this.chartData = this.userTasksCount.map(member => member.taskCount);
-      this.chartTitle = 'USER TASK LOAD';
-      this.chartX = this.userTasksCount.map(member => member.firstName);
-      this.chartY = 'Y axis';
-      this.chartType = 'column';
-    } else if (tabName == 'DEAD LINES') {
-      this.chartData = [10, 15, 30];
-      this.chartTitle = 'DEAD LINES';
-      this.chartX = ['X axis'];
-      this.chartY = 'Y axis';
-      this.chartType = 'column';
-    }
+  loadChartData(tabName: string) {
+  if (tabName === 'PROJECT PROGRESS') {
+    this.chartData = [1]
+    this.chartTitle = 'PROJECT PROGRESS';
+    this.chartX = [];
+    this.chartY = 'Number of tasks';
+    this.chartType = 'column';
+  } else if (tabName === 'TASK STATUS') {
+    this.chartData = this.taskCountByStatus.map(taskStatus => taskStatus.count).sort((a,b) => a.id - b.id);
+    this.chartTitle = 'TASK STATUS';
+    this.chartX = this.defaultStatuses.filter(status => status.name).map(status => status.name);
+    this.chartY = 'Number of tasks';
+    this.chartType = 'column';
+  } else if (tabName === 'TASK PRIORITY') {
+    this.chartData = this.taskPriorityData;
+    this.chartTitle = 'TASK PRIORITY';
+    this.chartX = ['Low', 'Medium', 'High'];
+    this.chartY = 'Number of tasks';
+    this.chartType = 'column';
+  } else if (tabName == 'USER TASK LOAD') {
+    this.chartData = this.userTasksCount.map(member => member.taskCount);
+    this.chartTitle = 'USER TASK LOAD';
+    this.chartX = this.userTasksCount.map(member => member.firstName);
+    this.chartY = 'Y axis';
+    this.chartType = 'column';
+  } else if (tabName == 'DEAD LINES') {
+    this.chartData = Object.values(this.deadlines);
+    this.chartTitle = 'DEAD LINES';
+    this.chartX = Object.keys(this.deadlines);
+    this.chartY = 'Number of tasks';
+    this.chartType = 'column';
+  }
+
   }
 
   async loadProjectData(projectId: number) {
     this.selectedProject = projectId;
     try {
 
-      const statusesData = await this.taskService.getTaskStatusesOnProject(projectId).toPromise();
-      if (statusesData) {
-        this.statuses = statusesData;
-      } else {
-        console.error('Greška prilikom dohvatanja statusa: Podaci su prazni.');
-        return;
-      }
+      this.getAllProjectTaskStatusesWithIdAndName(projectId).subscribe(statuses => {
+        this.defaultStatuses = this.defaultStatuses.concat(statuses);
+      });
 
       this.projectTasks = await this.projectService.getAllProjectTasks(projectId).toPromise();
+
+      this.taskCountByStatus = this.defaultStatuses.map(status => {
+        const count = this.projectTasks?.filter(task => task.statusId === status.id).length || 0;
+        return { statusId: status.id, count: count };
+      });
+
+      this.deadlines = this.projectTasks?.reduce((acc, task) => {
+        const status = this.getTaskStatus(task.startTime, task.endTime);
+        if (this.defaultDeadlines.hasOwnProperty(status)) {
+          acc[status] = (acc[status] || 0) + 1;
+        }
+        return acc;
+      }, {...this.defaultDeadlines});
+
+      console.log(this.deadlines);
       this.taskByStatus = {
         done: this.projectTasks?.filter(task => task.statusId === 4).length || 0
       };
-      console.log(this.taskByStatus);
 
       if (this.projectTasks) {
         this.taskPriorityData = this.calculatePrioritiesCount(this.projectTasks);
@@ -170,6 +197,52 @@ export class OverviewComponent implements OnInit {
     const hoursDifference = Math.floor(timeDifference / (1000 * 60 * 60));
     return hoursDifference;
   }
+
+  getAllProjectTaskStatusesWithIdAndName(projectId: number): Observable<taskStatus[]> {
+    return this.projectService.getProjectTaskStatus(projectId).pipe(
+      map(statuses => statuses.map(status => ({
+        id: status.projectTaskStatusId,
+        name: status.name,
+      })))
+    );
+  }
+
+  getTaskStatus(startDateStr: string, endDateStr: string): TaskStatus {
+  const currentDate = new Date();
+  const startDate = new Date(startDateStr);
+  const endDate = new Date(endDateStr);
+
+  if (endDate < currentDate) {
+    return TaskStatus.PAST_DUE;
+  } else if (startDate.getDate() - currentDate.getDate() <= 7) {
+    return TaskStatus.UPCOMING;
+  } else if (startDate <= currentDate && endDate > currentDate) {
+    return TaskStatus.IN_PROGRESS;
+  } else {
+    return TaskStatus.UNSCHEDULED;
+  }
+
+}
+
+  fillDeadlines(deadlines:any) {
+    if (!deadlines.hasOwnProperty(TaskStatus.IN_PROGRESS))
+    {
+      deadlines[TaskStatus.IN_PROGRESS]  = 1;
+    }
+    if (!deadlines.hasOwnProperty(TaskStatus.PAST_DUE))
+    {
+      deadlines[TaskStatus.PAST_DUE]  = 1;
+    }
+    if (!deadlines.hasOwnProperty(TaskStatus.UPCOMING))
+    {
+      deadlines[TaskStatus.UPCOMING]  = 1;
+    }
+    if (!deadlines.hasOwnProperty(TaskStatus.UNSCHEDULED))
+    {
+      deadlines[TaskStatus.UNSCHEDULED]  = 1;
+    }
+  }
+
 
 
 }
