@@ -10,7 +10,11 @@
   </div>
   <div class="header d-flex justify-content-between align-items-center">
     <h3 class="fw-light">Projects</h3>
-    <button mat-raised-button class="rounded-pill bg-light-blue" routerLink="newProject">+Add project</button>
+    <button mat-raised-button 
+    class="rounded-pill bg-light-blue" 
+    routerLink="newProject"
+    *ngIf="authService.getGlobalRole() == roleEnum.PROJECT_MANAGER"
+    >+ Add project</button>
   </div>
   <hr>
   <div class="row mb-3">

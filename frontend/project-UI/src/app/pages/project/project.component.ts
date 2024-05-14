@@ -6,6 +6,8 @@ import { Dialog } from '@angular/cdk/dialog';
 import { NewTaskDialogComponent } from '../../components/new-task-dialog/new-task-dialog.component';
 import { AddSubprojectDialogComponent } from '../../components/dialogs/add-subproject-dialog/add-subproject-dialog.component';
 import { LoadingService } from '../../services/loading.service';
+import { GlobalRole } from '../../models/enums';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-project',
@@ -18,7 +20,9 @@ export class ProjectComponent implements OnInit{
   projectId: number = 0;
   childRefresh: boolean = false;
 
-  constructor(private route: ActivatedRoute, public dialog: Dialog, private addSubDialog : AddSubprojectDialogComponent, private loadingService: LoadingService){
+  roleEnum = GlobalRole;
+
+  constructor(private route: ActivatedRoute, public dialog: Dialog, private addSubDialog : AddSubprojectDialogComponent, private loadingService: LoadingService, protected authService: AuthService){
   }
 
   ngOnInit(){

@@ -3,6 +3,7 @@ import { BehaviorSubject, Observable } from 'rxjs';
 import { Router } from '@angular/router';
 import { LoadingService } from './loading.service';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { GlobalRole } from '../models/enums';
 
 @Injectable({
   providedIn: 'root'
@@ -128,11 +129,6 @@ export class AuthService {
   {
     return this.userRole;
   }
-}
 
-export enum GlobalRole {
-  UNDEFINED = 0,
-  ADMIN = 1,
-  PROJECT_MANAGER = 2,
-  BASIC_USER = 3
+  
 }

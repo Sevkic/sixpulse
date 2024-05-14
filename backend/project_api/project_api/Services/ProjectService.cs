@@ -165,5 +165,12 @@ namespace project_api.Services
         {
             return await projectRepository.updateProjectTaskStatus(projectTaskStatus);
         }
+
+        public async Task<long> GetCurrentUserProjectRole(long projectId)
+        {
+            long userId = this.userService.GetUserId();
+
+            return await projectRepository.GetUserProjectRole(userId, projectId);
+        }
     }
 }

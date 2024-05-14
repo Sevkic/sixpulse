@@ -18,6 +18,8 @@ import { formatDate } from '@angular/common';
 import { Sort } from '@angular/material/sort';
 import { EditProjectTaskStatusDialogComponent } from '../../components/dialogs/edit-project-task-status-dialog/edit-project-task-status-dialog.component';
 import { ConfirmDeleteDialogComponent } from '../../components/dialogs/confirm-delete-dialog/confirm-delete-dialog.component';
+import { AuthService } from '../../services/auth.service';
+import { GlobalRole } from '../../models/enums';
 
 @Component({
   selector: 'app-project-details',
@@ -38,7 +40,14 @@ export class ProjectDetailsComponent implements OnInit {
   public attachments : Attachment[] = [];
   sortedData: Member[] = [];
 
-  constructor(private route: ActivatedRoute, public matDialog: MatDialog, public dialog: Dialog, private toastr: ToastrService, private loadingService: LoadingService)
+  roleEnum = GlobalRole;
+
+  constructor(private route: ActivatedRoute, 
+    public matDialog: MatDialog, 
+    public dialog: Dialog, 
+    private toastr: ToastrService, 
+    private loadingService: LoadingService,
+    protected authService: AuthService)
   {}
 
   public ngOnInit()

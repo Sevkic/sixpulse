@@ -7,6 +7,8 @@ import { ProjectService } from '../../services/project.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { User } from '../../models/user.model';
 import { UserService } from '../../services/user-profile-service.service';
+import { GlobalRole } from '../../models/enums';
+import { AuthService } from '../../services/auth.service';
 
 export interface taskStatus{
   id: number,
@@ -28,12 +30,15 @@ export class BoardViewComponent implements OnInit{
   user: User;
   ParentProject: Project;
 
+  roleEnum = GlobalRole;
+
   constructor(private statusService: StatusService,
               private taskService: TaskService,
               private projectService: ProjectService,
               private route: ActivatedRoute,
               private userService: UserService,
-              private router: Router) {}
+              private router: Router,
+              protected authService: AuthService) {}
 
 
 
