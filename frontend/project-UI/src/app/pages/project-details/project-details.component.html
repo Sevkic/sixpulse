@@ -136,7 +136,7 @@
             </div>
             <div class="row row-cols-2">
                 <div class="col py-2 rounded throw-shade">
-                    <div id="div1">
+                    <div id="div1" *ngIf="userProjectRole == roleEnum.PROJECT_MANAGER || userProjectRole == roleEnum.OWNER">
                         <h6 class="fw-normal d-inline" style="margin-right: 15%;">Status</h6>
 
                         <div class="btn-group dropdown">
@@ -157,6 +157,21 @@
                                     </a>
                                 </li>
                             </ul>
+                        </div>
+                    </div>
+
+                    <div id="div1">
+                        <h6 class="fw-normal d-inline" style="margin-right: 15%;">Status</h6>
+
+                        <div class="btn-group dropdown">
+                            <button
+                                class="btn btn-secondary rounded-pill border-0 text-dark-slate-gray"
+                                (load)="styleStatus()"
+                                [ngStyle]="{'background-color': projectStatusColor, 'cursor': 'default'}">
+                                <span #statusSpan>
+                                    {{status.name}}
+                                </span>
+                            </button>
                         </div>
                     </div>
                 </div>

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject, Observable, of, switchMap } from 'rxjs';
 import { Router } from '@angular/router';
 import { LoadingService } from './loading.service';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
@@ -15,6 +15,7 @@ export class AuthService {
   private currentUserSubject = new BehaviorSubject<any>(null);
   public currentUser$: Observable<any> = this.currentUserSubject.asObservable();
   private userRole: GlobalRole = GlobalRole.UNDEFINED;
+  private userProjectRole: ProjectRole = ProjectRole.UNDEFINED;
 
   constructor(
     private router: Router,
@@ -125,42 +126,71 @@ export class AuthService {
     }, 200); // Dodatno kašnjenje pre nego što se navigacija izvrši, prilagodite po potrebi
   }
 
-  getGlobalRole()
+  getGlobalRole() // if logged in and userrole undef ----> get
   {
     return this.userRole;
   }
 
-  getProjectRole(projectId: Number)
-  {
+  /*
+  getGlobalRole(): Observable<any> {
     const token = this.getAuthToken();
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${token}`
     });
 
-    this.http.get('http://localhost:5002/api/Project/getCurrentUserProjectRole/' + projectId, { headers }).subscribe(
-      (result)=>
+    this.http.get('http://localhost:5002/api/User/getCurrentUserGlobalRole', { headers }).pipe(
+      switchMap(response => {
+        // Process the response here
+        console.log('GLOBAL ROLE: ', response)
+        this.userRole = Number.parseInt(response.toString());
+        console.log('USER ROLE: ', this.userRole);
+
+        if(this.userRole == GlobalRole.ADMIN)
         {
-          console.log('PROJECT ROLE: ', result)
-          let role = Number.parseInt(result.toString());
-          console.log('USER ROLE: ', role, ' ON PROJECT: ', projectId);
-
-          if(role == ProjectRole.OWNER)
-          {
-            console.log("OWNER");
-          }
-          if(role == ProjectRole.PROJECT_MANAGER)
-          {
-            console.log("PROJECT_MANAGER");
-          }
-          if(role == ProjectRole.BASIC_USER)
-          {
-            console.log("BASIC_USER");
-          }
-
-          return role;
+          console.log("ADMIN");
         }
-    ) 
-    
-    return 0;
+        if(this.userRole == GlobalRole.PROJECT_MANAGER)
+        {
+          console.log("PROJECT_MANAGER");
+        }
+        if(this.userRole == GlobalRole.BASIC_USER)
+        {
+          console.log("BASIC_USER");
+        }
+        return of(this.userRole); // Return any data you want as an observable
+      })
+    );
+  }
+  */
+
+  getProjectRole(projectId: Number): Observable<any> 
+  {  
+    const token = this.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    return this.http.get('http://localhost:5002/api/Project/getCurrentUserProjectRole/' + projectId, { headers }).pipe(
+      switchMap(response => {
+        // Process the response here
+        console.log('PROJECT ROLE: ', response)
+        let role = Number.parseInt(response.toString());
+        console.log('USER ROLE: ', role, ' ON PROJECT: ', projectId);
+
+        if(role == ProjectRole.OWNER)
+        {
+          console.log("OWNER");
+        }
+        if(role == ProjectRole.PROJECT_MANAGER)
+        {
+          console.log("PROJECT_MANAGER");
+        }
+        if(role == ProjectRole.BASIC_USER)
+        {
+          console.log("BASIC_USER");
+        }
+        return of(role); // Return any data you want as an observable
+      })
+    );
   }
 }

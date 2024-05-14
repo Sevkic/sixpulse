@@ -43,8 +43,16 @@ export class BoardViewComponent implements OnInit{
 
   ngOnInit(){
     this.projectId = Number(this.route.snapshot.paramMap.get('id'));
-    this.userProjectRole = this.authService.getProjectRole(this.projectId);
-    this.statusService.getAllStatuses().subscribe(nizStatusa => {this.statusi = nizStatusa
+
+    this.authService.getProjectRole(this.projectId).subscribe(
+      {
+        next: (response) => {
+          this.userProjectRole = response;
+          console.log("PROJECT COMPONENT USER PROJECT ROLE: ", this.userProjectRole);
+        }
+      });
+    
+      this.statusService.getAllStatuses().subscribe(nizStatusa => {this.statusi = nizStatusa
       this.statusi.forEach(s => {
         this.statusService.getTasksArrayByStatus(this.projectId,s.id).subscribe(niz => s.tasks = niz);
       });

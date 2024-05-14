@@ -35,7 +35,13 @@ export class ProjectComponent implements OnInit{
         next: (project) => {
           this.project = project;
 
-          this.userProjectRole = this.authService.getProjectRole(this.projectId);
+          this.authService.getProjectRole(this.projectId).subscribe(
+          {
+            next: (response) => {
+              this.userProjectRole = response;
+              console.log("PROJECT COMPONENT USER PROJECT ROLE: ", this.userProjectRole);
+            }
+          });
         },
         error: (response) => {
           console.log("Oprem");
