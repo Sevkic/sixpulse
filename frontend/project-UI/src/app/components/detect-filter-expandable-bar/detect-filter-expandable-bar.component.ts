@@ -5,6 +5,7 @@ import { ProjectService } from '../../services/project.service';
 import { ISubproject } from '../../models/project.model';
 import { FormGroup, FormControl } from '@angular/forms';
 import { ITaskStatusFull } from '../../models/task.model';
+import { FilterServiceService } from '../../services/filter-service.service';
 
 @Component({
   selector: 'app-detect-filter-expandable-bar',
@@ -26,7 +27,7 @@ export class DetectFilterExpandableBarComponent implements OnInit {
     { label: 'High', value: 1 }
   ];
 
-  constructor(private route: ActivatedRoute, private projectService: ProjectService) {
+  constructor(private route: ActivatedRoute, private projectService: ProjectService,private filterService: FilterServiceService) {
     this.formGroup = new FormGroup({
       priority: new FormControl(),
       status: new FormControl(),
@@ -37,6 +38,8 @@ export class DetectFilterExpandableBarComponent implements OnInit {
       title: new FormControl()
     });
   }
+
+
 
   ngOnInit() {
     this.projectId = Number(this.route.snapshot.paramMap.get('id'));
@@ -71,6 +74,11 @@ export class DetectFilterExpandableBarComponent implements OnInit {
     });
   }
 
+  sendFilterToTables()
+  {
+    this.filterService.setData(this.formGroup.value);
+  }
+
   toggleExpand(event: Event) {
     event.stopPropagation();
     this.expanded = !this.expanded;
@@ -82,9 +90,9 @@ export class DetectFilterExpandableBarComponent implements OnInit {
   }
 
   applyFilters() {
-    console.log('Filters applied');
     const formData = this.formGroup.value;
     console.log('Form Data:', formData);
+    this.sendFilterToTables()
   }
 
   getImageUrl(priority: number): string {

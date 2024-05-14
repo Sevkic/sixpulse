@@ -10,6 +10,7 @@ import { DeleteBlockedTaskDialogComponent } from '../dialogs/delete-blocked-task
 import { MatDialog } from '@angular/material/dialog';
 import { AddLinkTimelineDialogComponent } from '../dialogs/add-link-timeline-dialog/add-link-timeline-dialog.component';
 import { DialogModule } from 'primeng/dialog';
+import { FilterService } from 'primeng/api';
 
 
 @Component({
@@ -61,7 +62,7 @@ export class TimelineViewComponent implements OnInit {
         }
     };
 
-    constructor(private printService: GanttPrintService,private route: ActivatedRoute,private router: Router,private toastr: ToastrService,public dialog: MatDialog) {}
+    constructor(private printService: GanttPrintService,private route: ActivatedRoute,private router: Router,private toastr: ToastrService,private filterService : FilterService,public dialog: MatDialog) {}
 
 
     public ngOnInit() {
@@ -69,6 +70,10 @@ export class TimelineViewComponent implements OnInit {
         this.getAllProjectTasks();
         this.getAllSubProjects();
     }
+
+    receiveData(data: any) {
+        console.log(data);
+      }
 
     // Funkcija za dobijanje svih zadataka projekta
     getAllProjectTasks(): void {
