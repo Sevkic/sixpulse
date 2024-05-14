@@ -1,21 +1,17 @@
-import { Injectable } from '@angular/core';
-import { CanActivate, Router } from '@angular/router';
+import { CanActivateFn, ActivatedRouteSnapshot, RouterStateSnapshot, Router } from '@angular/router';
+import { inject } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 
-@Injectable({
-  providedIn: 'root'
-})
-export class AuthGuard implements CanActivate {
+export const authGuard: CanActivateFn = (
+  route: ActivatedRouteSnapshot,
+  state: RouterStateSnapshot
+) => {
+  const authService = inject(AuthService);
+  const router = inject(Router);
 
-  constructor(private authService: AuthService, private router: Router) {}
-
-  canActivate(): boolean {
-    if (this.authService.isLoggedIn()) {
-      return true; // Korisnik je prijavljen, dozvoli pristup ruti
-    } else {
-      // Korisnik nije prijavljen, preusmeri na stranicu za prijavu
-      this.router.navigate(['/login']);
-      return false;
-    }
+  if (authService.isLoggedIn()) {
+    return true; // Ako je korisnik prijavljen
+  } else {
+    return router.createUrlTree(['/login']); // Preusmerava na login ako nije prijavljen
   }
-}
+};

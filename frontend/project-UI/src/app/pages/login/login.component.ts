@@ -12,6 +12,10 @@ import { LoadingService } from '../../services/loading.service';
   styleUrls: ['./login.component.css']
 })
 export class LoginComponent {
+
+
+  isLoading = false;
+
   constructor(
     private router: Router,
     private userService: UserLoginService,
@@ -25,12 +29,15 @@ export class LoginComponent {
   });
 
   login() {
+
+    this.loadingService.showLoader();
     const username = this.loginForm.value.username ?? "";
     const password = this.loginForm.value.password ?? "";
 
     this.userService.submitLogin(username, password)
       .pipe(
         tap(response => {
+          this.loadingService.hideLoader();
           if (response.token) {
             this.loadingService.showLoader();
             const token = response.token;
@@ -44,6 +51,7 @@ export class LoginComponent {
       )
       .subscribe({
         error: error => {
+          this.loadingService.hideLoader();
           this.loginForm.setErrors({invalidLogin: true});
           // Obrada greške prilikom komunikacije sa serverom
         }

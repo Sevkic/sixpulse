@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
-import { catchError } from 'rxjs/operators';
+import { catchError, tap } from 'rxjs/operators';
 import { AuthService } from './auth.service';
 
 @Injectable({
@@ -18,44 +18,50 @@ export class UserService {
   getUserDetails(): Observable<any> {
     const token = this.authService.getAuthToken();
     if (!token) {
-      return new Observable((observer) => {
-        observer.error('Token nije dostupan. user-profile-service.service.ts');
-      });
+      return throwError(() => new Error("Token nije dostupan."));
     }
+  
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${token}`
     });
 
-
     return this.http.get<any>(this.baseUrl, { headers }).pipe(
-      catchError(error => {
-        return new Observable((observer) => {
-          observer.error(error);
-        });
+      tap((response) => {
+        console.log("Podaci dobijeni od getUserDetails():", response);
+      }),
+      catchError((error) => {
+        console.error("Greška pri dobijanju detalja korisnika:", error);
+        return throwError(() => new Error(error));
       })
     );
   }
 
   saveUserDetails(userDetails: any): Observable<any> {
     const token = this.authService.getAuthToken();
+    if (!token) {
+      return throwError(() => new Error("Token nije dostupan."));
+    }
+
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${token}`,
-      'Content-Type': 'application/json' // Postavite tip sadržaja na JSON
+      'Content-Type': 'application/json'
     });
 
-    // Kreiranje objekta koji će sadržati samo ime datoteke slike
+    const sanitizedAttachment = userDetails.attachment
+      ? { ...userDetails.attachment, url: userDetails.attachment.url.replace(/\\/g, '/') }
+      : null;
+
     const payload = {
-      email: userDetails.email,
-      firstName: userDetails.firstName,
-      globalRole: userDetails.globalRole,
-      lastName: userDetails.lastName,
-      profileImage: userDetails.profileImage.split('\\').pop(), // Dobijanje samo imena datoteke iz putanje
-      username: userDetails.username
+      ...userDetails,
+      attachment: sanitizedAttachment
     };
 
+    console.log('Payload za slanje:', payload);
+
     return this.http.put(this.baseUrl, payload, { headers }).pipe(
-      catchError(error => {
-        return throwError(error);
+      catchError((error) => {
+        console.error("Greška pri čuvanju promena:", error);
+        return throwError(() => new Error(error));
       })
     );
   }
@@ -63,7 +69,7 @@ export class UserService {
   uploadProfileImage(formData: FormData) {
     const token = this.authService.getAuthToken();
     const headers = new HttpHeaders({
-      'Authorization': `Bearer ${token}`,
+      'Authorization': `Bearer ${token}`
     });
     const uploadUrl = `${this.baseUrl}/user/upload`;
     return this.http.post(uploadUrl, formData, { headers });
