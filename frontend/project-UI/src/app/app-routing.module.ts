@@ -12,12 +12,17 @@ import { NewTaskComponent } from './pages/new-task/new-task.component';
 import { TaskDetailsComponent } from './pages/task-details/task-details.component'; 
 import { PeopleComponent } from './pages/people/people.component'; 
 import { authGuard } from './pages/protected/auth.guard';
+import { LandingComponent } from './pages/landing/landing.component';
 
 const routes: Routes = [
   {
     path: '', 
-    redirectTo: '/login',
+    redirectTo: '/landing',
     pathMatch: 'full'
+  },
+  {
+    path:'landing', // Ruta za landing page
+    component:LandingComponent
   },
   {
     path: 'login', // Ruta za login stranicu
