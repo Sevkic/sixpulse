@@ -3,7 +3,7 @@ import { Component, OnInit, ViewChild, inject } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { UserService } from '../../../services/user.service';
-import { GlobalRole } from '../../../models/user.model';
+import { GlobalRole, User } from '../../../models/user.model';
 import { LoadingService } from '../../../services/loading.service';
 
 @Component({
@@ -24,6 +24,8 @@ export class AddUserDialogComponent implements OnInit{
 
   public roles: GlobalRole[] = [];
 
+  users : User[] = [] ;
+
   private userService: UserService = inject(UserService);
 
   constructor(public dialogRef: DialogRef,public toastr : ToastrService, private loadingService: LoadingService)
@@ -39,6 +41,33 @@ export class AddUserDialogComponent implements OnInit{
         console.log("Error while fetching roles: " + error)
       }
     })
+
+    this.userService.getAllUsers('',1,5).subscribe({
+      next : (users) =>{
+        this.users = users;
+        this.loadingService.hideLoader();
+      },
+      error : (error) =>{
+        console.log("Error while fetching all users from database: " + error)
+      }
+    })
+  }
+
+  checkParams()
+  {
+    if(this.firstName=='' || this.lastName == '' || this.username == '' || this.email == '' || this.password == '' || this.confirmPassword == '')
+      return true;
+    
+    return false;
+  }
+
+  checkUsername()
+  {
+    for(let user of this.users)
+      if(user.username === this.username)
+        return true;
+
+    return false;
   }
 
   submitForm() {

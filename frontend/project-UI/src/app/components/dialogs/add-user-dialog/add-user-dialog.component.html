@@ -16,6 +16,9 @@
         <div class="form-group">
           <label>Username</label>
           <input type="text" class="form-control" placeholder="Username..." [(ngModel)]="username" name="username" required>
+          <div *ngIf="checkUsername()">
+            <p class="error">Username already exists!</p>
+          </div>
         </div>
       </div>
       <div class="col-md-6">
@@ -42,7 +45,7 @@
     <div class="row mt-2">
       <div class="col text-end">
         <button class="btn cancel-btn rounded-pill" (click)="dialogRef.close()" style="cursor: pointer;">Cancel</button>
-        <button class="btn confirm-btn rounded-pill" [disabled]="" (click)="submitForm()" type="submit" style="cursor: pointer;">Register</button>
+        <button class="btn confirm-btn rounded-pill" [disabled]="checkParams() || checkUsername()" (click)="submitForm()" type="submit" style="cursor: pointer;">Register</button>
     </div>
     </div>
   </form>
