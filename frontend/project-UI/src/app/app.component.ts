@@ -6,7 +6,6 @@ import { LoadingService } from './services/loading.service';
 @Component({
   selector: 'app-root',
   template: `
-    <app-navbar *ngIf="isLoggedIn"></app-navbar>
     <router-outlet></router-outlet>
     <app-loader *ngIf="isLoading"></app-loader>
   `

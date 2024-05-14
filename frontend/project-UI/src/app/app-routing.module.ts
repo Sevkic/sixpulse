@@ -66,10 +66,6 @@ const routes: Routes = [
     path: 'home/tasks/task/:id/details', // Detalji zadatka, zaštićena ruta
     component: TaskDetailsComponent,
     canActivate: [authGuard] // Auth guard
-  },
-  {
-    path: '**', // Sve ostale rute preusmeravaju na login
-    redirectTo: '/login'
   }
 ];
 
