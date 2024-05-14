@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { Router } from '@angular/router';
 import { LoadingService } from './loading.service';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root'
@@ -12,10 +13,12 @@ export class AuthService {
   public isLoggedIn$: Observable<boolean> = this.isLoggedInSubject.asObservable();
   private currentUserSubject = new BehaviorSubject<any>(null);
   public currentUser$: Observable<any> = this.currentUserSubject.asObservable();
+  private userRole: GlobalRole = GlobalRole.UNDEFINED;
 
   constructor(
     private router: Router,
-    private loadingService: LoadingService
+    private loadingService: LoadingService,
+    private http: HttpClient
   ) {
     const token = this.getAuthToken();
     if (token) {
@@ -48,6 +51,33 @@ export class AuthService {
       const currentUser = this.decodeToken(token);
       if (currentUser) {
         this.currentUserSubject.next(currentUser);
+        
+        const token = this.getAuthToken();
+        const headers = new HttpHeaders({
+          'Authorization': `Bearer ${token}`
+        });
+
+        this.http.get('http://localhost:5002/api/User/getCurrentUserGlobalRole', { headers }).subscribe(
+          (result)=>
+            {
+              console.log('GLOBAL ROLE: ', result)
+              this.userRole = Number.parseInt(result.toString());
+              console.log('USER ROLE: ', this.userRole);
+
+              if(this.userRole == GlobalRole.ADMIN)
+              {
+                console.log("ADMIN");
+              }
+              if(this.userRole == GlobalRole.PROJECT_MANAGER)
+              {
+                console.log("PROJECT_MANAGER");
+              }
+              if(this.userRole == GlobalRole.BASIC_USER)
+              {
+                console.log("BASIC_USER");
+              }
+            }
+        )
       }
     }
   }
@@ -86,10 +116,23 @@ export class AuthService {
     this.loadingService.showLoader(); // Prikaži loader prilikom odjave
     this.clearAuthToken();
     this.clearCurrentUser();
+    this.userRole = GlobalRole.UNDEFINED;
     setTimeout(() => {
       this.router.navigate(['/login']).then(() => {
         this.loadingService.hideLoader(); // Sakrij loader nakon navigacije na stranicu za prijavu
       });
     }, 200); // Dodatno kašnjenje pre nego što se navigacija izvrši, prilagodite po potrebi
   }
+
+  getGlobalRole()
+  {
+    return this.userRole;
+  }
+}
+
+export enum GlobalRole {
+  UNDEFINED = 0,
+  ADMIN = 1,
+  PROJECT_MANAGER = 2,
+  BASIC_USER = 3
 }
