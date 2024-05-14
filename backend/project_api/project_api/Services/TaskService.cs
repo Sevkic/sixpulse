@@ -223,9 +223,9 @@ namespace project_api.Services
             return _taskRepository.GetTasksForProject(projectId, filter);
         }
 
-        public async Task<List<GanntTaskDto>> getAllTasksForProjects(long id)
+        public async Task<List<GanntTaskDto>> getAllTasksForProjects(long id, GanttTaskFilterDto taskFilters)
         {
-            return await _taskRepository.getAllTasksForProjects(id);
+            return await _taskRepository.getAllTasksForProjects(id,taskFilters);
         }
 
         public async Task<bool> updateDateOfTask(long taskId, long start, long end)

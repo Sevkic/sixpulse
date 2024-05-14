@@ -7,6 +7,7 @@ import { Observable, Subject, map } from 'rxjs';
 import { GanttGroup, GanttItem } from '@worktile/gantt';
 import { Subproject } from '../models/subproject.model';
 import { AuthService } from './auth.service';
+import { TaskFilter } from './filter-service.service';
 
 @Injectable({
   providedIn: 'root'
@@ -66,8 +67,11 @@ export class ProjectService {
     return this.http.get<GanttGroup[]>(this.url + "/Gantt/Subproject/" + projectId);
   }
 
-  getAllTasksProjectGantt(projectId: number): Observable<GanttItem[]> {
-    return this.http.get<GanttItem[]>(this.url + "/Gantt/Tasks/" + projectId);
+  getAllTasksProjectGantt(projectId : number, filters : TaskFilter) : Observable<GanttItem[]>
+  {
+    console.log(filters);
+    
+    return this.http.post<GanttItem[]>(this.url + "/Gantt/Tasks/" + projectId,filters || {});
   }
 
   addSubProject(projectDetails: Subproject) {
