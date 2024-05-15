@@ -31,8 +31,9 @@ namespace project_api.Repository
 
         public async Task<List<UserActivity>> GetAllActivitiesOnProject(long projctId)
         {
+            
             var activities = _dataContext.UsersActivity
-                .Where(x => x.projectId == projctId)
+                .Where(x => x.projectId == projctId || (x.taskId != 0 && _dataContext.Tasks.Any(t => t.Project.Id == projctId && t.TaskId == x.taskId )))
                 .Include(u => u.User)
                 .ToListAsync();
 
