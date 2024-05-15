@@ -68,4 +68,9 @@ export class UserService {
     const uploadUrl = `${this.baseUrl}/user/upload`;
     return this.http.post(uploadUrl, formData, { headers });
   }
+
+  getImage(url : string) : Observable<Blob> {
+    return  this.http.get<Blob>(this.baseUrl + "/user/getImage?url="+ url,{ responseType : 'blob' as 'json'} );
+  }
+
 }

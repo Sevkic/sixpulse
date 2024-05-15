@@ -1,12 +1,21 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { IAddProject, ISubproject, NewProjectReturn, Project, ProjectEdit, ProjectStatus } from '../models/project.model';
+import {
+  IAddProject,
+  IProject,
+  ISubproject,
+  NewProjectReturn,
+  Project,
+  ProjectEdit,
+  ProjectStatus
+} from '../models/project.model';
 import { Member } from '../models/member.model';
 import { Attachment, IProjectTaskStatus, ITask, ITaskStatus, ITaskStatusFull, Task, TaskDto } from '../models/task.model';
 import { Observable, Subject, map } from 'rxjs';
 import { GanttGroup, GanttItem } from '@worktile/gantt';
 import { Subproject } from '../models/subproject.model';
 import { AuthService } from './auth.service';
+import {UserActivity} from "../models/userActivity";
 
 @Injectable({
   providedIn: 'root'
@@ -147,6 +156,9 @@ export class ProjectService {
   }
 
 
+  getAllProjectActivities(projectId: number): Observable<UserActivity[]> {
+    return this.http.get<UserActivity[]>(`${this.baseUrl}/UserActivity/getAllActivitiesOnProject?projectId=${projectId}`);
+  }
 
   getProjectTaskStatus(projectId: number) : Observable<ITaskStatusFull[]>
   {

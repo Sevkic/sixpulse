@@ -7,6 +7,9 @@ import { Project } from '../../models/project.model';
 import { Member } from '../../models/member.model';
 import { count } from 'console';
 import {TaskStatus, taskStatus} from "../../models/ProjectTaskStatus";
+import {ActivityType, UserActivity} from "../../models/userActivity";
+import {UserService} from "../../services/user-profile-service.service";
+import {Router} from "@angular/router";
 
 @Component({
   selector: 'app-overview',
@@ -38,6 +41,7 @@ export class OverviewComponent implements OnInit {
       "name": "CLOSED"
     }
   ]
+  taskStatuses: taskStatus[];
   projects: Project[] = [];
   taskPriorityData: number[] = [];
   projectMembers: Member[] = [];
@@ -47,14 +51,18 @@ export class OverviewComponent implements OnInit {
   taskCountByStatus: any[] = [];
   deadlines: {};
   defaultDeadlines = {"PAST DUE":0,"IN PROGRESS":0,"UPCOMING":0,"UNSCHEDULED":0};
+  projectActivites: UserActivity[];
 
   constructor(
     private projectService: ProjectService,
     private taskService: TaskService,
+    private userService: UserService,
+    private router: Router,
   ) { }
 
   ngOnInit() {
     this.getAllAvailableProjects();
+    this.taskStatuses = this.defaultStatuses;
   }
 
 
@@ -64,7 +72,12 @@ export class OverviewComponent implements OnInit {
     this.loadChartData(tabName);
   }
 
-  loadChartData(tabName: string) {
+
+/*
+
+*/
+
+loadChartData(tabName: string) {
   if (tabName === 'PROJECT PROGRESS') {
     this.chartData = [1]
     this.chartTitle = 'PROJECT PROGRESS';
@@ -87,7 +100,7 @@ export class OverviewComponent implements OnInit {
     this.chartData = this.userTasksCount.map(member => member.taskCount);
     this.chartTitle = 'USER TASK LOAD';
     this.chartX = this.userTasksCount.map(member => member.firstName);
-    this.chartY = 'Y axis';
+    this.chartY = 'Number assigned tasks';
     this.chartType = 'column';
   } else if (tabName == 'DEAD LINES') {
     this.chartData = Object.values(this.deadlines);
@@ -104,11 +117,13 @@ export class OverviewComponent implements OnInit {
     try {
 
       this.getAllProjectTaskStatusesWithIdAndName(projectId).subscribe(statuses => {
+        this.defaultStatuses = this.taskStatuses;
         this.defaultStatuses = this.defaultStatuses.concat(statuses);
       });
 
       this.projectTasks = await this.projectService.getAllProjectTasks(projectId).toPromise();
 
+      this.taskCountByStatus = [];
       this.taskCountByStatus = this.defaultStatuses.map(status => {
         const count = this.projectTasks?.filter(task => task.statusId === status.id).length || 0;
         return { statusId: status.id, count: count };
@@ -154,8 +169,9 @@ export class OverviewComponent implements OnInit {
           this.loadChartData(this.selectedTab);
         });
 
+        this.getAllProjectActivities(projectId);
 
-
+        console.log(this.projectActivites);
 
     }
    } catch (error) {
@@ -168,7 +184,6 @@ export class OverviewComponent implements OnInit {
   calculatePrioritiesCount(tasks: ITask[]): number[] {
     const counts = [0, 0, 0];
     tasks.forEach(task => {
-      //Dodtai json {priority status : count}
       counts[task.priority - 1]++;
     });
     return counts;
@@ -224,25 +239,87 @@ export class OverviewComponent implements OnInit {
 
 }
 
-  fillDeadlines(deadlines:any) {
-    if (!deadlines.hasOwnProperty(TaskStatus.IN_PROGRESS))
-    {
-      deadlines[TaskStatus.IN_PROGRESS]  = 1;
-    }
-    if (!deadlines.hasOwnProperty(TaskStatus.PAST_DUE))
-    {
-      deadlines[TaskStatus.PAST_DUE]  = 1;
-    }
-    if (!deadlines.hasOwnProperty(TaskStatus.UPCOMING))
-    {
-      deadlines[TaskStatus.UPCOMING]  = 1;
-    }
-    if (!deadlines.hasOwnProperty(TaskStatus.UNSCHEDULED))
-    {
-      deadlines[TaskStatus.UNSCHEDULED]  = 1;
+
+  getAllProjectActivities(projectId: number): void {
+    this.projectService.getAllProjectActivities(projectId).subscribe(
+      activities => {
+        this.projectActivites = activities.map(activity => {
+          console.log(activity);
+          this.userService.getImage(activity.profilePictureUrl).subscribe(
+            (imageByte: Blob) => {
+              const imageURL = URL.createObjectURL(imageByte);
+              activity.profilePictureUrl = imageURL;
+              activity.date = new Date(activity.created.split('T')[0].trim());
+            },
+            error => {
+              console.log('Error fetching image:', error);
+            }
+          );
+          return activity;
+        });
+        console.log(this.projectActivites);
+      },
+      error => {
+        console.log('Error fetching activities:', error);
+      }
+    );
+  }
+  formatDate(date: Date | string): string {
+    if (!date) return '';
+
+    const currentDate = new Date();
+    const inputDate = new Date(date);
+
+    const timeDifference = currentDate.getTime() - inputDate.getTime();
+    const secondsDifference = Math.floor(timeDifference / 1000);
+    const minutesDifference = Math.floor(secondsDifference / 60);
+    const hoursDifference = Math.floor(minutesDifference / 60);
+    const daysDifference = Math.floor(hoursDifference / 24);
+
+    if (daysDifference > 0) {
+      if (daysDifference === 1) {
+        return 'Yesterday';
+      } else {
+        return inputDate.toLocaleDateString();
+      }
+    } else if (hoursDifference > 0) {
+      return `${hoursDifference} hour${hoursDifference > 1 ? 's' : ''} ago`;
+    } else if (minutesDifference > 0) {
+      return `${minutesDifference} minute${minutesDifference > 1 ? 's' : ''} ago`;
+    } else {
+      return 'Just now';
     }
   }
 
+  goTo(activity: UserActivity) {
+    if (activity.taskId != 0) {
+      const url = this.router.serializeUrl(this.router.createUrlTree(['/home/tasks/task', activity.taskId, 'details']));
+      window.open(url, '_blank');
+    } else if (activity.projectId) {
+      const url = this.router.serializeUrl(this.router.createUrlTree(['/projects/project', activity.projectId, 'details']));
+      window.open(url, '_blank');
+    } else {
+      console.error('Ni taskId ni projectId nisu definisani u aktivnosti.');
+    }
+  }
 
+  getActivityIcon(type: ActivityType): string {
+    switch (type) {
+      case ActivityType.Comment:
+        return "fas fa-comment";
+      case ActivityType.AddToProject:
+        return "fas fa-plus-circle";
+      case ActivityType.AssignTask:
+        return "fas fa-tasks";
+      case ActivityType.ChangeTaskStatus:
+        return "fas fa-exchange-alt";
+      case ActivityType.ChangeProjectStatus:
+        return "fas fa-project-diagram";
+      default:
+        return "fas fa-question-circle";
+    }
+  }
 
 }
+
+

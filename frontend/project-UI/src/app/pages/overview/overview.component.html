@@ -1,3 +1,4 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
 <div class="container">
   <a href="">Projects</a>
   <div class="header d-flex justify-content-between align-items-center">
@@ -47,15 +48,20 @@
       <div class="card" style="width: 100%;">
         <div class="card-body">
           <h5 class="card-title">Recent Activity</h5>
-          <div class="project-item">
-            <a href="#" class="card-link">Activity 1</a>
-          </div>
-          <div class="project-item">
-            <a href="#" class="card-link">Activity 2</a>
-          </div>
-          <div class="project-item">
-            <a href="#" class="card-link">Activity 3</a>
-          </div>
+          <ul class="recent-activity-list">
+            <li class="activity-item" *ngFor="let activity of projectActivites">
+              <div class="activity" (click)="goTo(activity)" >
+                <img src="{{ activity.profilePictureUrl }}" alt="User Image" class="user-image">
+                <div class="activity-details">
+                  <p>{{ activity.text }}</p>
+                  <div>{{ formatDate(activity.date) }}</div>
+                </div>
+                <div class="activity-icons">
+                  <i class="fas" [ngClass]="getActivityIcon(activity.activityType)"></i>
+                </div>
+              </div>
+            </li>
+          </ul>
         </div>
       </div>
     </div>
