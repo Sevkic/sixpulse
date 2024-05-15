@@ -20391,3 +20391,239 @@ FROM `GlobalRole` AS `g`
 SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `u`.`deleted`
 FROM `User` AS `u`
 LIMIT @__p_1 OFFSET @__p_0
+2024-05-15T16:54:43.3550866Z [Information] Executed DbCommand (5ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `u`.`deleted`
+FROM `User` AS `u`
+LIMIT @__p_1 OFFSET @__p_0
+2024-05-15T16:54:43.3565821Z [Information] Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `User` AS `u`
+2024-05-15T16:54:43.4268896Z [Information] Executed DbCommand (5ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `u`.`deleted`
+FROM `User` AS `u`
+WHERE (`u`.`Username` = @__username_0) AND NOT (`u`.`deleted`)
+LIMIT 1
+2024-05-15T16:54:43.4373701Z [Information] Executed DbCommand (3ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-15T16:54:43.4490124Z [Information] Executed DbCommand (7ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`, `a`.`deleted`
+FROM `Attachments` AS `a`
+WHERE ((`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)) AND NOT (`a`.`deleted`)
+2024-05-15T16:54:44.1749911Z [Information] Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `u`.`deleted`
+FROM `User` AS `u`
+WHERE (`u`.`GlobalRoleId` = 2) AND NOT (`u`.`deleted`)
+2024-05-15T16:54:44.1753195Z [Information] Executed DbCommand (2ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `u`.`deleted`
+FROM `User` AS `u`
+WHERE (`u`.`Username` = @__username_0) AND NOT (`u`.`deleted`)
+LIMIT 1
+2024-05-15T16:54:44.1812776Z [Information] Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`Name`
+FROM `ProjectStatus` AS `p`
+2024-05-15T16:54:44.1843458Z [Information] Executed DbCommand (3ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `User` AS `u`
+    WHERE `u`.`UserId` = @__projectFilter_UserId_0)
+2024-05-15T16:54:44.1879545Z [Information] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-15T16:54:44.1897915Z [Information] Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`
+FROM `ProjectRoleType` AS `p`
+WHERE `p`.`Id` = 2
+LIMIT 1
+2024-05-15T16:54:44.1931240Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`, `a`.`deleted`
+FROM `Attachments` AS `a`
+WHERE ((`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)) AND NOT (`a`.`deleted`)
+2024-05-15T16:54:44.1936857Z [Information] Executed DbCommand (1ms) [Parameters=[@__projectFilter_UserId_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `p0`.`Id`
+FROM `ProjectRole` AS `p`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+WHERE `u`.`UserId` = @__projectFilter_UserId_0
+2024-05-15T16:54:44.1996726Z [Information] Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`RoleTypeId`, `p`.`UserId`, `p`.`deleted`, `p`.`projectId`, `p0`.`Id`, `p0`.`StatusId`, `p0`.`deadline`, `p0`.`deleted`, `p0`.`description`, `p0`.`name`, `p0`.`parentId`, `p0`.`startline`, `p1`.`Id`, `p1`.`Name`, `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `u`.`deleted`, `p2`.`Id`, `p2`.`Name`
+FROM `ProjectRole` AS `p`
+INNER JOIN `Project` AS `p0` ON `p`.`projectId` = `p0`.`Id`
+INNER JOIN `ProjectStatus` AS `p1` ON `p0`.`StatusId` = `p1`.`Id`
+INNER JOIN `User` AS `u` ON `p`.`UserId` = `u`.`UserId`
+INNER JOIN `ProjectRoleType` AS `p2` ON `p`.`RoleTypeId` = `p2`.`Id`
+WHERE (`p0`.`Id` = 1) AND NOT (`p0`.`deleted`)
+2024-05-15T16:54:44.2198955Z [Information] Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`Name`
+FROM `ProjectStatus` AS `p`
+2024-05-15T16:54:45.5470945Z [Information] Executed DbCommand (1ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `u`.`deleted`
+FROM `User` AS `u`
+WHERE (`u`.`Username` = @__username_0) AND NOT (`u`.`deleted`)
+LIMIT 1
+2024-05-15T16:54:45.5519534Z [Information] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-15T16:54:45.5561275Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`, `a`.`deleted`
+FROM `Attachments` AS `a`
+WHERE ((`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)) AND NOT (`a`.`deleted`)
+2024-05-15T16:54:45.5591577Z [Information] Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`Name`
+FROM `ProjectRoleType` AS `p`
+2024-05-15T17:07:47.0757325Z [Information] Executed DbCommand (4ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `u`.`deleted`
+FROM `User` AS `u`
+WHERE (`u`.`Username` = @__username_0) AND NOT (`u`.`deleted`)
+LIMIT 1
+2024-05-15T17:07:47.1453476Z [Information] Executed DbCommand (10ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-15T17:07:47.1515598Z [Information] Executed DbCommand (2ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`, `a`.`deleted`
+FROM `Attachments` AS `a`
+WHERE ((`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)) AND NOT (`a`.`deleted`)
+2024-05-15T17:08:42.2166104Z [Information] Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`Name`
+FROM `ProjectRoleType` AS `p`
+2024-05-15T17:08:42.2252954Z [Information] Executed DbCommand (2ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `u`.`deleted`
+FROM `User` AS `u`
+WHERE (`u`.`Username` = @__username_0) AND NOT (`u`.`deleted`)
+LIMIT 1
+2024-05-15T17:08:42.2288766Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-15T17:08:42.2317341Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`, `a`.`deleted`
+FROM `Attachments` AS `a`
+WHERE ((`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)) AND NOT (`a`.`deleted`)
+2024-05-15T17:11:52.2548774Z [Information] Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`Name`
+FROM `ProjectRoleType` AS `p`
+2024-05-15T17:11:52.2685651Z [Information] Executed DbCommand (2ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `u`.`deleted`
+FROM `User` AS `u`
+WHERE (`u`.`Username` = @__username_0) AND NOT (`u`.`deleted`)
+LIMIT 1
+2024-05-15T17:11:52.2732354Z [Information] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-15T17:11:52.2786968Z [Information] Executed DbCommand (3ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`, `a`.`deleted`
+FROM `Attachments` AS `a`
+WHERE ((`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)) AND NOT (`a`.`deleted`)
+2024-05-15T17:12:23.9445821Z [Information] Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`Name`
+FROM `ProjectRoleType` AS `p`
+2024-05-15T17:12:23.9551115Z [Information] Executed DbCommand (5ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `u`.`deleted`
+FROM `User` AS `u`
+WHERE (`u`.`Username` = @__username_0) AND NOT (`u`.`deleted`)
+LIMIT 1
+2024-05-15T17:12:23.9607907Z [Information] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-15T17:12:23.9641389Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`, `a`.`deleted`
+FROM `Attachments` AS `a`
+WHERE ((`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)) AND NOT (`a`.`deleted`)
+2024-05-15T17:12:37.9957452Z [Information] Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`Name`
+FROM `ProjectRoleType` AS `p`
+2024-05-15T17:12:37.9999302Z [Information] Executed DbCommand (2ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `u`.`deleted`
+FROM `User` AS `u`
+WHERE (`u`.`Username` = @__username_0) AND NOT (`u`.`deleted`)
+LIMIT 1
+2024-05-15T17:12:38.0045599Z [Information] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-15T17:12:38.0077387Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`, `a`.`deleted`
+FROM `Attachments` AS `a`
+WHERE ((`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)) AND NOT (`a`.`deleted`)
+2024-05-15T17:12:57.0419965Z [Information] Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`Name`
+FROM `ProjectRoleType` AS `p`
+2024-05-15T17:12:57.0457182Z [Information] Executed DbCommand (2ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `u`.`deleted`
+FROM `User` AS `u`
+WHERE (`u`.`Username` = @__username_0) AND NOT (`u`.`deleted`)
+LIMIT 1
+2024-05-15T17:12:57.0502687Z [Information] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-15T17:12:57.0534680Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`, `a`.`deleted`
+FROM `Attachments` AS `a`
+WHERE ((`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)) AND NOT (`a`.`deleted`)
+2024-05-15T17:18:37.3990036Z [Information] Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`Name`
+FROM `ProjectRoleType` AS `p`
+2024-05-15T17:18:37.4021016Z [Information] Executed DbCommand (2ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `u`.`deleted`
+FROM `User` AS `u`
+WHERE (`u`.`Username` = @__username_0) AND NOT (`u`.`deleted`)
+LIMIT 1
+2024-05-15T17:18:37.4058825Z [Information] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-15T17:18:37.4083981Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`, `a`.`deleted`
+FROM `Attachments` AS `a`
+WHERE ((`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)) AND NOT (`a`.`deleted`)
+2024-05-15T17:18:43.2323328Z [Information] Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`Name`
+FROM `ProjectRoleType` AS `p`
+2024-05-15T17:18:43.2364662Z [Information] Executed DbCommand (2ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `u`.`deleted`
+FROM `User` AS `u`
+WHERE (`u`.`Username` = @__username_0) AND NOT (`u`.`deleted`)
+LIMIT 1
+2024-05-15T17:18:43.2414844Z [Information] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-15T17:18:43.2450899Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`, `a`.`deleted`
+FROM `Attachments` AS `a`
+WHERE ((`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)) AND NOT (`a`.`deleted`)
+2024-05-15T17:19:03.6160931Z [Information] Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`Name`
+FROM `ProjectRoleType` AS `p`
+2024-05-15T17:19:03.6260567Z [Information] Executed DbCommand (2ms) [Parameters=[@__username_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`Email`, `u`.`FirstName`, `u`.`GlobalRoleId`, `u`.`LastName`, `u`.`Password`, `u`.`ProfilePhotoPath`, `u`.`Username`, `u`.`deleted`
+FROM `User` AS `u`
+WHERE (`u`.`Username` = @__username_0) AND NOT (`u`.`deleted`)
+LIMIT 1
+2024-05-15T17:19:03.6311232Z [Information] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+SELECT `g`.`Id`, `g`.`Name`
+FROM `GlobalRole` AS `g`
+WHERE `g`.`Id` = @__p_0
+LIMIT 1
+2024-05-15T17:19:03.6347362Z [Information] Executed DbCommand (1ms) [Parameters=[@__entityId_0='?' (DbType = Int64), @__type_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+SELECT `a`.`AttachmentId`, `a`.`EntityId`, `a`.`EntityType`, `a`.`Url`, `a`.`deleted`
+FROM `Attachments` AS `a`
+WHERE ((`a`.`EntityId` = @__entityId_0) AND (`a`.`EntityType` = @__type_1)) AND NOT (`a`.`deleted`)
