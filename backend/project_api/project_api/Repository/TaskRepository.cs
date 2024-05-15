@@ -258,6 +258,11 @@ namespace project_api.Repository
                     tasksQuery = tasksQuery.Where(t => t.StartTime >= filter.StartDate);
                 }
 
+                if (filter.projectId.HasValue)
+                {
+                    tasksQuery = tasksQuery.Where(t => t.Project.Id >= filter.projectId);
+                }
+
                 if (filter.EndDate.HasValue)
                 {
                     tasksQuery = tasksQuery.Where(t => t.EndTime <= filter.EndDate);
@@ -267,6 +272,7 @@ namespace project_api.Repository
                 {
                     tasksQuery = tasksQuery.Where(t => t.Status.Id == filter.TaskStatusId);
                 }
+
 
                 if (filter.TaskPriority.HasValue)
                 {
