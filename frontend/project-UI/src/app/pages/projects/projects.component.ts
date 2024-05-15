@@ -34,10 +34,21 @@ export class ProjectsComponent implements OnInit {
   sortedData: IStatusProject[] = [];
 
   roleEnum = GlobalRole;
+  userRole: GlobalRole;
 
   constructor(private projectService: ProjectService, private loadingService : LoadingService, protected authService: AuthService){}
 
   ngOnInit(): void {
+    this.authService.getGlobalRole().subscribe(
+      {
+        next: (role) => {
+          this.userRole = role;
+        },
+        error: (response) => {
+          console.log('Error getting global role');
+        }
+      }
+    )
 
     this.projectService.getAllProjects().subscribe(
       {

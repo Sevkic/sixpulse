@@ -16,7 +16,6 @@ export class AuthService {
   public currentUser$: Observable<any> = this.currentUserSubject.asObservable();
   private userRole: GlobalRole = GlobalRole.UNDEFINED;
   private userProjectRole: ProjectRole = ProjectRole.UNDEFINED;
-  userRoleSubject = new BehaviorSubject<number>(0); ///???
 
   constructor(
     private router: Router,
@@ -30,6 +29,10 @@ export class AuthService {
       if (currentUser) {
         this.currentUserSubject.next(currentUser);
 
+        if(this.userRole == GlobalRole.UNDEFINED)
+        {
+
+        }
       }
     } else {
       this.isLoggedInSubject.next(false);
@@ -115,7 +118,7 @@ export class AuthService {
     }
     else
     {
-      return this.userRole;
+      return of(this.userRole);
     }
   }
 

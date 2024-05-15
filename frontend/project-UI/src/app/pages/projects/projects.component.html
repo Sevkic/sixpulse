@@ -13,7 +13,7 @@
     <button mat-raised-button 
     class="rounded-pill bg-light-blue" 
     routerLink="newProject"
-    *ngIf="authService.getGlobalRole() == roleEnum.PROJECT_MANAGER"
+    *ngIf="userRole == roleEnum.PROJECT_MANAGER"
     >+ Add project</button>
   </div>
   <hr>
