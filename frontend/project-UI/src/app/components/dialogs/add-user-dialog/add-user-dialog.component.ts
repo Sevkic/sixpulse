@@ -81,6 +81,14 @@ export class AddUserDialogComponent implements OnInit{
       return false;
   }
 
+  checkConfirmPassword()
+  {
+    if(this.confirmPassword != '' && this.password != this.confirmPassword)
+      return true;
+
+    return false;
+  }
+
   submitForm() {
     console.log(this.selectedRole.valueOf());
     if (this.userForm.valid) {
