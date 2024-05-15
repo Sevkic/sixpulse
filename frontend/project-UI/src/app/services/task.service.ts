@@ -7,6 +7,7 @@ import { AddTaskToProjectDto } from '../models/addTaskToProjectDto';
 import { IProject, Project } from '../models/project.model';
 import { Link } from '../pages/task-details/task-details.component';
 import { AuthService } from './auth.service';
+import { TaskFilter } from './filter-service.service';
 
 
 @Injectable({
@@ -361,8 +362,34 @@ export class TaskService {
   }
 
 
-  getProjectTasks(id: number): Observable<TaskDto[]> {
-    return this.http.get<TaskDto[]>(this.baseUrl + "/Task/projects/" + id + "/tasks");
+  // http://localhost:5002/api/Task/projects/1/tasks?Title=dsa&StartDate=1.1.2021&EndDate=1.1.2021&TaskStatusId=1&TaskPriority=2&Assignee=1&Assignee=2
+  getProjectTasks(id: number,filter : TaskFilter): Observable<TaskDto[]> {
+    let params = new HttpParams();
+
+    if (filter?.title) {
+      params = params.append('Title', filter.title);
+    }
+    if (filter?.startTime) {
+      params = params.append('StartDate', filter.startTime.toString());
+    }
+    if (filter?.endTime) {
+      params = params.append('EndDate', filter.endTime.toString());
+    }
+    if (filter?.priority) {
+      params = params.append('TaskPriority', filter.priority);
+    }
+    if (filter?.assigneeId) {
+      params = params.append('Assignee', filter.assigneeId);
+    }
+    if (filter?.subprojectId) {
+      params = params.append('projectId', filter.subprojectId);
+    }
+    if (filter?.statusId) {
+      params = params.append('TaskStatusId', filter.statusId);
+    }
+
+    // Slanje GET zahtjeva sa dodatnim parametrima
+    return this.http.get<TaskDto[]>(`${this.baseUrl}/Task/projects/${id}/tasks`, { params: params });
   }
 
   getMainProject(taskId: number): Observable<IProject> {

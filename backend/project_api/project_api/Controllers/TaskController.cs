@@ -312,9 +312,9 @@ namespace project_api.Controllers
 
         [HttpGet]
         [Route("task/getAllTasksbyTaskStatus/{taskStatusId}/project/{projectId}")]
-        public Task<List<TaskDto>> getTasksByTaskStatus(long taskStatusId, long projectId)
+        public Task<List<TaskDto>> getTasksByTaskStatus(long taskStatusId, long projectId,[FromQuery] TaskFilterDto filter)
         {
-            return _taskService.GetTasksByTaskStatusId(taskStatusId, projectId);
+            return _taskService.GetTasksByTaskStatusId(taskStatusId, projectId,filter);
         }
 
         // TASK PROJECT

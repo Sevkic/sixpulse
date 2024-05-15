@@ -243,9 +243,9 @@ namespace project_api.Services
             
             return await _taskRepository.UpdateAsync(Id, task);
         }
-        public Task<List<TaskDto>> GetTasksByTaskStatusId(long taskStatusId, long projectId)
+        public Task<List<TaskDto>> GetTasksByTaskStatusId(long taskStatusId, long projectId, TaskFilterDto filter)
         {
-            return _taskRepository.GetTasksByTaskStatusId(taskStatusId, projectId);
+            return _taskRepository.GetTasksByTaskStatusId(taskStatusId, projectId,filter);
         }
 
         // TASK PROJECT
