@@ -10,8 +10,8 @@ describe('TaskDetailsComponent', () => {
     await TestBed.configureTestingModule({
       declarations: [TaskDetailsComponent]
     })
-      .compileComponents();
-
+    .compileComponents();
+    
     fixture = TestBed.createComponent(TaskDetailsComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

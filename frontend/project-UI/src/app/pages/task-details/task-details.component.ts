@@ -84,7 +84,8 @@ export class TaskDetailsComponent implements OnInit {
   public editedComment: string = "";
   public editCommentId: number | null = null;
   public commentFiles: File[] = [];
-
+  public commentsAttachedFiles: { [key: number]: Attachment[] } = {};
+  
   public FirstStartToStart : Link[] = [];
   public FirstFinishToFinish : Link[] = [];
   public FirstStartToFinish : Link[] = [];
@@ -220,7 +221,6 @@ export class TaskDetailsComponent implements OnInit {
     );
 
     this.getTaskComments();
-
   }
 
   getTaskComments() {
@@ -228,6 +228,7 @@ export class TaskDetailsComponent implements OnInit {
       {
         next: (comment) => {
           this.comments = comment;
+          this.getAttachmentsForComments();
         },
         error: (response) => {
           console.log(response);
@@ -1005,14 +1006,19 @@ export class TaskDetailsComponent implements OnInit {
     }
   }
 
-  getAttachmentsForComment(commentId: number) {
-    let attachments: Attachment[] = [];
-    this.taskService.getFilesForComment(commentId).subscribe({
-      next: (response) => {
-        attachments = response;
-      }
-    });
-
-    return attachments;
+  getAttachmentsForComments() {
+    this.commentsAttachedFiles = [];
+    for(let i = 0; i < this.comments.length; i++)
+    {
+      const commentId = this.comments[i].commentId;
+      this.taskService.getFilesForComment(commentId).subscribe({
+        next: (response) => {
+          this.commentsAttachedFiles[commentId] = response;
+        },
+        error: (response) => {
+          console.log("Could not get attachments for comment");
+        }
+      });
+    }
   }
 }
