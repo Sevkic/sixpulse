@@ -13,11 +13,14 @@
         <div *ngIf="checkTitle()" class="col">
             <p class="error">Title already exists!</p>
         </div>
+        <div *ngIf="checkFirstLetter()" class="col">
+            <p class="error">Title mut begin with a letter!</p>
+        </div>
     </div>
     <div class="row mt-2">
         <div class="col text-end mt-3">
             <button class="btn cancel-btn rounded-pill" (click)="dialogRef.close()" style="cursor: pointer;">Cancel</button>
-            <button class="btn confirm-btn rounded-pill" [disabled]="emptyInput() || checkTitle()" (click)="addSubProject()" type="submit" style="cursor: pointer;">Add subproject</button>
+            <button class="btn confirm-btn rounded-pill" [disabled]="emptyInput() || checkTitle() || checkFirstLetter()" (click)="addSubProject()" type="submit" style="cursor: pointer;">Add subproject</button>
         </div>
     </div>
 </div>

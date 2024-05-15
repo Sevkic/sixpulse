@@ -66,6 +66,15 @@ export class AddSubprojectDialogComponent {
       return false;
   }
 
+  checkFirstLetter()
+  {
+    const firstChar = this.projectDetails.name?.charAt(0);
+    if(this.projectDetails.name != '' && !firstChar?.match(/[A-Za-z]/))
+      return true;
+
+    return false;
+  }
+
   addSubProject(): void {
     console.log(this.projectDetails);
     this.loadingService.showLoader();
