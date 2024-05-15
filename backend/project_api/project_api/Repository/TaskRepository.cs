@@ -9,6 +9,7 @@ using project_api.Models;
 using project_api.Models.DTOs;
 using System.Diagnostics;
 using System.Text;
+using System.Threading.Tasks;
 
 namespace project_api.Repository
 {
@@ -744,13 +745,51 @@ namespace project_api.Repository
             await _dataContext.SaveChangesAsync();
             return true;
         }
-        public async Task<List<TaskDto>> GetTasksByTaskStatusId(long taskStatusId, long projectId)
+        public async Task<List<TaskDto>> GetTasksByTaskStatusId(long taskStatusId, long projectId, TaskFilterDto filter)
         {
+
             var tasks = await _dataContext.Tasks
                 .Include(t => t.Status)
                 .Include(t => t.Project)
                 .Where(t => t.Status.Id == taskStatusId && t.Project.Id == projectId && t.deleted == false)
                 .ToListAsync();
+
+
+            if (!string.IsNullOrWhiteSpace(filter.Title))
+            {
+                tasks = tasks.Where(t => t.Name.Contains(filter.Title)).ToList();
+            }
+
+            if (filter.TaskPriority.HasValue && filter.TaskPriority != 0)
+            {
+                tasks = tasks.Where(p => (int)p.Priority == (int)filter.TaskPriority).ToList();
+            }
+
+            if (filter.projectId.HasValue && filter.projectId != 0)
+            {
+                tasks = tasks.Where(t => t.Project.Id == filter.projectId || t.Project.parent.Id == filter.projectId).ToList();
+            }
+
+            //if (taskFilters.assigneeId.HasValue && taskFilters.assigneeId != 0)
+            //{
+            //    tasksQuery = tasksQuery.Where(t => t.UserTasks.Any(ut => ut.UserId == taskFilters.assigneeId));
+            //}
+
+            if (filter.TaskStatusId.HasValue && filter.TaskStatusId != 0)
+            {
+                tasks = tasks.Where(p => p.Status.Id >= filter.TaskStatusId).ToList();
+            }
+
+            if (filter.StartDate.HasValue)
+            {
+                tasks = tasks.Where(p => p.StartTime >= filter.StartDate).ToList();
+            }
+
+            if (filter.EndDate.HasValue)
+            {
+                tasks = tasks.Where(p => p.EndTime <= filter.EndDate).ToList();
+            }
+
 
             var taskDtos = _mapper.Map<List<TaskDto>>(tasks);
 
