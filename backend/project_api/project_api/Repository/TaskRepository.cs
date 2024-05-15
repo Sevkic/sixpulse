@@ -629,10 +629,10 @@ namespace project_api.Repository
                 tasksQuery = tasksQuery.Where(t => t.Project.Id == taskFilters.subprojectId || t.Project.parent.Id == taskFilters.subprojectId);
             }
 
-            //if (taskFilters.assigneeId.HasValue && taskFilters.assigneeId != 0)
-            //{
-            //    tasksQuery = tasksQuery.Where(t => t.UserTasks.Any(ut => ut.UserId == taskFilters.assigneeId));
-            //}
+            if (taskFilters.assigneeId != null && taskFilters.assigneeId != 0)
+            {
+                tasksQuery = tasksQuery.Where(t => t.UserTasks.Any(u => u.UserId == taskFilters.assigneeId));
+            }
 
             if (taskFilters.statusId.HasValue && taskFilters.statusId != 0)
             {
