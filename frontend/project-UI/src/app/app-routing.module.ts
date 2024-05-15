@@ -13,6 +13,7 @@ import { TaskDetailsComponent } from './pages/task-details/task-details.componen
 import { PeopleComponent } from './pages/people/people.component'; 
 import { authGuard } from './pages/protected/auth.guard';
 import { LandingComponent } from './pages/landing/landing.component';
+import { NotFoundComponent } from './pages/not-found/not-found.component';
 
 const routes: Routes = [
   {
@@ -71,6 +72,10 @@ const routes: Routes = [
     path: 'home/tasks/task/:id/details', // Detalji zadatka, zaštićena ruta
     component: TaskDetailsComponent,
     canActivate: [authGuard] // Auth guard
+  },
+  {
+    path: '**',
+    component: NotFoundComponent,
   }
 ];
 
