@@ -70,12 +70,13 @@ export class AddUserDialogComponent implements OnInit{
     return false;
   }
 
+  emailPattern = /^([a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4})$/;
+
   checkEmail()
   {
     if(this.email != '')
       {
-        var pom = String(this.email).split("@");
-        if(pom[1] != 'gmail.com' && this.email != '')
+        if(!this.emailPattern.test(this.email))
           return true;
       }
       return false;
