@@ -134,6 +134,7 @@ export class NewProjectComponent implements OnInit{
         },
         error: (response) => {
           console.log(response); 
+          this.loadingService.hideLoader();
           //Ako ne prodje dodavanje, verovatno je zbog toga sto vec postoji projekat sa istim nazivom
           // NE nego mora da se setuju title, desc, start date i end date
           this.alreadyExistsError = true;

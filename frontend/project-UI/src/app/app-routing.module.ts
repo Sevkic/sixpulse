@@ -13,6 +13,7 @@ import { TaskDetailsComponent } from './pages/task-details/task-details.componen
 import { PeopleComponent } from './pages/people/people.component'; 
 import { authGuard } from './pages/protected/auth.guard';
 import { LandingComponent } from './pages/landing/landing.component';
+import { NewProjectComponent } from './pages/new-project/new-project.component';
 
 const routes: Routes = [
   {
@@ -45,6 +46,11 @@ const routes: Routes = [
   {
     path: 'profile', // Profil, zaštićena ruta
     component: ProfileComponent,
+    canActivate: [authGuard] // Auth guard
+  },
+  {
+    path: 'projects/newProject', // Projekti, zaštićena ruta
+    component: NewProjectComponent,
     canActivate: [authGuard] // Auth guard
   },
   {
