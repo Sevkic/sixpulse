@@ -1,11 +1,14 @@
 <app-loader></app-loader>
+<app-navbar></app-navbar>
+
 <form [formGroup]="newTaskForm" (submit)="addTask()">
     <div class="container-fluid px-5">
         <div class="breadcrumb">
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">
                     <li class="breadcrumb-item"><a routerLink="../../">Projects</a></li>
-                    <li class="breadcrumb-item"><a routerLink="../../{{projectId}}">Project <i>{{mainProject.name}}</i></a></li>
+                    <li class="breadcrumb-item"><a routerLink="../../{{projectId}}">Project
+                            <i>{{mainProject.name}}</i></a></li>
                     <li class="breadcrumb-item active" aria-current="page">Create new task</li>
                 </ol>
             </nav>
@@ -40,29 +43,37 @@
                 <div class="row row-cols-1 my-3">
                     <div class="col my-2 d-flex justify-content-between align-items-center">
                         <h6 class="fw-normal">To-Dos</h6>
-                        <button mat-raised-button class="float-end rounded-pill throw-shade bg-light-blue" (click)="openAddTodoDialog()" type="button">+ Add to-do</button>
+                        <button mat-raised-button class="float-end rounded-pill throw-shade bg-light-blue"
+                            (click)="openAddTodoDialog()" type="button">+ Add to-do</button>
                     </div>
                     <div class="col table-responsive rounded">
                         <table class="table-class rounded throw-shade mt-1 mb-1">
                             <thead>
                                 <tr class="text-center">
-                                    <td style="width: 95%; border-top-left-radius: 5px;" class="border-right not-selectable">Description</td>
-                                    <td style="width: 5%; border-top-right-radius: 5px;" class="not-selectable">&nbsp;</td>
+                                    <td style="width: 95%; border-top-left-radius: 5px;"
+                                        class="border-right not-selectable">Description</td>
+                                    <td style="width: 5%; border-top-right-radius: 5px;" class="not-selectable">&nbsp;
+                                    </td>
                                 </tr>
                             </thead>
-                            <tbody>    
+                            <tbody>
                                 <ng-container *ngFor="let todo of todos; index as i">
                                     <tr *ngIf="i + 1 < todos.length" class="tr-data-hover">
                                         <td class="border-right px-2">{{ todo }}</td>
-                                        <td style="text-align: center; cursor: pointer;" (click)="deleteTodo(i)" ><mat-icon>delete</mat-icon></td>
+                                        <td style="text-align: center; cursor: pointer;" (click)="deleteTodo(i)">
+                                            <mat-icon>delete</mat-icon></td>
                                     </tr>
                                     <tr *ngIf="i + 1 == todos.length" class="tr-data-hover">
-                                        <td class="border-right px-2" style="border-bottom-left-radius: 5px;">{{ todo }}</td>
-                                        <td style="text-align: center; cursor: pointer; border-bottom-right-radius: 5px;"  (click)="deleteTodo(i)" ><mat-icon>delete</mat-icon></td>
+                                        <td class="border-right px-2" style="border-bottom-left-radius: 5px;">{{ todo }}
+                                        </td>
+                                        <td style="text-align: center; cursor: pointer; border-bottom-right-radius: 5px;"
+                                            (click)="deleteTodo(i)"><mat-icon>delete</mat-icon></td>
                                     </tr>
                                 </ng-container>
                                 <tr *ngIf="todos.length == 0">
-                                    <td colspan="3" class="text-center" style="color: rgb(179, 179, 179); border-bottom-left-radius: 5px; border-bottom-right-radius: 5px;">No to-dos to show! :)</td>
+                                    <td colspan="3" class="text-center"
+                                        style="color: rgb(179, 179, 179); border-bottom-left-radius: 5px; border-bottom-right-radius: 5px;">
+                                        No to-dos to show! :)</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -89,8 +100,7 @@
                         <div id="chips" *ngIf="files.length > 0">
                             <mat-chip-set>
                                 <mat-chip-option *ngFor="let item of files" (removed)="removeFile(item)"
-                                    class="throw-shade"
-                                    style="font-size: 13px; height: 25px;">
+                                    class="throw-shade" style="font-size: 13px; height: 25px;">
                                     {{item.relativePath}}
                                     <button type="button" matChipRemove>
                                         <mat-icon>cancel</mat-icon>
@@ -160,10 +170,8 @@
                             <h6 class="fw-normal d-inline" style="margin-right: 5%;">Priority</h6>
                         </div>
                         <div class="btn-group dropdown image-container d-inline">
-                            <button type="button" 
-                                class="btn btn-secondary dropdown-toggle rounded text-dark" 
-                                style="background-color: white; border: 1px solid grey;"
-                                data-bs-toggle="dropdown">
+                            <button type="button" class="btn btn-secondary dropdown-toggle rounded text-dark"
+                                style="background-color: white; border: 1px solid grey;" data-bs-toggle="dropdown">
                                 <ng-container *ngIf="addTaskRequest.priority !== undefined">
                                     <img [src]="getImageUrl(addTaskRequest.priority ?? 3)" alt="Priority Image">
                                 </ng-container>
@@ -171,7 +179,8 @@
 
                             <ul class="dropdown-menu">
                                 <li *ngFor="let new_priority of priorities;">
-                                    <a *ngIf="new_priority!=addTaskRequest.priority" class="dropdown-item" (click)="ChangeTaskPriority(new_priority)">
+                                    <a *ngIf="new_priority!=addTaskRequest.priority" class="dropdown-item"
+                                        (click)="ChangeTaskPriority(new_priority)">
                                         <ng-container>
                                             <div class="image-container">
                                                 <img [src]="getImageUrl(new_priority)" alt="Priority Image">
@@ -204,7 +213,8 @@
                 <div class="row my-3 bg-white rounded throw-shade row-cols-1">
                     <div class="col d-flex justify-content-between">
                         <h6 class="fw-normal my-3" style="display: inline;">Assignees</h6>
-                        <button mat-raised-button class="rounded-pill custom-btn bg-light-blue my-2" (click)="openAddMemberToTaskDialog()" type="button">+ Add</button>
+                        <button mat-raised-button class="rounded-pill custom-btn bg-light-blue my-2"
+                            (click)="openAddMemberToTaskDialog()" type="button">+ Add</button>
                     </div>
                     <div class="col">
                         <div class="list-group">
@@ -228,20 +238,25 @@
                                 </ng-container>
                             </ng-container>
                             <ng-container *ngIf="members.length == 0">
-                                <span class="pb-3" style="color: rgb(179, 179, 179); text-align: start;">No assignees to show!</span>
+                                <span class="pb-3" style="color: rgb(179, 179, 179); text-align: start;">No assignees to
+                                    show!</span>
                             </ng-container>
                         </div>
                     </div>
-                    
+
                     <div class="col">
-                        <button class="btn my-2" *ngIf="members.length != 0" type="button" id="respBtn" data-bs-toggle="collapse" data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample" [disabled]="members.length == 0 ? 'disabled' : ''">
+                        <button class="btn my-2" *ngIf="members.length != 0" type="button" id="respBtn"
+                            data-bs-toggle="collapse" data-bs-target="#collapseExample" aria-expanded="false"
+                            aria-controls="collapseExample" [disabled]="members.length == 0 ? 'disabled' : ''">
                             <i style="font-size: 0.9em">Set who is responsible</i>
                         </button>
                     </div>
                     <div class="collapse" id="collapseExample">
                         <div class="card card-body border-0">
-                            <select class="full-width round-border" style="height: 27.6px;" #resMem (change)="setResponsibleMember(resMem.value)">
-                                <option *ngFor="let member of members" value="{{member.userId}}" [selected]="isResponsible(member.userId) ? 'selected' : ''">
+                            <select class="full-width round-border" style="height: 27.6px;" #resMem
+                                (change)="setResponsibleMember(resMem.value)">
+                                <option *ngFor="let member of members" value="{{member.userId}}"
+                                    [selected]="isResponsible(member.userId) ? 'selected' : ''">
                                     {{member.firstName}} {{member.lastName}}
                                 </option>
                             </select>
@@ -249,201 +264,235 @@
                     </div>
                 </div>
                 <p-accordion [activeIndex]="0" [style]="{ 'width': '105%', 'margin-left' : '-2.1%'}">
-                    <p-accordionTab header="Depends on" [headerStyle]="{'text-decoration': 'none', 'color': 'black', 'font-weight': 'normal', 'box-shadow': '0px 2px 4px rgba(0, 0, 0, 0.1)', 'width': '100%', 'background-color': 'white','border' : '1px solid transparent'}">
+                    <p-accordionTab header="Depends on"
+                        [headerStyle]="{'text-decoration': 'none', 'color': 'black', 'font-weight': 'normal', 'box-shadow': '0px 2px 4px rgba(0, 0, 0, 0.1)', 'width': '100%', 'background-color': 'white','border' : '1px solid transparent'}">
                         <div class="row my-3 bg-white rounded throw-shade">
                             <div class="col" style="overflow-y: auto;">
                                 <div class="list-group">
                                     <div class="col">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <h6 class="fw-normal my-3">Start to Start</h6>
-                                            <mat-icon (click)="openAddTaskToLinkDialog(3,false)" style="cursor: pointer;">add_circle_outline</mat-icon>
+                                            <mat-icon (click)="openAddTaskToLinkDialog(3,false)"
+                                                style="cursor: pointer;">add_circle_outline</mat-icon>
                                         </div>
                                     </div>
                                     <ng-container *ngFor="let link of SecondStartToStart">
-                                        <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
+                                        <div
+                                            class="list-group-item mb-2 d-flex justify-content-between align-items-center">
                                             <span (click)="openTaskToANewTab(link.taskId)" style="cursor: pointer;"
                                                 [matTooltip]="link.name.length > 15 ? link.name : ''">
                                                 {{ link.name.length > 15 ? link.name.slice(0, 15) + '...' : link.name }}
                                             </span>
-                                            <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteSecondLink(link.taskId, link.type)" >delete</mat-icon>
+                                            <mat-icon class="text-end" style="text-align: center; cursor: pointer;"
+                                                (click)="deleteSecondLink(link.taskId, link.type)">delete</mat-icon>
                                         </div>
                                     </ng-container>
                                     <div *ngIf="SecondStartToStart.length == 0" class="pb-3">
-                                        <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to show!</span>
+                                        <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to
+                                            show!</span>
                                     </div>
                                 </div>
                             </div>
-                        
+
                             <div class="col" style="overflow-y: auto;">
                                 <div class="list-group">
                                     <div class="col">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <h6 class="fw-normal my-3">Finish to Finish</h6>
-                                            <mat-icon (click)="openAddTaskToLinkDialog(2,false)" style="cursor: pointer;">add_circle_outline</mat-icon>
+                                            <mat-icon (click)="openAddTaskToLinkDialog(2,false)"
+                                                style="cursor: pointer;">add_circle_outline</mat-icon>
                                         </div>
                                     </div>
                                     <ng-container *ngFor="let link of SecondFinishToFinish">
-                                        <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
+                                        <div
+                                            class="list-group-item mb-2 d-flex justify-content-between align-items-center">
                                             <span (click)="openTaskToANewTab(link.taskId)" style="cursor: pointer;"
                                                 [matTooltip]="link.name.length > 15 ? link.name : ''">
                                                 {{ link.name.length > 15 ? link.name.slice(0, 15) + '...' : link.name }}
                                             </span>
-                                            <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteSecondLink(link.taskId, link.type)" >delete</mat-icon>
+                                            <mat-icon class="text-end" style="text-align: center; cursor: pointer;"
+                                                (click)="deleteSecondLink(link.taskId, link.type)">delete</mat-icon>
                                         </div>
                                     </ng-container>
                                     <div *ngIf="SecondFinishToFinish.length == 0" class="pb-3">
-                                        <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to show!</span>
+                                        <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to
+                                            show!</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        
+
                         <div class="row my-3 bg-white rounded throw-shade">
                             <div class="col" style="overflow-y: auto;">
                                 <div class="list-group">
                                     <div class="col">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <h6 class="fw-normal my-3">Start to Finish</h6>
-                                            <mat-icon (click)="openAddTaskToLinkDialog(4,false)" style="cursor: pointer;">add_circle_outline</mat-icon>
+                                            <mat-icon (click)="openAddTaskToLinkDialog(4,false)"
+                                                style="cursor: pointer;">add_circle_outline</mat-icon>
                                         </div>
                                     </div>
                                     <ng-container *ngFor="let link of SecondStartToFinish">
-                                        <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
+                                        <div
+                                            class="list-group-item mb-2 d-flex justify-content-between align-items-center">
                                             <span (click)="openTaskToANewTab(link.taskId)" style="cursor: pointer;"
                                                 [matTooltip]="link.name.length > 15 ? link.name : ''">
                                                 {{ link.name.length > 15 ? link.name.slice(0, 15) + '...' : link.name }}
                                             </span>
-                                            <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteSecondLink(link.taskId, link.type)" >delete</mat-icon>
+                                            <mat-icon class="text-end" style="text-align: center; cursor: pointer;"
+                                                (click)="deleteSecondLink(link.taskId, link.type)">delete</mat-icon>
                                         </div>
                                     </ng-container>
                                     <div *ngIf="SecondStartToFinish.length == 0" class="pb-3">
-                                        <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to show!</span>
+                                        <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to
+                                            show!</span>
                                     </div>
                                 </div>
                             </div>
-                        
+
                             <div class="col" style="overflow-y: auto;">
                                 <div class="list-group">
                                     <div class="col">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <h6 class="fw-normal my-3">Finish to Start</h6>
-                                            <mat-icon (click)="openAddTaskToLinkDialog(1,false)" style="cursor: pointer;">add_circle_outline</mat-icon>
+                                            <mat-icon (click)="openAddTaskToLinkDialog(1,false)"
+                                                style="cursor: pointer;">add_circle_outline</mat-icon>
                                         </div>
                                     </div>
                                     <ng-container *ngFor="let link of SecondFinishToStart">
-                                        <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
+                                        <div
+                                            class="list-group-item mb-2 d-flex justify-content-between align-items-center">
                                             <span (click)="openTaskToANewTab(link.taskId)" style="cursor: pointer;"
                                                 [matTooltip]="link.name.length > 15 ? link.name : ''">
                                                 {{ link.name.length > 15 ? link.name.slice(0, 15) + '...' : link.name }}
                                             </span>
-                                            <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteSecondLink(link.taskId, link.type)" >delete</mat-icon>
+                                            <mat-icon class="text-end" style="text-align: center; cursor: pointer;"
+                                                (click)="deleteSecondLink(link.taskId, link.type)">delete</mat-icon>
                                         </div>
                                     </ng-container>
                                     <div *ngIf="SecondFinishToStart.length == 0" class="pb-3">
-                                        <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to show!</span>
+                                        <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to
+                                            show!</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </p-accordionTab>
-                    <p-accordionTab header="Depends on this task" [headerStyle]="{'text-decoration': 'none', 'color': 'black', 'font-weight': 'normal', 'box-shadow': '0px 2px 4px rgba(0, 0, 0, 0.1)', 'width': '100%', 'background-color': 'white','border' : '1px solid transparent'}">
+                    <p-accordionTab header="Depends on this task"
+                        [headerStyle]="{'text-decoration': 'none', 'color': 'black', 'font-weight': 'normal', 'box-shadow': '0px 2px 4px rgba(0, 0, 0, 0.1)', 'width': '100%', 'background-color': 'white','border' : '1px solid transparent'}">
                         <div class="row my-3 bg-white rounded throw-shade">
                             <div class="col" style="overflow-y: auto;">
                                 <div class="list-group">
                                     <div class="col">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <h6 class="fw-normal my-3">Start to Start</h6>
-                                            <mat-icon (click)="openAddTaskToLinkDialog(3,true)" style="cursor: pointer;">add_circle_outline</mat-icon>
+                                            <mat-icon (click)="openAddTaskToLinkDialog(3,true)"
+                                                style="cursor: pointer;">add_circle_outline</mat-icon>
                                         </div>
                                     </div>
                                     <ng-container *ngFor="let link of FirstStartToStart">
-                                        <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
+                                        <div
+                                            class="list-group-item mb-2 d-flex justify-content-between align-items-center">
                                             <span (click)="openTaskToANewTab(link.taskId)" style="cursor: pointer;"
                                                 [matTooltip]="link.name.length > 15 ? link.name : ''">
                                                 {{ link.name.length > 15 ? link.name.slice(0, 15) + '...' : link.name }}
                                             </span>
-                                            <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteFirstLink(link.taskId, link.type)" >delete</mat-icon>
+                                            <mat-icon class="text-end" style="text-align: center; cursor: pointer;"
+                                                (click)="deleteFirstLink(link.taskId, link.type)">delete</mat-icon>
                                         </div>
                                     </ng-container>
                                     <div *ngIf="FirstStartToStart.length == 0" class="pb-3">
-                                        <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to show!</span>
+                                        <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to
+                                            show!</span>
                                     </div>
                                 </div>
                             </div>
-                        
+
                             <div class="col" style="overflow-y: auto;">
                                 <div class="list-group">
                                     <div class="col">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <h6 class="fw-normal my-3">Finish to Finish</h6>
-                                            <mat-icon (click)="openAddTaskToLinkDialog(2,true)" style="cursor: pointer;">add_circle_outline</mat-icon>
+                                            <mat-icon (click)="openAddTaskToLinkDialog(2,true)"
+                                                style="cursor: pointer;">add_circle_outline</mat-icon>
                                         </div>
                                     </div>
                                     <ng-container *ngFor="let link of FirstFinishToFinish">
-                                        <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
+                                        <div
+                                            class="list-group-item mb-2 d-flex justify-content-between align-items-center">
                                             <span (click)="openTaskToANewTab(link.taskId)" style="cursor: pointer;"
                                                 [matTooltip]="link.name.length > 15 ? link.name : ''">
                                                 {{ link.name.length > 15 ? link.name.slice(0, 15) + '...' : link.name }}
                                             </span>
-                                            <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteFirstLink(link.taskId, link.type)" >delete</mat-icon>
+                                            <mat-icon class="text-end" style="text-align: center; cursor: pointer;"
+                                                (click)="deleteFirstLink(link.taskId, link.type)">delete</mat-icon>
                                         </div>
                                     </ng-container>
                                     <div *ngIf="FirstFinishToFinish.length == 0" class="pb-3">
-                                        <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to show!</span>
+                                        <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to
+                                            show!</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        
+
                         <div class="row my-3 bg-white rounded throw-shade">
                             <div class="col" style="overflow-y: auto;">
                                 <div class="list-group">
                                     <div class="col">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <h6 class="fw-normal my-3">Start to Finish</h6>
-                                            <mat-icon (click)="openAddTaskToLinkDialog(4,true)" style="cursor: pointer;">add_circle_outline</mat-icon>
+                                            <mat-icon (click)="openAddTaskToLinkDialog(4,true)"
+                                                style="cursor: pointer;">add_circle_outline</mat-icon>
                                         </div>
                                     </div>
                                     <ng-container *ngFor="let link of FirstStartToFinish">
-                                        <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
+                                        <div
+                                            class="list-group-item mb-2 d-flex justify-content-between align-items-center">
                                             <span (click)="openTaskToANewTab(link.taskId)" style="cursor: pointer;"
                                                 [matTooltip]="link.name.length > 15 ? link.name : ''">
                                                 {{ link.name.length > 15 ? link.name.slice(0, 15) + '...' : link.name }}
                                             </span>
-                                            <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteFirstLink(link.taskId, link.type)" >delete</mat-icon>
+                                            <mat-icon class="text-end" style="text-align: center; cursor: pointer;"
+                                                (click)="deleteFirstLink(link.taskId, link.type)">delete</mat-icon>
                                         </div>
                                     </ng-container>
                                     <div *ngIf="FirstStartToFinish.length == 0" class="pb-3">
-                                        <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to show!</span>
+                                        <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to
+                                            show!</span>
                                     </div>
                                 </div>
                             </div>
-                        
+
                             <div class="col" style="overflow-y: auto;">
                                 <div class="list-group">
                                     <div class="col">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <h6 class="fw-normal my-3">Finish to Start</h6>
-                                            <mat-icon (click)="openAddTaskToLinkDialog(1,true)" style="cursor: pointer;">add_circle_outline</mat-icon>
+                                            <mat-icon (click)="openAddTaskToLinkDialog(1,true)"
+                                                style="cursor: pointer;">add_circle_outline</mat-icon>
                                         </div>
                                     </div>
                                     <ng-container *ngFor="let link of FirstFinishToStart">
-                                        <div class="list-group-item mb-2 d-flex justify-content-between align-items-center">
+                                        <div
+                                            class="list-group-item mb-2 d-flex justify-content-between align-items-center">
                                             <span (click)="openTaskToANewTab(link.taskId)" style="cursor: pointer;"
                                                 [matTooltip]="link.name.length > 15 ? link.name : ''">
                                                 {{ link.name.length > 15 ? link.name.slice(0, 15) + '...' : link.name }}
                                             </span>
-                                            <mat-icon class="text-end" style="text-align: center; cursor: pointer;" (click)="deleteFirstLink(link.taskId, link.type)" >delete</mat-icon>
+                                            <mat-icon class="text-end" style="text-align: center; cursor: pointer;"
+                                                (click)="deleteFirstLink(link.taskId, link.type)">delete</mat-icon>
                                         </div>
                                     </ng-container>
                                     <div *ngIf="FirstFinishToStart.length == 0" class="pb-3">
-                                        <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to show!</span>
+                                        <span style="color: rgb(179, 179, 179); text-align: center;">No tasks to
+                                            show!</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </p-accordionTab>
-          
+
                 </p-accordion>
             </div>
         </div>

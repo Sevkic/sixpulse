@@ -16,24 +16,24 @@
                 <p-tabPanel header="Viewed">
                     <ul class="notification-list">
                         <li *ngFor="let notification of ViewedNotifications" class="notification-item">
-                          <div class="notification-content">
-                            {{ notification.title }}
-                          </div>
+                            <div class="notification-content">
+                                {{ notification.title }}
+                            </div>
                         </li>
-                      </ul>
+                    </ul>
                 </p-tabPanel>
                 <p-tabPanel header="Not Viewed">
                     <ul class="notification-list">
                         <li *ngFor="let notification of ViewedNotifications" class="notification-item">
-                          <div class="notification-content">
-                            {{ notification.title }}
-                          </div>
+                            <div class="notification-content">
+                                {{ notification.title }}
+                            </div>
                         </li>
-                      </ul>
+                    </ul>
                 </p-tabPanel>
             </p-tabView>
         </p-overlayPanel>
-        
+
 
         <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
             <div class="d-flex w-100" style="margin-left: 10px;">
@@ -41,10 +41,11 @@
                     <mat-icon>home</mat-icon>
                     Home
                 </button>
-                <button mat-button routerLink="projects" class="text-white">Projects</button>
-                <button mat-button routerLink="people" class="text-white">People</button>
+                <button mat-button routerLink="/projects" class="text-white">Projects</button>
+                <button mat-button routerLink="/people" class="text-white">People</button>
                 <div style="margin-left: auto;">
-                    <button mat-button extended class="text-white justify-content-center align-items-center" (click)="op.toggle($event)">
+                    <button mat-button extended class="text-white justify-content-center align-items-center"
+                        (click)="op.toggle($event)">
                         <mat-icon matBadge="1">
                             notifications
                         </mat-icon>
@@ -61,6 +62,6 @@
             </div>
         </div>
     </div>
-    
-    
+
+
 </nav>

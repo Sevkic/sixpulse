@@ -1,6 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { ExpandableBarConfig } from '../../interface/filter-bar-config.interface';
 import { ActivatedRoute } from '@angular/router';
+import { Member } from '../../models/member.model';
+import { ProjectService } from '../../services/project.service';
+import { ISubproject } from '../../models/project.model';
+import { FormGroup, FormControl } from '@angular/forms';
+import { ITaskStatusFull } from '../../models/task.model';
+import { FilterServiceService } from '../../services/filter-service.service';
 
 @Component({
   selector: 'app-detect-filter-expandable-bar',
@@ -8,100 +13,113 @@ import { ActivatedRoute } from '@angular/router';
   styleUrls: ['./detect-filter-expandable-bar.component.css']
 })
 export class DetectFilterExpandableBarComponent implements OnInit {
-  config!: ExpandableBarConfig;
-  expanded = false; // Define expanded property
+  formGroup: FormGroup;
+  expanded = false;
+  projectId: number = 0;
+  
+  assigneeOptions: Member[] = [];
+  subprojectOptions: ISubproject[] = [];
+  statusesOptions: ITaskStatusFull[] = []
+  priorityOptions = [
+    { label: "All", value: 0 },
+    { label: 'Low', value: 3 },
+    { label: 'Medium', value: 2 },
+    { label: 'High', value: 1 }
+  ];
 
-  constructor(private route: ActivatedRoute) {}
+  constructor(private route: ActivatedRoute, private projectService: ProjectService,private filterService: FilterServiceService) {
+    this.formGroup = new FormGroup({
+      priority: new FormControl(),
+      statusId: new FormControl(),
+      assigneeId: new FormControl(),
+      subprojectId: new FormControl(),
+      endTime: new FormControl(),
+      startTime: new FormControl(),
+      title: new FormControl()
+    });
+  }
+
+
 
   ngOnInit() {
-    this.route.url.subscribe(segments => {
-      if (segments.length === 1 && segments[0].path === 'projects') {
-        this.config = this.projectConfig;
-      } else if (segments.length > 1 && segments[0].path === 'projects' && segments[1].path === 'project') {
-        this.config = this.projectConfig;
+    this.projectId = Number(this.route.snapshot.paramMap.get('id'));
+
+    this.projectService.getAllMembersForProject(this.projectId).subscribe({
+      next: (members) => {
+        this.assigneeOptions = members;
+      },
+      error: (error) => {
+        console.log(error);
+      }
+    });
+
+    this.projectService.getProjectTaskStatus(this.projectId).subscribe({
+      next: (statuses) => {
+        console.log(statuses);
+        
+        this.statusesOptions = statuses;
+      },
+      error: (error) => {
+        console.log(error);
+      }
+    });
+
+    this.projectService.getAllSubprojectsForProject(this.projectId).subscribe({
+      next: (subprojects) => {
+        this.subprojectOptions = subprojects;
+      },
+      error: (error) => {
+        console.log(error);
       }
     });
   }
 
+  sendFilterToTables()
+  {
+    this.filterService.setFilters(this.formGroup.value);
+  }
+
   toggleExpand(event: Event) {
-    event.stopPropagation(); // Stop event propagation
+    event.stopPropagation();
     this.expanded = !this.expanded;
   }
-  projectConfig: ExpandableBarConfig = {
-    inputs: [
-      { label: 'Title', type: 'text' },
-      { label: 'Start Date', type: 'date' }, 
-      { label: 'End Date', type: 'date'}, 
-      { label: 'Priority', type: 'select', options: [
-          { label: '', value: '' }, // Empty default option
-          { label: 'Option 1', value: 'option1' },
-          { label: 'Option 2', value: 'option2' },
-          // Add more options as needed
-        ]
-      },
-      { label: 'Status', type: 'select', options: [
-          { label: '', value: '' }, // Empty default option
-          { label: 'Option A', value: 'optionA' },
-          { label: 'Option B', value: 'optionB' },
-          // Add more options as needed
-        ]
-      },
-      { label: 'Assignee', type: 'select', options: [
-          { label: '', value: '' }, // Empty default option
-          { label: 'Option X', value: 'optionX' },
-          { label: 'Option Y', value: 'optionY' },
-          // Add more options as needed
-        ]
-      },
-      { label: 'Subproject', type: 'select', options: [
-          { label: '', value: '' }, // Empty default option
-          { label: 'Subproject 1', value: 'subproject1' },
-          { label: 'Subproject 2', value: 'subproject2' },
-          // Add more options as needed
-        ]
-      }
-    ],
-    buttons: [
-      { text: 'CLEAR', action: () => this.clearFilters() },
-      { text: 'APPLY FILTERS', action: () => this.applyFilters() }
-    ]
-  };
-  
-  taskConfig: ExpandableBarConfig = {
-    inputs: [
-      { label: 'Title', type: 'text' },
-      { label: 'Start Date', type: 'date'}, 
-      { label: 'End Date', type: 'date'}, 
-      { label: 'Status', type: 'select', options: [
-          { label: '', value: '' }, // Empty default option
-          { label: 'Option 1', value: 'option1' },
-          { label: 'Option 2', value: 'option2' },
-          // Add more options as needed
-        ]
-      },
-      { label: 'Owner', type: 'select', options: [
-          { label: '', value: '' }, // Empty default option
-          { label: 'Option A', value: 'optionA' },
-          { label: 'Option B', value: 'optionB' },
-          // Add more options as needed
-        ]
-      }
-    ],
-    buttons: [
-      { text: 'CLEAR', action: () => this.clearFilters() },
-      { text: 'APPLY FILTERS', action: () => this.applyFilters() }
-    ]
-    
-  };
-  
 
   clearFilters() {
-    // Logic to clear filters
+    this.formGroup.reset();
+    this.sendFilterToTables()
     console.log('Filters cleared');
   }
 
   applyFilters() {
-    // Logic to apply filters
-    console.log('Filters applied');
+    const formData = this.formGroup.value;
+    this.sendFilterToTables()
+  }
+
+  getImageUrl(priority: number): string {
+    switch (priority) {
+      case 1:
+        return '../../assets/images/high-priority.svg';
+      case 2:
+        return '../../assets/images/medium-priority.svg';
+      case 3:
+        return '../../assets/images/low-priority.svg';
+      default:
+        return '';
+    }
+  }
+
+  getPriorityLabel(priorityValue: number): string {
+    switch (priorityValue) {
+      case 0:
+        return 'All';
+      case 1:
+        return 'High';
+      case 2:
+        return 'Medium';
+      case 3:
+        return 'Low';
+      default:
+        return 'Unknown';
+    }
   }
 }

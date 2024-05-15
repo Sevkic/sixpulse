@@ -47,7 +47,7 @@ namespace project_api.Interfaces.ServiceInterface
         void unblockTask(BlockedTaskDto blockedTask);
 
         // GANTT FUNCTIONS
-        Task<List<GanntTaskDto>> getAllTasksForProjects(long id);
+        Task<List<GanntTaskDto>> getAllTasksForProjects(long id,GanttTaskFilterDto taskFilters);
         Task<bool> updateDateOfTask(long taskId, long start, long end);
 
         // TASK PROJECT

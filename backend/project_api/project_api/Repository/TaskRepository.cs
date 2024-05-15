@@ -592,7 +592,7 @@ namespace project_api.Repository
             }
         }
 
-        public async Task<List<GanntTaskDto>> getAllTasksForProjects(long id)
+        public async Task<List<GanntTaskDto>> getAllTasksForProjects(long id,GanttTaskFilterDto taskFilters)
         {
 
             var existingProject = await _dataContext.Project.FirstOrDefaultAsync(t => t.Id == id);
@@ -602,10 +602,48 @@ namespace project_api.Repository
                 return null;
             }
 
-
-            var tasks = await _dataContext.Tasks
+            var tasksQuery = _dataContext.Tasks
             .Include(t => t.Project)
-            .Include(t => t.LinkedTasks)
+            .Include(t => t.UserTasks)
+            .Where(t => t.Project.Id == id || t.Project.parent.Id == id);
+
+            if (!string.IsNullOrWhiteSpace(taskFilters.title))
+            {
+                tasksQuery = tasksQuery.Where(t => t.Name.Contains(taskFilters.title));
+            }
+
+            if (taskFilters.priority.HasValue && taskFilters.priority != 0)
+            {
+                tasksQuery = tasksQuery.Where(p => (int)p.Priority == taskFilters.priority);
+            }
+
+            if (taskFilters.subprojectId.HasValue && taskFilters.subprojectId != 0)
+            {
+                tasksQuery = tasksQuery.Where(t => t.Project.Id == taskFilters.subprojectId || t.Project.parent.Id == taskFilters.subprojectId);
+            }
+
+            //if (taskFilters.assigneeId.HasValue && taskFilters.assigneeId != 0)
+            //{
+            //    tasksQuery = tasksQuery.Where(t => t.UserTasks.Any(ut => ut.UserId == taskFilters.assigneeId));
+            //}
+
+            if (taskFilters.statusId.HasValue && taskFilters.statusId != 0)
+            {
+                tasksQuery = tasksQuery.Where(p => p.Status.Id >= taskFilters.statusId);
+            }
+
+            if (taskFilters.startTime.HasValue)
+            {
+                tasksQuery = tasksQuery.Where(p => p.StartTime >= taskFilters.startTime);
+            }
+
+            if (taskFilters.endTime.HasValue)
+            {
+                tasksQuery = tasksQuery.Where(p => p.EndTime <= taskFilters.endTime);
+            }
+
+            var tasks = await tasksQuery
+            .Include(t => t.Project)
             .Where(t => t.Project.Id == id || t.Project.parent.Id == id)
             .Select(t => new GanntTaskDto
             {
@@ -626,7 +664,6 @@ namespace project_api.Repository
                 progress = (float?)(t.Todos.Count(todo => todo.Checked) / (float)t.Todos.Count())
             })
             .ToListAsync();
-
 
             return tasks;
         }
