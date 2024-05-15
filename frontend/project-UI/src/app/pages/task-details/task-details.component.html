@@ -216,7 +216,7 @@
                         </ul>
                     </div>
 
-                    <div class="btn-group image-container">
+                    <div class="btn-group image-container" *ngIf="userProjectRole == roleEnum.BASIC_USER">
                         <button type="button" class="btn btn-secondary rounded text-dark"
                             style="background-color: white; border: 1px solid rgb(179, 179, 179); cursor: default;">
                             <ng-container *ngIf="priority !== undefined">

@@ -16,6 +16,7 @@ export class AuthService {
   public currentUser$: Observable<any> = this.currentUserSubject.asObservable();
   private userRole: GlobalRole = GlobalRole.UNDEFINED;
   private userProjectRole: ProjectRole = ProjectRole.UNDEFINED;
+  userRoleSubject = new BehaviorSubject<number>(0); ///???
 
   constructor(
     private router: Router,
@@ -28,6 +29,7 @@ export class AuthService {
       const currentUser = this.decodeToken(token);
       if (currentUser) {
         this.currentUserSubject.next(currentUser);
+
       }
     } else {
       this.isLoggedInSubject.next(false);
@@ -54,32 +56,7 @@ export class AuthService {
       if (currentUser) {
         this.currentUserSubject.next(currentUser);
         
-        const token = this.getAuthToken();
-        const headers = new HttpHeaders({
-          'Authorization': `Bearer ${token}`
-        });
-
-        this.http.get('http://localhost:5002/api/User/getCurrentUserGlobalRole', { headers }).subscribe(
-          (result)=>
-            {
-              console.log('GLOBAL ROLE: ', result)
-              this.userRole = Number.parseInt(result.toString());
-              console.log('USER ROLE: ', this.userRole);
-
-              if(this.userRole == GlobalRole.ADMIN)
-              {
-                console.log("ADMIN");
-              }
-              if(this.userRole == GlobalRole.PROJECT_MANAGER)
-              {
-                console.log("PROJECT_MANAGER");
-              }
-              if(this.userRole == GlobalRole.BASIC_USER)
-              {
-                console.log("BASIC_USER");
-              }
-            }
-        )
+        this.setGlobalRole();
       }
     }
   }
@@ -126,42 +103,52 @@ export class AuthService {
     }, 200); // Dodatno kašnjenje pre nego što se navigacija izvrši, prilagodite po potrebi
   }
 
-  getGlobalRole() // if logged in and userrole undef ----> get
+  getGlobalRole()  // if logged in and userrole undef ----> get
   {
-    return this.userRole;
+    if(this.userRole == GlobalRole.UNDEFINED)
+    {
+      return this.setGlobalRole().pipe(
+        switchMap(response => {
+          return of(this.userRole); // Return any data you want as an observable
+        })
+      );
+    }
+    else
+    {
+      return this.userRole;
+    }
   }
 
-  /*
-  getGlobalRole(): Observable<any> {
+  private setGlobalRole(): Observable<any> 
+  {
     const token = this.getAuthToken();
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${token}`
     });
 
-    this.http.get('http://localhost:5002/api/User/getCurrentUserGlobalRole', { headers }).pipe(
+    return this.http.get('http://localhost:5002/api/User/getCurrentUserGlobalRole', { headers }).pipe(
       switchMap(response => {
         // Process the response here
         console.log('GLOBAL ROLE: ', response)
-        this.userRole = Number.parseInt(response.toString());
-        console.log('USER ROLE: ', this.userRole);
+          this.userRole = Number.parseInt(response.toString());
+          console.log('USER ROLE: ', this.userRole);
 
-        if(this.userRole == GlobalRole.ADMIN)
-        {
-          console.log("ADMIN");
-        }
-        if(this.userRole == GlobalRole.PROJECT_MANAGER)
-        {
-          console.log("PROJECT_MANAGER");
-        }
-        if(this.userRole == GlobalRole.BASIC_USER)
-        {
-          console.log("BASIC_USER");
-        }
+          if(this.userRole == GlobalRole.ADMIN)
+          {
+            console.log("ADMIN");
+          }
+          if(this.userRole == GlobalRole.PROJECT_MANAGER)
+          {
+            console.log("PROJECT_MANAGER");
+          }
+          if(this.userRole == GlobalRole.BASIC_USER)
+          {
+            console.log("BASIC_USER");
+          }
         return of(this.userRole); // Return any data you want as an observable
       })
     );
   }
-  */
 
   getProjectRole(projectId: Number): Observable<any> 
   {  
