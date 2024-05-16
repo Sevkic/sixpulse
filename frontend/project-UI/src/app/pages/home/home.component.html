@@ -66,7 +66,7 @@
                         style="border: 1px solid lightgrey;">
                         <td>
                             <a style="color: black; text-decoration: none; cursor: pointer;"
-                                (click)="navigateToTaskDetails(task.taskId)">{{ task.name }}</a>
+                                (click)="navigateToTaskDetails(task.projectId, task.taskId)">{{ task.name }}</a>
                         </td>
                         <td>
                             <a style="color: black; text-decoration: none; cursor: pointer;"
@@ -78,7 +78,7 @@
                         </td>
                         <td>
                             <button pButton type="button" label="View" class="rounded-pill task-view-button"
-                                (click)="viewTask(task.taskId)"></button>
+                                (click)="navigateToTaskDetails(task.projectId, task.taskId)"></button>
                         </td>
                     </tr>
                 </ng-template>

@@ -116,7 +116,7 @@ export class TimelineViewComponent implements OnInit {
 
     barClick(event: any) {
         console.log('Clicked on bar', event);
-        window.open(`/home/tasks/task/${event.item.id}/details`, '_blank');
+        window.open(`/projects/project/${this.projectId}/tasks/task/${event.item.id}/details`, '_blank');
     }
 
     lineClick(event: any) {

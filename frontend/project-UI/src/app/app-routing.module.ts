@@ -14,6 +14,7 @@ import { PeopleComponent } from './pages/people/people.component';
 import { authGuard } from './pages/protected/auth.guard';
 import { LandingComponent } from './pages/landing/landing.component';
 import { NewProjectComponent } from './pages/new-project/new-project.component';
+import { GlobalRole, ProjectRole } from './models/enums';
 
 const routes: Routes = [
   {
@@ -23,25 +24,27 @@ const routes: Routes = [
   },
   {
     path:'landing', // Ruta za landing page
-    component:LandingComponent
+    component:LandingComponent,
+    canActivate: [authGuard], // Auth guard osigurava pristup
+    data: { alreadyLoggedIn: true }
   },
   {
     path: 'login', // Ruta za login stranicu
-    component: LoginComponent
-  },
-  {
-    path: 'register', // Ruta za registraciju
-    component: RegisterComponent
+    component: LoginComponent,
+    canActivate: [authGuard], // Auth guard osigurava pristup
+    data: { alreadyLoggedIn: true }
   },
   {
     path: 'home', // Osnovna ruta nakon prijave
     component: HomeComponent,
-    canActivate: [authGuard] // Auth guard osigurava pristup
+    canActivate: [authGuard], // Auth guard osigurava pristup
+    data: { globalPermissions: [GlobalRole.BASIC_USER, GlobalRole.PROJECT_MANAGER] }
   },
   {
     path: 'projects', // Projekti, zaštićena ruta
     component: ProjectsComponent,
-    canActivate: [authGuard] // Auth guard
+    canActivate: [authGuard], // Auth guard
+    data: { globalPermissions: [GlobalRole.BASIC_USER, GlobalRole.PROJECT_MANAGER] }
   },
   {
     path: 'profile', // Profil, zaštićena ruta
@@ -51,32 +54,38 @@ const routes: Routes = [
   {
     path: 'projects/newProject', // Projekti, zaštićena ruta
     component: NewProjectComponent,
-    canActivate: [authGuard] // Auth guard
+    canActivate: [authGuard], // Auth guard
+    data: { globalPermissions: [GlobalRole.PROJECT_MANAGER] }
   },
   {
     path: 'projects/project/:id/details', // Detalji projekta, zaštićena ruta
     component: ProjectDetailsComponent,
-    canActivate: [authGuard] // Auth guard
+    canActivate: [authGuard], // Auth guard
+    data: { projectPermissions: [ProjectRole.BASIC_USER, ProjectRole.PROJECT_MANAGER] }
   },
   {
     path: 'projects/project/:id/newTask', // Novi zadatak, zaštićena ruta
     component: NewTaskComponent,
-    canActivate: [authGuard] // Auth guard
+    canActivate: [authGuard], // Auth guard
+    data: { projectPermissions: [ProjectRole.PROJECT_MANAGER] }
   },
   {
     path: 'people', // People komponenta, zaštićena ruta
     component: PeopleComponent,
-    canActivate: [authGuard] // Auth guard
+    canActivate: [authGuard], // Auth guard
+    data: { globalPermissions: [GlobalRole.ADMIN] }
   },
   {
     path: 'projects/project/:id', // Ruta za pojedinačni projekat
     component: ProjectComponent,
-    canActivate: [authGuard] // Auth guard
+    canActivate: [authGuard], // Auth guard
+    data: { projectPermissions: [ProjectRole.BASIC_USER, ProjectRole.PROJECT_MANAGER] }
   },
   {
-    path: 'home/tasks/task/:id/details', // Detalji zadatka, zaštićena ruta
+    path: 'projects/project/:projectId/tasks/task/:id/details', // Detalji zadatka, zaštićena ruta
     component: TaskDetailsComponent,
-    canActivate: [authGuard] // Auth guard
+    canActivate: [authGuard], // Auth guard
+    data: { projectPermissions: [ProjectRole.BASIC_USER, ProjectRole.PROJECT_MANAGER] }
   }
 ];
 

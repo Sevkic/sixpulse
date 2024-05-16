@@ -109,7 +109,7 @@ export class TaskListViewComponent implements OnInit, OnChanges{
   }
 
   viewTask(id : any){
-    this.router.navigate(['home/tasks/task/' + id + '/details'])
+    this.router.navigate(['projects/project/'+ this.projectId +'/tasks/task/' + id + '/details'])
   }
 
   projectView(id : any){

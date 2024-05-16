@@ -77,7 +77,7 @@ export class BoardViewComponent implements OnInit{
   }
 
   viewTask(id : any){
-    window.open('http://localhost:4200/home/tasks/task/'+id+'/details')
+    window.open('http://localhost:4200/projects/project/'+ this.projectId +'/tasks/task/'+id+'/details')
   }
 
   getProfilePic(id:number)

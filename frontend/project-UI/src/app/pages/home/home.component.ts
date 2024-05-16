@@ -44,8 +44,8 @@ export class HomeComponent implements OnInit {
     }
   }
 
-  navigateToTaskDetails(taskId: number) {
-    this.router.navigate(['/home/tasks/task', taskId, 'details']);
+  navigateToTaskDetails(projectId: number, taskId: number) {
+    this.router.navigate(['/projects/project/'+ projectId +'/tasks/task', taskId, 'details']);
   }
 
   // http://localhost:4200/projects/project/1/details
@@ -105,10 +105,7 @@ export class HomeComponent implements OnInit {
     });
   }
 
-  viewTask(taskId: number) {
-    this.router.navigate(['/home/tasks/task', taskId, 'details']);
-  }
-
+  
   getTaskStatus(task: TaskDto): { status: string; color: string } {
     const today = new Date();
     const startTime = new Date(task.startTime);
