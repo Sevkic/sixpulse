@@ -40,12 +40,12 @@ namespace project_api.Controllers
             return Ok(subprojectDto);
         }
 
-        [HttpGet]
+        [HttpPost]
         [Route("Tasks/{Id:long}")]
         [ProducesResponseType(200, Type = typeof(List<GanntTaskDto>))]
-        public async Task<IActionResult> getAllTaskForProjects([FromRoute] long Id)
+        public async Task<IActionResult> getAllTaskForProjects([FromRoute] long Id, GanttTaskFilterDto taskFilters)
         {
-            var tasks = await _taskService.getAllTasksForProjects(Id);
+            var tasks = await _taskService.getAllTasksForProjects(Id, taskFilters);
 
             if (tasks == null)
             {

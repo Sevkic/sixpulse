@@ -13,6 +13,7 @@ import { TaskDetailsComponent } from './pages/task-details/task-details.componen
 import { PeopleComponent } from './pages/people/people.component'; 
 import { authGuard } from './pages/protected/auth.guard';
 import { LandingComponent } from './pages/landing/landing.component';
+import { NotFoundComponent } from './pages/not-found/not-found.component';
 import { NewProjectComponent } from './pages/new-project/new-project.component';
 import { GlobalRole, ProjectRole } from './models/enums';
 
@@ -82,6 +83,10 @@ const routes: Routes = [
     component: TaskDetailsComponent,
     canActivate: [authGuard], // Auth guard
     data: { projectPermissions: [ProjectRole.BASIC_USER, ProjectRole.PROJECT_MANAGER] }
+  },
+  {
+    path: '**',
+    component: NotFoundComponent,
   }
 ];
 

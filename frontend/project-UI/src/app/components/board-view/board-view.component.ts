@@ -7,6 +7,7 @@ import { ProjectService } from '../../services/project.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { User } from '../../models/user.model';
 import { UserService } from '../../services/user-profile-service.service';
+import { FilterServiceService, TaskFilter } from '../../services/filter-service.service';
 import { GlobalRole, ProjectRole } from '../../models/enums';
 import { AuthService } from '../../services/auth.service';
 
@@ -29,6 +30,8 @@ export class BoardViewComponent implements OnInit{
   projectId: number;
   user: User;
   ParentProject: Project;
+  filters: TaskFilter
+
 
   userProjectRole: ProjectRole = ProjectRole.UNDEFINED;
   roleEnum = ProjectRole;
@@ -38,11 +41,18 @@ export class BoardViewComponent implements OnInit{
               private projectService: ProjectService,
               private route: ActivatedRoute,
               private userService: UserService,
+              private filterService : FilterServiceService,
               private router: Router,
               protected authService: AuthService) {}
 
   ngOnInit(){
     this.projectId = Number(this.route.snapshot.paramMap.get('id'));
+  
+
+    this.filterService.getFilters().subscribe((filter: TaskFilter | null) => {
+      this.filters = filter as TaskFilter;
+      this.fetchTasks();
+    });
 
     this.authService.getProjectRole(this.projectId).subscribe(
       {
@@ -50,11 +60,14 @@ export class BoardViewComponent implements OnInit{
           this.userProjectRole = response;
           console.log("PROJECT COMPONENT USER PROJECT ROLE: ", this.userProjectRole);
         }
-      });
-    
-      this.statusService.getAllStatuses().subscribe(nizStatusa => {this.statusi = nizStatusa
+    });
+  }
+            
+  fetchTasks()
+  {
+    this.statusService.getAllStatuses().subscribe(nizStatusa => {this.statusi = nizStatusa
       this.statusi.forEach(s => {
-        this.statusService.getTasksArrayByStatus(this.projectId,s.id).subscribe(niz => s.tasks = niz);
+        this.statusService.getTasksArrayByStatus(this.projectId,s.id,this.filters).subscribe(niz => s.tasks = niz);
       });
     });
   }

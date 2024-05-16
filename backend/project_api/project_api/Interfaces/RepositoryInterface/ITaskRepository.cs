@@ -14,7 +14,7 @@ namespace project_api.Interfaces.RepositoryInterface
         public Task<Models.Task>? UpdateAsync(long Id, Models.Task task);
         Models.TaskStatus GetTaskStatusById(long id);
 
-        Task <List<TaskDto>> GetTasksByTaskStatusId(long taskStatusId, long projectId);
+        Task <List<TaskDto>> GetTasksByTaskStatusId(long taskStatusId, long projectId, TaskFilterDto filter);
         // TODOS FUNCTIONS
 
         public Task<List<Todos>> GetTodosForTask(long TaskId);
@@ -53,7 +53,7 @@ namespace project_api.Interfaces.RepositoryInterface
 
         // GANTT FUNCTIONS
 
-        Task<List<GanntTaskDto>> getAllTasksForProjects(long id);
+        Task<List<GanntTaskDto>> getAllTasksForProjects(long id, GanttTaskFilterDto taskFilters);
         Task<bool> updateDateOfTask(long taskId, long start, long end);
 
         // TASK PROJECT
