@@ -72,7 +72,8 @@ export const authGuard: CanActivateFn = (
         const globalPermissions: [] = route.data['globalPermissions'];
         const projectPermissions: [] = route.data['projectPermissions'];
 
-        if (globalPermissions) {
+        if (globalPermissions) 
+        {
           console.log('REQUIRED GLOBAL PERMISSIONS: ', globalPermissions);
           return authService.getGlobalRole().pipe(
             map((role) => {
@@ -87,7 +88,9 @@ export const authGuard: CanActivateFn = (
               return of(router.createUrlTree(['/profile'])); // Redirect to profile page on error
             })
           );
-        } else if (projectPermissions) {
+        } 
+        else if (projectPermissions) 
+        {
           const projectId = route.params['projectId'] ? route.params['projectId'] : route.params['id'];
           console.log('REQUIRED PROJECT PERMISSIONS: ', projectPermissions);
           return authService.getProjectRole(projectId).pipe(
@@ -104,14 +107,12 @@ export const authGuard: CanActivateFn = (
             })
           );
         } 
-        else if(route.data['alreadyLoggedIn'])
+        else 
         {
-          return of(router.createUrlTree(['/profile'])); // Preusmerava na 404 ako ne sme da pristupi
-        }
-        else {
           return of(true); // User is authenticated and no permissions required
         }
-      } else {
+      } 
+      else {
         return of(router.createUrlTree(['/login'])); // Redirect to login page if not logged in
       }
     })

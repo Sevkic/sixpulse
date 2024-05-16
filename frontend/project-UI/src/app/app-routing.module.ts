@@ -24,15 +24,11 @@ const routes: Routes = [
   },
   {
     path:'landing', // Ruta za landing page
-    component:LandingComponent,
-    canActivate: [authGuard], // Auth guard osigurava pristup
-    data: { alreadyLoggedIn: true }
+    component:LandingComponent
   },
   {
     path: 'login', // Ruta za login stranicu
-    component: LoginComponent,
-    canActivate: [authGuard], // Auth guard osigurava pristup
-    data: { alreadyLoggedIn: true }
+    component: LoginComponent
   },
   {
     path: 'home', // Osnovna ruta nakon prijave
