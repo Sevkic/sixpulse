@@ -361,6 +361,19 @@ namespace project_api.Repository
 
         public async Task<long> GetUserProjectRole(long userId, long projectId)
         {
+            Console.WriteLine("USER PROJECT ROLE CHECK: projectId sent: " + projectId);
+
+            var parentProjectCheck = await dataContext.Project
+            .Include(p => p.parent)
+            .Where(p => p.Id == projectId && p.parent != null).ToListAsync();
+
+            if(parentProjectCheck != null && parentProjectCheck.Count == 1)
+            {
+                projectId = parentProjectCheck[0].parent.Id;
+            }
+
+            Console.WriteLine("USER PROJECT ROLE CHECK: user: " + userId + ", project: " + projectId);
+
             var member = await dataContext.ProjectRole
              .Where(pr => pr.project.Id == projectId && pr.project.deleted == false && pr.deleted == false && pr.user.UserId == userId)
              .Include(pr => pr.RoleType)

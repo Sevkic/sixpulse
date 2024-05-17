@@ -45,6 +45,11 @@ namespace project_api.Controllers
 
             var tasksDto = mapper.Map<List<TaskDto>>(domainTasks);
 
+            foreach(var task in tasksDto)
+            {
+                task.ParentProject = await _taskService.GetMainProject(task.ProjectId);
+            }
+
             return Ok(tasksDto);
         }
 
