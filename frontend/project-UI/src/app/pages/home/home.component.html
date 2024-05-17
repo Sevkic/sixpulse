@@ -78,7 +78,7 @@
                         </td>
                         <td>
                             <button pButton type="button" label="View" class="rounded-pill task-view-button"
-                                (click)="navigateToTaskDetails(task.projectId, task.taskId)"></button>
+                                (click)="navigateToTaskDetails(task.parentProject.id, task.taskId)"></button>
                         </td>
                     </tr>
                 </ng-template>

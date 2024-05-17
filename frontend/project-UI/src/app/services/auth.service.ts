@@ -23,7 +23,8 @@ export class AuthService {
     private http: HttpClient
   ) {
     const token = this.getAuthToken();
-    if (token) {
+    if (token) 
+    {
       this.isLoggedInSubject.next(true);
       const currentUser = this.decodeToken(token);
       if (currentUser) {
@@ -31,10 +32,12 @@ export class AuthService {
 
         if(this.userRole == GlobalRole.UNDEFINED)
         {
-
+          this.setGlobalRole(); //ovo mislim da nije ni potrebno
         }
       }
-    } else {
+    } 
+    else 
+    {
       this.isLoggedInSubject.next(false);
     }
   }
@@ -112,6 +115,7 @@ export class AuthService {
     {
       return this.setGlobalRole().pipe(
         switchMap(response => {
+          console.log('AUTH SERVICE GLOBAL ROLE: ', this.userRole);
           return of(this.userRole); // Return any data you want as an observable
         })
       );
@@ -131,24 +135,24 @@ export class AuthService {
 
     return this.http.get('http://localhost:5002/api/User/getCurrentUserGlobalRole', { headers }).pipe(
       switchMap(response => {
-        // Process the response here
         console.log('GLOBAL ROLE: ', response)
-          this.userRole = Number.parseInt(response.toString());
-          console.log('USER ROLE: ', this.userRole);
+        this.userRole = Number.parseInt(response.toString());
+        console.log('USER ROLE: ', this.userRole);
 
-          if(this.userRole == GlobalRole.ADMIN)
-          {
-            console.log("ADMIN");
-          }
-          if(this.userRole == GlobalRole.PROJECT_MANAGER)
-          {
-            console.log("PROJECT_MANAGER");
-          }
-          if(this.userRole == GlobalRole.BASIC_USER)
-          {
-            console.log("BASIC_USER");
-          }
-        return of(this.userRole); // Return any data you want as an observable
+        if(this.userRole == GlobalRole.ADMIN)
+        {
+          console.log("ADMIN");
+        }
+        else if(this.userRole == GlobalRole.PROJECT_MANAGER)
+        {
+          console.log("PROJECT_MANAGER");
+        }
+        else if(this.userRole == GlobalRole.BASIC_USER)
+        {
+          console.log("BASIC_USER");
+        }
+        
+        return of(this.userRole);
       })
     );
   }

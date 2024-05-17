@@ -885,7 +885,8 @@ export class TaskDetailsComponent implements OnInit{
   }
   openTaskToANewTab(taskId : number)
   {
-    window.open(`/projects/project/'${this.mainProject.id}'/tasks/task/${taskId}/details`, '_blank');
+    console.log(`/projects/project/${this.mainProject.id}/tasks/task/${taskId}/details`);
+    window.open(`/projects/project/${this.mainProject.id}/tasks/task/${taskId}/details`, '_blank');
   }
 
   openEditTaskDialog(): void {
