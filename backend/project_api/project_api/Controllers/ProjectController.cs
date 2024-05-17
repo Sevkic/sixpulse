@@ -141,6 +141,12 @@ namespace project_api.Controllers
         {
             return attachmentService.GetAttachmentsForProject(projectId);
         }
-       
+
+        [HttpGet]
+        [Route("getCurrentUserProjectRole/{projectId:long}")]
+        public async Task<long> GetCurrentUserProjectRole([FromRoute] long projectId)
+        {
+            return await projectService.GetCurrentUserProjectRole(projectId);
+        }
     }
 }

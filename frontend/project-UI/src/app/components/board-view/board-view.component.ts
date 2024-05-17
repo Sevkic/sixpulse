@@ -8,6 +8,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { User } from '../../models/user.model';
 import { UserService } from '../../services/user-profile-service.service';
 import { FilterServiceService, TaskFilter } from '../../services/filter-service.service';
+import { GlobalRole, ProjectRole } from '../../models/enums';
+import { AuthService } from '../../services/auth.service';
 
 export interface taskStatus{
   id: number,
@@ -31,18 +33,17 @@ export class BoardViewComponent implements OnInit{
   filters: TaskFilter
 
 
+  userProjectRole: ProjectRole = ProjectRole.UNDEFINED;
+  roleEnum = ProjectRole;
+
   constructor(private statusService: StatusService,
               private taskService: TaskService,
               private projectService: ProjectService,
               private route: ActivatedRoute,
               private userService: UserService,
               private filterService : FilterServiceService,
-              private router: Router) {}
-
-
-
-
-
+              private router: Router,
+              protected authService: AuthService) {}
 
   ngOnInit(){
     this.projectId = Number(this.route.snapshot.paramMap.get('id'));
@@ -52,8 +53,16 @@ export class BoardViewComponent implements OnInit{
       this.filters = filter as TaskFilter;
       this.fetchTasks();
     });
-  }
 
+    this.authService.getProjectRole(this.projectId).subscribe(
+      {
+        next: (response) => {
+          this.userProjectRole = response;
+          console.log("PROJECT COMPONENT USER PROJECT ROLE: ", this.userProjectRole);
+        }
+    });
+  }
+            
   fetchTasks()
   {
     this.statusService.getAllStatuses().subscribe(nizStatusa => {this.statusi = nizStatusa
@@ -68,7 +77,6 @@ export class BoardViewComponent implements OnInit{
     return "c"+task.priority;
   }
 
-
   //TODO odredjivanje parent projekta, slike(?) i ukloniti hardkodovanje za projekat
 
   getSubProject(task: Task)
@@ -82,7 +90,7 @@ export class BoardViewComponent implements OnInit{
   }
 
   viewTask(id : any){
-    window.open('http://localhost:4200/home/tasks/task/'+id+'/details')
+    window.open('http://localhost:4200/projects/project/'+ this.projectId +'/tasks/task/'+id+'/details')
   }
 
   getProfilePic(id:number)
