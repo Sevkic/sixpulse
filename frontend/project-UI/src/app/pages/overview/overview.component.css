@@ -24,6 +24,7 @@
 
 .recent-activity-list {
   list-style-type: none;
+  margin-top: 30px;
   padding: 0;
 }
 
@@ -42,9 +43,12 @@
   padding: 5px 35px;
   align-items: center;
   user-select: none;
-  width: 150px;
+  width: 166px;
   height: 30px;
   cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .project-item:hover {
@@ -92,6 +96,8 @@
   height: auto;
   max-width: 30px;
   max-height: 30px;
+  object-fit: cover;
+
 }
 #title {
   text-align: center;
@@ -131,6 +137,21 @@
 .activity-icons {
   pointer-events: none;
 }
+
+#recent-act
+{
+  overflow-y:scroll;
+  max-height: 500px;
+}
+#recent-act-title {
+  padding-top: 30px;
+  padding-bottom: 20px;
+  position: sticky;
+  top: -20px;
+  background-color: white;
+  z-index: 100;
+}
+
 
 
 .activity-icons {

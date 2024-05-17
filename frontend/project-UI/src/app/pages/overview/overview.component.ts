@@ -2,14 +2,15 @@ import { Component, Input, OnInit } from '@angular/core';
 import { ProjectService } from '../../services/project.service';
 import {IProjectTaskStatus, ITask, ITaskStatus, ITaskStatusFull, Task} from '../../models/task.model';
 import { TaskService } from '../../services/task.service';
-import {forkJoin, map, Observable} from 'rxjs';
+import {filter, forkJoin, map, Observable} from 'rxjs';
 import { Project } from '../../models/project.model';
 import { Member } from '../../models/member.model';
 import { count } from 'console';
 import {TaskStatus, taskStatus} from "../../models/ProjectTaskStatus";
 import {ActivityType, UserActivity} from "../../models/userActivity";
 import {UserService} from "../../services/user-profile-service.service";
-import {Router} from "@angular/router";
+import {ActivatedRoute, NavigationEnd, Router} from "@angular/router";
+import { Project as PaginationProject } from '../../models/project.model';
 
 @Component({
   selector: 'app-overview',
@@ -52,12 +53,16 @@ export class OverviewComponent implements OnInit {
   deadlines: {};
   defaultDeadlines = {"PAST DUE":0,"IN PROGRESS":0,"UPCOMING":0,"UNSCHEDULED":0};
   projectActivites: UserActivity[];
+  paginationProject : PaginationProject[] = [];
+  p: number = 1;
+  itemsPerPage: number = 10;
 
   constructor(
     private projectService: ProjectService,
     private taskService: TaskService,
     private userService: UserService,
     private router: Router,
+    private activatedRoute: ActivatedRoute,
   ) { }
 
   ngOnInit() {
@@ -117,8 +122,11 @@ loadChartData(tabName: string) {
     try {
 
       this.getAllProjectTaskStatusesWithIdAndName(projectId).subscribe(statuses => {
-        this.defaultStatuses = this.taskStatuses;
-        this.defaultStatuses = this.defaultStatuses.concat(statuses);
+        if(this.taskStatuses != null)
+        {
+          this.defaultStatuses = this.taskStatuses;
+          this.defaultStatuses = this.defaultStatuses.concat(statuses);
+        }
       });
 
       this.projectTasks = await this.projectService.getAllProjectTasks(projectId).toPromise();
@@ -137,7 +145,6 @@ loadChartData(tabName: string) {
         return acc;
       }, {...this.defaultDeadlines});
 
-      console.log(this.deadlines);
       this.taskByStatus = {
         done: this.projectTasks?.filter(task => task.statusId === 4).length || 0
       };
@@ -171,7 +178,6 @@ loadChartData(tabName: string) {
 
         this.getAllProjectActivities(projectId);
 
-        console.log(this.projectActivites);
 
     }
    } catch (error) {
@@ -192,6 +198,7 @@ loadChartData(tabName: string) {
   getAllAvailableProjects() {
     this.projectService.getAllProjects().subscribe((data: Project[]) => {
       this.projects = data;
+      this.paginationProject = data;
       this.selectedProject = this.projects.reduce((prev,curr) => {
         return (prev.id < curr.id) ? prev : curr;
       }).id;
@@ -244,7 +251,6 @@ loadChartData(tabName: string) {
     this.projectService.getAllProjectActivities(projectId).subscribe(
       activities => {
         this.projectActivites = activities.map(activity => {
-          console.log(activity);
           this.userService.getImage(activity.profilePictureUrl).subscribe(
             (imageByte: Blob) => {
               const imageURL = URL.createObjectURL(imageByte);
@@ -257,7 +263,6 @@ loadChartData(tabName: string) {
           );
           return activity;
         });
-        console.log(this.projectActivites);
       },
       error => {
         console.log('Error fetching activities:', error);
