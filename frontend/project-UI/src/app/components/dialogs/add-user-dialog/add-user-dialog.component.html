@@ -7,24 +7,36 @@
       <div class="col-md-6">
         <div class="form-group">
           <label>First Name</label>
+          <span style="color: red" *ngIf="checkTitle(firstName)">&nbsp; *</span>
+          <span style="color: gray;" *ngIf="!checkTitle(firstName)">&nbsp; *</span>
           <input type="text" class="form-control" placeholder="First name..." [(ngModel)]="firstName" name="firstName" required>
+          <span class="error" style="display: block;" *ngIf="checkFirstLetter(firstName)">First name must begin with a letter!</span>
         </div>
         <div class="form-group">
           <label>Last Name</label>
+          <span style="color: red" *ngIf="checkTitle(lastName)">&nbsp; *</span>
+          <span style="color: gray;" *ngIf="!checkTitle(lastName)">&nbsp; *</span>
           <input type="text" class="form-control" placeholder="Last name..." [(ngModel)]="lastName" name="lastName" required>
+          <span class="error" style="display: block;" *ngIf="checkFirstLetter(lastName)">Last name must begin with a letter!</span>
         </div>
         <div class="form-group">
           <label>Username</label>
+          <span style="color: red" *ngIf="checkTitle(username)">&nbsp; *</span>
+          <span style="color: gray;" *ngIf="!checkTitle(username)">&nbsp; *</span>
           <input type="text" class="form-control" placeholder="Username..." [(ngModel)]="username" name="username" required>
           <div *ngIf="checkUsername()">
             <p class="error">Username already exists!</p>
           </div>
+          <span class="error" style="display: block;" *ngIf="checkFirstLetter(username)">Username must begin with a letter!</span>
         </div>
       </div>
       <div class="col-md-6">
         <div class="form-group">
           <label>Password</label>
+          <span style="color: red" *ngIf="checkTitle(password)">&nbsp; *</span>
+          <span style="color: gray;" *ngIf="!checkTitle(password)">&nbsp; *</span>
           <input type="password" class="form-control" placeholder="Password..." [(ngModel)]="password" name="password" required>
+          <span class="error" style="display: block;" *ngIf="checkFirstLetter(password)">Password must begin with a letter!</span>
         </div>
         <div class="form-group">
           <label>Confirm Password</label>
@@ -35,6 +47,7 @@
         </div>
         <div class="form-group">
           <label>Role</label>
+          <span style="color: gray;">&nbsp; *</span>
           <select (change)="selectRole(role.value)" #role name="roles" optionLabel="name" required class="roleSelect">
             <option *ngFor="let role of roles" value="{{role.id}}" [selected]="role.id == 3 ? 'selected' : ''">{{role.name}}</option>
           </select>
@@ -51,7 +64,7 @@
     <div class="row mt-2">
       <div class="col text-end">
         <button class="btn cancel-btn rounded-pill" (click)="dialogRef.close()" style="cursor: pointer;">Cancel</button>
-        <button class="btn confirm-btn rounded-pill" [disabled]="checkParams() || checkUsername() || checkEmail()" (click)="submitForm()" type="submit" style="cursor: pointer;">Register</button>
+        <button class="btn confirm-btn rounded-pill" [disabled]="checkConfirmPassword() || checkUsername() || checkEmail() || checkAll()" (click)="submitForm()" type="submit" style="cursor: pointer;">Register</button>
     </div>
     </div>
   </form>

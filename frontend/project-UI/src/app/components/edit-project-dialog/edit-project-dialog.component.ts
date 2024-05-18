@@ -42,7 +42,7 @@ export class EditProjectDialogComponent implements OnInit {
 
   public checkTitle()
   {
-    if(this.project.name == '')
+    if(this.project.name?.trim() == '')
       return true;
 
     return false;
@@ -91,5 +91,14 @@ export class EditProjectDialogComponent implements OnInit {
     console.log(date);
     this.project.deadline = new Date(date);
     console.log(this.project.deadline);
+  }
+
+  checkFirstLetter()
+  {
+    const firstChar = this.project.name?.charAt(0);
+    if(this.project.name != '' && !firstChar?.match(/[A-Za-z]/))
+      return true;
+
+    return false;
   }
 }

@@ -53,14 +53,6 @@ export class AddUserDialogComponent implements OnInit{
     })
   }
 
-  checkParams()
-  {
-    if(this.firstName=='' || this.lastName == '' || this.username == '' || this.email == '' || this.password == '' || this.confirmPassword == '')
-      return true;
-    
-    return false;
-  }
-
   checkUsername()
   {
     for(let user of this.users)
@@ -125,5 +117,29 @@ export class AddUserDialogComponent implements OnInit{
   {
     let id = parseInt(roleId);
     this.selectedRole = id;
+  }
+
+  checkFirstLetter(string: string)
+  {
+    const firstChar = string.charAt(0);
+    if(string != '' && !firstChar?.match(/[A-Za-z]/))
+      return true;
+
+    return false;
+  }
+
+  public checkTitle(string: string)
+  {
+    if(string?.trim() == '')
+      return true;
+
+    return false;
+  }
+
+  checkAll()
+  {
+    return (this.checkTitle(this.firstName) || this.checkTitle(this.lastName) 
+      || this.checkTitle(this.username) || this.checkTitle(this.email) 
+      || this.checkTitle(this.password) || this.checkTitle(this.confirmPassword))
   }
 }

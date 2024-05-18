@@ -157,14 +157,6 @@ export class NewTaskComponent implements OnInit{
 
     return false;
   }
-
-  checkTitle()
-  {
-    if(this.newTaskForm.value.title == '')
-      return true;
-    
-    return false;
-  }
   
   addTask() {
     this.addTaskRequest.title = this.newTaskForm.value.title ?? "";
@@ -576,6 +568,23 @@ export class NewTaskComponent implements OnInit{
         console.error('Error occurred while fetching adding linked tasks:', err);
       }
     });
+  }
+
+  checkTitle()
+  {
+    if(this.newTaskForm.value.title?.trim() == '')
+      return true;
+
+    return false;
+  }
+
+  checkFirstLetter()
+  {
+    const firstChar = this.newTaskForm.value.title?.charAt(0);
+    if(this.newTaskForm.value.title != '' && !firstChar?.match(/[A-Za-z]/))
+      return true;
+
+    return false;
   }
 }
 

@@ -35,7 +35,7 @@ export class EditTaskDialogComponent implements OnInit {
 
   public checkTitle()
   {
-    if(this.update.name == '')
+    if(this.update.name?.trim() == '')
       return true;
 
     return false;
@@ -84,5 +84,14 @@ export class EditTaskDialogComponent implements OnInit {
     console.log(date);
     this.update.deadline = new Date(date);
     console.log(this.update.deadline);
+  }
+
+  checkFirstLetter()
+  {
+    const firstChar = this.update.name?.charAt(0);
+    if(this.update.name != '' && !firstChar?.match(/[A-Za-z]/))
+      return true;
+
+    return false;
   }
 }
