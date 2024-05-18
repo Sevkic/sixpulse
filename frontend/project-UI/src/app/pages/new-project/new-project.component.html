@@ -1,5 +1,5 @@
-<app-loader></app-loader>
 <app-navbar></app-navbar>
+<app-loader></app-loader>
 <form [formGroup]="newProjectForm" (submit)="addProject()">
     <div class="container-fluid px-5">
         <div class="breadcrumb">
@@ -15,8 +15,8 @@
                 <h3 class="fw-light">New Project</h3>
             </div>
             <div class="col">
-                <button mat-raised-button id="createTaskBtn" class="border-0 rounded-pill" type="submit" *ngIf="newProjectForm.valid">Create Project</button>
-                <button mat-raised-button id="createTaskBtn" class="border-0 rounded-pill" type="submit" *ngIf="!newProjectForm.valid"
+                <button mat-raised-button id="createTaskBtn" class="border-0 rounded-pill" type="submit" *ngIf="!checkTitle() && !checkDate() && !checkFirstLetter()">Create Project</button>
+                <button mat-raised-button id="createTaskBtn" class="border-0 rounded-pill" type="submit" *ngIf="checkTitle() || checkDate() || checkFirstLetter()"
                     disabled="true">Create Project</button>
             </div>
         </div>
@@ -37,6 +37,9 @@
                         <div style="padding: 0px;">
                             <span *ngIf="alreadyExistsError" style="color: red;"><i>This project title is not available! :(</i></span>
                         </div>
+                    </div>
+                    <div *ngIf="checkFirstLetter()">
+                        <p class="error">Title must begin with a letter!</p>
                     </div>
                 </div>
                 <div class="row my-3">
@@ -137,6 +140,9 @@
                             <input class="round-border p-1" type="date" style="width: 100%;" formControlName="endDate">
                         </div>
                     </div>
+                </div>
+                <div *ngIf="checkDate()">
+                    <p class="error">Invalid date format! Be sure that the end date is after the start date!</p>
                 </div>
 
                 <div class="row my-3 py-2 row-cols-1 rounded throw-shade">

@@ -52,3 +52,9 @@ button + button {
   margin-top: 8px;
   width: 100%;
 }
+
+.error{
+  color: red;
+  font-size: 13px;
+  font-weight: 600;
+}

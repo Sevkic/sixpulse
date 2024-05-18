@@ -18,10 +18,9 @@
                 <h3 class="fw-light">New Task</h3>
             </div>
             <div class="col">
-                <button mat-raised-button id="createTaskBtn" class="border-0 rounded-pill" type="submit"
-                    *ngIf="newTaskForm.valid">Create Task</button>
-                <button mat-raised-button id="createTaskBtn" class="border-0 rounded-pill" type="submit"
-                    *ngIf="!newTaskForm.valid" disabled="true">Create Task</button>
+                <button mat-raised-button id="createTaskBtn" class="border-0 rounded-pill" type="submit" *ngIf="!checkTitle() && !checkDate() && !checkFirstLetter()">Create Task</button>
+                <button mat-raised-button id="createTaskBtn" class="border-0 rounded-pill" type="submit" *ngIf="checkTitle() || checkDate() || checkFirstLetter()"
+                    disabled="true">Create Task</button>
             </div>
         </div>
         <div class="row">
@@ -33,6 +32,9 @@
                     <h6 class="fw-normal">Title</h6>
                     <div class="row mx-auto">
                         <input type="text" class="round-border" formControlName="title">
+                    </div>
+                    <div *ngIf="checkFirstLetter()">
+                        <p class="error">Title must begin with a letter!</p>
                     </div>
                 </div>
                 <div class="row my-3">
@@ -130,6 +132,9 @@
                             <input class="round-border" type="date" style="width: 100%;" formControlName="endDate">
                         </div>
                     </div>
+                </div>
+                <div *ngIf="checkDate()">
+                    <p class="error">Invalid date format! Be sure that the end date is after the start date!</p>
                 </div>
                 <div class="row row-cols-sm-1 my-3">
                     <div class="col-xxl-7 col-sm-12 py-2 rounded throw-shade border-0">
