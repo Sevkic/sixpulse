@@ -65,9 +65,9 @@ namespace project_api.Controllers
 
         [HttpPut]
         [Route("update")]
-        public async Task<IActionResult> UpdateTaskStatus([FromBody] ProjectTaskStatus projectTaskStatus)
+        public async Task<IActionResult> UpdateTaskStatus([FromBody] ProjectTaskStatusDto projectTaskStatusDto) // Treba DTO da  se koristi ne ProjectTaskStatus
         {
-            var taskStatus = await _projectService.updateProjectTaskStatus(projectTaskStatus);
+            var taskStatus = await _projectService.updateProjectTaskStatus(projectTaskStatusDto);
 
             if(taskStatus != null) 
             {

@@ -144,10 +144,10 @@
                     </div>
                 </div>
                 <div class="col py-2" style="border-left: 1px solid rgb(174, 174, 174);">
-                    <div id="div1">
+                    <div id="div3">
                         <h6 class="fw-normal">End Date</h6>
                     </div>
-                    <div id="div2">
+                    <div id="div4">
                         <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">{{
                             formatEndDate(task?.endTime) }}</p>
                     </div>
@@ -171,14 +171,15 @@
                         <ng-container *ngIf="status">
                             <button type="button" class="btn btn-secondary dropdown-toggle rounded-pill text-dark"
                                 style="background-color: white; border: 1px solid rgb(178, 178, 178);"
-                                data-bs-toggle="dropdown">
+                                data-bs-toggle="dropdown" [ngStyle]="{'background-color':status.color}">
                                 {{status.name}}
+
                             </button>
                         </ng-container>
 
                         <ul class="dropdown-menu">
                             <li *ngFor="let status of taskStatus">
-                                <a class="dropdown-item" *ngIf="status.projectTaskStatusId != task?.statusId"
+                                <a class="dropdown-item" *ngIf="status.projectTaskStatusId != task?.statusId" [ngStyle]="{'background-color':status.color}"
                                     (click)="changeTaskStatus(status.projectTaskStatusId)">
                                     {{status.name}}
                                 </a>
