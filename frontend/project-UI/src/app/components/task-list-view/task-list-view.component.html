@@ -55,12 +55,16 @@
                                 </div>
                             </div>
                         </td>
-                        <td class="border-right">
+                        <td class="border-right" [style]="{'color': getTaskStatus(task).color }">
+                            <!--
                             <span *ngIf="task.dueTime > 1" style="color:green">{{task.dueTime}} days</span>
                             <span *ngIf="task.dueTime == 1" style="color:green">{{task.dueTime}} day</span>
                             <span *ngIf="task.dueTime == 0" style="color:orange">Today</span>
                             <span *ngIf="task.dueTime == -1" style="color:red">{{abs(task.dueTime)}} day past due</span>
                             <span *ngIf="task.dueTime < -1" style="color:red">{{abs(task.dueTime)}} days past due</span>
+                            -->
+                            <fa-icon [icon]="['fas', 'clock']"></fa-icon>
+                            <span>{{ getTaskStatus(task).status }} days</span>
                         </td>
                         <td class="border-right">
                             <img class="image" src="assets/images/profilepic-overlap.png">
