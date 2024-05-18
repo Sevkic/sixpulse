@@ -7,8 +7,8 @@
                     <td mat-sort-header="priority" scope="col" style="width: 5%;" class="border-right not-selectable">Priority</td>
                     <td scope="col" style="width: 15%;" class="border-right not-selectable">Status</td>
                     <td scope="col" style="width: 15%;" class="border-right not-selectable">Process</td>
-                    <td scope="col" style="width: 15%;" class="border-right not-selectable">Due</td>
-                    <td scope="col" style="width: 15%;" class="border-right not-selectable">Assignees</td>
+                    <td scope="col" style="width: 20%;" class="border-right not-selectable">Due</td>
+                    <td scope="col" style="width: 10%;" class="border-right not-selectable">Assignees</td>
                     <!--
                     <td scope="col" style="width: 10%;"></td>
                     -->
@@ -56,18 +56,30 @@
                             </div>
                         </td>
                         <td class="border-right" [style]="{'color': getTaskStatus(task).color }">
-                            <!--
-                            <span *ngIf="task.dueTime > 1" style="color:green">{{task.dueTime}} days</span>
-                            <span *ngIf="task.dueTime == 1" style="color:green">{{task.dueTime}} day</span>
-                            <span *ngIf="task.dueTime == 0" style="color:orange">Today</span>
-                            <span *ngIf="task.dueTime == -1" style="color:red">{{abs(task.dueTime)}} day past due</span>
-                            <span *ngIf="task.dueTime < -1" style="color:red">{{abs(task.dueTime)}} days past due</span>
-                            -->
-                            <fa-icon [icon]="['fas', 'clock']"></fa-icon>
-                            <span>{{ getTaskStatus(task).status }} days</span>
+                            <fa-icon [icon]="['fas', 'clock']"></fa-icon> &nbsp;
+                            <span>{{ getTaskStatus(task).status }}</span>
                         </td>
                         <td class="border-right">
-                            <img class="image" src="assets/images/profilepic-overlap.png">
+                            <div class="d-flex justify-content-center align-items-center">
+                                <p-avatarGroup>
+                                    <ng-container *ngFor="let assignee of task.assignees; index as i">
+                                        <p-avatar *ngIf="i < 3"
+                                            image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png" 
+                                            size="normal" 
+                                            shape="circle" matTooltip={{assignee.username}} />
+                                    </ng-container>
+                                    <ng-container *ngIf="task.assignees.length > 3">
+                                        <p-avatar 
+                                            label="+{{task.assignees.length - 3}}" 
+                                            shape="circle"
+                                            size="normal" 
+                                            [style]="{ 'background-color': '#F26419', color: '#ffffff' }" />
+                                    </ng-container>
+                                </p-avatarGroup>
+                                <ng-container *ngIf="task.assignees.length == 0">
+                                    <span class="text-center" style="color: rgb(179, 179, 179);">No assignees</span>
+                                </ng-container>
+                            </div>
                         </td>
                         <!--
                         <td>

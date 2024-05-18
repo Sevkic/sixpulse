@@ -117,7 +117,8 @@
                 <td class="border-right">
                   {{ formatSpecifiedDate(project.deadline) }}
                 </td>
-                <td class="border-right">
+                <td class="border-right d-flex justify-content-center align-items-center">
+                  <!--
                   <ng-container *ngIf="project.leaders && project.leaders.length > 0">
                     <ng-container *ngFor="let leader of project.leaders">
                       <img class="pic small-pic me-2" *ngIf="!leader.profilePicture || leader.profilePicture === ''"
@@ -129,6 +130,25 @@
                   </ng-container>
                   <ng-container *ngIf="!project.leaders || project.leaders.length === 0">
                     No leaders
+                  </ng-container>
+                  -->
+                  <p-avatarGroup>
+                    <ng-container *ngFor="let leader of project.leaders; index as i">
+                        <p-avatar *ngIf="i < 3"
+                            image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png" 
+                            size="normal" 
+                            shape="circle" matTooltip={{leader.username}} />
+                    </ng-container>
+                    <ng-container *ngIf="project.leaders.length > 3">
+                        <p-avatar 
+                            label="+{{project.leaders.length - 3}}" 
+                            shape="circle"
+                            size="normal" 
+                            [style]="{ 'background-color': '#F26419', color: '#ffffff' }" />
+                    </ng-container>
+                  </p-avatarGroup>
+                  <ng-container *ngIf="project.leaders.length == 0">
+                      <span class="text-center" style="color: rgb(179, 179, 179);">No leaders</span>
                   </ng-container>
                 </td>
                 <!--

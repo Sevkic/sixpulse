@@ -75,6 +75,8 @@ import { EditProjectTaskStatusDialogComponent } from './components/dialogs/edit-
 import { ConfirmDeleteDialogComponent } from './components/dialogs/confirm-delete-dialog/confirm-delete-dialog.component';
 import { UserActivityBoxComponent } from './components/user-activity-box/user-activity-box.component';
 import { NotFoundComponent } from './pages/not-found/not-found.component';
+import { AvatarModule } from 'primeng/avatar';
+import { AvatarGroupModule } from 'primeng/avatargroup';
 
 @NgModule({
   declarations: [
@@ -148,6 +150,8 @@ import { NotFoundComponent } from './pages/not-found/not-found.component';
     TabViewModule,
     DialogModule,
     ColorPickerModule,
+    AvatarModule,
+    AvatarGroupModule
   ],
   providers: [
     provideClientHydration(),

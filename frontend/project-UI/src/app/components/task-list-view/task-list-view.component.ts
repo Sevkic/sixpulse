@@ -1,7 +1,7 @@
 import { Component, OnChanges, OnInit, SimpleChanges, Input } from '@angular/core';
 import { TaskService } from '../../services/task.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ISubprojectTasks, ITaskStatus, ITaskStatusFull, TaskDto } from '../../models/task.model';
+import { ISubprojectTasks, ITaskStatus, ITaskStatusFull, ITaskDto } from '../../models/task.model';
 import { ProjectService } from '../../services/project.service';
 import { ISubproject, Project } from '../../models/project.model';
 import { response } from 'express';
@@ -244,7 +244,7 @@ export class TaskListViewComponent implements OnInit, OnChanges{
     }
   }
 
-  getTaskStatus(task: TaskDto): { status: string; color: string } {
+  getTaskStatus(task: ITaskDto): { status: string; color: string } {
     const today = new Date();
     const startTime = new Date(task.startTime);
     const endTime = new Date(task.endTime);

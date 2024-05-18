@@ -308,7 +308,8 @@ namespace project_api.Repository
                     Description = task.Description,
                     ResponsibleId = task.ResponsibleUserId ?? 0,
                     ProjectTitle = task.Project.name,
-                    process = task.Todos.Count > 0 ? (float)(task.Todos.Count(todo => todo.Checked) / (float)task.Todos.Count) : 0
+                    process = task.Todos.Count > 0 ? (float)(task.Todos.Count(todo => todo.Checked) / (float)task.Todos.Count) : 0,
+                    Assignees = await GiveAllMembersOfTask(task.TaskId)
                 }) ;
             }
 

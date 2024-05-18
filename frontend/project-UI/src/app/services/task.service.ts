@@ -1,6 +1,6 @@
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Task, Priority, Status, Type, ITask, ITodo, TaskMember, TaskDto, Attachment, ITaskEdit, ITaskPriority } from '../models/task.model';
+import { Task, Priority, Status, Type, ITask, ITodo, TaskMember, TaskDto, Attachment, ITaskEdit, ITaskPriority, ITaskDto } from '../models/task.model';
 import { Observable } from 'rxjs';
 import { first, map } from 'rxjs/operators';
 import { AddTaskToProjectDto } from '../models/addTaskToProjectDto';
@@ -22,8 +22,8 @@ export class TaskService {
     return this.http.get<any>(this.baseUrl + "/Attachment/" + id)
   }
 
-  getTaskById(id: number): Observable<TaskDto> {
-    return this.http.get<TaskDto>(this.baseUrl + "/Task/tasks/" + id)
+  getTaskById(id: number): Observable<ITaskDto> {
+    return this.http.get<ITaskDto>(this.baseUrl + "/Task/tasks/" + id)
   }
   addSubproject(subprojectData: any): Observable<any> {
     const token = this.authService.getAuthToken();
@@ -363,7 +363,7 @@ export class TaskService {
 
 
   // http://localhost:5002/api/Task/projects/1/tasks?Title=dsa&StartDate=1.1.2021&EndDate=1.1.2021&TaskStatusId=1&TaskPriority=2&Assignee=1&Assignee=2
-  getProjectTasks(id: number,filter : TaskFilter): Observable<TaskDto[]> {
+  getProjectTasks(id: number,filter : TaskFilter): Observable<ITaskDto[]> {
     let params = new HttpParams();
 
     if (filter?.title) {
@@ -389,7 +389,7 @@ export class TaskService {
     }
 
     // Slanje GET zahtjeva sa dodatnim parametrima
-    return this.http.get<TaskDto[]>(`${this.baseUrl}/Task/projects/${id}/tasks`, { params: params });
+    return this.http.get<ITaskDto[]>(`${this.baseUrl}/Task/projects/${id}/tasks`, { params: params });
   }
 
   getMainProject(taskId: number): Observable<IProject> {

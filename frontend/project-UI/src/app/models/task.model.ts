@@ -1,4 +1,5 @@
 import { ISubproject } from "./project.model";
+import { User } from "./user.model";
 
 export class TaskBoard
 {
@@ -70,6 +71,24 @@ export interface TaskDto {
     dueTime: number,
     process: number,
     projectTitle : string
+}
+
+export interface ITaskDto {
+    isVisible?: boolean;
+    taskId : number,
+    startTime : Date,
+    endTime : Date,
+    priority : number,
+    points: number,
+    name: string,
+    projectId: number,
+    statusId: number,
+    description: string,
+    responsibleId: number,
+    dueTime: number,
+    process: number,
+    projectTitle : string,
+    assignees: User[]
 }
 
 export interface ITask {
@@ -144,7 +163,7 @@ export interface ITaskEdit
 export interface ISubprojectTasks
 {
     subproject: ISubproject;
-    tasks: TaskDto[];
+    tasks: ITaskDto[];
 }
 
 export interface ITaskPriority {

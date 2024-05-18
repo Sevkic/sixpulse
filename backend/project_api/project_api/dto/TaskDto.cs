@@ -22,5 +22,6 @@ namespace project_api.Models.DTOs
         public float process { get; set; }
 
         public Project? ParentProject { get; set; }
+        public List<User>? Assignees { get; set; }
     }
 }
