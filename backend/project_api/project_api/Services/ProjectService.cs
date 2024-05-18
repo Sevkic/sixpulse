@@ -161,9 +161,9 @@ namespace project_api.Services
             return await globalRolesService.GetAllGlobalRoles();
         }
 
-        public async Task<ProjectTaskStatus> updateProjectTaskStatus(ProjectTaskStatus projectTaskStatus)
+        public async Task<ProjectTaskStatus> updateProjectTaskStatus(ProjectTaskStatusDto projectTaskStatusDto)
         {
-            return await projectRepository.updateProjectTaskStatus(projectTaskStatus);
+            return await projectRepository.updateProjectTaskStatus(projectTaskStatusDto);
         }
 
         public async Task<long> GetCurrentUserProjectRole(long projectId)

@@ -34,8 +34,8 @@ export class ProfileComponent implements OnInit {
   }
 
   getProfileImage() {
-    return this.tempProfileImage || (this.user?.attachment?.attachmentId ? 
-      `http://localhost:5002/api/attachment/${this.user.attachment.attachmentId}` :
+    return this.tempProfileImage || (this.user?.attachment?.attachmentId ?
+      `https://localhost:44365/api/attachment/${this.user.attachment.attachmentId}` :
       'assets/images/profilepic.png');
   }
   onProfileImageClick() {
@@ -62,12 +62,12 @@ export class ProfileComponent implements OnInit {
       this.userService.uploadProfileImage(formData).subscribe({
         next: (response: any) => {
           console.log('Profilna slika uspešno učitana.');
-          
+
           // Ako odgovor sadrži attachmentId, ažurirajte user.attachment
           if (response?.attachmentId) {
             this.user.attachment = { attachmentId: response.attachmentId };
           }
-          
+
           // Ponovo učitaj profil da biste osigurali ažuriranje
           this.getUserProfile();
         },

@@ -408,11 +408,30 @@ namespace project_api.Repository
             return true;
         }
 
-        public async Task<ProjectTaskStatus> updateProjectTaskStatus(ProjectTaskStatus projectTaskStatus)
+        public async Task<ProjectTaskStatus> updateProjectTaskStatus(ProjectTaskStatusDto projectTaskStatusDto)
         {
-           dataContext.Update(projectTaskStatus);
-           dataContext.SaveChanges();
-           return projectTaskStatus;
+            var projectTaskStatus = await dataContext.ProjectTaskStatus.FirstOrDefaultAsync(t =>
+                t.ProjectTaskStatusId == projectTaskStatusDto.projectTaskStatusId);
+
+            if (projectTaskStatus == null)
+            {
+                throw new Exception("ProjectTaskStatus not found");
+            }
+
+            if (!string.IsNullOrEmpty(projectTaskStatusDto.TaskStatusName))
+            {
+                projectTaskStatus.Name = projectTaskStatusDto.TaskStatusName;
+            }
+
+            if (!string.IsNullOrEmpty(projectTaskStatusDto.TaskColor))
+            {
+                projectTaskStatus.Color = projectTaskStatusDto.TaskColor;
+            }
+
+            dataContext.Update(projectTaskStatus);
+            await dataContext.SaveChangesAsync(); 
+
+            return projectTaskStatus;
         }
 
         public async Task<long> GetUserProjectRole(long userId, long projectId)

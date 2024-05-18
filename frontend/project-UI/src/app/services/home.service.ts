@@ -17,6 +17,6 @@ export class HomeService {
       'Authorization': `Bearer ${token}`
     });
 
-    return this.http.get<UserTasksDto[]>(`http://localhost:5002/api/Task/User/tasks`, {headers});
+    return this.http.get<UserTasksDto[]>(`https://localhost:44365/api/Task/User/tasks`, {headers});
   }
 }

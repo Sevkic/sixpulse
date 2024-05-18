@@ -201,7 +201,6 @@ export class TaskDetailsComponent implements OnInit{
     this.taskService.getTaskById(this.taskId).subscribe({
       next: (task) => {
         this.task = task;
-        console.log("task: ", this.task);
         this.projectService.getProjectTaskStatus(this.mainProject.id).subscribe(
           {
             next: (taskStatuses) => {
