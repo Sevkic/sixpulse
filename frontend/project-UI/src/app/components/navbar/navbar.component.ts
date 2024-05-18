@@ -49,7 +49,6 @@ export class NavbarComponent implements OnInit {
   constructor(private authService: AuthService, private router: Router, private userService: UserService) {}
 
   ngOnInit(): void {
-
     this.authService.currentUser$.subscribe((user) => {
       this.currentUser = user;
     });

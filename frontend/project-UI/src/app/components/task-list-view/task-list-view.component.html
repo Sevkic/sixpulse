@@ -4,12 +4,14 @@
             <thead>
                 <tr class="text-center">
                     <td mat-sort-header="title" scope="col" style="width: 35%;" class="border-right not-selectable">Title</td>
-                    <td mat-sort-header="priority" scope="col" style="width: 10%;" class="border-right not-selectable">Priority</td>
-                    <td scope="col" style="width: 10%;" class="border-right not-selectable">Status</td>
-                    <td scope="col" style="width: 10%;" class="border-right not-selectable">Process</td>
-                    <td scope="col" style="width: 10%;" class="border-right not-selectable">Due</td>
+                    <td mat-sort-header="priority" scope="col" style="width: 5%;" class="border-right not-selectable">Priority</td>
+                    <td scope="col" style="width: 15%;" class="border-right not-selectable">Status</td>
+                    <td scope="col" style="width: 15%;" class="border-right not-selectable">Process</td>
+                    <td scope="col" style="width: 15%;" class="border-right not-selectable">Due</td>
                     <td scope="col" style="width: 15%;" class="border-right not-selectable">Assignees</td>
+                    <!--
                     <td scope="col" style="width: 10%;"></td>
+                    -->
                 </tr>
             </thead>
             <tbody>
@@ -30,12 +32,12 @@
                     </tr>
                     
                     <tr *ngFor="let task of item.tasks; index as i" class="text-center collapse tr-data-hover" id="collapseExample{{item.subproject.id}}">
-                        <td class="text-start border-right" style="padding-left: 1.5%">{{task.name}}</td>
+                        <td class="text-start border-right" style="padding-left: 1.5%; user-select: none; cursor: pointer;" (click)="viewTask(task.taskId)">{{task.name}}</td>
                         <td class="border-right">
                             <div [ngSwitch]="task.priority">
-                                <img *ngSwitchCase="3" class="priority" src="assets/images/low-priority.svg">
-                                <img *ngSwitchCase="2" class="priority" src="assets/images/medium-priority.svg">
-                                <img *ngSwitchCase="1" class="priority" src="assets/images/high-priority.svg">
+                                <img *ngSwitchCase="3" class="priority" matTooltip="Low" src="assets/images/low-priority.svg">
+                                <img *ngSwitchCase="2" class="priority" matTooltip="Medium" src="assets/images/medium-priority.svg">
+                                <img *ngSwitchCase="1" class="priority" matTooltip="High" src="assets/images/high-priority.svg">
                             </div>
                         </td>
                         <td class="border-right">
@@ -58,9 +60,11 @@
                         <td class="border-right">
                             <img class="image" src="assets/images/profilepic-overlap.png">
                         </td>
+                        <!--
                         <td>
                             <button mat-raised-button (click)="viewTask(task.taskId)" class="rounded-pill btnHeight" style="background-color: #F6AE2D;">View</button>
                         </td>
+                        -->
                     </tr>
                     <tr *ngIf="item.tasks.length == 0" class="text-center collapse" id="collapseExample{{item.subproject.id}}">
                         <td colspan="7" class="text-center" style="color: rgb(179, 179, 179);">Nothing came up :(</td>

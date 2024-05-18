@@ -100,15 +100,17 @@
                 Startline</td>
               <td mat-sort-header="deadline" scope="col" style="width: 20%;" class="border-right not-selectable">
                 Deadline</td>
-              <td scope="col" style="width: 10%;" class="border-right not-selectable">Leaders</td>
+              <td scope="col" style="width: 20%;" class="border-right not-selectable">Leaders</td>
+              <!--
               <td scope="col" style="width: 10%;"></td>
+              -->
             </tr>
           </thead>
           <tbody>
             <ng-container *ngFor="let project of item.projects; index as i">
               <tr
                 [ngClass]="i + 1 == item.projects.length ? 'text-center tr-data-hover border-bottom-0' : 'text-center tr-data-hover'">
-                <td class="text-start border-right px-2"> {{project.name}}</td>
+                <td class="text-start border-right px-2" style="user-select: none; cursor: pointer;" routerLink="project/{{project.id}}"> {{project.name}}</td>
                 <td class="border-right">
                   {{ formatSpecifiedDate(project.startline) }}
                 </td>
@@ -129,10 +131,12 @@
                     No leaders
                   </ng-container>
                 </td>
+                <!--
                 <td class="align-middle">
                   <button mat-raised-button class="rounded-pill bg-yellow" style="font-size: 0.9em; height: 1.8em;"
                     routerLink="project/{{project.id}}">View</button>
                 </td>
+                -->
               </tr>
             </ng-container>
             <tr *ngIf="item.projects.length == 0" class="text-center border-bottom-0">
