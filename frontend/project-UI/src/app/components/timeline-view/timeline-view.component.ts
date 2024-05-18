@@ -61,8 +61,9 @@ export class TimelineViewComponent implements OnInit {
             yearMonth: `LLLL yyyy'(week' w ')'`,
             month: 'LLLL',
             week : 'ww'
-        }
+        },
     };
+
 
     constructor(private printService: GanttPrintService,private route: ActivatedRoute,private router: Router,private toastr: ToastrService,private filterService : FilterServiceService,public dialog: MatDialog) {}
 

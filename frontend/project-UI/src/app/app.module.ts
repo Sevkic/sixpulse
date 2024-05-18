@@ -45,7 +45,7 @@ import { AddBlockedByTaskDialogComponent } from './components/dialogs/add-blocke
 import { AddBlockingTaskDialogComponent } from './components/dialogs/add-blocking-task-dialog/add-blocking-task-dialog.component';
 import { AddLinkedTaskDialogComponent } from './components/dialogs/add-linked-task-dialog/add-linked-task-dialog.component';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { NgxGanttModule } from '@worktile/gantt';
+import { GANTT_GLOBAL_CONFIG, GanttLinkLineType, NgxGanttModule } from '@worktile/gantt';
 import { DeleteBlockedTaskDialogComponent } from './components/dialogs/delete-blocked-task-dialog/delete-blocked-task-dialog.component';
 import { PeopleComponent } from './pages/people/people.component';
 import { AddUserDialogComponent } from './components/dialogs/add-user-dialog/add-user-dialog.component';
@@ -158,6 +158,20 @@ import { NotFoundComponent } from './pages/not-found/not-found.component';
     { provide: DEFAULT_DIALOG_CONFIG, useValue: { hasBackdrop: true } },
     { provide: MAT_DIALOG_DATA, useValue: {} },
     { provide: DialogRef, useValue: {} },
+    { provide: GANTT_GLOBAL_CONFIG, useValue: {
+      dateFormat: {
+        yearQuarter: `QQQ 'of' yyyy`,
+        month: 'LLLL',
+        week: 'LLLL',
+        yearWeek: 'LLLL',
+        yearMonth: `LLLL yyyy`,
+        year: 'yyyy',
+      },
+      linkOptions: {
+        lineOption: GanttLinkLineType.curve,
+        showArrow: true
+      }}
+    },
     AddSubprojectDialogComponent,
   ],
   bootstrap: [AppComponent]
