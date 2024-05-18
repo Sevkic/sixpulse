@@ -19,7 +19,7 @@ namespace project_api.Models.DTOs
         public string StatusName { get; set; }
         public string ProjectTitle { get; set; }
         public int DueTime { get; set; }
-        public int process { get; set; }
+        public float process { get; set; }
 
         public Project? ParentProject { get; set; }
     }

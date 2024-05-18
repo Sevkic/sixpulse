@@ -78,8 +78,9 @@ namespace project_api.Controllers
         [HttpGet]
         [Route("projects/{Id:long}/tasks")]
         [ProducesResponseType(200, Type = typeof(List<TaskDto>))]
-        public async Task<IActionResult> getAllTasksForProject([FromRoute] long Id, [FromQuery] TaskFilterDto filter)
+        public async Task<IActionResult> getAllTasksForProject([FromRoute] long Id, [FromQuery] TaskFilterDto filter) //
         {
+            /*
             var tasks = await _taskService.GetTasksForProject(Id, filter);
 
             if (tasks == null)
@@ -102,12 +103,23 @@ namespace project_api.Controllers
                     StatusId = task.Status != null ? task.Status.Id : 0,
                     Description = task.Description,
                     ResponsibleId = task.ResponsibleUserId ?? 0,
-                    ProjectTitle = task.Project.name
+                    ProjectTitle = task.Project.name,
+                    // process = izracunaj
                 };
                 taskDtos.Add(taskDto);
             }
 
             return Ok(taskDtos);
+            */
+
+            var tasks = await _taskService.GetTasksForProject(Id, filter);
+
+            if (tasks == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(tasks);
         }
 
         [HttpPost]

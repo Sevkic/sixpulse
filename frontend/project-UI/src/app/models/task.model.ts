@@ -68,7 +68,7 @@ export interface TaskDto {
     description: string,
     responsibleId: number,
     dueTime: number,
-    process: number
+    process: number,
     projectTitle : string
 }
 

@@ -218,7 +218,7 @@ namespace project_api.Services
             _taskRepository.unblockTask(blockedTask);
         }
 
-        public Task<List<Models.Task>> GetTasksForProject(long projectId, TaskFilterDto filter)
+        public Task<List<TaskDto>> GetTasksForProject(long projectId, TaskFilterDto filter) //
         {
             return _taskRepository.GetTasksForProject(projectId, filter);
         }

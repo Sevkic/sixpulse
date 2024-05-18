@@ -48,7 +48,12 @@
                             </div>
                         </td>
                         <td class="border-right">
-                            {{ task.process }} %
+                            <div class="status-bar border-0 throw-shade">
+                                <div class="progress" [style.--progress-width]="task.process * 100 + '%'"
+                                    [ngStyle]="{'background-color': getStatusBarColor(task.process)}">
+                                    <span class="progress-text">{{ (task.process * 100).toFixed(0) }}%</span>
+                                </div>
+                            </div>
                         </td>
                         <td class="border-right">
                             <span *ngIf="task.dueTime > 1" style="color:green">{{task.dueTime}} days</span>

@@ -232,6 +232,17 @@ export class TaskListViewComponent implements OnInit, OnChanges{
       });
     }
   }
+
+  getStatusBarColor(process: number): string {
+    const percentage = process * 100;
+    if (percentage < 20) {
+        return '#DC143C';
+    } else if (percentage < 70) {
+        return 'orange';
+    } else {
+        return '#7FFF00';
+    }
+  }
 }
 
 function compare(a: number | string, b: number | string, isAsc: boolean) {
