@@ -313,7 +313,7 @@ namespace project_api.Migrations
                     b.Property<long>("ProjectId")
                         .HasColumnType("bigint");
 
-                    b.Property<long?>("TaskStatusId")
+                    b.Property<long>("TaskStatusId")
                         .HasColumnType("bigint");
 
                     b.Property<bool>("deleted")
@@ -394,6 +394,9 @@ namespace project_api.Migrations
                         .HasColumnType("longtext");
 
                     b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("isDefault")
                         .HasColumnType("tinyint(1)");
 
                     b.HasKey("Id");
@@ -665,7 +668,9 @@ namespace project_api.Migrations
 
                     b.HasOne("project_api.Models.TaskStatus", "TaskStatus")
                         .WithMany()
-                        .HasForeignKey("TaskStatusId");
+                        .HasForeignKey("TaskStatusId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("TaskStatus");
                 });

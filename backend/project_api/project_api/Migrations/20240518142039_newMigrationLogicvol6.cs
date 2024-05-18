@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace project_api.Migrations
 {
     /// <inheritdoc />
-    public partial class initial : Migration
+    public partial class newMigrationLogicvol6 : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -88,6 +88,7 @@ namespace project_api.Migrations
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     Color = table.Column<string>(type: "longtext", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
+                    isDefault = table.Column<bool>(type: "tinyint(1)", nullable: false),
                     deleted = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
@@ -261,11 +262,11 @@ namespace project_api.Migrations
                     ProjectTaskStatusId = table.Column<long>(type: "bigint", nullable: false)
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                     ProjectId = table.Column<long>(type: "bigint", nullable: false),
+                    TaskStatusId = table.Column<long>(type: "bigint", nullable: false),
                     Name = table.Column<string>(type: "longtext", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     Color = table.Column<string>(type: "longtext", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
-                    TaskStatusId = table.Column<long>(type: "bigint", nullable: true),
                     deleted = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
@@ -281,7 +282,8 @@ namespace project_api.Migrations
                         name: "FK_ProjectTaskStatus_TaskStatus_TaskStatusId",
                         column: x => x.TaskStatusId,
                         principalTable: "TaskStatus",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
 
@@ -405,6 +407,32 @@ namespace project_api.Migrations
                 .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
+                name: "Links",
+                columns: table => new
+                {
+                    FirstTaskId = table.Column<long>(type: "bigint", nullable: false),
+                    SecondTaskId = table.Column<long>(type: "bigint", nullable: false),
+                    Type = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Links", x => new { x.FirstTaskId, x.SecondTaskId });
+                    table.ForeignKey(
+                        name: "FK_Links_Tasks_FirstTaskId",
+                        column: x => x.FirstTaskId,
+                        principalTable: "Tasks",
+                        principalColumn: "TaskId",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_Links_Tasks_SecondTaskId",
+                        column: x => x.SecondTaskId,
+                        principalTable: "Tasks",
+                        principalColumn: "TaskId",
+                        onDelete: ReferentialAction.Cascade);
+                })
+                .Annotation("MySql:CharSet", "utf8mb4");
+
+            migrationBuilder.CreateTable(
                 name: "Todos",
                 columns: table => new
                 {
@@ -471,6 +499,11 @@ namespace project_api.Migrations
             migrationBuilder.CreateIndex(
                 name: "IX_LinkedTasks_SecondTaskId",
                 table: "LinkedTasks",
+                column: "SecondTaskId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Links_SecondTaskId",
+                table: "Links",
                 column: "SecondTaskId");
 
             migrationBuilder.CreateIndex(
@@ -563,6 +596,9 @@ namespace project_api.Migrations
 
             migrationBuilder.DropTable(
                 name: "LinkedTasks");
+
+            migrationBuilder.DropTable(
+                name: "Links");
 
             migrationBuilder.DropTable(
                 name: "Notifications");

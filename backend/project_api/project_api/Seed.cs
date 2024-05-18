@@ -75,25 +75,29 @@ namespace project_api.Data
                     {
                         Id = 1,
                         Name = "TO DO",
-                        Color = "#30abdb"
+                        Color = "#30abdb",
+                        isDefault = true
                     },
                     new Models.TaskStatus
                     {
                         Id = 2,
                         Name = "IN PROGRESS",
-                        Color = "#ebf21f"
+                        Color = "#ebf21f",
+                        isDefault = true
                     },
                     new Models.TaskStatus
                     {
                         Id = 3,
                         Name = "REVIEW",
-                        Color = "#f59b33"
+                        Color = "#f59b33",
+                        isDefault = true
                     },
                     new Models.TaskStatus
                     {
                         Id = 4,
                         Name = "DONE",
-                        Color = "#26d42f"
+                        Color = "#26d42f",
+                        isDefault = true
                     },
                 };
 
@@ -805,50 +809,35 @@ namespace project_api.Data
                         ProjectTaskStatusId = 1,
                         ProjectId = 1,
                         Name = "TO DO",
-                        Color = "#30abdb"
+                        Color = "#30abdb",
+                        TaskStatus = _dataContext.TaskStatus.FirstOrDefault(p => p.Id == 1),
+                        
                     },
                     new Models.ProjectTaskStatus
                     {
                         ProjectTaskStatusId = 2,
                         ProjectId = 1,
                         Name = "IN PROGRESS",
-                        Color = "#ebf21f"
+                        Color = "#ebf21f",
+                        TaskStatus = _dataContext.TaskStatus.FirstOrDefault(p => p.Id == 2),
                     },
                     new Models.ProjectTaskStatus
                     {
                         ProjectTaskStatusId = 3,
                         ProjectId = 1,
                         Name = "REVIEW",
-                        Color = "#f59b33"
+                        Color = "#f59b33",
+                        TaskStatus = _dataContext.TaskStatus.FirstOrDefault(p => p.Id == 3),
                     },
                     new Models.ProjectTaskStatus
                     {
                         ProjectTaskStatusId = 4,
                         ProjectId = 1,
                         Name = "DONE",
-                        Color = "#26d42f"
+                        Color = "#26d42f",
+                        TaskStatus = _dataContext.TaskStatus.FirstOrDefault(p => p.Id == 4),
                     },
-                    new Models.ProjectTaskStatus
-                    {
-                        ProjectTaskStatusId = 5,
-                        ProjectId = 1,
-                        Name = "TESTING",
-                        Color = "#26d42f"
-                    },
-                    new Models.ProjectTaskStatus
-                    {
-                        ProjectTaskStatusId = 6,
-                        ProjectId = 1,
-                        Name = "NEEDS CLARIFICATION",
-                        Color = "#03adfc"
-                    },
-                    new Models.ProjectTaskStatus
-                    {
-                        ProjectTaskStatusId = 7,
-                        ProjectId = 1,
-                        Name = "CANCELLED",
-                        Color = "#ad03fc"
-                    },
+                  
                 };
 
                 _dataContext.ProjectTaskStatus.AddRange(statuses);

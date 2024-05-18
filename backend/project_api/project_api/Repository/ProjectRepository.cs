@@ -5,6 +5,7 @@ using project_api.dto;
 using project_api.Interfaces.RepositoryInterface;
 using project_api.Models;
 using project_api.Models.DTOs;
+using TaskStatus = project_api.Models.TaskStatus;
 
 namespace project_api.Repository
 {
@@ -52,10 +53,45 @@ namespace project_api.Repository
                     project.parent = parentProject;
                 }
             }
+            
+            
+            
 
             await dataContext.Project.AddAsync(project);
             await dataContext.SaveChangesAsync();
+
+
+            var currProject =
+                await dataContext.Project.FirstOrDefaultAsync(p =>
+                    p.name.ToUpper() == projectDto.name.ToUpper() && (p.parent.Id == projectDto.parentId || p.parent.Id ==null || p.parent.Id == 0 ));
+
+            if (currProject != null)
+            {
+                this.addDefaultTaskStatuses(currProject.Id);
+            }
+            
             return project;
+        }
+
+        public async void addDefaultTaskStatuses(long projectId)
+        {
+            var deafaultTaskStatuses = dataContext.TaskStatus.Where(t => t.isDefault == true).ToArray();
+
+            foreach (var taskStatus in deafaultTaskStatuses)
+            {
+                
+                var newProjectTaskStatus = new ProjectTaskStatus();
+                newProjectTaskStatus.TaskStatus = taskStatus;
+                newProjectTaskStatus.ProjectId = projectId;
+                newProjectTaskStatus.Name = taskStatus.Name;
+                newProjectTaskStatus.Color = taskStatus.Color;
+                newProjectTaskStatus.deleted = false;
+
+                await dataContext.ProjectTaskStatus.AddAsync(newProjectTaskStatus);
+            }
+            
+            await dataContext.SaveChangesAsync();
+
         }
 
 
@@ -317,26 +353,46 @@ namespace project_api.Repository
 
         public async Task<bool> AddTaskStatusToProjectAsync(ProjectTaskStatusDto projectTaskStatusDto)
         {
-            if (projectTaskStatusDto != null)
+            if (projectTaskStatusDto == null) return false;
+
+            var projectTaskStatus = await dataContext.ProjectTaskStatus
+                .FirstOrDefaultAsync(t => t.Name.ToUpper() == projectTaskStatusDto.TaskStatusName.ToUpper() && t.ProjectId == projectTaskStatusDto.ProjectId);
+
+            if (projectTaskStatus != null) return false;
+
+            var existingTaskStatus = await dataContext.TaskStatus
+                .FirstOrDefaultAsync(t => t.Name.ToUpper() == projectTaskStatusDto.TaskStatusName.ToUpper());
+
+            if (existingTaskStatus == null)
             {
-                var existingTaskStatus = await dataContext.ProjectTaskStatus.FirstOrDefaultAsync(t => t.ProjectId == projectTaskStatusDto.ProjectId && t.Name == projectTaskStatusDto.TaskStatusName);
-
-                if(existingTaskStatus == null)
+                existingTaskStatus = new TaskStatus
                 {
-                    var ProjectTaskStatus = new ProjectTaskStatus
-                    {
-                        ProjectId = projectTaskStatusDto.ProjectId,
-                        Name = projectTaskStatusDto.TaskStatusName,
-                        Color = projectTaskStatusDto.TaskColor
-                    };
-                    dataContext.ProjectTaskStatus.Add(ProjectTaskStatus);
-                    await dataContext.SaveChangesAsync();
-
-                    return true;
-                }
+                    Name = projectTaskStatusDto.TaskStatusName,
+                    deleted = false,
+                    isDefault = false,
+                    Color = projectTaskStatusDto.TaskColor
+                };
+                await dataContext.TaskStatus.AddAsync(existingTaskStatus);
+                await dataContext.SaveChangesAsync();
             }
-            return false;
+
+            var newProjectTaskStatus = new ProjectTaskStatus
+            {
+                TaskStatus = existingTaskStatus,
+                ProjectId = projectTaskStatusDto.ProjectId,
+                Name = projectTaskStatusDto.TaskStatusName,
+                Color = projectTaskStatusDto.TaskColor,
+                deleted = false
+            };
+
+            await dataContext.ProjectTaskStatus.AddAsync(newProjectTaskStatus);
+            await dataContext.SaveChangesAsync();
+
+            return true;
         }
+        
+        
+
 
 
         public async Task<bool> RemoveTaskStatusFromProjectAsync(long projectId, long taskStatusId)
