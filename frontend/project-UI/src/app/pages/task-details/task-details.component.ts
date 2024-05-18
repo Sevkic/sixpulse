@@ -21,6 +21,8 @@ import { AccordionModule } from 'primeng/accordion';
 import { first, last } from 'rxjs';
 import { IMainProject, Project } from '../../models/project.model';
 import { ConfirmDeleteDialogComponent } from '../../components/dialogs/confirm-delete-dialog/confirm-delete-dialog.component';
+import { ProjectRole } from '../../models/enums';
+import { AuthService } from '../../services/auth.service';
 
 interface Assignee {
   userId: number;
@@ -86,7 +88,14 @@ export class TaskDetailsComponent implements OnInit{
   
   public mainProject: IMainProject = {id: 0, name: ""};
 
-  constructor(private route: ActivatedRoute, public dialog: MatDialog,private loadingService : LoadingService,private toastr: ToastrService)
+  userProjectRole: ProjectRole = ProjectRole.UNDEFINED;
+  roleEnum = ProjectRole;
+
+  constructor(private route: ActivatedRoute, 
+    public dialog: MatDialog,
+    private loadingService : LoadingService,
+    private toastr: ToastrService,
+    private authService: AuthService)
   {}
 
   public ngOnInit()
@@ -203,6 +212,13 @@ export class TaskDetailsComponent implements OnInit{
           this.mainProject.name = project.name;
 
           console.log('MAIN PROJECT: ', this.mainProject);
+          this.authService.getProjectRole(this.mainProject.id).subscribe(
+            {
+              next: (response) => {
+                this.userProjectRole = response;
+                console.log("PROJECT COMPONENT USER PROJECT ROLE: ", this.userProjectRole);
+              }
+            });
         },
         error: (response) => {
           console.log(response);
@@ -869,7 +885,8 @@ export class TaskDetailsComponent implements OnInit{
   }
   openTaskToANewTab(taskId : number)
   {
-    window.open(`/home/tasks/task/${taskId}/details`, '_blank');
+    console.log(`/projects/project/${this.mainProject.id}/tasks/task/${taskId}/details`);
+    window.open(`/projects/project/${this.mainProject.id}/tasks/task/${taskId}/details`, '_blank');
   }
 
   openEditTaskDialog(): void {

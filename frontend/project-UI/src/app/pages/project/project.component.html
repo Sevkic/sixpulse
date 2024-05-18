@@ -36,7 +36,9 @@
         <div class="col-2"></div>
         <div class="col-2">
             <button mat-raised-button id="addButton" color="light-blue" [matMenuTriggerFor]="addButton"
-                class="viewButtons">+ Add</button>
+                class="viewButtons"
+                *ngIf="userProjectRole == roleEnum.OWNER || userProjectRole == roleEnum.PROJECT_MANAGER"
+                >+ Add</button>
 
             <mat-menu #addButton="matMenu" xPosition="before">
                 <button mat-menu-item routerLink="newTask">Task</button>

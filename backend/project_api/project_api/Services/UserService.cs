@@ -173,5 +173,35 @@ namespace project_api.Services
         {
             return _userRepository.getById(id);
         }
+
+        public long GetUserGlobalRole()
+        {
+            string username = _httpContextAccessor.HttpContext.User.FindFirstValue(ClaimTypes.Name);
+
+            User? user = _userRepository.GetByUsername(username).Result;
+            if (user != null)
+            {
+                return user.GlobalRoleId;
+            }
+            else
+            {
+                return 0;
+            }
+        }
+
+        public long GetUserId()
+        {
+            string username = _httpContextAccessor.HttpContext.User.FindFirstValue(ClaimTypes.Name);
+
+            User? user = _userRepository.GetByUsername(username).Result;
+            if (user != null)
+            {
+                return user.UserId;
+            }
+            else
+            {
+                return 0;
+            }
+        }
     }
 }

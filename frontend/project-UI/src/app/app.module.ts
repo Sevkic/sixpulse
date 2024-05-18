@@ -74,6 +74,7 @@ import { ColorPickerModule } from 'primeng/colorpicker';
 import { EditProjectTaskStatusDialogComponent } from './components/dialogs/edit-project-task-status-dialog/edit-project-task-status-dialog.component';
 import { ConfirmDeleteDialogComponent } from './components/dialogs/confirm-delete-dialog/confirm-delete-dialog.component';
 import { UserActivityBoxComponent } from './components/user-activity-box/user-activity-box.component';
+import { NotFoundComponent } from './pages/not-found/not-found.component';
 
 @NgModule({
   declarations: [
@@ -113,7 +114,8 @@ import { UserActivityBoxComponent } from './components/user-activity-box/user-ac
     AddLinkTimelineDialogComponent,
     EditProjectTaskStatusDialogComponent,
     ConfirmDeleteDialogComponent,
-    UserActivityBoxComponent
+    UserActivityBoxComponent,
+    NotFoundComponent
   ],
   imports: [
     CommonModule,

@@ -44,12 +44,14 @@ export class HomeComponent implements OnInit {
     }
   }
 
-  navigateToTaskDetails(taskId: number) {
-    this.router.navigate(['/home/tasks/task', taskId, 'details']);
+  navigateToTaskDetails(projectId: number, taskId: number) {
+    console.log('Navigate to task details: project: ', projectId, ' task: ', taskId);
+    this.router.navigate(['/projects/project/'+ projectId +'/tasks/task', taskId, 'details']);
   }
 
   // http://localhost:4200/projects/project/1/details
   navigateToProjectDetails(projectId: number) {
+    console.log('Navigate to project details: project: ', projectId);
     this.router.navigate(['/projects/project', projectId, 'details']); 
   }
 
@@ -67,6 +69,7 @@ export class HomeComponent implements OnInit {
               startTime: new Date(task.startTime),
               endTime: new Date(task.endTime)
             }));
+            console.log('USER TASKS: ', this.tasks);
             this.loadingService.hideLoader();
           },
           error: (error) => {
@@ -105,10 +108,7 @@ export class HomeComponent implements OnInit {
     });
   }
 
-  viewTask(taskId: number) {
-    this.router.navigate(['/home/tasks/task', taskId, 'details']);
-  }
-
+  
   getTaskStatus(task: TaskDto): { status: string; color: string } {
     const today = new Date();
     const startTime = new Date(task.startTime);

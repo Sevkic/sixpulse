@@ -27,7 +27,7 @@ export class UserActivityBoxComponent implements OnInit {
   
     if (currentUser) {
       this.userId = currentUser.nameid;
-      this.loadNotifications();
+      //this.loadNotifications();
     }
   }
   

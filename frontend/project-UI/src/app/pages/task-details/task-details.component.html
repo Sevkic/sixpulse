@@ -4,8 +4,8 @@
     <div class="breadcrumb">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a routerLink="../../../../../projects">Projects</a></li>
-                <li class="breadcrumb-item"><a routerLink="../../../../../projects/project/{{mainProject.id}}">Project
+                <li class="breadcrumb-item"><a routerLink="../../../../../../">Projects</a></li>
+                <li class="breadcrumb-item"><a routerLink="../../../../">Project
                         <i>{{mainProject.name}}</i></a></li>
                 <li class="breadcrumb-item active" aria-current="page">Task <i>{{task?.name}}</i></li>
             </ol>
@@ -17,7 +17,9 @@
         </div>
         <div class="col">
             <button mat-raised-button class="border float-end rounded-pill throw-shade" type="button"
-                (click)="openEditTaskDialog()">Edit</button>
+                (click)="openEditTaskDialog()"
+                *ngIf="userProjectRole == roleEnum.OWNER || userProjectRole == roleEnum.PROJECT_MANAGER"
+                >Edit</button>
         </div>
     </div>
     <div class="row">
@@ -35,44 +37,13 @@
                     </div>
                 </div>
             </div>
-            <!--
-            <div class="row row-cols-1 my-3">
-                <div class="col d-flex justify-content-between mb-2 align-items-center">
-                    <h6 class="fw-normal">To-Dos</h6>
-                    <button mat-raised-button class="float-end rounded-pill throw-shade bg-light-blue" (click)="openAddTodoDialog()" type="button">+ Add to-do</button>
-                </div>
-                <div class="col mx-auto">
-                    <div class="table-responsive">
-                        <table class="table table-bordered table-hover throw-shade">
-                          <thead>
-                            <tr>
-                              <th style="width: 5%" class="fw-normal">Completed</th>
-                              <th class="fw-normal">Description</th>
-                              <th style="width: 5%;" class="fw-normal">Actions</th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            <tr *ngFor="let todo of todos">
-                              <td style="text-align: center">
-                                <input class="form-check-input" type="checkbox" [checked]="todo.checked" id="todo{{todo.id}}" (change)="onTodoChecked(todo.id, task?.taskId)">
-                              </td>
-                              <td>{{ todo.description }}</td>
-                              <td style="text-align: center; cursor: pointer;" (click)="deleteTodo(todo.id,task?.taskId)" ><mat-icon>delete</mat-icon></td>
-                            </tr>
-                            <tr *ngIf="todos.length == 0">
-                                <td colspan="4" style="color: rgb(179, 179, 179); text-align: center;">No todos to show :(</td>
-                            </tr>
-                          </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-            -->
             <div class="row row-cols-1 my-3">
                 <div class="col my-2 d-flex justify-content-between align-items-center">
                     <h6 class="fw-normal">To-Dos</h6>
                     <button mat-raised-button class="float-end rounded-pill throw-shade bg-light-blue"
-                        (click)="openAddTodoDialog()" type="button">+ Add to-do</button>
+                        (click)="openAddTodoDialog()" type="button"
+                        *ngIf="userProjectRole == roleEnum.OWNER || userProjectRole == roleEnum.PROJECT_MANAGER"
+                        >+ Add to-do</button>
                 </div>
                 <div class="col table-responsive rounded">
                     <table class="table-class rounded throw-shade mt-1 mb-1">
@@ -81,7 +52,9 @@
                                 <td style="width: 5%; border-top-left-radius: 5px;" class="border-right not-selectable">
                                     Done</td>
                                 <td style="width: 90%;" class="border-right not-selectable">Description</td>
-                                <td style="width: 5%; border-top-right-radius: 5px;" class="not-selectable">&nbsp;</td>
+                                <td style="width: 5%; border-top-right-radius: 5px;" class="not-selectable"
+                                    *ngIf="userProjectRole == roleEnum.OWNER || userProjectRole == roleEnum.PROJECT_MANAGER"
+                                    >&nbsp;</td>
                             </tr>
                         </thead>
                         <tbody>
@@ -92,7 +65,9 @@
                                             id="todo{{todo.id}}" (change)="onTodoChecked(todo.id, task?.taskId)"></td>
                                     <td class="border-right px-2">{{ todo.description }}</td>
                                     <td style="text-align: center; cursor: pointer;"
-                                        (click)="deleteTodo(todo.id,task?.taskId)"><mat-icon>delete</mat-icon></td>
+                                        (click)="deleteTodo(todo.id,task?.taskId)"
+                                        *ngIf="userProjectRole == roleEnum.OWNER || userProjectRole == roleEnum.PROJECT_MANAGER"
+                                        ><mat-icon>delete</mat-icon></td>
                                 </tr>
                                 <tr *ngIf="i + 1 == todos.length" class="tr-data-hover">
                                     <td class="border-right px-2"
@@ -103,7 +78,9 @@
                                             (change)="onTodoChecked(todo.id, task?.taskId)"></td>
                                     <td class="border-right px-2">{{ todo.description }}</td>
                                     <td style="text-align: center; cursor: pointer; border-bottom-right-radius: 5px;"
-                                        (click)="deleteTodo(todo.id,task?.taskId)"><mat-icon>delete</mat-icon></td>
+                                        (click)="deleteTodo(todo.id,task?.taskId)"
+                                        *ngIf="userProjectRole == roleEnum.OWNER || userProjectRole == roleEnum.PROJECT_MANAGER"
+                                        ><mat-icon>delete</mat-icon></td>
                                 </tr>
                             </ng-container>
                             <tr *ngIf="todos.length == 0">
@@ -213,7 +190,7 @@
                 <div class="col py-2" style="border-left: 1px solid rgb(172, 172, 172);">
                     <h6 class="fw-normal d-inline" style="margin-right: 20%;">Priority</h6>
 
-                    <div class="btn-group dropdown image-container">
+                    <div class="btn-group dropdown image-container" *ngIf="userProjectRole == roleEnum.OWNER || userProjectRole == roleEnum.PROJECT_MANAGER">
                         <button type="button" class="btn btn-secondary dropdown-toggle rounded text-dark"
                             style="background-color: white; border: 1px solid rgb(179, 179, 179);"
                             data-bs-toggle="dropdown">
@@ -238,13 +215,24 @@
                             </li>
                         </ul>
                     </div>
+
+                    <div class="btn-group image-container" *ngIf="userProjectRole == roleEnum.BASIC_USER">
+                        <button type="button" class="btn btn-secondary rounded text-dark"
+                            style="background-color: white; border: 1px solid rgb(179, 179, 179); cursor: default;">
+                            <ng-container *ngIf="priority !== undefined">
+                                <img [src]="getImageUrl(priority)" alt="Priority Image">
+                            </ng-container>
+                        </button>
+                    </div>
                 </div>
             </div>
             <div class="row row-cols-1 my-3 bg-white rounded throw-shade">
                 <div class="col d-flex justify-content-between">
                     <h6 class="fw-normal my-3">Assignees</h6>
                     <button mat-raised-button class="rounded-pill custom-btn bg-light-blue my-2"
-                        (click)="openAddMemberToTaskDialog()" type="button">+ Add</button>
+                        (click)="openAddMemberToTaskDialog()" type="button"
+                        *ngIf="userProjectRole == roleEnum.OWNER || userProjectRole == roleEnum.PROJECT_MANAGER"
+                        >+ Add</button>
                 </div>
                 <div class="col">
                     <div class="list-group">
@@ -262,7 +250,7 @@
                                         <span class="responsible-text mx-4 text-end"
                                             *ngIf="assignee.userId === task?.responsibleId">responsible</span>
                                     </div>
-                                    <div style="text-align: center; cursor: pointer;"
+                                    <div style="text-align: center; cursor: pointer;" *ngIf="userProjectRole == roleEnum.OWNER || userProjectRole == roleEnum.PROJECT_MANAGER"
                                         (click)="deleteMemberFromTask(assignee.userId)"><mat-icon>delete</mat-icon>
                                     </div>
                                 </div>
@@ -274,7 +262,7 @@
                         </ng-container>
                     </div>
                 </div>
-                <div class="col" *ngIf="members.length != 0">
+                <div class="col" *ngIf="members.length != 0 && (userProjectRole == roleEnum.OWNER || userProjectRole == roleEnum.PROJECT_MANAGER)">
                     <div class="row">
                         <div>
                             <button class="btn my-2" type="button" id="respBtn" data-bs-toggle="collapse"
@@ -306,7 +294,9 @@
                                     <div class="d-flex justify-content-between align-items-center">
                                         <h6 class="fw-normal my-3">Start to Start</h6>
                                         <mat-icon (click)="openAddTaskToLinkDialog(3,false)"
-                                            style="cursor: pointer;">add_circle_outline</mat-icon>
+                                            style="cursor: pointer;"
+                                            *ngIf="userProjectRole == roleEnum.OWNER || userProjectRole == roleEnum.PROJECT_MANAGER"
+                                            >add_circle_outline</mat-icon>
                                     </div>
                                 </div>
                                 <ng-container *ngFor="let link of SecondStartToStart">
@@ -316,7 +306,9 @@
                                             {{ link.name.length > 15 ? link.name.slice(0, 15) + '...' : link.name }}
                                         </span>
                                         <mat-icon class="text-end" style="text-align: center; cursor: pointer;"
-                                            (click)="deleteSecondLink(link.taskId, link.type)">delete</mat-icon>
+                                            (click)="deleteSecondLink(link.taskId, link.type)"
+                                            *ngIf="userProjectRole == roleEnum.OWNER || userProjectRole == roleEnum.PROJECT_MANAGER"
+                                            >delete</mat-icon>
                                     </div>
                                 </ng-container>
                                 <div *ngIf="SecondStartToStart.length == 0" class="pb-3">
@@ -332,7 +324,9 @@
                                     <div class="d-flex justify-content-between align-items-center">
                                         <h6 class="fw-normal my-3">Finish to Finish</h6>
                                         <mat-icon (click)="openAddTaskToLinkDialog(2,false)"
-                                            style="cursor: pointer;">add_circle_outline</mat-icon>
+                                            style="cursor: pointer;"
+                                            *ngIf="userProjectRole == roleEnum.OWNER || userProjectRole == roleEnum.PROJECT_MANAGER"
+                                            >add_circle_outline</mat-icon>
                                     </div>
                                 </div>
                                 <ng-container *ngFor="let link of SecondFinishToFinish">
@@ -342,7 +336,9 @@
                                             {{ link.name.length > 15 ? link.name.slice(0, 15) + '...' : link.name }}
                                         </span>
                                         <mat-icon class="text-end" style="text-align: center; cursor: pointer;"
-                                            (click)="deleteSecondLink(link.taskId, link.type)">delete</mat-icon>
+                                            (click)="deleteSecondLink(link.taskId, link.type)"
+                                            *ngIf="userProjectRole == roleEnum.OWNER || userProjectRole == roleEnum.PROJECT_MANAGER"
+                                            >delete</mat-icon>
                                     </div>
                                 </ng-container>
                                 <div *ngIf="SecondFinishToFinish.length == 0" class="pb-3">
@@ -360,7 +356,9 @@
                                     <div class="d-flex justify-content-between align-items-center">
                                         <h6 class="fw-normal my-3">Start to Finish</h6>
                                         <mat-icon (click)="openAddTaskToLinkDialog(4,false)"
-                                            style="cursor: pointer;">add_circle_outline</mat-icon>
+                                            style="cursor: pointer;"
+                                            *ngIf="userProjectRole == roleEnum.OWNER || userProjectRole == roleEnum.PROJECT_MANAGER"
+                                            >add_circle_outline</mat-icon>
                                     </div>
                                 </div>
                                 <ng-container *ngFor="let link of SecondStartToFinish">
@@ -370,7 +368,9 @@
                                             {{ link.name.length > 15 ? link.name.slice(0, 15) + '...' : link.name }}
                                         </span>
                                         <mat-icon class="text-end" style="text-align: center; cursor: pointer;"
-                                            (click)="deleteSecondLink(link.taskId, link.type)">delete</mat-icon>
+                                            (click)="deleteSecondLink(link.taskId, link.type)"
+                                            *ngIf="userProjectRole == roleEnum.OWNER || userProjectRole == roleEnum.PROJECT_MANAGER"
+                                            >delete</mat-icon>
                                     </div>
                                 </ng-container>
                                 <div *ngIf="SecondStartToFinish.length == 0" class="pb-3">
@@ -386,7 +386,9 @@
                                     <div class="d-flex justify-content-between align-items-center">
                                         <h6 class="fw-normal my-3">Finish to Start</h6>
                                         <mat-icon (click)="openAddTaskToLinkDialog(1,false)"
-                                            style="cursor: pointer;">add_circle_outline</mat-icon>
+                                            style="cursor: pointer;"
+                                            *ngIf="userProjectRole == roleEnum.OWNER || userProjectRole == roleEnum.PROJECT_MANAGER"
+                                            >add_circle_outline</mat-icon>
                                     </div>
                                 </div>
                                 <ng-container *ngFor="let link of SecondFinishToStart">
@@ -396,7 +398,9 @@
                                             {{ link.name.length > 15 ? link.name.slice(0, 15) + '...' : link.name }}
                                         </span>
                                         <mat-icon class="text-end" style="text-align: center; cursor: pointer;"
-                                            (click)="deleteSecondLink(link.taskId, link.type)">delete</mat-icon>
+                                            (click)="deleteSecondLink(link.taskId, link.type)"
+                                            *ngIf="userProjectRole == roleEnum.OWNER || userProjectRole == roleEnum.PROJECT_MANAGER"
+                                            >delete</mat-icon>
                                     </div>
                                 </ng-container>
                                 <div *ngIf="SecondFinishToStart.length == 0" class="pb-3">
@@ -416,7 +420,9 @@
                                     <div class="d-flex justify-content-between align-items-center">
                                         <h6 class="fw-normal my-3">Start to Start</h6>
                                         <mat-icon (click)="openAddTaskToLinkDialog(3,true)"
-                                            style="cursor: pointer;">add_circle_outline</mat-icon>
+                                            style="cursor: pointer;"
+                                            *ngIf="userProjectRole == roleEnum.OWNER || userProjectRole == roleEnum.PROJECT_MANAGER"
+                                            >add_circle_outline</mat-icon>
                                     </div>
                                 </div>
                                 <ng-container *ngFor="let link of FirstStartToStart">
@@ -426,7 +432,9 @@
                                             {{ link.name.length > 15 ? link.name.slice(0, 15) + '...' : link.name }}
                                         </span>
                                         <mat-icon class="text-end" style="text-align: center; cursor: pointer;"
-                                            (click)="deleteFirstLink(link.taskId, link.type)">delete</mat-icon>
+                                            (click)="deleteFirstLink(link.taskId, link.type)"
+                                            *ngIf="userProjectRole == roleEnum.OWNER || userProjectRole == roleEnum.PROJECT_MANAGER"
+                                            >delete</mat-icon>
                                     </div>
                                 </ng-container>
                                 <div *ngIf="FirstStartToStart.length == 0" class="pb-3">
@@ -442,7 +450,9 @@
                                     <div class="d-flex justify-content-between align-items-center">
                                         <h6 class="fw-normal my-3">Finish to Finish</h6>
                                         <mat-icon (click)="openAddTaskToLinkDialog(2,true)"
-                                            style="cursor: pointer;">add_circle_outline</mat-icon>
+                                            style="cursor: pointer;"
+                                            *ngIf="userProjectRole == roleEnum.OWNER || userProjectRole == roleEnum.PROJECT_MANAGER"
+                                            >add_circle_outline</mat-icon>
                                     </div>
                                 </div>
                                 <ng-container *ngFor="let link of FirstFinishToFinish">
@@ -452,7 +462,9 @@
                                             {{ link.name.length > 15 ? link.name.slice(0, 15) + '...' : link.name }}
                                         </span>
                                         <mat-icon class="text-end" style="text-align: center; cursor: pointer;"
-                                            (click)="deleteFirstLink(link.taskId, link.type)">delete</mat-icon>
+                                            (click)="deleteFirstLink(link.taskId, link.type)"
+                                            *ngIf="userProjectRole == roleEnum.OWNER || userProjectRole == roleEnum.PROJECT_MANAGER"
+                                            >delete</mat-icon>
                                     </div>
                                 </ng-container>
                                 <div *ngIf="FirstFinishToFinish.length == 0" class="pb-3">
@@ -470,7 +482,9 @@
                                     <div class="d-flex justify-content-between align-items-center">
                                         <h6 class="fw-normal my-3">Start to Finish</h6>
                                         <mat-icon (click)="openAddTaskToLinkDialog(4,true)"
-                                            style="cursor: pointer;">add_circle_outline</mat-icon>
+                                            style="cursor: pointer;"
+                                            *ngIf="userProjectRole == roleEnum.OWNER || userProjectRole == roleEnum.PROJECT_MANAGER"
+                                            >add_circle_outline</mat-icon>
                                     </div>
                                 </div>
                                 <ng-container *ngFor="let link of FirstStartToFinish">
@@ -480,7 +494,9 @@
                                             {{ link.name.length > 15 ? link.name.slice(0, 15) + '...' : link.name }}
                                         </span>
                                         <mat-icon class="text-end" style="text-align: center; cursor: pointer;"
-                                            (click)="deleteFirstLink(link.taskId, link.type)">delete</mat-icon>
+                                            (click)="deleteFirstLink(link.taskId, link.type)"
+                                            *ngIf="userProjectRole == roleEnum.OWNER || userProjectRole == roleEnum.PROJECT_MANAGER"
+                                            >delete</mat-icon>
                                     </div>
                                 </ng-container>
                                 <div *ngIf="FirstStartToFinish.length == 0" class="pb-3">
@@ -496,7 +512,9 @@
                                     <div class="d-flex justify-content-between align-items-center">
                                         <h6 class="fw-normal my-3">Finish to Start</h6>
                                         <mat-icon (click)="openAddTaskToLinkDialog(1,true)"
-                                            style="cursor: pointer;">add_circle_outline</mat-icon>
+                                            style="cursor: pointer;"
+                                            *ngIf="userProjectRole == roleEnum.OWNER || userProjectRole == roleEnum.PROJECT_MANAGER"
+                                            >add_circle_outline</mat-icon>
                                     </div>
                                 </div>
                                 <ng-container *ngFor="let link of FirstFinishToStart">
@@ -506,7 +524,9 @@
                                             {{ link.name.length > 15 ? link.name.slice(0, 15) + '...' : link.name }}
                                         </span>
                                         <mat-icon class="text-end" style="text-align: center; cursor: pointer;"
-                                            (click)="deleteFirstLink(link.taskId, link.type)">delete</mat-icon>
+                                            (click)="deleteFirstLink(link.taskId, link.type)"
+                                            *ngIf="userProjectRole == roleEnum.OWNER || userProjectRole == roleEnum.PROJECT_MANAGER"
+                                            >delete</mat-icon>
                                     </div>
                                 </ng-container>
                                 <div *ngIf="FirstFinishToStart.length == 0" class="pb-3">

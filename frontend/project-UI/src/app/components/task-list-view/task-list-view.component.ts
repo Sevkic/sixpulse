@@ -7,6 +7,7 @@ import { ISubproject, Project } from '../../models/project.model';
 import { response } from 'express';
 import { LoadingService } from '../../services/loading.service';
 import { Sort } from '@angular/material/sort';
+import { FilterServiceService, TaskFilter } from '../../services/filter-service.service';
 
 @Component({
   selector: 'app-task-list-view',
@@ -21,6 +22,7 @@ export class TaskListViewComponent implements OnInit, OnChanges{
   taskStatuses: ITaskStatusFull[] = [];
   subprojectTaskList: ISubprojectTasks[] = [];
   sortedData: ISubprojectTasks[] = [];
+  filters: TaskFilter
 
   @Input() refresh: boolean = false;
 
@@ -29,7 +31,8 @@ export class TaskListViewComponent implements OnInit, OnChanges{
     private projectService: ProjectService, 
     private route: ActivatedRoute,
     private router : Router,
-    private loadingService: LoadingService) {
+    private loadingService: LoadingService,
+    private filterService : FilterServiceService) {
   }
 
   filterName : string = "";
@@ -72,12 +75,18 @@ export class TaskListViewComponent implements OnInit, OnChanges{
        ); 
       }
     );
+
+    this.filterService.getFilters().subscribe((filter: TaskFilter | null) => {
+      this.filters = filter as TaskFilter;
+      this.getTasks();
+    });
+
   }
 
   getTasks(){
     this.subprojectTaskList.forEach((list, index) =>
     {
-      this.taskService.getProjectTasks(list.subproject.id).subscribe(
+      this.taskService.getProjectTasks(list.subproject.id,this.filters).subscribe(
         {
           next: (tasks) => {
             list.tasks = tasks.filter(task => task.projectId == list.subproject.id);
@@ -109,7 +118,7 @@ export class TaskListViewComponent implements OnInit, OnChanges{
   }
 
   viewTask(id : any){
-    this.router.navigate(['home/tasks/task/' + id + '/details'])
+    this.router.navigate(['projects/project/'+ this.projectId +'/tasks/task/' + id + '/details'])
   }
 
   projectView(id : any){

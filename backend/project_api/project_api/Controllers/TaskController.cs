@@ -45,6 +45,11 @@ namespace project_api.Controllers
 
             var tasksDto = mapper.Map<List<TaskDto>>(domainTasks);
 
+            foreach(var task in tasksDto)
+            {
+                task.ParentProject = await _taskService.GetMainProject(task.ProjectId);
+            }
+
             return Ok(tasksDto);
         }
 
@@ -312,9 +317,9 @@ namespace project_api.Controllers
 
         [HttpGet]
         [Route("task/getAllTasksbyTaskStatus/{taskStatusId}/project/{projectId}")]
-        public Task<List<TaskDto>> getTasksByTaskStatus(long taskStatusId, long projectId)
+        public Task<List<TaskDto>> getTasksByTaskStatus(long taskStatusId, long projectId,[FromQuery] TaskFilterDto filter)
         {
-            return _taskService.GetTasksByTaskStatusId(taskStatusId, projectId);
+            return _taskService.GetTasksByTaskStatusId(taskStatusId, projectId,filter);
         }
 
         // TASK PROJECT

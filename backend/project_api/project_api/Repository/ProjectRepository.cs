@@ -358,5 +358,21 @@ namespace project_api.Repository
            dataContext.SaveChanges();
            return projectTaskStatus;
         }
+
+        public async Task<long> GetUserProjectRole(long userId, long projectId)
+        {
+            Console.WriteLine("USER PROJECT ROLE CHECK: user: " + userId + ", project: " + projectId);
+
+            var member = await dataContext.ProjectRole
+             .Where(pr => pr.project.Id == projectId && pr.project.deleted == false && pr.deleted == false && pr.user.UserId == userId)
+             .Include(pr => pr.RoleType)
+             .Include(pr => pr.user)
+             .ToListAsync();
+
+            if (member.Count == 1 && member[0].RoleType != null)
+                return member[0].RoleType.Id;
+
+            return 0;
+        }
     }
 }

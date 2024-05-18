@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { TaskDto } from '../models/task.model';
+import { TaskDto, UserTasksDto } from '../models/task.model';
 import { AuthService } from './auth.service';
 
 @Injectable({
@@ -11,12 +11,12 @@ export class HomeService {
 
   constructor(private http: HttpClient, private authService : AuthService) { }
 
-  fetchTasks(): Observable<TaskDto[]> {
+  fetchTasks(): Observable<UserTasksDto[]> {
     const token = this.authService.getAuthToken();
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${token}`
     });
 
-    return this.http.get<TaskDto[]>(`http://localhost:5002/api/Task/User/tasks`, {headers});
+    return this.http.get<UserTasksDto[]>(`http://localhost:5002/api/Task/User/tasks`, {headers});
   }
 }

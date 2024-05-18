@@ -3,6 +3,7 @@ import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
 import { UserService } from '../../services/user-profile-service.service';
 import { HubConnection, HubConnectionBuilder } from '@microsoft/signalr';
+import { GlobalRole } from '../../models/enums';
 
 
 @Component({
@@ -11,6 +12,9 @@ import { HubConnection, HubConnectionBuilder } from '@microsoft/signalr';
   styleUrls: ['./navbar.component.css']
 })
 export class NavbarComponent implements OnInit {
+
+  roleEnum = GlobalRole;
+  userRole: GlobalRole;
 
   currentUser: any;
   message: string;
@@ -71,6 +75,17 @@ export class NavbarComponent implements OnInit {
         console.error('An error occurred while fetching user profile:', error);
       }
     });
+
+    this.authService.getGlobalRole().subscribe(
+      {
+        next: (role) => {
+          this.userRole = role;
+        },
+        error: (response) => {
+          console.log('Error getting global role');
+        }
+      }
+    )
   }
 
   getUserProfile(): void {

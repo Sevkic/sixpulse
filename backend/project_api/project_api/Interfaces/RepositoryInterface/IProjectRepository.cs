@@ -30,5 +30,7 @@ namespace project_api.Interfaces.RepositoryInterface
         Task<bool> RemoveTaskStatusFromProjectAsync(long projectId, long taskStatusId);
         Task<Models.ProjectTaskStatus>updateProjectTaskStatus(ProjectTaskStatus projectTaskStatus);
 
+        Task<long> GetUserProjectRole(long userId, long projectId);
+
     }
 }

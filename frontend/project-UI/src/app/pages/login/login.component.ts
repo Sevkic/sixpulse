@@ -5,6 +5,7 @@ import { AuthService } from '../../services/auth.service';
 import { FormControl, FormGroup } from '@angular/forms';
 import { tap } from 'rxjs/operators';
 import { LoadingService } from '../../services/loading.service';
+import { GlobalRole } from '../../models/enums';
 
 @Component({
   selector: 'app-login',
@@ -43,7 +44,19 @@ export class LoginComponent {
             const token = response.token;
             // Čuvamo token u lokalnom skladištu
             this.authService.setAuthToken(token);
-            this.router.navigate(['/home']);
+            this.authService.getGlobalRole().subscribe(
+              {
+                next: (role) => {
+                  if(role == GlobalRole.ADMIN)
+                    this.router.navigate(['/people']);
+                  else
+                    this.router.navigate(['/home']);
+                },
+                error: (response) => {
+                  console.log("Error fetching global role");
+                }
+              }
+            )
           } else {
             this.loginForm.setErrors({invalidLogin: true});
           }
