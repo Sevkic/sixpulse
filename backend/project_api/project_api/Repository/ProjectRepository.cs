@@ -35,6 +35,20 @@ namespace project_api.Repository
                 return null;
             }
 
+            if(projectDto.parentId != 0)
+            {
+                var subproject = new Project();
+                subproject.parent = await dataContext.Project.FirstOrDefaultAsync(p => p.Id == projectDto.parentId);
+                subproject.name = projectDto.name;
+                subproject.description = "Subproject";
+                subproject.Status = await dataContext.ProjectStatus.FirstOrDefaultAsync(s => s.Id == 1);
+
+                await dataContext.Project.AddAsync(subproject);
+                await dataContext.SaveChangesAsync();
+
+                return subproject;
+            }    
+
             var project = mapper.Map<Project>(projectDto);
 
             var statusId = projectDto.statusId;
@@ -56,10 +70,6 @@ namespace project_api.Repository
                     project.parent = parentProject;
                 }
             }
-            
-            
-            
-
 
             var user = userService.GetUserDetails();
      

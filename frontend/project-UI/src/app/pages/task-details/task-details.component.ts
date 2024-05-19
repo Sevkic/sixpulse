@@ -192,10 +192,6 @@ export class TaskDetailsComponent implements OnInit{
           {
             next: (taskStatuses) => {
               this.taskStatus = taskStatuses;
-              this.status = this.taskStatus[this.taskStatus.findIndex(s => s.projectTaskStatusId === this.task!.statusId)];
-              console.log("taskStatus: ", taskStatuses);
-              console.log("status: ", this.status);
-
 
               console.log('MAIN PROJECT: ', this.mainProject);
               this.authService.getProjectRole(this.mainProject.id).subscribe(
