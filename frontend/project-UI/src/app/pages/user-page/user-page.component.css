@@ -1,0 +1,81 @@
+
+input, label{
+    display: block;
+}
+
+.ime{
+    float: left;
+    margin-right: 20px;
+}
+.prezime{
+    float: left;
+}
+
+.polje{
+    margin-bottom: 10px;
+}
+
+
+.item{
+    display: flex;
+}
+
+.levi{
+    width: 40%;
+}
+
+.pic{
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    margin-top: 15px;
+}
+
+.profile_slika {
+    padding-right: 25px;
+}
+
+
+.save {
+    border-radius: 20px;
+    background-color:#F6AE2D;
+    border: none;
+    color: #1F2D36;
+    font-weight: 500;
+    font-size: 16px;
+}
+
+.save_button {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    
+}
+
+.change_password {
+    background-color: white;
+    color: #2F4858;
+    font-weight: 500;
+    border: 1px solid #2F4858;
+    border-radius: 20px;
+    margin-bottom: 50px;
+}
+
+.change_password:hover {
+    color: white;
+    background-color: #2F4858;
+}
+
+.fw-normal {
+    color: #1F2D36;
+}
+
+.profile_slika {
+    cursor: pointer;
+}
+
+.error{
+    color: red;
+    font-size: 13px;
+    font-weight: 600;
+}

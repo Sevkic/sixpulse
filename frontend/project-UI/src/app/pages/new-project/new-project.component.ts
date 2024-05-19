@@ -27,12 +27,14 @@ export class NewProjectComponent implements OnInit{
     name: "",
     description: "",
     startline: new Date,
-    deadline: new Date
+    deadline: new Date,
+    statusId : 0,
+    parentId : 0
   }
 
   newProjectForm = new FormGroup({
     title: new FormControl('', [Validators.required]),
-    description: new FormControl(''),
+    description: new FormControl(),
     startDate: new FormControl(),
     endDate: new FormControl()
   });
@@ -44,7 +46,8 @@ export class NewProjectComponent implements OnInit{
   defaultStatuses: IProjectTaskStatus[] = [
     {projectId: 0, taskStatusName:'TO DO', taskColor: "#30abdb"}, 
     {projectId: 0, taskStatusName:'IN PROGRESS', taskColor: "#ebf21f"}, 
-    {projectId: 0, taskStatusName:'DONE', taskColor: "#30abdb"}, ]
+    {projectId: 0, taskStatusName:'REVIEW', taskColor: "#30abdb"},
+    {projectId: 0, taskStatusName:'DONE', taskColor: "#30abdb"}]
   public subprojects: [] = [];
   alreadyExistsError: boolean = false;
   sortedData: MemberRole[] = [];
@@ -106,10 +109,10 @@ export class NewProjectComponent implements OnInit{
   addProject()
   {
     this.alreadyExistsError = false;
-    this.addProjectRequest.name = this.newProjectForm.value.title ?? "";
-    this.addProjectRequest.description = this.newProjectForm.value.description ?? "";
-    this.addProjectRequest.startline = this.newProjectForm.value.startDate ?? "";
-    this.addProjectRequest.deadline = this.newProjectForm.value.endDate ?? "";
+    this.addProjectRequest.name = this.newProjectForm.value.title ?? null;
+    this.addProjectRequest.description = this.newProjectForm.value.description ?? null;
+    this.addProjectRequest.startline = this.newProjectForm.value.startDate ?? null;
+    this.addProjectRequest.deadline = this.newProjectForm.value.endDate ?? null
 
     console.log("ADD PROJECT REQUEST: ", this.addProjectRequest);
     this.loadingService.showLoader();
@@ -175,10 +178,8 @@ export class NewProjectComponent implements OnInit{
 
   addStatuses()
   {
-    let taskStatuses2 = [];
-    taskStatuses2 = this.taskStatuses.concat(this.defaultStatuses);
 
-    for(let status of taskStatuses2)
+    for(let status of this.taskStatuses)
     {
       this.projectService.addTaskStatusToProject(this.projectId, status).subscribe(
         {

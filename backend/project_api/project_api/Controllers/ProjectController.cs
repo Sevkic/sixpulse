@@ -66,7 +66,7 @@ namespace project_api.Controllers
         public async Task<IActionResult> CreateProject([FromBody] AddProjectRequestDto requestDto)
         {
 
-            if (requestDto == null || !ModelState.IsValid)
+            if (requestDto == null)
             {
                 return BadRequest(ModelState);
             }

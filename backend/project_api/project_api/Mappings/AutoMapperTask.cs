@@ -16,6 +16,7 @@ namespace project_api.Mappings
                 .ForMember(dest => dest.StatusName, opt => opt.MapFrom(src => src.Status.Name))
                 .ForMember(dest => dest.Priority, opt => opt.MapFrom(src => (PriorityEnum)src.Priority))
                 .ForMember(dest => dest.ResponsibleId, opt => opt.MapFrom(src => src.ResponsibleUserId))
+                .ForMember(dest => dest.StatusColor, opt => opt.MapFrom(src => src.Status.Color))
                 .ForMember(dest => dest.DueTime, opt => opt.Ignore())
                 .ForMember(dest => dest.process, opt => opt.Ignore());
 

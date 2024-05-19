@@ -171,13 +171,10 @@
                         </div>
                         <div class="py-2 myDefault" *ngIf="defaultStatuses.length > 0">
                             <mat-chip-set>
-                                <mat-chip-option *ngFor="let item of defaultStatuses; index as i" (removed)="removeDefaultTaskStatus(i)"
+                                <mat-chip *ngFor="let item of defaultStatuses; index as i"
                                     style="font-size: 13px; height: 25px; background-color: rgba(242, 100, 25, 0.15)">
                                     {{item.taskStatusName}}
-                                    <button type="button" matChipRemove>
-                                        <mat-icon>cancel</mat-icon>
-                                    </button>
-                                </mat-chip-option>
+                                </mat-chip>
                             </mat-chip-set>
                         </div>
                     </div>

@@ -32,7 +32,7 @@ export class AddSubprojectDialogComponent {
     deadline: new Date(),
     description: 'subproject',
     startline: new Date(),
-    parentId: -1
+    parentId: 0
   };
   
   constructor(

@@ -15,9 +15,10 @@ export class StatusService {
 
   constructor(private http: HttpClient) { }
 
-  getAllStatuses(): Observable<taskStatus[]>
+  // http://localhost:5002/api/TaskStatus/project/24/statuses
+  getAllStatuses(projectId : number): Observable<taskStatus[]>
   {
-    return this.http.get<taskStatus[]>(this.baseUrl+"/Task/tasks/statuses");
+    return this.http.get<taskStatus[]>(this.baseUrl+`/TaskStatus/project/${projectId}/statuses`);
   }
 
   getTasksArrayByStatus(projectId: number, statusId:number,filter : TaskFilter): Observable<Task[]>
