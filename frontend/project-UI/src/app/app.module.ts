@@ -75,6 +75,7 @@ import { EditProjectTaskStatusDialogComponent } from './components/dialogs/edit-
 import { ConfirmDeleteDialogComponent } from './components/dialogs/confirm-delete-dialog/confirm-delete-dialog.component';
 import { UserActivityBoxComponent } from './components/user-activity-box/user-activity-box.component';
 import { NotFoundComponent } from './pages/not-found/not-found.component';
+import { UserPageComponent } from './pages/user-page/user-page.component';
 
 @NgModule({
   declarations: [
@@ -115,7 +116,8 @@ import { NotFoundComponent } from './pages/not-found/not-found.component';
     EditProjectTaskStatusDialogComponent,
     ConfirmDeleteDialogComponent,
     UserActivityBoxComponent,
-    NotFoundComponent
+    NotFoundComponent,
+    UserPageComponent
   ],
   imports: [
     CommonModule,
