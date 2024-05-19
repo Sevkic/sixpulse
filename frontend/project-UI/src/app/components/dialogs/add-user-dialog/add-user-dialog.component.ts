@@ -3,7 +3,7 @@ import { Component, OnInit, ViewChild, inject } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { UserService } from '../../../services/user.service';
-import { GlobalRole } from '../../../models/user.model';
+import { GlobalRole, User } from '../../../models/user.model';
 import { LoadingService } from '../../../services/loading.service';
 
 @Component({
@@ -24,6 +24,8 @@ export class AddUserDialogComponent implements OnInit{
 
   public roles: GlobalRole[] = [];
 
+  users : User[] = [] ;
+
   private userService: UserService = inject(UserService);
 
   constructor(public dialogRef: DialogRef,public toastr : ToastrService, private loadingService: LoadingService)
@@ -39,6 +41,45 @@ export class AddUserDialogComponent implements OnInit{
         console.log("Error while fetching roles: " + error)
       }
     })
+
+    this.userService.getAllUsers('',1,5).subscribe({
+      next : (users) =>{
+        this.users = users;
+        this.loadingService.hideLoader();
+      },
+      error : (error) =>{
+        console.log("Error while fetching all users from database: " + error)
+      }
+    })
+  }
+
+  checkUsername()
+  {
+    for(let user of this.users)
+      if(user.username === this.username)
+        return true;
+
+    return false;
+  }
+
+  emailPattern = /^([a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4})$/;
+
+  checkEmail()
+  {
+    if(this.email != '')
+      {
+        if(!this.emailPattern.test(this.email))
+          return true;
+      }
+      return false;
+  }
+
+  checkConfirmPassword()
+  {
+    if(this.confirmPassword != '' && this.password != this.confirmPassword)
+      return true;
+
+    return false;
   }
 
   submitForm() {
@@ -76,5 +117,29 @@ export class AddUserDialogComponent implements OnInit{
   {
     let id = parseInt(roleId);
     this.selectedRole = id;
+  }
+
+  checkFirstLetter(string: string)
+  {
+    const firstChar = string.charAt(0);
+    if(string != '' && !firstChar?.match(/[A-Za-z]/))
+      return true;
+
+    return false;
+  }
+
+  public checkTitle(string: string)
+  {
+    if(string?.trim() == '')
+      return true;
+
+    return false;
+  }
+
+  checkAll()
+  {
+    return (this.checkTitle(this.firstName) || this.checkTitle(this.lastName) 
+      || this.checkTitle(this.username) || this.checkTitle(this.email) 
+      || this.checkTitle(this.password) || this.checkTitle(this.confirmPassword))
   }
 }
