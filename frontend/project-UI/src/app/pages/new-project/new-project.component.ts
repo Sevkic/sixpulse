@@ -45,7 +45,8 @@ export class NewProjectComponent implements OnInit{
   defaultStatuses: IProjectTaskStatus[] = [
     {projectId: 0, taskStatusName:'TO DO', taskColor: "#30abdb"}, 
     {projectId: 0, taskStatusName:'IN PROGRESS', taskColor: "#ebf21f"}, 
-    {projectId: 0, taskStatusName:'DONE', taskColor: "#30abdb"}, ]
+    {projectId: 0, taskStatusName:'REVIEW', taskColor: "#30abdb"},
+    {projectId: 0, taskStatusName:'DONE', taskColor: "#30abdb"}]
   public subprojects: [] = [];
   alreadyExistsError: boolean = false;
   sortedData: MemberRole[] = [];
@@ -176,10 +177,8 @@ export class NewProjectComponent implements OnInit{
 
   addStatuses()
   {
-    let taskStatuses2 = [];
-    taskStatuses2 = this.taskStatuses.concat(this.defaultStatuses);
 
-    for(let status of taskStatuses2)
+    for(let status of this.taskStatuses)
     {
       this.projectService.addTaskStatusToProject(this.projectId, status).subscribe(
         {
