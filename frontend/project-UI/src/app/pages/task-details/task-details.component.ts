@@ -58,7 +58,7 @@ export class TaskDetailsComponent implements OnInit{
   private taskService: TaskService = inject(TaskService);
   private projectService : ProjectService = inject(ProjectService);
 
-  public task?: TaskDto | undefined;
+  public task?: any | undefined;
   taskId: number = 0;
 
   public members: TaskMember[] = [];
@@ -245,9 +245,15 @@ export class TaskDetailsComponent implements OnInit{
     {
       this.taskService.setTaskStatus(this.taskId, newStatusId).subscribe({
         next: (response) => {
-          this.task!.statusId = newStatusId;
-          this.status = this.taskStatus[this.taskStatus.findIndex(s => s.projectTaskStatusId === newStatusId)];
-          this.toastr.success('Succesfully changed status for task');
+
+          console.log(this.taskStatus);
+          console.log(newStatusId)
+
+          const statusIndex = this.taskStatus.findIndex((item) => item.projectTaskStatusId == newStatusId)
+
+          this.task.statusId = newStatusId;
+          this.task.statusName = this.taskStatus[statusIndex].name
+          this.task.statusColor = this.taskStatus[statusIndex].color
         },
         error: (err) =>
         {

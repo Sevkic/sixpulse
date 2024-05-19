@@ -65,7 +65,7 @@ export class BoardViewComponent implements OnInit{
 
   fetchTasks()
   {
-    this.statusService.getAllStatuses().subscribe(nizStatusa => {this.statusi = nizStatusa
+    this.statusService.getAllStatuses(this.projectId).subscribe(nizStatusa => {this.statusi = nizStatusa
       this.statusi.forEach(s => {
         this.statusService.getTasksArrayByStatus(this.projectId,s.projectTaskStatusId,this.filters).subscribe(niz => s.tasks = niz);
       });

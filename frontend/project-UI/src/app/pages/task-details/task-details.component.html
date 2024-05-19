@@ -168,13 +168,11 @@
                 <div class="col py-2">
                     <h6 class="fw-normal d-inline" style="margin-right: 3%;">Status</h6>
                     <div class="btn-group dropdown">
-                        <ng-container *ngIf="status">
                             <button type="button" class="btn btn-secondary dropdown-toggle rounded-pill text-dark"
                                 style="background-color: white; border: 1px solid rgb(178, 178, 178);"
-                                data-bs-toggle="dropdown" [ngStyle]="{'background-color':status.color}">
-                                {{status ? status.name : "UNDEFINED"}}
+                                data-bs-toggle="dropdown" [ngStyle]="{'background-color': task?.statusColor}">
+                                {{task?.statusName}}
                             </button>
-                        </ng-container>
 
                         <ul class="dropdown-menu">
                             <li *ngFor="let status of taskStatus">
