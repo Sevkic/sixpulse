@@ -502,7 +502,7 @@ namespace project_api.Data
                     Priority = PriorityEnum.High,
                     Description = "Conduct user surveys and interviews to understand user needs and preferences.",
                     Points = 5,
-                    Status = _dataContext.ProjectTaskStatus.FirstOrDefault(ac => ac.ProjectTaskStatusId == 1),
+                    Status = _dataContext.ProjectTaskStatus.FirstOrDefault(ac => ac.ProjectTaskStatusId == 5),
                     Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 2)
                 },
                 new Models.Task
@@ -513,7 +513,7 @@ namespace project_api.Data
                     EndTime = DateTime.Now.AddHours(180),
                     Priority = PriorityEnum.Low,
                     Points = 2,
-                    Status = _dataContext.ProjectTaskStatus.FirstOrDefault(ac => ac.ProjectTaskStatusId == 1),
+                    Status = _dataContext.ProjectTaskStatus.FirstOrDefault(ac => ac.ProjectTaskStatusId == 5),
                     Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 2)
                 },
                 new Models.Task
@@ -524,7 +524,7 @@ namespace project_api.Data
                     EndTime = DateTime.Now.AddHours(300),
                     Priority = PriorityEnum.High,
                     Points = 5,
-                    Status = _dataContext.ProjectTaskStatus.FirstOrDefault(ac => ac.ProjectTaskStatusId == 2),
+                    Status = _dataContext.ProjectTaskStatus.FirstOrDefault(ac => ac.ProjectTaskStatusId == 5),
                     Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 2)
                 },
                 new Models.Task
@@ -535,7 +535,7 @@ namespace project_api.Data
                     EndTime = DateTime.Now.AddHours(30),
                     Priority = PriorityEnum.Low,
                     Points = 1,
-                    Status = _dataContext.ProjectTaskStatus.FirstOrDefault(ac => ac.ProjectTaskStatusId == 1),
+                    Status = _dataContext.ProjectTaskStatus.FirstOrDefault(ac => ac.ProjectTaskStatusId == 5),
                     Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 3)
                 },
                 new Models.Task
@@ -546,7 +546,7 @@ namespace project_api.Data
                     EndTime = DateTime.Now.AddHours(-30),
                     Priority = PriorityEnum.Low,
                     Points = 3,
-                    Status = _dataContext.ProjectTaskStatus.FirstOrDefault(ac => ac.ProjectTaskStatusId == 1),
+                    Status = _dataContext.ProjectTaskStatus.FirstOrDefault(ac => ac.ProjectTaskStatusId == 5),
                     Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 3)
                 },
                 new Models.Task
@@ -557,7 +557,7 @@ namespace project_api.Data
                     EndTime = DateTime.Now.AddHours(130),
                     Priority = PriorityEnum.Low,
                     Points = 3,
-                    Status = _dataContext.ProjectTaskStatus.FirstOrDefault(ac => ac.ProjectTaskStatusId == 1),
+                    Status = _dataContext.ProjectTaskStatus.FirstOrDefault(ac => ac.ProjectTaskStatusId == 5),
                     Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 3)
                 },
                 new Models.Task

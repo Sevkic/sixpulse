@@ -219,18 +219,23 @@ namespace project_api.Repository
         // PROJECT MEMBERS FUNCTION
         public async Task<List<ProjectMembersInfoDto>> GetProjectMembers(long Id)
         {
+            var projectIds = await dataContext.Project
+                .Where(p => p.Id == Id || (p.parent != null && p.parent.Id == Id) && p.deleted == false) //&& p.deleted == false
+                .Select(p => p.Id)
+                .ToListAsync();
+
             var membersInfo = await dataContext.ProjectRole
-             .Where(pr => pr.project.Id == Id && pr.project.deleted == false && pr.deleted == false)
-             .Include(pr => pr.RoleType)
-             .Include(pr => pr.user)
-             .Select(pr => new ProjectMembersInfoDto
-             {
-                 UserId = pr.user.UserId,
-                 FirstName = pr.user.FirstName,
-                 LastName = pr.user.LastName,
-                 RoleName = pr.RoleType.Name
-             })
-             .ToListAsync();
+                .Where(pr => projectIds.Contains(pr.project.Id))
+                .Include(pr => pr.RoleType)
+                .Include(pr => pr.user)
+                .Select(pr => new ProjectMembersInfoDto
+                {
+                    UserId = pr.user.UserId,
+                    FirstName = pr.user.FirstName,
+                    LastName = pr.user.LastName,
+                    RoleName = pr.RoleType.Name
+                })
+                .ToListAsync();
 
             return membersInfo;
         }
@@ -343,11 +348,31 @@ namespace project_api.Repository
 
         public async Task<List<Models.ProjectTaskStatus>> getProjectTaskStatuses(long projectId)
         {
-            var projectTaskStatuses = await dataContext.ProjectTaskStatus
-                .Where(pts => pts.ProjectId == projectId && pts.deleted == false)
-                .ToListAsync();
+            var project = await dataContext.Project
+                .Where(pr => pr.Id == projectId)
+                .Include(pr => pr.parent)
+                .FirstOrDefaultAsync();
+            
+            if (project == null) return null;
+            if (project.parent != null)
+            {
+                var projectTaskStatuses = await dataContext.ProjectTaskStatus
+                    .Where(pts =>pts.ProjectId == project.parent.Id &&  pts.deleted == false)
+                    .ToListAsync();
+                
+                return projectTaskStatuses;
 
-            return projectTaskStatuses;
+            }
+            else
+            {
+                var projectTaskStatuses = await dataContext.ProjectTaskStatus
+                    .Where(pts =>pts.ProjectId == projectId  && pts.deleted == false)
+                    .ToListAsync();
+                return projectTaskStatuses;
+
+            }
+           
+
         }
 
 
