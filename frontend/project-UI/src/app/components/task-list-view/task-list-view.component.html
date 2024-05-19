@@ -15,20 +15,20 @@
             <tbody>
                 <ng-container *ngFor="let item of sortedData; index as i">
                     <tr *ngIf="item.subproject.id != projectId">
-                        <td colspan="10" #btn 
+                        <td colspan="10" #btn
                         data-bs-toggle="collapse" [attr.data-bs-target]="'#collapseExample'+item.subproject.id" aria-expanded="false" [attr.aria-controls]="'collapseExample'+item.subproject.id"
                         style="padding-left: 1%; color: #197eb5; cursor: pointer;">
                             {{item.subproject.name}} ({{item.tasks.length}})
                         </td>
                     </tr>
-                    
+
                     <tr *ngIf="item.subproject.id == projectId">
                         <td colspan="10" style="padding-left: 1%; color: #197eb5; cursor: pointer;" #btn data-bs-toggle="collapse" [attr.data-bs-target]="'#collapseExample'+item.subproject.id" aria-expanded="false" [attr.aria-controls]="'collapseExample'+ item.subproject.id"
                         >
                             <i> Ungrouped tasks </i> ({{item.tasks.length}})
                         </td>
                     </tr>
-                    
+
                     <tr *ngFor="let task of item.tasks; index as i" class="text-center collapse tr-data-hover" id="collapseExample{{item.subproject.id}}">
                         <td class="text-start border-right" style="padding-left: 1.5%">{{task.name}}</td>
                         <td class="border-right">

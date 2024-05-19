@@ -100,9 +100,9 @@ export interface Attachment
 
 export interface TaskMember{
     userId : number,
-    firstName : string, 
+    firstName : string,
     lastName : string,
-    username : string, 
+    username : string,
     profilePhotoPath : string,
 }
 
@@ -115,7 +115,10 @@ export interface ITodo {
 export interface ITaskStatus {
     id: number,
     name: string,
-    //color: string
+    isDefault: boolean,
+    color: string,
+    deleted: boolean
+
 }
 
 export interface ITaskStatusFull
@@ -124,7 +127,9 @@ export interface ITaskStatusFull
     projectId: number,
     name: string,
     color: string,
-    deleted: boolean
+    deleted: boolean,
+    taskStatusName: string,
+    taskColor: string,
 }
 
 export interface IProjectTaskStatus {
@@ -152,3 +157,35 @@ export interface ITaskPriority {
     name: string;
     color:string;
 }
+
+export interface UserTasksDto {
+    isVisible?: boolean;
+    taskId : number,
+    startTime : Date,
+    endTime : Date,
+    priority : number,
+    points: number,
+    name: string,
+    projectId: number,
+    statusId: number,
+    description: string,
+    responsibleId: number,
+    dueTime: number,
+    process: number,
+    projectTitle : string,
+    parentProject: {
+        id: number,
+        name: string
+    }
+}
+/* all parentProject properties
+"id": 1,
+"parent": null,
+"status": null,
+"name": "Developing a Mobile Task Management Application",
+"description": "Project 1 description",
+"deadline": "2024-06-15T00:26:53.570121",
+"startline": "2024-12-02T00:26:53.57332",
+"projectTaskStatuses": null,
+"deleted": false
+*/

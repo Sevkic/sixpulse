@@ -150,6 +150,14 @@ export class NewTaskComponent implements OnInit{
     )
   }
 
+  checkDate()
+  {
+    if((this.newTaskForm.value.startDate != null && this.newTaskForm.value.endDate != null) && (new Date(this.newTaskForm.value.startDate) > new Date(this.newTaskForm.value.endDate)))
+      return true;
+
+    return false;
+  }
+
   addTask() {
     this.addTaskRequest.title = this.newTaskForm.value.title ?? "";
     this.addTaskRequest.description = this.newTaskForm.value.description ?? "";
@@ -422,7 +430,7 @@ export class NewTaskComponent implements OnInit{
 
   openTaskToANewTab(taskId: number)
   {
-    window.open(`/home/tasks/task/${taskId}/details`, '_blank');
+    window.open(`/projects/project/'${this.projectId}'/tasks/task/${taskId}/details`, '_blank');
   }
 
   // iz task-details
@@ -560,6 +568,23 @@ export class NewTaskComponent implements OnInit{
         console.error('Error occurred while fetching adding linked tasks:', err);
       }
     });
+  }
+
+  checkTitle()
+  {
+    if(this.newTaskForm.value.title?.trim() == '')
+      return true;
+
+    return false;
+  }
+
+  checkFirstLetter()
+  {
+    const firstChar = this.newTaskForm.value.title?.charAt(0);
+    if(this.newTaskForm.value.title != '' && !firstChar?.match(/[A-Za-z]/))
+      return true;
+
+    return false;
   }
 }
 

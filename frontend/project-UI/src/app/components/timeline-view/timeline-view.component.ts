@@ -10,6 +10,8 @@ import { DeleteBlockedTaskDialogComponent } from '../dialogs/delete-blocked-task
 import { MatDialog } from '@angular/material/dialog';
 import { AddLinkTimelineDialogComponent } from '../dialogs/add-link-timeline-dialog/add-link-timeline-dialog.component';
 import { DialogModule } from 'primeng/dialog';
+import { FilterService } from 'primeng/api';
+import { FilterServiceService, TaskFilter } from '../../services/filter-service.service';
 
 
 @Component({
@@ -22,7 +24,8 @@ export class TimelineViewComponent implements OnInit {
 
     public projectId : number;
     public items: GanttItem[] = [];
-    groups : GanttGroup[] = []
+    public groups : GanttGroup[] = []
+    public filters : TaskFilter
 
     private projectService : ProjectService = inject(ProjectService);
     private taskService: TaskService = inject(TaskService);
@@ -61,19 +64,27 @@ export class TimelineViewComponent implements OnInit {
         }
     };
 
-    constructor(private printService: GanttPrintService,private route: ActivatedRoute,private router: Router,private toastr: ToastrService,public dialog: MatDialog) {}
+    constructor(private printService: GanttPrintService,private route: ActivatedRoute,private router: Router,private toastr: ToastrService,private filterService : FilterServiceService,public dialog: MatDialog) {}
 
 
     public ngOnInit() {
         this.projectId = Number(this.route.snapshot.paramMap.get('id'));
-        this.getAllProjectTasks();
         this.getAllSubProjects();
+        this.getAllProjectTasks();
+        
+        this.filterService.getFilters().subscribe((filter: TaskFilter | null) => {
+            console.log(filter);
+            this.filters = filter as TaskFilter;
+            this.getAllProjectTasks();
+          });
     }
 
     // Funkcija za dobijanje svih zadataka projekta
     getAllProjectTasks(): void {
-        this.projectService.getAllTasksProjectGantt(this.projectId).subscribe({
+        this.projectService.getAllTasksProjectGantt(this.projectId,this.filters).subscribe({
             next: (tasks) => {
+                console.log(this.items);
+                
                 this.items = tasks;
             },
             error: (response) => {
@@ -116,7 +127,7 @@ export class TimelineViewComponent implements OnInit {
 
     barClick(event: any) {
         console.log('Clicked on bar', event);
-        window.open(`/home/tasks/task/${event.item.id}/details`, '_blank');
+        window.open(`/projects/project/${this.projectId}/tasks/task/${event.item.id}/details`, '_blank');
     }
 
     lineClick(event: any) {
@@ -163,7 +174,6 @@ export class TimelineViewComponent implements OnInit {
             {
             next: (response) => {
                 this.toastr.success('Task date succesfully updated');
-                console.log(response)
             },
             error: (err) => 
             {

@@ -28,6 +28,9 @@ namespace project_api.Interfaces.ServiceInterface
 
 
 
+
+        long GetUserGlobalRole();
+        long GetUserId();
     }
 
 

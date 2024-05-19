@@ -114,7 +114,7 @@ namespace project_api.Services
         }
 
 
-        public async Task<List<Models.TaskStatus>> GetAllTaskStatuses()
+        public async Task<List<ProjectTaskStatus>> GetAllTaskStatuses()
         {
             return await _taskRepository.GetAllTaskStatuses();
         }
@@ -223,9 +223,9 @@ namespace project_api.Services
             return _taskRepository.GetTasksForProject(projectId, filter);
         }
 
-        public async Task<List<GanntTaskDto>> getAllTasksForProjects(long id)
+        public async Task<List<GanntTaskDto>> getAllTasksForProjects(long id, GanttTaskFilterDto taskFilters)
         {
-            return await _taskRepository.getAllTasksForProjects(id);
+            return await _taskRepository.getAllTasksForProjects(id,taskFilters);
         }
 
         public async Task<bool> updateDateOfTask(long taskId, long start, long end)
@@ -243,9 +243,9 @@ namespace project_api.Services
             
             return await _taskRepository.UpdateAsync(Id, task);
         }
-        public Task<List<TaskDto>> GetTasksByTaskStatusId(long taskStatusId, long projectId)
+        public Task<List<TaskDto>> GetTasksByTaskStatusId(long taskStatusId, long projectId, TaskFilterDto filter)
         {
-            return _taskRepository.GetTasksByTaskStatusId(taskStatusId, projectId);
+            return _taskRepository.GetTasksByTaskStatusId(taskStatusId, projectId,filter);
         }
 
         // TASK PROJECT

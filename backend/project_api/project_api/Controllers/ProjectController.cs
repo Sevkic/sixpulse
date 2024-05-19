@@ -8,6 +8,7 @@ using project_api.Models;
 using project_api.Models.DTOs;
 using project_api.Services;
 using System.Reflection.Metadata.Ecma335;
+using Task = project_api.Models.Task;
 
 namespace project_api.Controllers
 {
@@ -41,6 +42,13 @@ namespace project_api.Controllers
             }
 
             return Ok(mapper.Map<List<ProjectDTO>>(projects));
+        }
+
+        [HttpPost]
+        [Route("projectTaskStatus/add")]
+        public Task<bool> addProjectTaskStatus([FromBody] ProjectTaskStatusDto projectTaskStatusDto)
+        {
+            return this.projectService.AddTaskStatusToProjectAsync(projectTaskStatusDto);
         }
 
         [HttpGet]
@@ -141,6 +149,12 @@ namespace project_api.Controllers
         {
             return attachmentService.GetAttachmentsForProject(projectId);
         }
-       
+
+        [HttpGet]
+        [Route("getCurrentUserProjectRole/{projectId:long}")]
+        public async Task<long> GetCurrentUserProjectRole([FromRoute] long projectId)
+        {
+            return await projectService.GetCurrentUserProjectRole(projectId);
+        }
     }
 }

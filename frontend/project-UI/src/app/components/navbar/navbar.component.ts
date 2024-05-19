@@ -3,8 +3,8 @@ import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
 import { UserService } from '../../services/user-profile-service.service';
 import { HubConnection, HubConnectionBuilder } from '@microsoft/signalr';
-import { OverlayPanelModule } from 'primeng/overlaypanel';
-import { ListboxModule } from 'primeng/listbox';
+import { GlobalRole } from '../../models/enums';
+
 
 @Component({
   selector: 'app-navbar',
@@ -12,6 +12,9 @@ import { ListboxModule } from 'primeng/listbox';
   styleUrls: ['./navbar.component.css']
 })
 export class NavbarComponent implements OnInit {
+
+  roleEnum = GlobalRole;
+  userRole: GlobalRole;
 
   currentUser: any;
   message: string;
@@ -47,6 +50,10 @@ export class NavbarComponent implements OnInit {
 
   ngOnInit(): void {
 
+    this.authService.currentUser$.subscribe((user) => {
+      this.currentUser = user;
+    });
+
     this.userService.getUserDetails().subscribe({
       next: (userData) => {
         this.currentUser = userData;
@@ -68,6 +75,17 @@ export class NavbarComponent implements OnInit {
         console.error('An error occurred while fetching user profile:', error);
       }
     });
+
+    this.authService.getGlobalRole().subscribe(
+      {
+        next: (role) => {
+          this.userRole = role;
+        },
+        error: (response) => {
+          console.log('Error getting global role');
+        }
+      }
+    )
   }
 
   getUserProfile(): void {
@@ -81,8 +99,11 @@ export class NavbarComponent implements OnInit {
     });
   }
 
+  isLoginRoute(): boolean {
+    return this.router.url === '/login';
+  }
+
   logout(): void {
-    this.authService.clearAuthToken();
-    this.router.navigate(['/login']);
+    this.authService.logout();
   }
 }

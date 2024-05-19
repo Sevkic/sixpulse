@@ -1,4 +1,5 @@
-
+<app-loader></app-loader>
+<app-navbar></app-navbar>
 <div class="container-fluid px-5"> <!--class="container-md my-4"-->
     <div class="breadcrumb">
         <nav aria-label="breadcrumb">
@@ -20,9 +21,7 @@
     <div class="row">
         <hr>
     </div>
-    <div class="row">
-        <app-detect-filter-expandable-bar></app-detect-filter-expandable-bar>
-    </div>
+    <app-detect-filter-expandable-bar></app-detect-filter-expandable-bar>
     <div class="row">
         <!--<div id="taskViewButtons" class="d-flex">-->
         <div class="col-5">
@@ -37,7 +36,9 @@
         <div class="col-2"></div>
         <div class="col-2">
             <button mat-raised-button id="addButton" color="light-blue" [matMenuTriggerFor]="addButton"
-                class="viewButtons">+ Add</button>
+                class="viewButtons"
+                *ngIf="userProjectRole == roleEnum.OWNER || userProjectRole == roleEnum.PROJECT_MANAGER"
+                >+ Add</button>
 
             <mat-menu #addButton="matMenu" xPosition="before">
                 <button mat-menu-item routerLink="newTask">Task</button>

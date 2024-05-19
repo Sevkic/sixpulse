@@ -1,49 +1,85 @@
-import { Injectable } from "@angular/core";
+import { Injectable } from '@angular/core';
+import { BehaviorSubject, Observable, of, switchMap } from 'rxjs';
+import { Router } from '@angular/router';
+import { LoadingService } from './loading.service';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { GlobalRole, ProjectRole } from '../models/enums';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
   private authTokenKey = 'authToken';
+  private isLoggedInSubject = new BehaviorSubject<boolean>(false);
+  public isLoggedIn$: Observable<boolean> = this.isLoggedInSubject.asObservable();
+  private currentUserSubject = new BehaviorSubject<any>(null);
+  public currentUser$: Observable<any> = this.currentUserSubject.asObservable();
+  private userRole: GlobalRole = GlobalRole.UNDEFINED;
+  private userProjectRole: ProjectRole = ProjectRole.UNDEFINED;
 
-  constructor() {}
+  constructor(
+    private router: Router,
+    private loadingService: LoadingService,
+    private http: HttpClient
+  ) {
+    const token = this.getAuthToken();
+    if (token)
+    {
+      this.isLoggedInSubject.next(true);
+      const currentUser = this.decodeToken(token);
+      if (currentUser) {
+        this.currentUserSubject.next(currentUser);
+
+        if(this.userRole == GlobalRole.UNDEFINED)
+        {
+          this.setGlobalRole(); //ovo mislim da nije ni potrebno
+        }
+      }
+    }
+    else
+    {
+      this.isLoggedInSubject.next(false);
+    }
+  }
+
+  private isClientSide(): boolean {
+    return typeof window !== 'undefined' && typeof localStorage !== 'undefined';
+  }
 
   getAuthToken(): string | null {
-    try {
-      if (typeof localStorage !== 'undefined') {
-        return localStorage.getItem(this.authTokenKey);
-      } else {
-        return null;
-      }
-    } catch (error) {
-      console.error('Error accessing localStorage:', error);
+    if (this.isClientSide()) {
+      return localStorage.getItem(this.authTokenKey);
+    } else {
       return null;
     }
   }
 
   setAuthToken(token: string): void {
-    if (typeof localStorage !== 'undefined') {
+    if (this.isClientSide()) {
       localStorage.setItem(this.authTokenKey, token);
-    } else {
-      console.error('localStorage is not available. set');
+      this.isLoggedInSubject.next(true);
+      const currentUser = this.decodeToken(token);
+      if (currentUser) {
+        this.currentUserSubject.next(currentUser);
+
+        this.setGlobalRole();
+      }
     }
   }
 
   clearAuthToken(): void {
-    if (typeof localStorage !== 'undefined') {
+    if (this.isClientSide()) {
       localStorage.removeItem(this.authTokenKey);
-    } else {
-      console.error('localStorage is not available. clear');
+      this.isLoggedInSubject.next(false);
     }
   }
 
+  clearCurrentUser(): void {
+    this.currentUserSubject.next(null);
+  }
+
   isLoggedIn(): boolean {
-    if (typeof localStorage !== 'undefined') {
-      return !!this.getAuthToken();
-    } else {
-      console.error('localStorage is not available. logged');
-      return false;
-    }
+    return this.isLoggedInSubject.value;
   }
 
   decodeToken(token: string): any {
@@ -58,16 +94,97 @@ export class AuthService {
   }
 
   getCurrentUser(): any {
-    const token = this.getAuthToken();
-    if (token) {
-      const decodedToken = this.decodeToken(token);
-      return decodedToken;
-      // Ovo bi trebalo da bude objekat sa informacijama o korisniku 
-      // iz tokena
-    } else {
-      return null;
+    return this.currentUserSubject.value;
+  }
+
+  logout(): void {
+    this.loadingService.showLoader(); // Prikaži loader prilikom odjave
+    this.clearAuthToken();
+    this.clearCurrentUser();
+    this.userRole = GlobalRole.UNDEFINED;
+    setTimeout(() => {
+      this.router.navigate(['/login']).then(() => {
+        this.loadingService.hideLoader(); // Sakrij loader nakon navigacije na stranicu za prijavu
+      });
+    }, 200); // Dodatno kašnjenje pre nego što se navigacija izvrši, prilagodite po potrebi
+  }
+
+  getGlobalRole()  // if logged in and userrole undef ----> get
+  {
+    if(this.userRole == GlobalRole.UNDEFINED)
+    {
+      return this.setGlobalRole().pipe(
+        switchMap(response => {
+          console.log('AUTH SERVICE GLOBAL ROLE: ', this.userRole);
+          return of(this.userRole); // Return any data you want as an observable
+        })
+      );
+    }
+    else
+    {
+      return of(this.userRole);
     }
   }
 
+  private setGlobalRole(): Observable<any>
+  {
+    const token = this.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
 
+    return this.http.get('https://localhost:44365/api/User/getCurrentUserGlobalRole', { headers }).pipe(
+      switchMap(response => {
+        console.log('GLOBAL ROLE: ', response)
+        this.userRole = Number.parseInt(response.toString());
+        console.log('USER ROLE: ', this.userRole);
+
+        if(this.userRole == GlobalRole.ADMIN)
+        {
+          console.log("ADMIN");
+        }
+        else if(this.userRole == GlobalRole.PROJECT_MANAGER)
+        {
+          console.log("PROJECT_MANAGER");
+        }
+        else if(this.userRole == GlobalRole.BASIC_USER)
+        {
+          console.log("BASIC_USER");
+        }
+
+        return of(this.userRole);
+      })
+    );
+  }
+
+  getProjectRole(projectId: Number): Observable<any>
+  {
+    const token = this.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    return this.http.get('https://localhost:44365/api/Project/getCurrentUserProjectRole/' + projectId, { headers }).pipe(
+      switchMap(response => {
+        // Process the response here
+        console.log('PROJECT ROLE: ', response)
+        let role = Number.parseInt(response.toString());
+        console.log('USER ROLE: ', role, ' ON PROJECT: ', projectId);
+
+        if(role == ProjectRole.OWNER)
+        {
+          console.log("OWNER");
+        }
+        if(role == ProjectRole.PROJECT_MANAGER)
+        {
+          console.log("PROJECT_MANAGER");
+        }
+        if(role == ProjectRole.BASIC_USER)
+        {
+          console.log("BASIC_USER");
+        }
+        return of(role); // Return any data you want as an observable
+      })
+    );
+  }
 }

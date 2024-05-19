@@ -1,4 +1,6 @@
 <app-loader></app-loader>
+<app-navbar></app-navbar>
+
 <div class="container-fluid px-5">
     <div class="breadcrumb">
         <nav aria-label="breadcrumb">
@@ -14,7 +16,8 @@
             <h3 class="fw-light">{{project?.name}}</h3>
         </div>
         <div class="col">
-            <button mat-raised-button class="border float-end rounded-pill" type="button" (click)="openProjectEditDialog()">Edit</button>
+            <button mat-raised-button class="border float-end rounded-pill" type="button"
+                (click)="openProjectEditDialog()" *ngIf="userProjectRole == roleEnum.PROJECT_MANAGER || userProjectRole == roleEnum.OWNER">Edit</button>
         </div>
     </div>
     <div class="row">
@@ -31,17 +34,22 @@
             <div class="row row-cols-1 my-3">
                 <div class="col my-2 d-flex justify-content-between align-items-center">
                     <h6 class="fw-normal">Members</h6>
-                    <button mat-raised-button class="float-end rounded-pill bg-light-blue" type="button" (click)="openInviteDialog()">+ Invite</button>
+                    <button mat-raised-button class="float-end rounded-pill bg-light-blue" type="button"
+                        (click)="openInviteDialog()"
+                        *ngIf="userProjectRole == roleEnum.PROJECT_MANAGER || userProjectRole == roleEnum.OWNER"
+                        >+ Invite</button>
                 </div>
                 <div class="col table-responsive rounded">
                     <table class="table-class rounded throw-shade mt-1 mb-1" matSort (matSortChange)="sortData($event)">
                         <thead>
                             <tr class="text-center">
-                                <td mat-sort-header="name" style="width: 40%; border-top-left-radius: 5px;" class="border-right not-selectable">Name</td>
-                                <td mat-sort-header="role" style="width: 40%;" class="not-selectable">Permission level</td>
+                                <td mat-sort-header="name" style="width: 40%; border-top-left-radius: 5px;"
+                                    class="border-right not-selectable">Name</td>
+                                <td mat-sort-header="role" style="width: 40%;" class="not-selectable">Permission level
+                                </td>
                             </tr>
                         </thead>
-                        <tbody>    
+                        <tbody>
                             <ng-container *ngFor="let member of sortedData; index as i">
                                 <tr *ngIf="i + 1 < sortedData.length" class="tr-data-hover">
                                     <td class="border-right px-2">
@@ -50,12 +58,16 @@
                                     <td class="border-right px-2">{{member.roleName}}</td>
                                 </tr>
                                 <tr *ngIf="i + 1 == sortedData.length" class="tr-data-hover">
-                                    <td class="border-right px-2" style="border-bottom-left-radius: 5px;">{{member.firstName}} {{member.lastName}}</td>
-                                    <td class="border-right px-2" style="border-bottom-right-radius: 5px;">{{member.roleName}}</td>
+                                    <td class="border-right px-2" style="border-bottom-left-radius: 5px;">
+                                        {{member.firstName}} {{member.lastName}}</td>
+                                    <td class="border-right px-2" style="border-bottom-right-radius: 5px;">
+                                        {{member.roleName}}</td>
                                 </tr>
                             </ng-container>
                             <tr *ngIf="sortedData.length == 0">
-                                <td colspan="3" class="text-center" style="color: rgb(179, 179, 179); border-bottom-left-radius: 5px; border-bottom-right-radius: 5px;">No members added :(</td>
+                                <td colspan="3" class="text-center"
+                                    style="color: rgb(179, 179, 179); border-bottom-left-radius: 5px; border-bottom-right-radius: 5px;">
+                                    No members added :(</td>
                             </tr>
                         </tbody>
                     </table>
@@ -68,12 +80,8 @@
                 <div class="h-10  mx-auto">
                     <div id="chips" *ngIf="attachments.length > 0">
                         <mat-chip-set>
-                            <mat-chip-option 
-                                *ngFor="let item of attachments" 
-                                style="font-size: 13px; height: 25px;"
-                                (click)="openFileInNewTab(item.attachmentId)"
-                                class="throw-shade" 
-                            >
+                            <mat-chip-option *ngFor="let item of attachments" style="font-size: 13px; height: 25px;"
+                                (click)="openFileInNewTab(item.attachmentId)" class="throw-shade">
                                 {{item.url.substring(item.url.lastIndexOf('\\') + 1)}}
                                 <button type="button" matChipRemove (click)="removeFile(item.attachmentId)">
                                     <mat-icon>cancel</mat-icon>
@@ -128,7 +136,7 @@
             </div>
             <div class="row row-cols-2">
                 <div class="col py-2 rounded throw-shade">
-                    <div id="div1">
+                    <div id="div1" *ngIf="userProjectRole == roleEnum.PROJECT_MANAGER || userProjectRole == roleEnum.OWNER">
                         <h6 class="fw-normal d-inline" style="margin-right: 15%;">Status</h6>
 
                         <div class="btn-group dropdown">
@@ -151,6 +159,21 @@
                             </ul>
                         </div>
                     </div>
+
+                    <div id="div1" *ngIf="userProjectRole == roleEnum.BASIC_USER">
+                        <h6 class="fw-normal d-inline" style="margin-right: 15%;">Status</h6>
+
+                        <div class="btn-group dropdown">
+                            <button
+                                class="btn btn-secondary rounded-pill border-0 text-dark-slate-gray"
+                                (load)="styleStatus()"
+                                [ngStyle]="{'background-color': projectStatusColor, 'cursor': 'default'}">
+                                <span #statusSpan>
+                                    {{status.name}}
+                                </span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
                 <div class="col py-2">
                     <div id="div1">
@@ -163,22 +186,31 @@
                     <div class="row mb-2">
                         <div class="d-flex justify-content-between align-items-center">
                             <h6 class="fw-normal">Project task status</h6>
-                            <button mat-raised-button class="rounded-pill bg-light-blue" type="button" (click)="openStatusDialog()">+ Add status</button>
+                            <button mat-raised-button class="rounded-pill bg-light-blue" type="button"
+                                (click)="openStatusDialog()"
+                                *ngIf="userProjectRole == roleEnum.PROJECT_MANAGER || userProjectRole == roleEnum.OWNER"
+                                >+ Add status</button>
                         </div>
                     </div>
                     <div class="row row-cols-1 justify-content-center">
-                        <div class="col d-flex justify-content-between  mt-1 mb-1 statusRow" *ngFor="let status of taskStatus">
+                        <div class="col d-flex justify-content-between  mt-1 mb-1 statusRow"
+                            *ngFor="let status of taskStatus">
                             <div class="d-flex align-items-center">
-                                <button class="colorBtn" style="background-color: #ffffff;" [ngStyle]="{'background-color': status.color}" disabled></button> 
+                                <button class="colorBtn" style="background-color: #ffffff;"
+                                    [ngStyle]="{'background-color': status.color}" disabled></button>
                                 &nbsp;
                                 <span>{{status.name}}</span>
                             </div>
-                            <div class="d-flex align-items-center">
-                                <button class="removeTaskStatus text-slate-gray" (click)="editProjectTaskStatus(status.projectTaskStatusId)">
-                                    <mat-icon style="font-size: 15px; width: 15px; height: 15px; padding-top: 1px;">edit</mat-icon>
+                            <div class="d-flex align-items-center" *ngIf="userProjectRole == roleEnum.PROJECT_MANAGER || userProjectRole == roleEnum.OWNER">
+                                <button class="removeTaskStatus text-slate-gray"
+                                    (click)="editProjectTaskStatus(status.projectTaskStatusId)">
+                                    <mat-icon
+                                        style="font-size: 15px; width: 15px; height: 15px; padding-top: 1px;">edit</mat-icon>
                                 </button>
-                                <button class="removeTaskStatus text-slate-gray" (click)="removeProjectTaskStatus(status.projectTaskStatusId)">
-                                    <mat-icon style="font-size: 15px; width: 15px; height: 15px; padding-top: 1px;">close</mat-icon>
+                                <button class="removeTaskStatus text-slate-gray"
+                                    (click)="removeProjectTaskStatus(status.projectTaskStatusId)">
+                                    <mat-icon
+                                        style="font-size: 15px; width: 15px; height: 15px; padding-top: 1px;">close</mat-icon>
                                 </button>
                             </div>
                         </div>

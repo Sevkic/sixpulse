@@ -18,6 +18,8 @@ import { formatDate } from '@angular/common';
 import { Sort } from '@angular/material/sort';
 import { EditProjectTaskStatusDialogComponent } from '../../components/dialogs/edit-project-task-status-dialog/edit-project-task-status-dialog.component';
 import { ConfirmDeleteDialogComponent } from '../../components/dialogs/confirm-delete-dialog/confirm-delete-dialog.component';
+import { AuthService } from '../../services/auth.service';
+import { GlobalRole, ProjectRole } from '../../models/enums';
 
 @Component({
   selector: 'app-project-details',
@@ -38,7 +40,15 @@ export class ProjectDetailsComponent implements OnInit {
   public attachments : Attachment[] = [];
   sortedData: Member[] = [];
 
-  constructor(private route: ActivatedRoute, public matDialog: MatDialog, public dialog: Dialog, private toastr: ToastrService, private loadingService: LoadingService)
+  userProjectRole: ProjectRole = ProjectRole.UNDEFINED;
+  roleEnum = ProjectRole;
+
+  constructor(private route: ActivatedRoute,
+    public matDialog: MatDialog,
+    public dialog: Dialog,
+    private toastr: ToastrService,
+    private loadingService: LoadingService,
+    protected authService: AuthService)
   {}
 
   public ngOnInit()
@@ -100,6 +110,14 @@ export class ProjectDetailsComponent implements OnInit {
               }
             }
           );
+
+          this.authService.getProjectRole(this.projectId).subscribe(
+            {
+              next: (response) => {
+                this.userProjectRole = response;
+                console.log("PROJECT COMPONENT USER PROJECT ROLE: ", this.userProjectRole);
+              }
+            });
         },
         error: (response) => {
           console.log(response);
@@ -453,6 +471,11 @@ export class ProjectDetailsComponent implements OnInit {
       if(result != undefined)
       {
         this.toastr.success("You've successfully edited project task status :)");
+        const swap  = this.taskStatus.find(t => t.projectTaskStatusId == result.projectTaskStatusId);
+        if (swap) {
+          const index = this.taskStatus.indexOf(swap);
+          this.taskStatus[index] = result;
+        }
       }
       console.log('The edit dialog was closed');
     });

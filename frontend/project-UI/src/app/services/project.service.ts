@@ -15,6 +15,7 @@ import { Observable, Subject, map } from 'rxjs';
 import { GanttGroup, GanttItem } from '@worktile/gantt';
 import { Subproject } from '../models/subproject.model';
 import { AuthService } from './auth.service';
+import { TaskFilter } from './filter-service.service';
 import {UserActivity} from "../models/userActivity";
 
 @Injectable({
@@ -75,8 +76,11 @@ export class ProjectService {
     return this.http.get<GanttGroup[]>(this.url + "/Gantt/Subproject/" + projectId);
   }
 
-  getAllTasksProjectGantt(projectId: number): Observable<GanttItem[]> {
-    return this.http.get<GanttItem[]>(this.url + "/Gantt/Tasks/" + projectId);
+  getAllTasksProjectGantt(projectId : number, filters : TaskFilter) : Observable<GanttItem[]>
+  {
+    console.log(filters);
+
+    return this.http.post<GanttItem[]>(this.url + "/Gantt/Tasks/" + projectId,filters || {});
   }
 
   addSubProject(projectDetails: Subproject) {
@@ -106,7 +110,7 @@ export class ProjectService {
     return this.http.put(this.url + "/ProjectTask/project/" + projectId + "/status/" + statusId + "/delete", null, { headers });
   }
 
-  // http://localhost:5002/api/Project/User/filter?UserId=1
+  // https://localhost:44365/api/Project/User/filter?UserId=1
   getAllProjects(title: string = '', startDate: string = '', endDate: string = '', projectStatusId: number = 0, managerId: number = 0): Observable<Project[]> {
     let userId = this.authService.getCurrentUser().nameid;
     let url = `${this.baseUrl}/Project/User/filter?UserId=` + userId;
@@ -136,9 +140,8 @@ export class ProjectService {
     return this.http.get<Project[]>(this.baseUrl + `/Project/Subproject/${parentProjectId}`)
   }
 
-  // https://localhost:44365/api/Project/Subproject/1
-  getAllSubprojectsForProject(parentProjectId: number) : Observable<ISubproject[]>
-  {
+  // http://localhost:5002/api/Project/Subproject/1
+  getAllSubprojectsForProject(parentProjectId: number): Observable<ISubproject[]> {
     return this.http.get<ISubproject[]>(this.url + "/Project/Subproject/" + parentProjectId);
   }
 
@@ -165,12 +168,12 @@ export class ProjectService {
     return this.http.get<ITaskStatusFull[]>(this.url + "/ProjectStatus/projectstatus/" + projectId + "/taskstatuses");
   }
 
-  // http://localhost:5002/api/ProjectStatus/projectstatus/get/allstatuses
+  // https://localhost:44365/api/ProjectStatus/projectstatus/get/allstatuses
   getAllProjectStatuses(): Observable<any[]> {
     return this.http.get<any[]>(this.url + "/ProjectStatus/projectstatus/get/allstatuses");
   }
 
-  // http://localhost:5002/api/Project/File/1
+  // https://localhost:44365/api/Project/File/1
   uploadProjectFile(projectId: number, file: File): Observable<any> {
     const formData = new FormData();
     formData.append('file', file);
@@ -183,7 +186,7 @@ export class ProjectService {
     return this.http.post(this.baseUrl + "/Project/File/" + projectId, formData, { headers });
   }
 
-  // http://localhost:5002/api/Project/1/getAllAttachments
+  // https://localhost:44365/api/Project/1/getAllAttachments
   getAllFilesForProject(projectId: number): Observable<Attachment[]> {
     return this.http.get<Attachment[]>(this.baseUrl + "/Project/" + projectId + "/getAllAttachments");
   }
@@ -194,12 +197,12 @@ export class ProjectService {
 
   //open i delete su isti kao u task.service
 
-  // http://localhost:5002/api/Attachment/3
+  // https://localhost:44365/api/Attachment/3
   openAttachment(AttachmentId: number): Observable<any> {
     return this.http.get<any>(this.baseUrl + "/Attachment/" + AttachmentId);
   }
 
-  // http://localhost:5002/api/Attachment/3
+  // https://localhost:44365/api/Attachment/3
   deleteAttachment(AttachmentId: number): Observable<any> {
     const token = this.authService.getAuthToken();
     const headers = new HttpHeaders({
@@ -208,7 +211,7 @@ export class ProjectService {
     return this.http.delete<any>(this.baseUrl + "/Attachment/" + AttachmentId, { headers });
   }
 
-  // http://localhost:5002/api/Project/File/1
+  // https://localhost:44365/api/Project/File/1
   AddProjectMember(projectId: number, userId: number, projectRole: number): Observable<any> {
     const token = this.authService.getAuthToken();
     const headers = new HttpHeaders({

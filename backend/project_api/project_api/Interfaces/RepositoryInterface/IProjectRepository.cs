@@ -28,7 +28,9 @@ namespace project_api.Interfaces.RepositoryInterface
         Task<List<Models.ProjectTaskStatus>> getProjectTaskStatuses(long projectId);
         Task<bool> AddTaskStatusToProjectAsync(ProjectTaskStatusDto projectTaskStatusDto);
         Task<bool> RemoveTaskStatusFromProjectAsync(long projectId, long taskStatusId);
-        Task<Models.ProjectTaskStatus>updateProjectTaskStatus(ProjectTaskStatus projectTaskStatus);
+        Task<Models.ProjectTaskStatus>updateProjectTaskStatus(ProjectTaskStatusDto projectTaskStatusDto);
+
+        Task<long> GetUserProjectRole(long userId, long projectId);
 
     }
 }

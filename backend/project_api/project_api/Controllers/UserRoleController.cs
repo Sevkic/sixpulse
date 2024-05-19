@@ -2,6 +2,7 @@
 using project_api.dto;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
+using project_api.Services;
 
 namespace project_api.Controllers
 {
@@ -30,6 +31,5 @@ namespace project_api.Controllers
         {
             return await _globalRolesService.GetAllProjectRoleTypes();
         }
-
     }
 }

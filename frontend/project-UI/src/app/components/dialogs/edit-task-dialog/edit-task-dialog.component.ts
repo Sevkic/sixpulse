@@ -33,6 +33,22 @@ export class EditTaskDialogComponent implements OnInit {
     this.update.deadline = this.data.endTime;
   }
 
+  public checkTitle()
+  {
+    if(this.update.name?.trim() == '')
+      return true;
+
+    return false;
+  }
+
+  public checkDate()
+  {
+    if(new Date(this.update.startline) > new Date(this.update.deadline))
+      return true;
+
+    return false;
+  }
+
   public editTask()
   {
     if(this.update?.name.trim() != "")
@@ -68,5 +84,14 @@ export class EditTaskDialogComponent implements OnInit {
     console.log(date);
     this.update.deadline = new Date(date);
     console.log(this.update.deadline);
+  }
+
+  checkFirstLetter()
+  {
+    const firstChar = this.update.name?.charAt(0);
+    if(this.update.name != '' && !firstChar?.match(/[A-Za-z]/))
+      return true;
+
+    return false;
   }
 }

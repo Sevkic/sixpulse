@@ -8,6 +8,7 @@ namespace project_api.dto
         public DateTime? StartDate { get; set; }
         public DateTime? EndDate { get; set; }
         public long? TaskStatusId { get; set; }
+        public long? projectId { get; set; }
         public PriorityEnum? TaskPriority { get; set; }
         public List<long>? Assignee {  get; set; }
 
