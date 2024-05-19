@@ -8,9 +8,9 @@ namespace project_api.dto
         public string Status { get; set; }
         public long StatusId { get; set; }
         public string name { get; set; }
-        public DateTime deadline { get; set; }
-        public string description { get; set; }
-        public DateTime startline { get; set; }
+        public DateTime? deadline { get; set; }
+        public string? description { get; set; }
+        public DateTime? startline { get; set; }
         public List<UserProfile> Leaders { get; set; }
     }
 

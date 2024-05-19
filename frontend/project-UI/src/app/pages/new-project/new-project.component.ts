@@ -27,12 +27,13 @@ export class NewProjectComponent implements OnInit{
     name: "",
     description: "",
     startline: new Date,
-    deadline: new Date
+    deadline: new Date,
+    statusId : 0
   }
 
   newProjectForm = new FormGroup({
     title: new FormControl('', [Validators.required]),
-    description: new FormControl(''),
+    description: new FormControl(),
     startDate: new FormControl(),
     endDate: new FormControl()
   });
@@ -106,10 +107,10 @@ export class NewProjectComponent implements OnInit{
   addProject()
   {
     this.alreadyExistsError = false;
-    this.addProjectRequest.name = this.newProjectForm.value.title ?? "";
-    this.addProjectRequest.description = this.newProjectForm.value.description ?? "";
-    this.addProjectRequest.startline = this.newProjectForm.value.startDate ?? "";
-    this.addProjectRequest.deadline = this.newProjectForm.value.endDate ?? "";
+    this.addProjectRequest.name = this.newProjectForm.value.title ?? null;
+    this.addProjectRequest.description = this.newProjectForm.value.description ?? null;
+    this.addProjectRequest.startline = this.newProjectForm.value.startDate ?? null;
+    this.addProjectRequest.deadline = this.newProjectForm.value.endDate ?? null
 
     console.log("ADD PROJECT REQUEST: ", this.addProjectRequest);
     this.loadingService.showLoader();

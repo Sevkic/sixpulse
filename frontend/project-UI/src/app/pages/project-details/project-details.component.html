@@ -121,15 +121,17 @@
                     </div>
                     <div id="div2">
                         <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">
+                            <span *ngIf="project?.startline == null">not set</span>
                             {{ formatSpecifiedDate(project?.startline) }}</p>
+                        </div>
                     </div>
-                </div>
-                <div class="col py-2" style="border-left: 1px solid rgb(172, 172, 172);">
-                    <div id="div1">
-                        <h6 class="fw-normal">End Date</h6>
-                    </div>
-                    <div id="div2">
-                        <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">
+                    <div class="col py-2" style="border-left: 1px solid rgb(172, 172, 172);">
+                        <div id="div1">
+                            <h6 class="fw-normal">End Date</h6>
+                        </div>
+                        <div id="div2">
+                            <p class="round-border my-0 d-flex justify-content-center" style="width: 100%;">
+                                <span *ngIf="project?.deadline == null">not set</span>
                             {{ formatSpecifiedDate(project?.deadline) }}</p>
                     </div>
                 </div>

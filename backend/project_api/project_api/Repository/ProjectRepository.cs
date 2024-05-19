@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using project_api.Data;
 using project_api.dto;
 using project_api.Interfaces.RepositoryInterface;
+using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
 using project_api.Models.DTOs;
 
@@ -12,12 +13,14 @@ namespace project_api.Repository
     {
 
         private readonly DataContext dataContext;
-        private readonly IMapper mapper; 
+        private readonly IMapper mapper;
+        private readonly IUserService userService;
 
-        public ProjectRepository(DataContext dataContext,IMapper mapper)
+        public ProjectRepository(DataContext dataContext,IMapper mapper,IUserService userService)
         {
             this.dataContext = dataContext;
             this.mapper = mapper;
+            this.userService = userService;
         }
 
         //PROJECT FUNCTIONS
@@ -34,7 +37,7 @@ namespace project_api.Repository
             var project = mapper.Map<Project>(projectDto);
 
             var statusId = projectDto.statusId;
-            if (statusId.HasValue)
+            if (statusId != 0)
             {
                 project.Status = await dataContext.ProjectStatus.FirstOrDefaultAsync(a => a.Id == statusId);
             }
@@ -53,8 +56,24 @@ namespace project_api.Repository
                 }
             }
 
+            var user = userService.GetUserDetails();
+     
+
             await dataContext.Project.AddAsync(project);
             await dataContext.SaveChangesAsync();
+
+            if (user != null)
+            {
+                var projectRole = new ProjectRole();
+                projectRole.RoleType = dataContext.ProjectRoleType.FirstOrDefault(prt => prt.Id == 2);
+                projectRole.user = dataContext.User.FirstOrDefault(u => u.Username == user.Username);
+                projectRole.deleted = false;
+                projectRole.project = dataContext.Project.FirstOrDefault(p => p.name == projectDto.name);
+                await dataContext.ProjectRole.AddAsync(projectRole);
+                await dataContext.SaveChangesAsync();
+
+            }
+
             return project;
         }
 
@@ -98,10 +117,10 @@ namespace project_api.Repository
                 projectsQuery = projectsQuery.Where(p => p.project.Status.Id == projectFilter.ProjectStatusId.Value);
             }
 
-            if (projectFilter.OwnerId.HasValue && projectFilter.OwnerId != 0)
-            {
-                projectsQuery = projectsQuery.Where(p => p.RoleType.Id == ownerRoleId && p.user.UserId == projectFilter.OwnerId.Value);
-            }
+            //if (projectFilter.OwnerId.HasValue && projectFilter.OwnerId != 0)
+            //{
+            //    projectsQuery = projectsQuery.Where(p => p.RoleType.Id == ownerRoleId && p.user.UserId == projectFilter.OwnerId.Value);
+            //}
 
             if (projectFilter.StartDate.HasValue)
             {
