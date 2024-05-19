@@ -27,8 +27,8 @@ export class TaskService {
     return this.http.put<ITaskStatusFull>(this.baseUrl + "/TaskStatus/update",taskStatus );
   }
 
-  getTaskById(id: number): Observable<TaskDto> {
-    return this.http.get<TaskDto>(this.baseUrl + "/Task/tasks/" + id)
+  getTaskById(id: number): Observable<any> {
+    return this.http.get<any>(this.baseUrl + "/Task/tasks/" + id)
   }
   addSubproject(subprojectData: any): Observable<any> {
     const token = this.authService.getAuthToken();

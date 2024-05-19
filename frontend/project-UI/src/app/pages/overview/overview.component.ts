@@ -248,6 +248,7 @@ loadChartData(tabName: string) {
 
 
   getAllProjectActivities(projectId: number): void {
+    console.log("Pozvanooo");
     this.projectService.getAllProjectActivities(projectId).subscribe(
       activities => {
         this.projectActivites = activities.map(activity => {
@@ -298,10 +299,11 @@ loadChartData(tabName: string) {
 
   goTo(activity: UserActivity) {
     if (activity.taskId != 0) {
-      const url = this.router.serializeUrl(this.router.createUrlTree(['/home/tasks/task', activity.taskId, 'details']));
+      const url = this.router.serializeUrl(this.router.createUrlTree(['/projects/project/' +activity.projectId + '/tasks/task/'+ activity.taskId+ '/details']));
       window.open(url, '_blank');
+      console.log(url);
     } else if (activity.projectId) {
-      const url = this.router.serializeUrl(this.router.createUrlTree(['/projects/project', activity.projectId, 'details']));
+      const url = this.router.serializeUrl(this.router.createUrlTree(['/projects/project/'+ activity.projectId +'/details']));
       window.open(url, '_blank');
     } else {
       console.error('Ni taskId ni projectId nisu definisani u aktivnosti.');

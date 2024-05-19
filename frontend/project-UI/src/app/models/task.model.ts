@@ -69,7 +69,7 @@ export interface TaskDto {
     responsibleId: number,
     dueTime: number,
     process: number
-    projectTitle : string
+    projectTitle : string,
 }
 
 export interface ITask {

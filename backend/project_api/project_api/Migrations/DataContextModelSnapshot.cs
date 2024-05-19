@@ -3,7 +3,6 @@ using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
-using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using project_api.Data;
 
@@ -12,11 +11,9 @@ using project_api.Data;
 namespace project_api.Migrations
 {
     [DbContext(typeof(DataContext))]
-    [Migration("20240513190441_updatedActivity1")]
-    partial class updatedActivity1
+    partial class DataContextModelSnapshot : ModelSnapshot
     {
-        /// <inheritdoc />
-        protected override void BuildTargetModel(ModelBuilder modelBuilder)
+        protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
@@ -316,12 +313,17 @@ namespace project_api.Migrations
                     b.Property<long>("ProjectId")
                         .HasColumnType("bigint");
 
+                    b.Property<long>("TaskStatusId")
+                        .HasColumnType("bigint");
+
                     b.Property<bool>("deleted")
                         .HasColumnType("tinyint(1)");
 
                     b.HasKey("ProjectTaskStatusId");
 
                     b.HasIndex("ProjectId");
+
+                    b.HasIndex("TaskStatusId");
 
                     b.ToTable("ProjectTaskStatus");
                 });
@@ -360,7 +362,7 @@ namespace project_api.Migrations
                     b.Property<DateTime>("StartTime")
                         .HasColumnType("datetime(6)");
 
-                    b.Property<long>("StatusId")
+                    b.Property<long>("StatusProjectTaskStatusId")
                         .HasColumnType("bigint");
 
                     b.Property<bool>("deleted")
@@ -370,7 +372,7 @@ namespace project_api.Migrations
 
                     b.HasIndex("ProjectId");
 
-                    b.HasIndex("StatusId");
+                    b.HasIndex("StatusProjectTaskStatusId");
 
                     b.ToTable("Tasks");
                 });
@@ -392,6 +394,9 @@ namespace project_api.Migrations
                         .HasColumnType("longtext");
 
                     b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("isDefault")
                         .HasColumnType("tinyint(1)");
 
                     b.HasKey("Id");
@@ -500,26 +505,25 @@ namespace project_api.Migrations
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime(6)");
 
-                    b.Property<long>("TaskId")
-                        .HasColumnType("bigint");
-
                     b.Property<string>("Text")
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
+
                     b.Property<long>("UserId")
                         .HasColumnType("bigint");
 
-                    b.Property<long>("projectIdId")
+                    b.Property<long>("projectId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("taskId")
                         .HasColumnType("bigint");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("TaskId");
-
                     b.HasIndex("UserId");
-
-                    b.HasIndex("projectIdId");
 
                     b.ToTable("UsersActivity");
                 });
@@ -665,13 +669,19 @@ namespace project_api.Migrations
 
             modelBuilder.Entity("project_api.Models.ProjectTaskStatus", b =>
                 {
-                    b.HasOne("project_api.Models.Project", "Project")
+                    b.HasOne("project_api.Models.Project", null)
                         .WithMany("ProjectTaskStatuses")
                         .HasForeignKey("ProjectId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Project");
+                    b.HasOne("project_api.Models.TaskStatus", "TaskStatus")
+                        .WithMany()
+                        .HasForeignKey("TaskStatusId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("TaskStatus");
                 });
 
             modelBuilder.Entity("project_api.Models.Task", b =>
@@ -682,9 +692,9 @@ namespace project_api.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("project_api.Models.TaskStatus", "Status")
+                    b.HasOne("project_api.Models.ProjectTaskStatus", "Status")
                         .WithMany()
-                        .HasForeignKey("StatusId")
+                        .HasForeignKey("StatusProjectTaskStatusId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -732,29 +742,13 @@ namespace project_api.Migrations
 
             modelBuilder.Entity("project_api.Models.userEntity.UserActivity", b =>
                 {
-                    b.HasOne("project_api.Models.Task", "taskId")
-                        .WithMany()
-                        .HasForeignKey("TaskId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.HasOne("project_api.Models.User", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("project_api.Models.Project", "projectId")
-                        .WithMany()
-                        .HasForeignKey("projectIdId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.Navigation("User");
-
-                    b.Navigation("projectId");
-
-                    b.Navigation("taskId");
                 });
 
             modelBuilder.Entity("project_api.Models.Project", b =>

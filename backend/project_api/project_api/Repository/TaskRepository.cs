@@ -63,6 +63,7 @@ namespace project_api.Repository
                 .Where(a => a.deleted == false)
                 .Include(a => a.Status)
                 .Include(a => a.Project)
+                .Include(a => a.Project.parent)
                 .FirstOrDefaultAsync(a => a.TaskId == Id);
         }
 

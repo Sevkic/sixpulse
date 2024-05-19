@@ -16,6 +16,7 @@ import { LandingComponent } from './pages/landing/landing.component';
 import { NotFoundComponent } from './pages/not-found/not-found.component';
 import { GlobalRole, ProjectRole } from './models/enums';
 import { NewProjectComponent } from './pages/new-project/new-project.component';
+import { OverviewComponent } from './pages/overview/overview.component';
 
 const routes: Routes = [
   {
@@ -89,9 +90,14 @@ const routes: Routes = [
     data: { projectPermissions: [ProjectRole.BASIC_USER, ProjectRole.PROJECT_MANAGER] }
   },
   {
+    path: "overview",
+    component: OverviewComponent
+  },
+  {
     path: '**',
     component: NotFoundComponent,
-  }
+  },
+  
 ];
 
 @NgModule({
