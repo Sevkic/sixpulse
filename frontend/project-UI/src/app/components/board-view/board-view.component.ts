@@ -12,7 +12,7 @@ import { GlobalRole, ProjectRole } from '../../models/enums';
 import { AuthService } from '../../services/auth.service';
 
 export interface taskStatus{
-  id: number,
+  projectTaskStatusId: number,
   name: string,
   tasks: Task[]
 }
@@ -47,7 +47,7 @@ export class BoardViewComponent implements OnInit{
 
   ngOnInit(){
     this.projectId = Number(this.route.snapshot.paramMap.get('id'));
-  
+
 
     this.filterService.getFilters().subscribe((filter: TaskFilter | null) => {
       this.filters = filter as TaskFilter;
@@ -62,12 +62,12 @@ export class BoardViewComponent implements OnInit{
         }
     });
   }
-            
+
   fetchTasks()
   {
     this.statusService.getAllStatuses().subscribe(nizStatusa => {this.statusi = nizStatusa
       this.statusi.forEach(s => {
-        this.statusService.getTasksArrayByStatus(this.projectId,s.id,this.filters).subscribe(niz => s.tasks = niz);
+        this.statusService.getTasksArrayByStatus(this.projectId,s.projectTaskStatusId,this.filters).subscribe(niz => s.tasks = niz);
       });
     });
   }
@@ -84,7 +84,7 @@ export class BoardViewComponent implements OnInit{
     if(task.parentProjectId != undefined)
     {
       this.projectService.getProjectById(task.parentProjectId).subscribe(val => this.ParentProject = val);
-      return this.ParentProject.name; 
+      return this.ParentProject.name;
     }
     else return 'No parent subproject!';
   }
@@ -95,7 +95,7 @@ export class BoardViewComponent implements OnInit{
 
   getProfilePic(id:number)
   {
-    //treba pozvati endpoint za uzimanje attachmenta 
+    //treba pozvati endpoint za uzimanje attachmenta
   }
 
 
@@ -106,7 +106,7 @@ export class BoardViewComponent implements OnInit{
       remove(task,s.tasks)
     });
     status.tasks.push(task);
-    this.changeStatus(task.taskId,status.id);
+    this.changeStatus(task.taskId,status.projectTaskStatusId);
     //console.log(`pomeren task ${task.taskName} u listu ${status}`)
   }
 
