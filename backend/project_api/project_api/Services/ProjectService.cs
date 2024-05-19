@@ -116,6 +116,7 @@ namespace project_api.Services
             string projectTitle = GetByIdAsync(Id).Result.name;
             userActivity.Text = userActivity.User.Username + " updated status of project  " + projectTitle;
             userActivity.CreatedDate = DateTime.Now;
+            userActivity.projectId = Id;
             userActivityService.SaveUserActivity(userActivity);
             return await projectRepository.UpdateProjectStatusById(Id, statusId);
         }

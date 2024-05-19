@@ -25,6 +25,7 @@ namespace project_api.Controllers
         }
 
         [HttpGet]
+        [Route("getUserActivities")]
         public async Task<IActionResult> GetUserActivities(string username)
         {
             User user = _userService.getUserByUsername(username);
@@ -37,6 +38,28 @@ namespace project_api.Controllers
             }
 
             var activitiesDTO = mapper.Map<UserActivityDTO>(activities);
+
+            return Ok(activitiesDTO);
+        }
+
+        [HttpGet]
+        [Route("getAllActivitiesOnProject")]
+        public async Task<IActionResult> GetAllActivitiesOnProject(long projectId)
+        {
+            var activities = await _userActivityService.GetAllActivitiesOnProject(projectId);
+
+            if (activities == null)
+            {
+                return NotFound();
+            }
+    
+            var activitiesDTO = new List<UserActivityDTO>();
+
+            foreach (var activity in activities)
+            {
+                var activityDTO = mapper.Map<UserActivityDTO>(activity);
+                activitiesDTO.Add(activityDTO);
+            }
 
             return Ok(activitiesDTO);
         }

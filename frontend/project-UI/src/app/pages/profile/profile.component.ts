@@ -54,7 +54,7 @@ export class ProfileComponent implements OnInit {
 
   getProfileImage() {
     return this.tempProfileImage || (this.user?.attachment?.attachmentId ?
-      `https://localhost:44365/api/attachment/${this.user.attachment.attachmentId}` :
+      `http://localhost:5002/api/attachment/${this.user.attachment.attachmentId}` :
       'assets/images/profilepic.png');
   }
   onProfileImageClick() {

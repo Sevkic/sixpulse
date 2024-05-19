@@ -22,5 +22,10 @@ namespace project_api.Services
         {
             _userActivityRepository.SaveUserActivity(userActivity);
         }
+
+        public async Task<List<UserActivity>> GetAllActivitiesOnProject(long projectId)
+        {
+           return await _userActivityRepository.GetAllActivitiesOnProject(projectId);
+        }
     }
 }

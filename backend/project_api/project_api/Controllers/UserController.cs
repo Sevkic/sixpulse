@@ -116,14 +116,30 @@ namespace project_api.Controllers
         }
 
         [HttpPost]
-        [Route("user/upload")]
+        [Route("user/upload")] 
         public void uploadUserFile(IFormFile file)
         {
-            long id = userService.getUserByUsername(userService.GetUserDetails().Username).UserId;
-            String path = "..\\..\\..\\..\\Files\\User\\" + id;
+            long userId = userService.getUserByUsername(userService.GetUserDetails().Username).UserId;
+    
+            string fileName = $"{userId}_profile.jpg";
 
-            fileService.SaveFile(file, path, id, Models.EntityAttachmentType.User);
+            string directoryPath = "../../../frontend/Images/";
+    
+            string filePath = Path.Combine(directoryPath);
+
+            this.userService.setUserProfilePicture(filePath+file.FileName);
+            
+            fileService.SaveFile(file, filePath, userId, Models.EntityAttachmentType.User);
         }
+        
+        [HttpGet]
+        [Route("user/getImage")]
+        public IActionResult getImage(string url)
+        {
+            return this.userService.getImage(url);
+        }
+
+
 
         [HttpPut]
         [Route("delete")]

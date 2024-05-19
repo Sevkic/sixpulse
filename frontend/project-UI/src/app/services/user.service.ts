@@ -7,7 +7,7 @@ import { Observable, last } from 'rxjs';
   providedIn: 'root'
 })
 export class UserService {
-  baseUrl = "https://localhost:44365/api";
+  baseUrl = "http://localhost:5002/api";
   urlLogin = "https://localhost:7276/Auth/login";
   urlRegister = "https://localhost:7276/Auth/register";
   protected user? : User;
@@ -26,7 +26,7 @@ export class UserService {
     this.http.post(this.urlRegister, {"firstName": firstName, "lastName": lastName, "username": username, "password": password, "email": email, "roleId": 1}).subscribe((result)=>{console.log(result)})
   }
 
-  // https://localhost:44365/api/User/getAllUsers?filterQuery=asd&PageNumber=1&pageSize=1000
+  // http://localhost:5002/api/User/getAllUsers?filterQuery=asd&PageNumber=1&pageSize=1000
   getAllUsers(filterQuery: string = '', pageNumber: number = 1, pageSize: number = 1000): Observable<any> {
     let params = new HttpParams();
     params = params.append('filterQuery', filterQuery);
@@ -36,32 +36,32 @@ export class UserService {
     return this.http.get<any>(`${this.baseUrl}/User/getAllUsers`, { params: params });
   }
 
-  // https://localhost:44365/api/User/NumberOfUsers
+  // http://localhost:5002/api/User/NumberOfUsers
   getNumberOfUsers(): Observable<any> {
 
     return this.http.get<any>(`${this.baseUrl}/User/NumberOfUsers`);
   }
 
 
-  // https://localhost:44365/api/User/ProjectManagers
+  // http://localhost:5002/api/User/ProjectManagers
   getAllManagers() : Observable<any>
   {
     return this.http.get<any>(this.baseUrl + "/User/ProjectManagers");
   }
 
-  // https://localhost:44365/api/UserRole/globalRoles
+  // http://localhost:5002/api/UserRole/globalRoles
   GetAllGlobalRoles() : Observable<GlobalRole[]>
   {
     return this.http.get<GlobalRole[]>(this.baseUrl + "/UserRole/globalRoles");
   }
 
-  // https://localhost:44365/api/UserRole/globarRoleTypes
+  // http://localhost:5002/api/UserRole/globarRoleTypes
   GetAllProjectRoles() : Observable<ProjectRole[]>
   {
     return this.http.get<ProjectRole[]>(this.baseUrl + "/UserRole/globarRoleTypes");
   }
 
-  // https://localhost:44365/Auth/register
+  // http://localhost:5002/Auth/register
   registerNewUser(firstName : string,lastName : string, username : string, password : string, email :string,roleId : number) : Observable<any>
   {
     console.log(firstName)
@@ -80,7 +80,7 @@ export class UserService {
       roleId : roleId
     }
 
-    return this.http.post<any>("https://localhost:44365/Auth/register",body);
+    return this.http.post<any>("http://localhost:5002/Auth/register",body);
   }
 
 }

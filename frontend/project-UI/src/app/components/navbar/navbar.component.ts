@@ -59,7 +59,7 @@ export class NavbarComponent implements OnInit {
         this.currentUser = userData;
 
         this.hubConnection = new HubConnectionBuilder()
-        .withUrl('https://localhost:44365/notification', { accessTokenFactory: () => userData.username })
+        .withUrl('http://localhost:5002/notification', { accessTokenFactory: () => userData.username })
         .build();
 
         this.hubConnection.start()

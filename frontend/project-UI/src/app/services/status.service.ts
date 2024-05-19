@@ -10,7 +10,7 @@ import { TaskFilter } from './filter-service.service';
 })
 export class StatusService {
 
-  private baseUrl = "https://localhost:44365/api"
+  private baseUrl = "http://localhost:5002/api"
 
 
   constructor(private http: HttpClient) { }

@@ -43,6 +43,7 @@
                 </button>
                 <button mat-button routerLink="/projects" class="text-white" *ngIf="userRole == roleEnum.BASIC_USER || userRole == roleEnum.PROJECT_MANAGER">Projects</button>
                 <button mat-button routerLink="/people" class="text-white" *ngIf="userRole == roleEnum.ADMIN">People</button>
+                <button mat-button routerLink="/overview" class="text-white">Overview</button>
                 <div style="margin-left: auto;">
                     <button mat-button extended class="text-white justify-content-center align-items-center"
                         (click)="op.toggle($event)">

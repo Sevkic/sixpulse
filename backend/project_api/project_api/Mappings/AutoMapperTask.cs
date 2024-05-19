@@ -19,6 +19,7 @@ namespace project_api.Mappings
                 .ForMember(dest => dest.DueTime, opt => opt.Ignore())
                 .ForMember(dest => dest.process, opt => opt.Ignore());
 
+
             CreateMap<TaskDto, Models.Task>()
                 .ForMember(dest => dest.Project, opt => opt.MapFrom(src => new Project { Id = src.ProjectId }))
                 .ForMember(dest => dest.Status, opt => opt.MapFrom(src => new Models.TaskStatus { Id = src.StatusId, Name = src.Name }))

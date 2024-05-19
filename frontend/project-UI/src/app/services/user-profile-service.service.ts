@@ -8,7 +8,7 @@ import { AuthService } from './auth.service';
   providedIn: 'root'
 })
 export class UserService {
-  baseUrl = 'https://localhost:44365/api/User';
+  baseUrl = 'http://localhost:5002/api/User';
 
   constructor(
     private http: HttpClient,
@@ -74,4 +74,9 @@ export class UserService {
     const uploadUrl = `${this.baseUrl}/user/upload`;
     return this.http.post(uploadUrl, formData, { headers });
   }
+
+  getImage(url : string) : Observable<Blob> {
+    return  this.http.get<Blob>(this.baseUrl + "/user/getImage?url="+ url,{ responseType : 'blob' as 'json'} );
+  }
+
 }

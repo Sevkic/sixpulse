@@ -1,5 +1,5 @@
 /* MODULES */
-import { NgModule } from '@angular/core';
+import { Input, NgModule } from '@angular/core';
 import { BrowserModule, provideClientHydration } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { MaterialModule } from './material/material.module'; //<-- ovde importovati module iz Angular Material biblioteke
@@ -8,6 +8,7 @@ import { faClock } from '@fortawesome/free-solid-svg-icons';
 import { NgxFileDropModule } from 'ngx-file-drop';
 import { DraggableModule } from './directives/draggable/draggable.module';
 import { OverlayModule } from '@angular/cdk/overlay';
+import { ChartModule } from 'angular-highcharts';
 
 /* COMPONENTS */
 import { AppComponent } from './app.component';
@@ -37,7 +38,7 @@ import { TaskDetailsComponent } from './pages/task-details/task-details.componen
 import { LoaderComponent } from './components/loader/loader.component';
 import { BrowserAnimationsModule, provideAnimations } from '@angular/platform-browser/animations';
 import { ToastrModule, provideToastr } from 'ngx-toastr';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DatePipe } from '@angular/common';
 import { NewTodoDialogComponent } from './components/dialogs/new-todo-dialog/new-todo-dialog.component';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { AddMemberToTaskDialogComponent } from './components/dialogs/add-member-to-task-dialog/add-member-to-task-dialog.component';
@@ -62,12 +63,17 @@ import { DropdownModule } from 'primeng/dropdown';
 import { InviteMemberDialogComponent } from './components/invite-member-dialog/invite-member-dialog.component';
 import { NewProjectComponent } from './pages/new-project/new-project.component';
 import { PaginatorModule } from 'primeng/paginator';
-import { TaskAddedDialogComponent } from './components/task-added-dialog/task-added-dialog.component'; 
+import { TaskAddedDialogComponent } from './components/task-added-dialog/task-added-dialog.component';
 
 import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { ButtonModule } from 'primeng/button';
 import { ListboxModule } from 'primeng/listbox';
 import { TabViewModule } from 'primeng/tabview';
+
+import { OverviewComponent } from './pages/overview/overview.component';
+import { ChartComponent } from './components/chart/chart.component';
+import { MatIconModule } from '@angular/material/icon';
+import { MatChipsModule } from '@angular/material/chips';
 import { AddLinkTimelineDialogComponent } from './components/dialogs/add-link-timeline-dialog/add-link-timeline-dialog.component';
 import { DialogModule } from 'primeng/dialog';
 import { ColorPickerModule } from 'primeng/colorpicker';
@@ -114,6 +120,8 @@ import { NotFoundComponent } from './pages/not-found/not-found.component';
     AddLinkTimelineDialogComponent,
     EditProjectTaskStatusDialogComponent,
     ConfirmDeleteDialogComponent,
+    OverviewComponent,
+    ChartComponent,
     UserActivityBoxComponent,
     NotFoundComponent
   ],
@@ -138,6 +146,7 @@ import { NotFoundComponent } from './pages/not-found/not-found.component';
     FormsModule,
     AccordionModule,
     TableModule,
+    ChartModule,
     PaginatorModule,
     DropdownModule,
     PaginatorModule,
@@ -146,6 +155,8 @@ import { NotFoundComponent } from './pages/not-found/not-found.component';
     ButtonModule,
     ListboxModule,
     TabViewModule,
+    MatIconModule,
+    MatChipsModule,
     DialogModule,
     ColorPickerModule,
   ],
