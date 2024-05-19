@@ -8,7 +8,7 @@ import { AuthService } from './auth.service';
   providedIn: 'root'
 })
 export class UserService {
-  baseUrl = 'http://localhost:5002/api/User';
+  baseUrl = 'https://localhost:44365/api/User';
 
   constructor(
     private http: HttpClient,
@@ -20,7 +20,7 @@ export class UserService {
     if (!token) {
       return throwError(() => new Error("Token nije dostupan."));
     }
-  
+
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${token}`
     });

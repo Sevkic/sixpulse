@@ -29,7 +29,7 @@ namespace project_api.Interfaces.ServiceInterface
         public Task<bool> UpdateResponsible(long taskId, long userId);
 
 
-        Task<List<Models.TaskStatus>> GetAllTaskStatuses();
+        Task<List<ProjectTaskStatus>> GetAllTaskStatuses();
         Task<bool> AddTaskStatus(string status);
         Task<bool> SetTaskStatus(long activityId, long statusId);
         Task<bool> DeleteTaskStatus(long statusId);

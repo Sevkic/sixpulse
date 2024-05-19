@@ -1,6 +1,7 @@
 import { Component, Inject } from '@angular/core';
-import { ITaskStatusFull } from '../../../models/task.model';
+import {ITaskStatus, ITaskStatusFull} from '../../../models/task.model';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import {TaskService} from "../../../services/task.service";
 
 @Component({
   selector: 'app-edit-project-task-status-dialog',
@@ -9,19 +10,22 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 })
 export class EditProjectTaskStatusDialogComponent {
 
-  taskStatus: ITaskStatusFull = 
+  taskStatus: ITaskStatusFull =
     {
-      projectTaskStatusId: 0, 
+      projectTaskStatusId: 0,
       projectId: 0,
       name: "",
       color: "",
-      deleted: false
+      deleted: false,
+      taskStatusName: "",
+      taskColor: ""
     };
 
   constructor(
     public dialogRef: MatDialogRef<ITaskStatusFull>,
+    public taskStatusService: TaskService,
     @Inject(MAT_DIALOG_DATA) public data: any
-  ) { 
+  ) {
     this.taskStatus.projectTaskStatusId = data.projectTaskStatusId;
     this.taskStatus.color = data.color;
     this.taskStatus.deleted = data.deleted;
@@ -29,9 +33,13 @@ export class EditProjectTaskStatusDialogComponent {
     this.taskStatus.projectId = data.projectId;
   }
 
-  editStatus()
-  {
-
+  editStatus() {
+    this.taskStatus.taskStatusName = this.taskStatus.name;
+    this.taskStatus.taskColor = this.taskStatus.color;
+    this.taskStatusService.editTaskStatus(this.taskStatus).subscribe(
+      (status) => this.dialogRef.close(status),
+      (error) => console.error('Error updating task status:', error)
+    );
   }
 
   pickColor(color: string)

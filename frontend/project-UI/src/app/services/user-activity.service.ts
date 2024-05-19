@@ -17,7 +17,7 @@ export interface Notification {
   providedIn: 'root',
 })
 export class UserActivityService {
-  private apiUrl = 'http://localhost:5002/api/Notification/User/';
+  private apiUrl = 'https://localhost:44365/api/Notification/User/';
 
   constructor(private http: HttpClient) {}
 

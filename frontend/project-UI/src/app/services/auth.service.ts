@@ -23,7 +23,7 @@ export class AuthService {
     private http: HttpClient
   ) {
     const token = this.getAuthToken();
-    if (token) 
+    if (token)
     {
       this.isLoggedInSubject.next(true);
       const currentUser = this.decodeToken(token);
@@ -35,8 +35,8 @@ export class AuthService {
           this.setGlobalRole(); //ovo mislim da nije ni potrebno
         }
       }
-    } 
-    else 
+    }
+    else
     {
       this.isLoggedInSubject.next(false);
     }
@@ -61,7 +61,7 @@ export class AuthService {
       const currentUser = this.decodeToken(token);
       if (currentUser) {
         this.currentUserSubject.next(currentUser);
-        
+
         this.setGlobalRole();
       }
     }
@@ -126,14 +126,14 @@ export class AuthService {
     }
   }
 
-  private setGlobalRole(): Observable<any> 
+  private setGlobalRole(): Observable<any>
   {
     const token = this.getAuthToken();
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${token}`
     });
 
-    return this.http.get('http://localhost:5002/api/User/getCurrentUserGlobalRole', { headers }).pipe(
+    return this.http.get('https://localhost:44365/api/User/getCurrentUserGlobalRole', { headers }).pipe(
       switchMap(response => {
         console.log('GLOBAL ROLE: ', response)
         this.userRole = Number.parseInt(response.toString());
@@ -151,20 +151,20 @@ export class AuthService {
         {
           console.log("BASIC_USER");
         }
-        
+
         return of(this.userRole);
       })
     );
   }
 
-  getProjectRole(projectId: Number): Observable<any> 
-  {  
+  getProjectRole(projectId: Number): Observable<any>
+  {
     const token = this.getAuthToken();
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${token}`
     });
 
-    return this.http.get('http://localhost:5002/api/Project/getCurrentUserProjectRole/' + projectId, { headers }).pipe(
+    return this.http.get('https://localhost:44365/api/Project/getCurrentUserProjectRole/' + projectId, { headers }).pipe(
       switchMap(response => {
         // Process the response here
         console.log('PROJECT ROLE: ', response)

@@ -99,7 +99,7 @@ namespace project_api.Controllers
                     Points = task.Points,
                     Name = task.Name,
                     ProjectId = task.Project != null ? task.Project.Id : 0,
-                    StatusId = task.Status != null ? task.Status.Id : 0,
+                    StatusId = task.Status != null ? task.Status.ProjectTaskStatusId : 0,
                     Description = task.Description,
                     ResponsibleId = task.ResponsibleUserId ?? 0,
                     ProjectTitle = task.Project.name

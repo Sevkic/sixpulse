@@ -114,7 +114,7 @@ namespace project_api.Services
         }
 
 
-        public async Task<List<Models.TaskStatus>> GetAllTaskStatuses()
+        public async Task<List<ProjectTaskStatus>> GetAllTaskStatuses()
         {
             return await _taskRepository.GetAllTaskStatuses();
         }
