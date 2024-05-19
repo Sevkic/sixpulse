@@ -13,6 +13,13 @@ namespace project_api.Repository
         {
             _context = context;
         }
+        
+        public async void setUserProfilePicture(User user,string url)
+        {
+            _context.User.FirstOrDefault(u => u.UserId == user.UserId && u.deleted == false).ProfilePhotoPath = url;
+            await _context.SaveChangesAsync();
+        }
+
         public async Task<User> Get(string username, string password)
         {
             return await _context.User

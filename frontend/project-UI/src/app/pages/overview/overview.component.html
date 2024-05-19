@@ -1,0 +1,71 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+<app-navbar></app-navbar>
+<div class="container">
+  <a href="">Projects</a>
+  <div class="header d-flex justify-content-between align-items-center">
+    <div class="float-start">
+      <h3 class="fw-light">Project Overview</h3>
+    </div>
+  </div>
+  <hr>
+  <div class="row">
+    <div class="col-md-2">
+      <div class="card" style="width: 100%;">
+        <div class="card-body">
+          <h5 class="card-title">My Projects</h5>
+          <ul id="project-list">
+            <li *ngFor="let project of projects" (click)="loadProjectData(project.id)">
+              <div class="project-item"  [ngClass]="{ 'projectSelected': selectedProject == project.id }">
+                {{ (project.name.length > 13) ? (project.name | slice:0:13) + '...': project.name.split(' ')[0] }}
+              </div>
+              <hr>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-8">
+      <h2 id="title">PROJECT INSIGHTS</h2>
+      <nav>
+        <ul class="list-group" id="navList">
+          <li class="list-group-item" [ngClass]="{ 'active': selectedTab === 'PROJECT PROGRESS' }" (click)="selectTab('PROJECT PROGRESS')">PROJECT PROGRESS</li>
+          <li class="list-group-item" [ngClass]="{ 'active': selectedTab === 'TASK STATUS' }" (click)="selectTab('TASK STATUS')">TASK STATUS</li>
+          <li class="list-group-item" [ngClass]="{ 'active': selectedTab === 'TASK PRIORITY' }" (click)="selectTab('TASK PRIORITY')">TASK PRIORITY</li>
+          <li class="list-group-item" [ngClass]="{ 'active': selectedTab === 'USER TASK LOAD' }" (click)="selectTab('USER TASK LOAD')">USER TASK LOAD</li>
+          <li class="list-group-item" [ngClass]="{ 'active': selectedTab === 'DEAD LINES' }" (click)="selectTab('DEAD LINES')">DEAD LINES</li>
+        </ul>
+      </nav>
+      <app-chart
+      [chartData]="chartData"
+      [chartTitle]="chartTitle"
+      [chartType]="chartType"
+      [chartX]="chartX"
+      [chartY]="chartY">
+    </app-chart>
+    </div>
+
+    <div class="col-md-2">
+      <div class="card" style="width: 100%;">
+        <div class="card-body" id="recent-act">
+          <h5 class="card-title" id="recent-act-title">Recent Activity</h5>
+          <ul class="recent-activity-list">
+            <li class="activity-item" *ngFor="let activity of projectActivites">
+              <div class="activity" (click)="goTo(activity)" >
+                <img src="{{ activity.profilePictureUrl }}" alt="User Image" class="user-image">
+                <div class="activity-details">
+                  <p>{{ activity.text }}</p>
+                  <div>{{ formatDate(activity.date) }}</div>
+                </div>
+                <div class="activity-icons">
+                  <i class="fas" [ngClass]="getActivityIcon(activity.activityType)"></i>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

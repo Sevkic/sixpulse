@@ -31,9 +31,9 @@ namespace project_api.Repository
             return _dataContext.Tasks.Where(t => t.TaskId == taskId).First();
         }
 
-        public Models.TaskStatus GetTaskStatusById(long id)
+        public ProjectTaskStatus GetTaskStatusById(long id)
         {
-            return _dataContext.TaskStatus.Where(ts => ts.Id == id).First();
+            return _dataContext.ProjectTaskStatus.Where(ts => ts.ProjectTaskStatusId == id).First();
         }
 
         // TASK FUNCTIONS
@@ -63,6 +63,7 @@ namespace project_api.Repository
                 .Where(a => a.deleted == false)
                 .Include(a => a.Status)
                 .Include(a => a.Project)
+                .Include(a => a.Project.parent)
                 .FirstOrDefaultAsync(a => a.TaskId == Id);
         }
 
@@ -271,7 +272,7 @@ namespace project_api.Repository
 
                 if (filter.TaskStatusId.HasValue)
                 {
-                    tasksQuery = tasksQuery.Where(t => t.Status.Id == filter.TaskStatusId);
+                    tasksQuery = tasksQuery.Where(t => t.Status.ProjectTaskStatusId == filter.TaskStatusId);
                 }
 
 
@@ -293,9 +294,9 @@ namespace project_api.Repository
         }
 
 
-        public async Task<List<Models.TaskStatus>> GetAllTaskStatuses()
+        public async Task<List<ProjectTaskStatus>> GetAllTaskStatuses()
         {
-            return await _dataContext.TaskStatus.Where(t => t.deleted == false).ToListAsync();
+            return await _dataContext.ProjectTaskStatus.Where(t => t.deleted == false).ToListAsync();
         }
 
         public async Task<bool> AddTaskStatus(string status)
@@ -319,7 +320,7 @@ namespace project_api.Repository
             if (activity == null)
                 return false;
 
-            var status = await _dataContext.TaskStatus.FindAsync(statusId);
+            var status = await _dataContext.ProjectTaskStatus.FindAsync(statusId);
             if (status == null)
                 return false;
 
@@ -415,7 +416,7 @@ namespace project_api.Repository
                     throw new ArgumentException($"Project with '{taskDto.ProjectId}' project id not found.");
                 }
 
-                var status = await _dataContext.TaskStatus.FirstOrDefaultAsync(t => t.Id == taskDto.StatusId);
+                var status = await _dataContext.ProjectTaskStatus.FirstOrDefaultAsync(t => t.ProjectTaskStatusId == taskDto.StatusId);
                 if (status == null)
                 {
                     throw new ArgumentException($"Task status with '{taskDto.StatusId}' status id not found.");
@@ -636,7 +637,7 @@ namespace project_api.Repository
 
             if (taskFilters.statusId.HasValue && taskFilters.statusId != 0)
             {
-                tasksQuery = tasksQuery.Where(p => p.Status.Id >= taskFilters.statusId);
+                tasksQuery = tasksQuery.Where(p => p.Status.ProjectTaskStatusId >= taskFilters.statusId);
             }
 
             if (taskFilters.startTime.HasValue)
@@ -751,7 +752,7 @@ namespace project_api.Repository
             var tasks = await _dataContext.Tasks
                 .Include(t => t.Status)
                 .Include(t => t.Project)
-                .Where(t => t.Status.Id == taskStatusId && t.Project.Id == projectId && t.deleted == false)
+                .Where(t => t.Status.ProjectTaskStatusId == taskStatusId && t.Project.Id == projectId && t.deleted == false)
                 .ToListAsync();
 
 
@@ -777,7 +778,7 @@ namespace project_api.Repository
 
             if (filter.TaskStatusId.HasValue && filter.TaskStatusId != 0)
             {
-                tasks = tasks.Where(p => p.Status.Id >= filter.TaskStatusId).ToList();
+                tasks = tasks.Where(p => p.Status.ProjectTaskStatusId >= filter.TaskStatusId).ToList();
             }
 
             if (filter.StartDate.HasValue)

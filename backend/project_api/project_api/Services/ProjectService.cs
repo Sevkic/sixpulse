@@ -116,6 +116,7 @@ namespace project_api.Services
             string projectTitle = GetByIdAsync(Id).Result.name;
             userActivity.Text = userActivity.User.Username + " updated status of project  " + projectTitle;
             userActivity.CreatedDate = DateTime.Now;
+            userActivity.projectId = Id;
             userActivityService.SaveUserActivity(userActivity);
             return await projectRepository.UpdateProjectStatusById(Id, statusId);
         }
@@ -161,9 +162,9 @@ namespace project_api.Services
             return await globalRolesService.GetAllGlobalRoles();
         }
 
-        public async Task<ProjectTaskStatus> updateProjectTaskStatus(ProjectTaskStatus projectTaskStatus)
+        public async Task<ProjectTaskStatus> updateProjectTaskStatus(ProjectTaskStatusDto projectTaskStatusDto)
         {
-            return await projectRepository.updateProjectTaskStatus(projectTaskStatus);
+            return await projectRepository.updateProjectTaskStatus(projectTaskStatusDto);
         }
 
         public async Task<long> GetCurrentUserProjectRole(long projectId)

@@ -11,13 +11,14 @@ namespace project_api.Mappings
         {
             CreateMap<Models.Task, TaskDto>()
                 .ForMember(dest => dest.ProjectId, opt => opt.MapFrom(src => src.Project.Id))
-                .ForMember(dest => dest.StatusId, opt => opt.MapFrom(src => src.Status.Id))
+                .ForMember(dest => dest.StatusId, opt => opt.MapFrom(src => src.Status.ProjectTaskStatusId))
                 .ForMember(dest => dest.ProjectTitle, opt => opt.MapFrom(src => src.Project.name))
                 .ForMember(dest => dest.StatusName, opt => opt.MapFrom(src => src.Status.Name))
                 .ForMember(dest => dest.Priority, opt => opt.MapFrom(src => (PriorityEnum)src.Priority))
                 .ForMember(dest => dest.ResponsibleId, opt => opt.MapFrom(src => src.ResponsibleUserId))
                 .ForMember(dest => dest.DueTime, opt => opt.Ignore())
                 .ForMember(dest => dest.process, opt => opt.Ignore());
+
 
             CreateMap<TaskDto, Models.Task>()
                 .ForMember(dest => dest.Project, opt => opt.MapFrom(src => new Project { Id = src.ProjectId }))

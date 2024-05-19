@@ -21,6 +21,7 @@ namespace project_api.Models.DTOs
         public int DueTime { get; set; }
         public int process { get; set; }
 
-        public Project? ParentProject { get; set; }
+        public long? ParentProjectId { get; set; }
+        public string? parentProjectName { get; set; }
     }
 }
