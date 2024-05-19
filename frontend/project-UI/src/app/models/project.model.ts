@@ -54,6 +54,7 @@ export interface IAddProject
     startline: any,
     deadline: any,
     statusId: number
+    parentId: number;
 }
 
 export interface InvitedMember {

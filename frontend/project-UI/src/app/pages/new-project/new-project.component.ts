@@ -28,7 +28,8 @@ export class NewProjectComponent implements OnInit{
     description: "",
     startline: new Date,
     deadline: new Date,
-    statusId : 0
+    statusId : 0,
+    parentId : 0
   }
 
   newProjectForm = new FormGroup({
