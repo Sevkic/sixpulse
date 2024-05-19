@@ -367,7 +367,7 @@ export class TaskDetailsComponent implements OnInit{
   openAddMemberToTaskDialog(): void {
     let possible_members: TaskMember[] = [];
     if (this.task !== undefined) {
-      this.projectService.getAllMembersForProject(this.task.projectId).subscribe({
+      this.projectService.getAllMembersForProject(this.mainProject.id).subscribe({
         next: (response: Member[]) => {
           response.forEach((member) =>
             possible_members.push({
@@ -621,7 +621,7 @@ export class TaskDetailsComponent implements OnInit{
   openAddTaskToLinkDialog(type: TYPE, flag: boolean): void {
   let possible_tasks: TaskDto[] = [];
   if (this.task !== undefined) {
-    this.projectService.getAllTasksForProject(this.task.projectId).subscribe({
+    this.projectService.getAllTasksForProject(this.mainProject.id).subscribe({
       next: (response) => {
         // Uzimanje samo onih zadataka koji nisu u nizu linked
         possible_tasks = response.filter(task =>
@@ -799,7 +799,7 @@ export class TaskDetailsComponent implements OnInit{
   }
 
   openFileInNewTab(id: number) {
-    const newTab = window.open(`https://localhost:44365/api/Attachment/${id}`, '_blank');
+    const newTab = window.open(`http://localhost:5002/api/Attachment/${id}`, '_blank');
     if (newTab) {
       newTab.focus();
     } else {

@@ -7,7 +7,7 @@ import { Observable, last } from 'rxjs';
   providedIn: 'root'
 })
 export class UserService {
-  baseUrl = "https://localhost:44365/api";
+  baseUrl = "http://localhost:5002/api";
   urlLogin = "https://localhost:7276/Auth/login";
   urlRegister = "https://localhost:7276/Auth/register";
   protected user? : User;
@@ -80,7 +80,7 @@ export class UserService {
       roleId : roleId
     }
 
-    return this.http.post<any>("https://localhost:44365/Auth/register",body);
+    return this.http.post<any>("http://localhost:5002/Auth/register",body);
   }
 
 }

@@ -258,7 +258,7 @@ export class ProjectDetailsComponent implements OnInit {
   }
 
   openFileInNewTab(id: number) {
-    const newTab = window.open(`https://localhost:44365/api/Attachment/${id}`, '_blank');
+    const newTab = window.open(`http://localhost:5002/api/Attachment/${id}`, '_blank');
     if (newTab) {
       newTab.focus();
     } else {

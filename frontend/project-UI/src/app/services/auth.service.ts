@@ -133,7 +133,7 @@ export class AuthService {
       'Authorization': `Bearer ${token}`
     });
 
-    return this.http.get('https://localhost:44365/api/User/getCurrentUserGlobalRole', { headers }).pipe(
+    return this.http.get('http://localhost:5002/api/User/getCurrentUserGlobalRole', { headers }).pipe(
       switchMap(response => {
         console.log('GLOBAL ROLE: ', response)
         this.userRole = Number.parseInt(response.toString());
@@ -164,7 +164,7 @@ export class AuthService {
       'Authorization': `Bearer ${token}`
     });
 
-    return this.http.get('https://localhost:44365/api/Project/getCurrentUserProjectRole/' + projectId, { headers }).pipe(
+    return this.http.get('http://localhost:5002/api/Project/getCurrentUserProjectRole/' + projectId, { headers }).pipe(
       switchMap(response => {
         // Process the response here
         console.log('PROJECT ROLE: ', response)

@@ -22,9 +22,9 @@ import {UserActivity} from "../models/userActivity";
   providedIn: 'root'
 })
 export class ProjectService {
-  private baseUrl = "https://localhost:44365/api";
+  private baseUrl = "http://localhost:5002/api";
 
-  private url = "https://localhost:44365/api";//Task/user/3/tasks
+  private url = "http://localhost:5002/api";//Task/user/3/tasks
 
   newProjectSubject = new Subject<number>();
 
@@ -110,7 +110,7 @@ export class ProjectService {
     return this.http.put(this.url + "/ProjectTask/project/" + projectId + "/status/" + statusId + "/delete", null, { headers });
   }
 
-  // https://localhost:44365/api/Project/User/filter?UserId=1
+  // http://localhost:5002/api/Project/User/filter?UserId=1
   getAllProjects(title: string = '', startDate: string = '', endDate: string = '', projectStatusId: number = 0, managerId: number = 0): Observable<Project[]> {
     let userId = this.authService.getCurrentUser().nameid;
     let url = `${this.baseUrl}/Project/User/filter?UserId=` + userId;
@@ -168,12 +168,12 @@ export class ProjectService {
     return this.http.get<ITaskStatusFull[]>(this.url + "/ProjectStatus/projectstatus/" + projectId + "/taskstatuses");
   }
 
-  // https://localhost:44365/api/ProjectStatus/projectstatus/get/allstatuses
+  // http://localhost:5002/api/ProjectStatus/projectstatus/get/allstatuses
   getAllProjectStatuses(): Observable<any[]> {
     return this.http.get<any[]>(this.url + "/ProjectStatus/projectstatus/get/allstatuses");
   }
 
-  // https://localhost:44365/api/Project/File/1
+  // http://localhost:5002/api/Project/File/1
   uploadProjectFile(projectId: number, file: File): Observable<any> {
     const formData = new FormData();
     formData.append('file', file);
@@ -186,7 +186,7 @@ export class ProjectService {
     return this.http.post(this.baseUrl + "/Project/File/" + projectId, formData, { headers });
   }
 
-  // https://localhost:44365/api/Project/1/getAllAttachments
+  // http://localhost:5002/api/Project/1/getAllAttachments
   getAllFilesForProject(projectId: number): Observable<Attachment[]> {
     return this.http.get<Attachment[]>(this.baseUrl + "/Project/" + projectId + "/getAllAttachments");
   }
@@ -197,12 +197,12 @@ export class ProjectService {
 
   //open i delete su isti kao u task.service
 
-  // https://localhost:44365/api/Attachment/3
+  // http://localhost:5002/api/Attachment/3
   openAttachment(AttachmentId: number): Observable<any> {
     return this.http.get<any>(this.baseUrl + "/Attachment/" + AttachmentId);
   }
 
-  // https://localhost:44365/api/Attachment/3
+  // http://localhost:5002/api/Attachment/3
   deleteAttachment(AttachmentId: number): Observable<any> {
     const token = this.authService.getAuthToken();
     const headers = new HttpHeaders({
@@ -211,7 +211,7 @@ export class ProjectService {
     return this.http.delete<any>(this.baseUrl + "/Attachment/" + AttachmentId, { headers });
   }
 
-  // https://localhost:44365/api/Project/File/1
+  // http://localhost:5002/api/Project/File/1
   AddProjectMember(projectId: number, userId: number, projectRole: number): Observable<any> {
     const token = this.authService.getAuthToken();
     const headers = new HttpHeaders({

@@ -8,7 +8,7 @@ import { AuthService } from './auth.service';
   providedIn: 'root'
 })
 export class UserService {
-  baseUrl = 'https://localhost:44365/api/User';
+  baseUrl = 'http://localhost:5002/api/User';
 
   constructor(
     private http: HttpClient,
