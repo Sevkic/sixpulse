@@ -7,14 +7,14 @@ import { Project, ProjectEdit } from '../../models/project.model';
 import { FormsModule } from '@angular/forms';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { LoadingService } from '../../services/loading.service';
-import { formatDate } from '@angular/common';
+import { CommonModule, formatDate } from '@angular/common';
 
 @Component({
   selector: 'app-edit-project-dialog',
   templateUrl: './edit-project-dialog.component.html',
   styleUrl: './edit-project-dialog.component.css',
   standalone: true,
-  imports: [MaterialModule, FormsModule]
+  imports: [MaterialModule, FormsModule,CommonModule]
 })
 export class EditProjectDialogComponent implements OnInit {
 
@@ -38,6 +38,22 @@ export class EditProjectDialogComponent implements OnInit {
     this.project.startline = this.data.startline;
     this.project.deadline = this.data.deadline;
     this.projectId = this.data.id;
+  }
+
+  public checkTitle()
+  {
+    if(this.project.name?.trim() == '')
+      return true;
+
+    return false;
+  }
+
+  public checkDate()
+  {
+    if(new Date(this.project.startline) > new Date(this.project.deadline))
+      return true;
+
+    return false;
   }
 
   public editProject()
@@ -75,5 +91,14 @@ export class EditProjectDialogComponent implements OnInit {
     console.log(date);
     this.project.deadline = new Date(date);
     console.log(this.project.deadline);
+  }
+
+  checkFirstLetter()
+  {
+    const firstChar = this.project.name?.charAt(0);
+    if(this.project.name != '' && !firstChar?.match(/[A-Za-z]/))
+      return true;
+
+    return false;
   }
 }
