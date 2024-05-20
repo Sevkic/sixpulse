@@ -47,6 +47,8 @@ export class BoardViewComponent implements OnInit{
 
   ngOnInit(){
     this.projectId = Number(this.route.snapshot.paramMap.get('id'));
+    console.log("OVO JE PROJEKAT ID: "+this.projectId);
+    this.projectService.getProjectById(this.projectId).subscribe(val => this.ParentProject = val);
 
 
     this.filterService.getFilters().subscribe((filter: TaskFilter | null) => {
@@ -81,12 +83,12 @@ export class BoardViewComponent implements OnInit{
 
   getSubProject(task: Task)
   {
-    if(task.parentProjectId != undefined)
+    //this.projectService.getProjectById(this.projectId).subscribe(val => this.ParentProject = val);
+    if(task.projectTitle != this.ParentProject.name)
     {
-      this.projectService.getProjectById(task.parentProjectId).subscribe(val => this.ParentProject = val);
-      return this.ParentProject.name;
+      return task.projectTitle;
     }
-    else return 'No parent subproject!';
+    else return '';
   }
 
   viewTask(id : any){
@@ -108,6 +110,7 @@ export class BoardViewComponent implements OnInit{
     status.tasks.push(task);
     this.changeStatus(task.taskId,status.projectTaskStatusId);
     //console.log(`pomeren task ${task.taskName} u listu ${status}`)
+    console.log(task);
   }
 
   changeStatus(taskId: number, newStatusId: number)
