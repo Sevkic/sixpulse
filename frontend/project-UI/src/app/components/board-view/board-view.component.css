@@ -119,3 +119,7 @@ p{
     border: none;
     box-shadow: 4px 4px 6px gray;
 }
+
+.task:hover{
+    transform: scale(1.05);
+}
