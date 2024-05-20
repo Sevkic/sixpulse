@@ -475,18 +475,32 @@ namespace project_api.Repository
                 throw new Exception("ProjectTaskStatus not found");
             }
 
-            if (!string.IsNullOrEmpty(projectTaskStatusDto.TaskStatusName))
+            var existingTaskStatus = await dataContext.TaskStatus
+                .FirstOrDefaultAsync(t => t.Name.ToUpper() == projectTaskStatusDto.TaskStatusName.ToUpper());
+
+            if (existingTaskStatus == null)
             {
-                projectTaskStatus.Name = projectTaskStatusDto.TaskStatusName;
+                existingTaskStatus = new TaskStatus
+                {
+                    Name = projectTaskStatusDto.TaskStatusName,
+                    deleted = false,
+                    isDefault = false,
+                    Color = projectTaskStatusDto.TaskColor
+                };
+                await dataContext.TaskStatus.AddAsync(existingTaskStatus);
+                await dataContext.SaveChangesAsync();
             }
 
-            if (!string.IsNullOrEmpty(projectTaskStatusDto.TaskColor))
-            {
-                projectTaskStatus.Color = projectTaskStatusDto.TaskColor;
-            }
+            var updatedProjectTaskStatus = await dataContext.ProjectTaskStatus.FirstOrDefaultAsync(pts => pts.ProjectTaskStatusId == projectTaskStatusDto.projectTaskStatusId);
 
-            dataContext.Update(projectTaskStatus);
-            await dataContext.SaveChangesAsync(); 
+            updatedProjectTaskStatus.TaskStatus = existingTaskStatus;
+            updatedProjectTaskStatus.Name = projectTaskStatusDto.TaskStatusName;
+            updatedProjectTaskStatus.Color = projectTaskStatusDto.TaskColor;
+
+
+            dataContext.ProjectTaskStatus.Update(updatedProjectTaskStatus);
+            await dataContext.SaveChangesAsync();
+
 
             return projectTaskStatus;
         }
