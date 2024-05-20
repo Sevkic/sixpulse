@@ -50,9 +50,12 @@
     /*&.dropzone-activated{
         TODO
     }*/
-    /*&.dropzone-entered{
-        TODO
-    }*/
+    &.dropzone-entered{
+        background-color: #efefef;
+        .board-header{
+            background-color: #efefef;
+        }
+    }
 }
 
 .board  .task{
