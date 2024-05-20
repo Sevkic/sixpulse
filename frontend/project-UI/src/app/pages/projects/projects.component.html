@@ -120,10 +120,10 @@
                 <td class="border-right">
                   <ng-container *ngIf="project.leaders && project.leaders.length > 0">
                     <ng-container *ngFor="let leader of project.leaders">
-                      <img class="pic small-pic me-2" *ngIf="!leader.profilePicture || leader.profilePicture === ''"
+                      <img [routerLink]="['/user',leader.creatorId]" class="pic small-pic me-2" *ngIf="!leader.profilePicture || leader.profilePicture === ''"
                         src="assets/images/profilepic.png" style="width: 13%; height: 13%;"
                         alt="Default Profile Picture" matTooltip={{leader.username}}>
-                      <img class="pic small-pic me-2" style="width: 7%; height: 7%;" *ngIf="leader.profilePicture"
+                      <img [routerLink]="['/user',leader.creatorId]" class="pic small-pic me-2" style="width: 7%; height: 7%;" *ngIf="leader.profilePicture"
                         [src]="leader.profilePicture" alt="Profile Picture">
                     </ng-container>
                   </ng-container>
