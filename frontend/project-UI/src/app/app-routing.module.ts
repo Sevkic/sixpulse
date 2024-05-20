@@ -17,6 +17,7 @@ import { NotFoundComponent } from './pages/not-found/not-found.component';
 import { GlobalRole, ProjectRole } from './models/enums';
 import { NewProjectComponent } from './pages/new-project/new-project.component';
 import { OverviewComponent } from './pages/overview/overview.component';
+import { UserPageComponent } from './pages/user-page/user-page.component';
 
 const routes: Routes = [
   {
@@ -52,6 +53,12 @@ const routes: Routes = [
     path: 'profile', // Profil, zaštićena ruta
     component: ProfileComponent,
     canActivate: [authGuard] // Auth guard
+  },
+  {
+    path: 'user/:id',
+    component: UserPageComponent,
+    canActivate: [authGuard] // Auth guard
+
   },
   {
     path: 'projects/newProject', // Projekti, zaštićena ruta
