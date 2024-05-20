@@ -6,6 +6,8 @@
     border-radius: 5px;
 }
 
+
+
 .row{
     margin-top: 5px;
     border-radius: 5px;
@@ -54,8 +56,8 @@
     }*/
 }
 
-.board > div{
-    width: 90%;
+.board  .task{
+    width: 95%;
     margin: 5px auto;
 }
 
@@ -103,4 +105,13 @@ p{
 
 .c3{
     background-color: rgb(76, 175, 80,0.12);
+}
+
+.board-header {
+    background-color: white;
+    position: sticky;
+    top: 0px;
+    padding: 10px 0px;
+    margin: 0px;
+    width: 100%;
 }

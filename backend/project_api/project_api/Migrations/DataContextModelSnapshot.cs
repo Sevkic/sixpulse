@@ -200,14 +200,13 @@ namespace project_api.Migrations
                     b.Property<int>("StatusId")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("deadline")
+                    b.Property<DateTime?>("deadline")
                         .HasColumnType("datetime(6)");
 
                     b.Property<bool>("deleted")
                         .HasColumnType("tinyint(1)");
 
                     b.Property<string>("description")
-                        .IsRequired()
                         .HasColumnType("longtext");
 
                     b.Property<string>("name")
@@ -217,7 +216,7 @@ namespace project_api.Migrations
                     b.Property<long?>("parentId")
                         .HasColumnType("bigint");
 
-                    b.Property<DateTime>("startline")
+                    b.Property<DateTime?>("startline")
                         .HasColumnType("datetime(6)");
 
                     b.HasKey("Id");
