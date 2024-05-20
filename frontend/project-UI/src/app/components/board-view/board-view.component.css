@@ -58,7 +58,7 @@
 
 .board  .task{
     width: 95%;
-    margin: 5px auto;
+    margin: 10px auto;
 }
 
 
@@ -114,4 +114,9 @@ p{
     padding: 10px 0px;
     margin: 0px;
     width: 100%;
+}
+
+.task{
+    border: none;
+    box-shadow: 4px 4px 6px gray;
 }
