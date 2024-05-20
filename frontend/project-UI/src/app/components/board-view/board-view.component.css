@@ -86,13 +86,13 @@ p{
 
 
 .draggable{
-    cursor: move;
+    cursor: grab;
     user-select: none;
 }
 
-/*.dragging{
-    TODO
-}*/
+.dragging{
+    cursor: grabbing;
+}
 
 .c1{
     background-color: rgb(255, 147, 147,0.4);
