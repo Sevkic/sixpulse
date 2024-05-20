@@ -1,45 +1,44 @@
 import { Component, ElementRef, ViewChild } from '@angular/core';
 import { UserService } from '../../services/user-profile-service.service';
+import { ActivatedRoute } from '@angular/router';
+
+export default interface userInfoPage{
+  firstName: string,
+  lastName: string,
+  username: StreamPipeOptions,
+  email: string,
+  numberOfActiveProject: number,
+  currentTaskAssigned: number
+  currentWorkload: Number,
+  globalRole: string,
+  picture: string
+}
 
 @Component({
   selector: 'app-user-page',
   templateUrl: './user-page.component.html',
   styleUrl: './user-page.component.css'
 })
+
 export class UserPageComponent {
-  user: any = {};
-  tempUser: any = {};
-  tempProfileImage: string | null = null;
+  user: userInfoPage;
+  userId : number
 
-  @ViewChild('fileInput') fileInput: ElementRef;
-
-  constructor(private userService : UserService){}
+  constructor(private userService : UserService,private route: ActivatedRoute){}
 
   ngOnInit() {
+    this.userId = Number(this.route.snapshot.paramMap.get('id'));
     this.getUserProfile();
-    this.tempUser = { ...this.user };
   }
 
   getUserProfile() {
-    this.userService.getUserDetails().subscribe({
+    this.userService.getUserInfoById(this.userId).subscribe({
       next: (userData) => {
         this.user = userData;
-        this.tempUser = { ...this.user };
       },
       error: (err) => {
         console.error("Greška pri dobijanju korisničkih podataka:", err);
       }
     });
   }
-
-  getProfileImage() {
-    return this.tempProfileImage || (this.user?.attachment?.attachmentId ? 
-      `http://localhost:5002/api/attachment/${this.user.attachment.attachmentId}` :
-      'assets/images/profilepic.png');
-  }
-  onProfileImageClick() {
-    this.fileInput.nativeElement.click();
-  }
-
- 
 }

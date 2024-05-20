@@ -3,6 +3,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
 import { AuthService } from './auth.service';
+import userInfoPage from '../pages/user-page/user-page.component';
 
 @Injectable({
   providedIn: 'root'
@@ -34,6 +35,19 @@ export class UserService {
         return throwError(() => new Error(error));
       })
     );
+  }
+
+  getUserInfoById(id : number): Observable<userInfoPage> {
+    const token = this.authService.getAuthToken();
+    if (!token) {
+      return throwError(() => new Error("Token nije dostupan."));
+    }
+
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    return this.http.get<userInfoPage>(this.baseUrl + "/" + id, { headers })
   }
 
   saveUserDetails(userDetails: any): Observable<any> {

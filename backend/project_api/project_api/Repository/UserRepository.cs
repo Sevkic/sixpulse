@@ -1,5 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using project_api.Data;
+using project_api.dto;
+using project_api.dto.User;
 using project_api.Interfaces.RepositoryInterface;
 using project_api.Models;
 
@@ -163,6 +165,34 @@ namespace project_api.Repository
         public User getById(long id)
         {
             return _context.User.Where(u => u.UserId == id).First();
+        }
+
+        public async Task<UserInfoDto> getUserById(long userId)
+        {
+            var user = await _context.User
+            .Include(u => u.GlobalRole)
+            .FirstOrDefaultAsync(u => u.UserId == userId && u.deleted == false);
+
+            if (user == null)
+            {
+                return null;
+            }
+
+            var userInfo = new UserInfoDto
+            {
+                FirstName = user.FirstName,
+                LastName = user.LastName,
+                Username = user.Username,
+                Email = user.Email,
+                GlobalRole = user.GlobalRole?.Name,
+                picture = user.ProfilePhotoPath,
+                numberOfActiveProject = await _context.ProjectRole.CountAsync(p => p.user.UserId == userId),
+                currentTaskAssigned = await _context.UserTasks.CountAsync(p => p.UserId == userId),
+                currentWorkload = await _context.UsersActivity.CountAsync(p => p.User.UserId == userId),
+            };
+
+            return userInfo;
+
         }
     }
 }
