@@ -2,6 +2,8 @@ import { Component } from '@angular/core';
 import { UserService } from '../../services/user-profile-service.service';
 import { ActivatedRoute } from '@angular/router';
 import { ChartModule } from 'primeng/chart';
+import { Activities, UserActivityService } from '../../services/user-activity.service';
+import { AuthService } from '../../services/auth.service';
 
 
 export default interface UserInfoPage {
@@ -33,99 +35,69 @@ export class UserPageComponent {
     globalRole: '',
     picture: ''
   };
+
   userId: number;
+  token: string | null = null;
+  activities: Activities[] = []; 
+
 
   data: any;
   options: any;
 
-  constructor(private userService: UserService, private route: ActivatedRoute) {}
+  constructor(private userService: UserService,
+     private route: ActivatedRoute,
+     private userActivityService: UserActivityService,
+     private authService: AuthService,
+
+    ) {}
 
   ngOnInit() {
+    this.token = this.authService.getAuthToken();
     this.userId = Number(this.route.snapshot.paramMap.get('id'));
     this.getUserProfile();
-
-    const documentStyle = getComputedStyle(document.documentElement);
-    const textColor = documentStyle.getPropertyValue('--text-color');
-    const textColorSecondary = documentStyle.getPropertyValue('--text-color-secondary');
-    const surfaceBorder = documentStyle.getPropertyValue('--surface-border');
     
-    this.data = {
-        labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
-        datasets: [
-            {
-                label: 'Dataset 1',
-                fill: false,
-                borderColor: documentStyle.getPropertyValue('--blue-500'),
-                yAxisID: 'y',
-                tension: 0.4,
-                data: [65, 59, 80, 81, 56, 55, 10]
-            },
-            {
-                label: 'Dataset 2',
-                fill: false,
-                borderColor: documentStyle.getPropertyValue('--green-500'),
-                yAxisID: 'y1',
-                tension: 0.4,
-                data: [28, 48, 40, 19, 86, 27, 90]
-            }
-        ]
-    };
-    
-    this.options = {
-        stacked: false,
-        maintainAspectRatio: false,
-        aspectRatio: 0.6,
-        plugins: {
-            legend: {
-                labels: {
-                    color: textColor
-                }
-            }
-        },
-        scales: {
-            x: {
-                ticks: {
-                    color: textColorSecondary
-                },
-                grid: {
-                    color: surfaceBorder
-                }
-            },
-            y: {
-                type: 'linear',
-                display: true,
-                position: 'left',
-                ticks: {
-                    color: textColorSecondary
-                },
-                grid: {
-                    color: surfaceBorder
-                }
-            },
-            y1: {
-                type: 'linear',
-                display: true,
-                position: 'right',
-                ticks: {
-                    color: textColorSecondary
-                },
-                grid: {
-                    drawOnChartArea: false,
-                    color: surfaceBorder
-                }
-            }
-        }
-    };
   }
 
   getUserProfile() {
     this.userService.getUserInfoById(this.userId).subscribe({
       next: (userData) => {
         this.user = userData;
+        if(this.token != null)
+          {
+            this.userActivityService.getUserActivities(this.user.username, this.token).subscribe({
+              next: (data: Activities[]) => {
+                this.activities = data; 
+              },
+              error: (error) => {
+                console.error('Greška pri dobijanju obaveštenja:', error); 
+              },
+              complete: () => {
+                console.log('Završeno učitavanje obaveštenja');
+              },
+            });
+          }
       },
       error: (err) => {
         console.error("Error fetching user data:", err);
       }
     });
+  }
+
+  getTimeAgo(startTime: string): string {
+    const startDate = new Date(startTime);
+    const now = new Date();
+    const differenceInMillis = now.getTime() - startDate.getTime();
+
+    const minutes = Math.floor(differenceInMillis / 1000 / 60);
+    const hours = Math.floor(minutes / 60);
+    const days = Math.floor(hours / 24);
+
+    if (days > 0) {
+      return `${days} day(s) ago`;
+    } else if (hours > 0) {
+      return `${hours} hour(s) ago`;
+    } else {
+      return `${minutes} minute(s) ago`;
+    }
   }
 }

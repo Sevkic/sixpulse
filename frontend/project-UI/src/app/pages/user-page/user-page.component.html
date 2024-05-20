@@ -19,11 +19,11 @@
     </div>
     <div class="row" style="display: flex; flex-direction: row; gap: 20px;">
         <div class="col-lg-6 border rounded" style="border-radius: 15px; width: 49%;">
-            <div class="d-flex flex-row justify-content-start align-items-center mb-4">
-                <div class="me-3">
-                    <img class="pic img-thumbnail" alt="Profilna slika">
+            <div class="d-flex flex-row align-items-center mb-4 mt-2">
+                <div style="width: 15%;">
+                    <img class="pic img-thumbnail" src="../../../assets/images/profilepic.png" alt="Profilna slika">
                 </div>
-                <div>
+                <div style="margin-left: 20px;">
                     <div class="h5 mb-0">{{ user.firstName }} {{ user.lastName }}</div>
                     <div class="text-muted">{{ user.username }}</div>
                 </div>
@@ -75,6 +75,40 @@
                             <p class="form-control-plaintext text-center fs-5">number</p>
                         </div>
                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-3">
+        <div class="col">
+            <h3 class="fw-normal">Activity</h3>
+        </div>
+    </div>
+    <div class="row">
+        <hr>
+    </div>
+    <div class="row">
+        <div class="container-fluid mb-3" style="max-height: 500px; overflow-y: auto;">
+            <div *ngFor="let activity of activities; let i = index;"
+                class="activity-box d-flex justify-content-between align-items-start p-3 border"
+                [class.mb-2]="i !== activities.length - 1">
+                <div class="d-flex flex-row">
+                    <div class="user-picture me-3">
+                        <img src="../../../assets/images/profilepic.png" alt="Profilna slika" class="rounded-circle"
+                            style="width: 35px; height: 35px;">
+                    </div>
+                    <div class="user-info">
+                        <div class="username-name d-flex flex-row">
+                                <div class="name">{{ user.firstName }} {{ user.lastName }}</div>
+                            <div class="username ps-3">&#64;{{ activity.createdBy }}</div>
+                        </div>
+                        <div class="info text-wrap">
+                            <div class="info-2 pt-2">{{ activity.text }}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ago-text flex-shrink-0 text-end">
+                    {{ getTimeAgo(activity.created) }}
                 </div>
             </div>
         </div>
