@@ -43,7 +43,7 @@
     margin: 0 10px;
     margin-bottom: 20px;
     display: inline-block;
-    border: 1px solid rgb(177, 172, 172);
+    background: lightgray;
     justify-content: center;
     overflow: auto;
     border-radius: 5px;
@@ -110,7 +110,7 @@ p{
 }
 
 .board-header {
-    background-color: white;
+    background: lightgray;
     position: sticky;
     top: 0px;
     padding: 10px 0px;

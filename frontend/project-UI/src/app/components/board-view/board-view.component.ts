@@ -110,7 +110,6 @@ export class BoardViewComponent implements OnInit{
     status.tasks.push(task);
     this.changeStatus(task.taskId,status.projectTaskStatusId);
     //console.log(`pomeren task ${task.taskName} u listu ${status}`)
-    console.log(task);
   }
 
   changeStatus(taskId: number, newStatusId: number)
