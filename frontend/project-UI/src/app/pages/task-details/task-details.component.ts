@@ -908,7 +908,7 @@ export class TaskDetailsComponent implements OnInit {
 
   public addComment() {
     if (this.comment == "") {
-      // TODO: izbaci neki msg
+      this.toastr.error("Cannot save empty comment");
       return;
     }
     this.taskService.addTaskComment(this.taskId, this.comment).subscribe(
@@ -956,13 +956,16 @@ export class TaskDetailsComponent implements OnInit {
   }
 
   onFileSelected(event: any) {
+    this.commentFiles = [];
     const files: FileList = event.target.files;
     if (files) {
+      let fs: File[] = [];
       for (let i = 0; i < files.length; i++) {
         if (files.item(i)) {
-          this.commentFiles.push(files.item(i)!);
+          fs.push(files.item(i)!);
         }
       }
+      this.commentFiles = fs;
     }
   }
 
@@ -977,6 +980,9 @@ export class TaskDetailsComponent implements OnInit {
     for (let i = 0; i < this.commentFiles.length; i++) {
       this.taskService.uploadCommentFile(commentId, this.commentFiles[i]).subscribe(
         {
+          next: (response) => {
+            this.getTaskComments();
+          },
           error: (response) => {
             console.log("Could not add file to comment");
           }
