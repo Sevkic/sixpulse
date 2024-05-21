@@ -641,7 +641,7 @@ export class TaskDetailsComponent implements OnInit{
         possible_tasks = possible_tasks.filter(task => task.taskId !== this.taskId);
 
         const dialogRef = this.dialog.open(AddLinkedTaskDialogComponent, {
-          data: { possible_tasks: possible_tasks }
+          data: { possible_tasks: possible_tasks, projectStatuses: this.taskStatus }
         });
 
         dialogRef.afterClosed().subscribe(addedTasks => {

@@ -20,9 +20,10 @@ namespace project_api.Models.DTOs
         public string StatusColor { get; set; }
         public string ProjectTitle { get; set; }
         public int DueTime { get; set; }
-        public int process { get; set; }
+        public float process { get; set; }
 
         public long? ParentProjectId { get; set; }
         public string? parentProjectName { get; set; }
+        public List<User>? Assignees { get; set; } //
     }
 }

@@ -82,6 +82,8 @@ import { ConfirmDeleteDialogComponent } from './components/dialogs/confirm-delet
 import { UserActivityBoxComponent } from './components/user-activity-box/user-activity-box.component';
 import { NotFoundComponent } from './pages/not-found/not-found.component';
 import { UserPageComponent } from './pages/user-page/user-page.component';
+import { AvatarModule } from 'primeng/avatar';
+import { AvatarGroupModule } from 'primeng/avatargroup';
 
 @NgModule({
   declarations: [
@@ -161,6 +163,8 @@ import { UserPageComponent } from './pages/user-page/user-page.component';
     MatChipsModule,
     DialogModule,
     ColorPickerModule,
+    AvatarModule,
+    AvatarGroupModule
   ],
   providers: [
     provideClientHydration(),

@@ -18,8 +18,8 @@
                 <h3 class="fw-light">New Task</h3>
             </div>
             <div class="col">
-                <button mat-raised-button id="createTaskBtn" class="border-0 rounded-pill" type="submit" *ngIf="!checkTitle() && !checkDate() && !checkFirstLetter()">Create Task</button>
-                <button mat-raised-button id="createTaskBtn" class="border-0 rounded-pill" type="submit" *ngIf="checkTitle() || checkDate() || checkFirstLetter()"
+                <button mat-raised-button id="createTaskBtn" class="border-0 rounded-pill" type="submit" *ngIf="!checkTitle() && !checkDate() && !checkFirstLetter() && checkIsDateSet()">Create Task</button>
+                <button mat-raised-button id="createTaskBtn" class="border-0 rounded-pill" type="submit" *ngIf="checkTitle() || checkDate() || checkFirstLetter() || !checkIsDateSet()"
                     disabled="true">Create Task</button>
             </div>
         </div>
@@ -29,7 +29,10 @@
         <div class="row">
             <div class="col-md-8">
                 <div class="row">
-                    <h6 class="fw-normal">Title</h6>
+                    <h6 class="fw-normal">Title
+                        <span *ngIf="!checkFirstLetter() && !checkTitle()" style="color:gray">*</span>
+                        <span *ngIf="checkFirstLetter() || checkTitle()" style="color:red">*</span>
+                    </h6>
                     <div class="row mx-auto">
                         <input type="text" class="round-border" formControlName="title">
                     </div>
@@ -118,7 +121,10 @@
                 <div class="row row-cols-2 my-3 rounded throw-shade border-0">
                     <div class="col py-2">
                         <div id="div1">
-                            <h6 class="fw-normal">Start Date</h6>
+                            <h6 class="fw-normal">Start Date
+                                <span *ngIf="!checkDate() && checkIsDateSet()" style="color:gray">*</span>
+                                <span *ngIf="checkDate() || !checkIsDateSet()" style="color:red">*</span>
+                            </h6>
                         </div>
                         <div id="div2">
                             <input class="round-border" type="date" style="width: 100%;" formControlName="startDate">
@@ -126,7 +132,10 @@
                     </div>
                     <div class="col border-left py-2" style="border-color: rgb(179, 179, 179);">
                         <div id="div1">
-                            <h6 class="fw-normal">End Date</h6>
+                            <h6 class="fw-normal">End Date
+                                <span *ngIf="!checkDate() && checkIsDateSet()" style="color:gray">*</span>
+                                <span *ngIf="checkDate() || !checkIsDateSet()" style="color:red">*</span>
+                            </h6>
                         </div>
                         <div id="div2">
                             <input class="round-border" type="date" style="width: 100%;" formControlName="endDate">
@@ -136,39 +145,34 @@
                 <div *ngIf="checkDate()">
                     <p class="error">Invalid date format! Be sure that the end date is after the start date!</p>
                 </div>
-                <div class="row row-cols-sm-1 my-3">
-                    <div class="col-xxl-7 col-sm-12 py-2 rounded throw-shade border-0">
-                        <div class="d-inline">
-                            <h6 class="fw-normal d-inline" style="margin-right: 5%;">Points</h6>
-                        </div>
-                        <div class="d-inline">
-                            <div class="btn-group points" role="group" aria-label="Basic radio toggle button group">
-                                <input type="radio" class="btn-check" name="btnradio" id="btnradio1" autocomplete="off"
-                                    checked (click)="setPoints(1)">
-                                <label class="btn btn-outline-primary" for="btnradio1">1</label>
+                <!--
+                <div *ngIf="!checkIsDateSet()">
+                    <p class="error">Start date and end date must be set!</p>
+                </div>
+                -->
+                <div class="row row-cols-2 bg-white rounded throw-shade">
+                    <!-- Status dropdown -->
+                    <div class="col py-2">
+                        <h6 class="fw-normal d-inline" style="margin-right: 3%;">Status</h6>
+                        <div class="btn-group dropdown">
+                            <button type="button" class="btn btn-secondary dropdown-toggle rounded-pill text-dark"
+                                style="background-color: white; border: 1px solid rgb(178, 178, 178);"
+                                data-bs-toggle="dropdown" [ngStyle]="{'background-color': selectedTaskStatus.color}">
+                                {{ selectedTaskStatus.name }}
+                            </button>
 
-                                <input type="radio" class="btn-check" name="btnradio" id="btnradio2" autocomplete="off"
-                                    (click)="setPoints(2)">
-                                <label class="btn btn-outline-primary" for="btnradio2">2</label>
-
-                                <input type="radio" class="btn-check" name="btnradio" id="btnradio3" autocomplete="off"
-                                    (click)="setPoints(3)">
-                                <label class="btn btn-outline-primary" for="btnradio3">3</label>
-
-                                <input type="radio" class="btn-check" name="btnradio" id="btnradio4" autocomplete="off"
-                                    (click)="setPoints(4)">
-                                <label class="btn btn-outline-primary" for="btnradio4">4</label>
-
-                                <input type="radio" class="btn-check" name="btnradio" id="btnradio5" autocomplete="off"
-                                    (click)="setPoints(5)">
-                                <label class="btn btn-outline-primary" for="btnradio5">5</label>
-                            </div>
+                            <ul class="dropdown-menu">
+                                <li *ngFor="let status of taskStatus" class="d-flex justify-content-center">
+                                    <a class="dropdown-item" *ngIf="status.projectTaskStatusId != selectedTaskStatus?.projectTaskStatusId" [ngStyle]="{'background-color':status.color}"
+                                        (click)="setTaskStatus(status.projectTaskStatusId)">
+                                        {{status.name}}
+                                    </a>
+                                </li>
+                            </ul>
                         </div>
                     </div>
-                </div>
-                <div class="row my-3 row-cols-sm-1">
                     <!-- Priority dropdown -->
-                    <div class="col-xxl-4 col-sm-12 py-2 rounded throw-shade border-0">
+                    <div class="col py-2" style="border-left: 1px solid rgb(172, 172, 172);">
                         <div style="display: inline;">
                             <h6 class="fw-normal d-inline" style="margin-right: 5%;">Priority</h6>
                         </div>
@@ -198,7 +202,6 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="row mt-3 rounded throw-shade border-0">
                     <div class="col my-2">
                         <div id="div1">

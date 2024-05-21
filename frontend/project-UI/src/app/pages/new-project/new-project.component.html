@@ -26,7 +26,10 @@
         <div class="row">
             <div class="col-md-8">
                 <div class="row">
-                    <h6 class="fw-normal">Title:</h6>
+                    <h6 class="fw-normal">Title
+                        <span *ngIf="!checkFirstLetter() && !checkTitle()" style="color:gray">*</span>
+                        <span *ngIf="checkFirstLetter() || checkTitle()" style="color:red">*</span> 
+                    </h6>
                     <div class="row mx-auto">
                         <input type="text" class="round-border" *ngIf="!alreadyExistsError" formControlName="title">
                         <input type="text" 
@@ -43,14 +46,14 @@
                     </div>
                 </div>
                 <div class="row my-3">
-                    <h6 class="fw-normal">Description:</h6>
+                    <h6 class="fw-normal">Description</h6>
                     <div class="row mx-auto">
                         <textarea class="round-border" formControlName="description"></textarea>
                     </div>
                 </div>
                 <div class="row row-cols-1 my-3">
                     <div class="col my-2 d-flex justify-content-between">
-                        <h6 class="fw-normal">Members:</h6>
+                        <h6 class="fw-normal">Members</h6>
                         <button mat-raised-button class="float-end rounded-pill bg-light-blue" type="button" (click)="openInviteDialog()">+ Invite</button>
                     </div>
                     <div class="col table-responsive rounded">
@@ -92,7 +95,7 @@
                 </div>
                 <div class="row row-cols-1 my-3">
                     <div class="col">
-                        <h6 class="fw-normal">Attachments:</h6>
+                        <h6 class="fw-normal">Attachments</h6>
                     </div>
                     <div class="col mx-auto">
                         <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="dropped($event)"
@@ -126,7 +129,7 @@
                 <div class="row row-cols-2 my-3 rounded throw-shade">
                     <div class="col py-2">
                         <div id="div1">
-                            <h6 class="fw-normal">Start Date:</h6>
+                            <h6 class="fw-normal">Start Date</h6>
                         </div>
                         <div id="div2">
                             <input class="round-border p-1" type="date" style="width: 100%;" formControlName="startDate">
@@ -134,7 +137,7 @@
                     </div>
                     <div class="col border-left py-2">
                         <div id="div1">
-                            <h6 class="fw-normal">End Date:</h6>
+                            <h6 class="fw-normal">End Date</h6>
                         </div>
                         <div id="div2">
                             <input class="round-border p-1" type="date" style="width: 100%;" formControlName="endDate">
@@ -147,7 +150,7 @@
 
                 <div class="row my-3 py-2 row-cols-1 rounded throw-shade">
                     <div class="col">
-                        <h6 class="fw-normal">Task statuses:</h6>
+                        <h6 class="fw-normal">Task statuses</h6>
                     </div>
                     <div class="col">
                         <div class="row row-cols-2">
