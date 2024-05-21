@@ -95,6 +95,7 @@ export class TaskDetailsComponent implements OnInit {
   public SecondLinks: Link[] = [];
 
   public mainProject: IMainProject = { id: 0, name: "" };
+  public projectMembers: Member[] = [];
 
   constructor(private route: ActivatedRoute, public dialog: MatDialog, private loadingService: LoadingService, private toastr: ToastrService, private authService: AuthService) { }
 
@@ -211,14 +212,25 @@ export class TaskDetailsComponent implements OnInit {
           this.mainProject.name = project.name;
 
           console.log('MAIN PROJECT: ', this.mainProject);
+
+          this.projectService.getAllProjectMembers(this.mainProject.id).subscribe(
+            {
+              next: (members) => {
+                this.projectMembers = members;
+                
+                this.getTaskComments();
+              },
+              error: (response) => {
+                console.log(response);
+              }
+            }
+          );
         },
         error: (response) => {
           console.log(response);
         }
       }
     );
-
-    this.getTaskComments();
   }
 
   getTaskComments() {
@@ -890,8 +902,13 @@ export class TaskDetailsComponent implements OnInit {
   }
 
   public getUsername(id: number): string {
-    const user = this.members.filter(user => user.userId == id);
-    return user ? user[0].firstName + " " + user[0].lastName : "";
+    if(id)
+    {
+      const user = this.projectMembers.filter(user => user.userId == id);
+      return user && user[0] ? user[0].firstName + " " + user[0].lastName : "";
+    }
+    
+    return "";
   }
 
   public getUserId() {
@@ -907,7 +924,7 @@ export class TaskDetailsComponent implements OnInit {
   }
 
   public addComment() {
-    if (this.comment == "") {
+    if (this.comment.trim() == "") {
       this.toastr.error("Cannot save empty comment");
       return;
     }
