@@ -181,6 +181,14 @@ export class NewTaskComponent implements OnInit{
     return false;
   }
 
+  checkIsDateSet()
+  {
+    if(this.newTaskForm.value.startDate != "" && this.newTaskForm.value.endDate != "")
+      return true;
+
+    return false;
+  }
+
   addTask() {
     this.addTaskRequest.title = this.newTaskForm.value.title ?? "";
     this.addTaskRequest.description = this.newTaskForm.value.description ?? "";
