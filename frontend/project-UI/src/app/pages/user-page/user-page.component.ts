@@ -1,10 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { UserService } from '../../services/user-profile-service.service';
 import { ActivatedRoute } from '@angular/router';
-import { ChartModule } from 'primeng/chart';
+import { Chart } from 'angular-highcharts';
 import { Activities, UserActivityService } from '../../services/user-activity.service';
 import { AuthService } from '../../services/auth.service';
-
 
 export default interface UserInfoPage {
   firstName: string;
@@ -23,7 +22,7 @@ export default interface UserInfoPage {
   templateUrl: './user-page.component.html',
   styleUrls: ['./user-page.component.css']
 })
-export class UserPageComponent {
+export class UserPageComponent implements OnInit {
   user: UserInfoPage = {
     firstName: '',
     lastName: '',
@@ -39,47 +38,118 @@ export class UserPageComponent {
   userId: number;
   token: string | null = null;
   activities: Activities[] = []; 
+  chart: Chart;
 
-
-  data: any;
-  options: any;
-
-  constructor(private userService: UserService,
-     private route: ActivatedRoute,
-     private userActivityService: UserActivityService,
-     private authService: AuthService,
-
-    ) {}
+  constructor(
+    private userService: UserService,
+    private route: ActivatedRoute,
+    private userActivityService: UserActivityService,
+    private authService: AuthService,
+  ) {}
 
   ngOnInit() {
     this.token = this.authService.getAuthToken();
     this.userId = Number(this.route.snapshot.paramMap.get('id'));
     this.getUserProfile();
-    
+
+    // Inicijalizacija grafikona sa praznim podacima dok se aktivnosti ne učitaju
+    this.chart = new Chart({
+      chart: {
+        type: 'line'
+      },
+      title: {
+        text: 'Number of activities per day'
+      },
+      credits: {
+        enabled: false
+      },
+      xAxis: {
+        categories: []
+      },
+      yAxis: {
+        title: {
+          text: 'Number of Activities'
+        }
+      },
+      series: [
+        {
+          type: 'line',
+          name: 'Activities',
+          data: []
+        }
+      ]
+    });
   }
 
   getUserProfile() {
     this.userService.getUserInfoById(this.userId).subscribe({
       next: (userData) => {
         this.user = userData;
-        if(this.token != null)
-          {
-            this.userActivityService.getUserActivities(this.user.username, this.token).subscribe({
-              next: (data: Activities[]) => {
-                this.activities = data; 
-              },
-              error: (error) => {
-                console.error('Greška pri dobijanju obaveštenja:', error); 
-              },
-              complete: () => {
-                console.log('Završeno učitavanje obaveštenja');
-              },
-            });
-          }
+        if (this.token != null) {
+          this.userActivityService.getUserActivities(this.user.username, this.token).subscribe({
+            next: (data: Activities[]) => {
+              this.activities = data;
+              this.prepareChartData();
+            },
+            error: (error) => {
+              console.error('Greška pri dobijanju obaveštenja:', error);
+            },
+            complete: () => {
+              console.log('Završeno učitavanje obaveštenja');
+            },
+          });
+        }
       },
       error: (err) => {
         console.error("Error fetching user data:", err);
       }
+    });
+  }
+
+  prepareChartData() {
+    // Ekstraktovanje datuma i brojanje aktivnosti po danu
+    const activityCountByDate: { [key: string]: number } = {};
+
+    this.activities.forEach(activity => {
+      const date = new Date(activity.created).toLocaleDateString();
+      if (!activityCountByDate[date]) {
+        activityCountByDate[date] = 0;
+      }
+      activityCountByDate[date]++;
+    });
+
+    // Priprema podataka za grafikon
+    const dates = Object.keys(activityCountByDate).sort((a, b) => new Date(a).getTime() - new Date(b).getTime());
+    const activityCounts = dates.map(date => activityCountByDate[date]);
+
+    
+
+    // Ažuriranje grafikona
+    this.chart = new Chart({
+      chart: {
+        type: 'line'
+      },
+      title: {
+        text: 'Number of activities per day'
+      },
+      credits: {
+        enabled: false
+      },
+      xAxis: {
+        categories: dates
+      },
+      yAxis: {
+        title: {
+          text: 'Number of Activities'
+        }
+      },
+      series: [
+        {
+          type: 'line',
+          name: 'Activities',
+          data: activityCounts
+        }
+      ]
     });
   }
 
