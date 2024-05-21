@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from 'ngx-file-drop';
-import { ITask, ITaskPriority, Task, TaskDto, TaskMember } from '../../models/task.model';
+import { ITask, ITaskPriority, ITaskStatusFull, Task, TaskDto, TaskMember } from '../../models/task.model';
 import { TaskService } from '../../services/task.service';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ProjectService } from '../../services/project.service';
@@ -39,7 +39,7 @@ export class NewTaskComponent implements OnInit{
     priority: 3,
     subproject: 0,
     projectId: null,
-    statusId: 1,
+    statusId: 0,
     assignees: [],
     toDos: [],
     urls: [],
@@ -83,6 +83,17 @@ export class NewTaskComponent implements OnInit{
   public priorities : number[] = [1,2,3];
 
   public mainProject: IMainProject = {id: 0, name: ""};
+  public taskStatus: ITaskStatusFull[] = [];
+  public selectedTaskStatus: ITaskStatusFull = 
+  {
+    projectTaskStatusId: 0,
+    projectId: 0,
+    name: 'undefined',
+    color: '#ffffff',
+    deleted: false,
+    taskStatusName: "",
+    taskColor: ""
+  }
 
   constructor(private taskService: TaskService,
     private projectService: ProjectService,
@@ -142,6 +153,18 @@ export class NewTaskComponent implements OnInit{
           this.mainProject.name = project.name;
 
           console.log('MAIN PROJECT: ', this.mainProject);
+
+          this.projectService.getProjectTaskStatus(this.mainProject.id).subscribe(
+            {
+              next: (taskStatuses) => {
+                this.taskStatus = taskStatuses;
+                this.selectedTaskStatus = this.taskStatus[0];
+              },
+              error: (response) => {
+                console.log(response);
+              }
+            }
+          );
         },
         error: (response) => {
           console.log(response);
@@ -165,9 +188,12 @@ export class NewTaskComponent implements OnInit{
     this.addTaskRequest.assignees = this.members.map(member => member.userId);
     this.addTaskRequest.startTime = this.newTaskForm.value.startDate ? new Date(this.newTaskForm.value.startDate) : null;
     this.addTaskRequest.endTime = this.newTaskForm.value.endDate ? new Date(this.newTaskForm.value.endDate) : null;
+    this.addTaskRequest.points = 0;
 
+    this.addTaskRequest.statusId = this.selectedTaskStatus ? this.selectedTaskStatus.projectTaskStatusId : 0; 
+    console.log("ADD TASK REQ TASK STATUS: ", this.addTaskRequest.statusId);  
+    
     this.addTaskRequest.projectId = this.newTaskForm.value.projectId ?? this.projectId;
-    this.addTaskRequest.statusId = this.newTaskForm.value.statusId ?? null;
     this.addTaskRequest.subproject = this.newTaskForm.value.subproject;
     if(this.addTaskRequest.subproject)
     {
@@ -585,6 +611,12 @@ export class NewTaskComponent implements OnInit{
       return true;
 
     return false;
+  }
+
+  setTaskStatus(statusId: number)
+  {
+    this.selectedTaskStatus = this.taskStatus.find(t => t.projectTaskStatusId == statusId)!;
+    console.log("SELECTED TASK STATUS: ", this.selectedTaskStatus);
   }
 }
 

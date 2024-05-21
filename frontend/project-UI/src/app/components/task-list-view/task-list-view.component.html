@@ -42,7 +42,7 @@
                         </td>
                         <td class="border-right">
                             <div *ngFor="let status of taskStatuses" class="mt-1">
-                                <div *ngIf="task.statusId == status.projectTaskStatusId" class="status-wrap rounded w-100 h-50 text-center" style="background-color: rgb(128, 175, 255);">
+                                <div *ngIf="task.statusId == status.projectTaskStatusId" class="status-wrap rounded w-100 h-50 text-center" [ngStyle]="{'background-color': ''+status.color}">
                                     <span class="status">{{status.name}}</span>
                                 </div>
                             </div>
