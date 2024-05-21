@@ -75,9 +75,9 @@ export class BoardViewComponent implements OnInit{
     });
   }
 
-  getClass(task: Task): string
+  getPriority(task: Task): string
   {
-    return "c"+task.priority;
+    return task.priority;
   }
 
   //TODO odredjivanje parent projekta, slike(?) i ukloniti hardkodovanje za projekat

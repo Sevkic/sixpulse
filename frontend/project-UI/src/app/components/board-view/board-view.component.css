@@ -69,6 +69,7 @@
     width: 57%;
     height: 100%;
     pointer-events: none;
+    margin-bottom: 10px;
 }
 
 p{
@@ -76,16 +77,16 @@ p{
 }
 
 .taskname{
-    margin-bottom: 0px;
-    font-weight: normal;
+    
+    margin: 3px 0px;
+    font-weight: bold;
     padding-bottom: 1%;
     max-width: 90%;
-    overflow: hidden;
-    text-overflow: ellipsis;
 }
 
 .info{
     font-size: 0.8em;
+    margin: 3px 0px;
 }
 
 
@@ -98,17 +99,6 @@ p{
     cursor: grabbing;
 }
 
-.c1{
-    background-color: rgb(255, 147, 147,0.4);
-}
-
-.c2{
-    background-color: rgb(246, 174, 45,0.4);
-}
-
-.c3{
-    background-color: rgb(76, 175, 80,0.12);
-}
 
 .board-header {
     background: lightgray;
@@ -122,7 +112,10 @@ p{
 .task{
     border: none;
     box-shadow: 4px 4px 6px gray;
+    background-color: white;
+    text-wrap: wrap;
 }
+
 
 .task:hover{
     transform: scale(1.05);
