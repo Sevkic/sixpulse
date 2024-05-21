@@ -39,7 +39,8 @@
 .outer > .board {
     width: 25%;
     float: none;
-    height: 400px;
+    vertical-align: top;
+    max-height: 400px;
     margin: 0 10px;
     margin-bottom: 20px;
     display: inline-block;

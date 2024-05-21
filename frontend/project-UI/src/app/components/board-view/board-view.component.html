@@ -8,7 +8,7 @@
         <div class="outer">
             <div *ngFor="let s of statusi" class="board" appDropzone (drop)="move(currentBox,s)" >
                 <div class="board-header">
-                    <p style="margin-top: 15px;text-align: center;user-select: none;font-weight: bolder;">{{s.name}}</p>
+                    <p style="margin-top: 15px;text-align: center;user-select: none;font-weight: bolder;">{{s.name}} ({{count(s)}})</p>
                 </div>
                 
                 

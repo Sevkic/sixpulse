@@ -14,7 +14,7 @@ import { AuthService } from '../../services/auth.service';
 export interface taskStatus{
   projectTaskStatusId: number,
   name: string,
-  tasks: Task[]
+  tasks: Task[];
 }
 
 @Component({
@@ -69,6 +69,7 @@ export class BoardViewComponent implements OnInit{
   {
     this.statusService.getAllStatuses(this.projectId).subscribe(nizStatusa => {this.statusi = nizStatusa
       this.statusi.forEach(s => {
+        s.tasks = [];
         this.statusService.getTasksArrayByStatus(this.projectId,s.projectTaskStatusId,this.filters).subscribe(niz => s.tasks = niz);
       });
     });
@@ -115,6 +116,11 @@ export class BoardViewComponent implements OnInit{
   changeStatus(taskId: number, newStatusId: number)
   {
     this.taskService.setTaskStatus(taskId,newStatusId).subscribe();
+  }
+
+  count(status: taskStatus)
+  {
+    return status.tasks.length;
   }
 
 }
