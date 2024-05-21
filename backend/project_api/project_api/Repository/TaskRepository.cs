@@ -236,7 +236,7 @@ namespace project_api.Repository
             return await _dataContext.User.FirstOrDefaultAsync(u => u.UserId == UserId);
         }
 
-        public async Task<List<Models.Task>> GetTasksForProject(long projectId, TaskFilterDto filter)
+        public async Task<List<TaskDto>> GetTasksForProject(long projectId, TaskFilterDto filter) //
         {
             var subProjects = await this._projectRepository.getSubprojectsForProject(projectId);
 
@@ -287,10 +287,36 @@ namespace project_api.Repository
                 }
             }
 
-            var tasks = await tasksQuery.ToListAsync();
+            var tasks = await tasksQuery
+                .Include(t => t.Todos)
+                .ToListAsync();
 
+            //
 
-            return tasks;
+            var taskDtos = new List<TaskDto>();
+            foreach (var task in tasks)
+            {
+                taskDtos.Add(new TaskDto()
+                {
+                    TaskId = task.TaskId,
+                    StartTime = task.StartTime,
+                    EndTime = task.EndTime,
+                    Priority = (PriorityEnum)task.Priority,
+                    Points = task.Points,
+                    Name = task.Name,
+                    ProjectId = task.Project != null ? task.Project.Id : 0,
+                    StatusId = task.Status != null ? task.Status.ProjectTaskStatusId : 0,
+                    Description = task.Description,
+                    ResponsibleId = task.ResponsibleUserId ?? 0,
+                    ProjectTitle = task.Project.name,
+                    process = task.Todos.Count > 0 ? (float)(task.Todos.Count(todo => todo.Checked) / (float)task.Todos.Count) : 0,
+                    Assignees = await GiveAllMembersOfTask(task.TaskId)
+                }) ;
+            }
+
+            //
+
+            return taskDtos;
         }
 
 

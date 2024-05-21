@@ -1,7 +1,7 @@
 import { Component, OnChanges, OnInit, SimpleChanges, Input } from '@angular/core';
 import { TaskService } from '../../services/task.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ISubprojectTasks, ITaskStatus, ITaskStatusFull, TaskDto } from '../../models/task.model';
+import { ISubprojectTasks, ITaskStatus, ITaskStatusFull, ITaskDto } from '../../models/task.model';
 import { ProjectService } from '../../services/project.service';
 import { ISubproject, Project } from '../../models/project.model';
 import { response } from 'express';
@@ -232,6 +232,54 @@ export class TaskListViewComponent implements OnInit, OnChanges{
         }
       });
     }
+  }
+
+  getStatusBarColor(process: number): string {
+    const percentage = process * 100;
+    if (percentage < 20) {
+        return '#DC143C';
+    } else if (percentage < 70) {
+        return 'orange';
+    } else {
+        return '#7FFF00';
+    }
+  }
+
+  getTaskStatus(task: ITaskDto): { status: string; color: string } {
+    const today = new Date();
+    const startTime = new Date(task.startTime);
+    const endTime = new Date(task.endTime);
+
+    // Ako task nema start date i end date, ga unscheduled
+    if (!startTime && !endTime) {
+      return { status: 'Unscheduled', color: 'gray' };
+    }
+
+    // Ako task ima start date nakon danasnjeg dana
+    if (startTime && endTime) {
+      const today = new Date();
+      const daysUntilStart = Math.ceil((startTime.getTime() - today.getTime()) / (1000 * 3600 * 24));
+
+      if (startTime > today) {
+        return { status: `Upcoming in ${daysUntilStart} days`, color: 'orange' };
+      }
+    }
+
+    // Ako task nema end date, izračunaj koliko dana je prošlo od start date
+    if (!endTime) {
+      const daysSinceStart = Math.floor((today.getTime() - startTime.getTime()) / (1000 * 3600 * 24));
+      return { status: `In progress (${daysSinceStart} days)`, color: 'green' };
+    }
+
+    // Ako je danas nakon end date, task overdue
+    if (today > endTime) {
+      const daysOverdue = Math.floor((today.getTime() - endTime.getTime()) / (1000 * 3600 * 24));
+      return { status: `${daysOverdue} days overdue`, color: 'red' };
+    }
+
+    // Ako je danas između start date i end date, task u toku
+    const daysLeft = Math.floor((endTime.getTime() - today.getTime()) / (1000 * 3600 * 24));
+    return { status: `In progress (${daysLeft} days left)`, color: 'green' };
   }
 }
 

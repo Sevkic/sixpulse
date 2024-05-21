@@ -4,7 +4,7 @@ import { TaskService } from '../../../services/task.service';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { ToastrService } from 'ngx-toastr';
 import { formatDate } from '@angular/common';
-import { TaskDto } from '../../../models/task.model';
+import { ITaskStatusFull, TaskDto } from '../../../models/task.model';
 import { Sort } from '@angular/material/sort';
 
 interface TasksWithCheckStatus {
@@ -26,6 +26,7 @@ export class AddLinkedTaskDialogComponent {
   currentPage: number = 1;
   totalPages: number;
   sortedData: TaskDto[] = [];
+  public taskStatus: ITaskStatusFull[] = [];
 
   constructor(
     public dialogRef: MatDialogRef<string>, 
@@ -36,6 +37,7 @@ export class AddLinkedTaskDialogComponent {
     {
       this.tasksWithCheckStatus = data.possible_tasks.map((task: any) => ({ id: task.taskId, checked: false }));
       this.filtered = data.possible_tasks.map((task: TaskDto) => (task));
+      this.taskStatus = data.projectStatuses.slice();
       this.sortedData = this.filtered.slice();
       this.totalPages = Math.ceil(this.filtered.length / this.pageSize);
       this.loadPage(this.currentPage);

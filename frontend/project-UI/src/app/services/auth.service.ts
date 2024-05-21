@@ -29,7 +29,7 @@ export class AuthService {
       const currentUser = this.decodeToken(token);
       if (currentUser) {
         this.currentUserSubject.next(currentUser);
-
+        
         if(this.userRole == GlobalRole.UNDEFINED)
         {
           this.setGlobalRole(); //ovo mislim da nije ni potrebno
