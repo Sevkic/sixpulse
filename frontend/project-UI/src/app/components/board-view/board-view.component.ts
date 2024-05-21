@@ -49,9 +49,36 @@ export class BoardViewComponent implements OnInit{
               public dialog: Dialog) {}
 
   ngOnInit(){
+    //ucitavanje parent projekta (main projekta)
     this.projectId = Number(this.route.snapshot.paramMap.get('id'));
     console.log("OVO JE PROJEKAT ID: "+this.projectId);
     this.projectService.getProjectById(this.projectId).subscribe(val => this.ParentProject = val);
+
+
+    //ucitavanje dodatog taska na board-view komponentu bez refreshovanja
+
+    this.projectService.newTaskSubject.subscribe(
+      (newTaskId) =>
+      {
+       this.taskService.getTaskById(newTaskId).subscribe(
+        {
+          next: (task) =>
+          {
+            console.log("NOVI TASK USPESNO UCITAN: ", task);
+            for(let status of this.statusi)
+              {
+                if(status.name === task.statusName)
+                  status.tasks.push(task);
+              }
+          },
+          error: (response) =>
+          {
+            console.log("NOVI TASK NIJE UCITAN: ", response);
+          }
+        }
+       );
+      }
+    );
 
 
     this.filterService.getFilters().subscribe((filter: TaskFilter | null) => {
