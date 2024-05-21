@@ -46,13 +46,13 @@ export class HomeComponent implements OnInit {
 
   navigateToTaskDetails(projectId: number, taskId: number) {
     console.log('Navigate to task details: project: ', projectId, ' task: ', taskId);
-    this.router.navigate(['/projects/project/'+ projectId +'/tasks/task', taskId, 'details']);
+    this.router.navigate(['projects/project/'+projectId+'/tasks/task/'+taskId+'/details']);
   }
 
   // http://localhost:4200/projects/project/1/details
   navigateToProjectDetails(projectId: number) {
     console.log('Navigate to project details: project: ', projectId);
-    this.router.navigate(['/projects/project', projectId, 'details']); 
+    this.router.navigate(['/projects/project/'+ projectId + '/details']); 
   }
 
   fetchTasks() {

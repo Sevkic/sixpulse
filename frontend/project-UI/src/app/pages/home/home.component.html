@@ -66,11 +66,13 @@
                         style="border: 1px solid lightgrey;">
                         <td>
                             <a style="color: black; text-decoration: none; cursor: pointer;"
-                                (click)="navigateToTaskDetails(task.parentProject.id, task.taskId)">{{ task.name }}</a>
+                                (click)="navigateToTaskDetails(task.parentProjectId, task.taskId)">{{ task.name }}                        
+                            </a>
+
                         </td>
                         <td>
                             <a style="color: black; text-decoration: none; cursor: pointer;"
-                                (click)="navigateToProjectDetails(task.parentProject.id)">{{ task.parentProject.name }}</a>
+                                (click)="navigateToProjectDetails(task.parentProjectId)">{{ task.parentProjectName }}</a>
                         </td>
                         <td>
                             <fa-icon [icon]="['fas', 'clock']"></fa-icon>
@@ -78,7 +80,7 @@
                         </td>
                         <td>
                             <button pButton type="button" label="View" class="rounded-pill task-view-button"
-                                (click)="navigateToTaskDetails(task.parentProject.id, task.taskId)"></button>
+                                (click)="navigateToTaskDetails(task.parentProjectId,task.taskId)"></button>
                         </td>
                     </tr>
                 </ng-template>

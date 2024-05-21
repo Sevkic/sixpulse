@@ -10,7 +10,7 @@ namespace project_api.dto
         public string LastName {  get; set; }
         public string Username {  get; set; }
         public string Email { get; set; }
-        public string GlobalRole { get; set; }
-        public Attachment attachment { get; set; }
+        public string? GlobalRole { get; set; }
+        public Attachment? attachment { get; set; }
     }
 }

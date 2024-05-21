@@ -23,7 +23,7 @@ export class AuthService {
     private http: HttpClient
   ) {
     const token = this.getAuthToken();
-    if (token) 
+    if (token)
     {
       this.isLoggedInSubject.next(true);
       const currentUser = this.decodeToken(token);
@@ -35,8 +35,8 @@ export class AuthService {
           this.setGlobalRole(); //ovo mislim da nije ni potrebno
         }
       }
-    } 
-    else 
+    }
+    else
     {
       this.isLoggedInSubject.next(false);
     }
@@ -61,7 +61,7 @@ export class AuthService {
       const currentUser = this.decodeToken(token);
       if (currentUser) {
         this.currentUserSubject.next(currentUser);
-        
+
         this.setGlobalRole();
       }
     }
@@ -126,7 +126,7 @@ export class AuthService {
     }
   }
 
-  private setGlobalRole(): Observable<any> 
+  private setGlobalRole(): Observable<any>
   {
     const token = this.getAuthToken();
     const headers = new HttpHeaders({
@@ -151,14 +151,14 @@ export class AuthService {
         {
           console.log("BASIC_USER");
         }
-        
+
         return of(this.userRole);
       })
     );
   }
 
-  getProjectRole(projectId: Number): Observable<any> 
-  {  
+  getProjectRole(projectId: Number): Observable<any>
+  {
     const token = this.getAuthToken();
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${token}`

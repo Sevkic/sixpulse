@@ -12,7 +12,7 @@ namespace project_api.Interfaces.RepositoryInterface
         Task<List<Models.Task>> GetAllTasksForUserAsync(long UserId, string? filterName, int pageNumber = 1, int pageSize = 1000);
         public Task<Models.Task> GetByIdAsync(long Id);
         public Task<Models.Task>? UpdateAsync(long Id, Models.Task task);
-        Models.TaskStatus GetTaskStatusById(long id);
+        ProjectTaskStatus GetTaskStatusById(long id);
 
         Task <List<TaskDto>> GetTasksByTaskStatusId(long taskStatusId, long projectId, TaskFilterDto filter);
         // TODOS FUNCTIONS
@@ -31,8 +31,8 @@ namespace project_api.Interfaces.RepositoryInterface
 
 
         public System.Threading.Tasks.Task SaveChangesAsync();
-        public Task<List<TaskDto>> GetTasksForProject(long projectId, TaskFilterDto filter); //
-        Task<List<Models.TaskStatus>> GetAllTaskStatuses();
+        public Task<List<TaskDto>> GetTasksForProject(long projectId, TaskFilterDto filter);
+        Task<List<ProjectTaskStatus>> GetAllTaskStatuses();
         Task<bool> AddTaskStatus(string status);
         Task<bool> SetTaskStatus(long activityId, long statusId);
         Task<bool> DeleteTaskStatus(long statusId);

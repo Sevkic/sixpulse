@@ -33,7 +33,7 @@
     font-weight: bold;
 }
 
-  
+
 .small-pic {
   max-width: 7%;
   max-height: 7%;
@@ -60,7 +60,13 @@
   font-weight: normal;
   color: rgb(141, 141, 141);
   width: 100%;
-  
+
+}
+
+.dropdown-item
+{
+  border-radius:6px;
+  margin: 3px;
 }
 
 .image-container img
@@ -78,7 +84,7 @@
   margin: 0 !important;
 }
 
-  
+
 .table-class
 {
     width: 100%;

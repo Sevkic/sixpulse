@@ -32,7 +32,7 @@ namespace project_api.Interfaces.ServiceInterface
         Task<List<Models.ProjectTaskStatus>>getProjectTaskStatuses(long projectId);
         Task<bool> AddTaskStatusToProjectAsync(ProjectTaskStatusDto projectTaskStatusDto);
         Task<bool> RemoveTaskStatusFromProjectAsync(long projectId, long taskStatusId);
-        Task<Models.ProjectTaskStatus>updateProjectTaskStatus(ProjectTaskStatus projectTaskStatus);
+        Task<Models.ProjectTaskStatus>updateProjectTaskStatus(ProjectTaskStatusDto projectTaskStatusDto);
 
         Task<long> GetCurrentUserProjectRole(long projectId);
     }

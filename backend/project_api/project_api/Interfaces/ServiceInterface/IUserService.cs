@@ -22,6 +22,12 @@ namespace project_api.Interfaces.ServiceInterface
         List<User> GetUsersNotOnTask(long projectId, long taskId);
         bool deleteUser(long userId);
         User getById(long id);
+        public void setUserProfilePicture(string url);
+        IActionResult getImage(string url);
+
+
+
+
 
         long GetUserGlobalRole();
         long GetUserId();

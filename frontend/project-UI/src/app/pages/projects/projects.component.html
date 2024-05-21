@@ -112,9 +112,11 @@
                 [ngClass]="i + 1 == item.projects.length ? 'text-center tr-data-hover border-bottom-0' : 'text-center tr-data-hover'">
                 <td class="text-start border-right px-2" style="user-select: none; cursor: pointer;" routerLink="project/{{project.id}}"> {{project.name}}</td>
                 <td class="border-right">
+                  <span *ngIf="project.startline == null">not set</span>
                   {{ formatSpecifiedDate(project.startline) }}
                 </td>
                 <td class="border-right">
+                  <span *ngIf="project.deadline == null">not set</span>
                   {{ formatSpecifiedDate(project.deadline) }}
                 </td>
                 <td class="border-right d-flex justify-content-center align-items-center">

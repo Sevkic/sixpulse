@@ -1,7 +1,7 @@
 import { Component, Inject } from '@angular/core';
 import { ProjectService } from '../../../services/project.service';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { Project } from '../../../models/project.model';
+import { ISubproject, Project } from '../../../models/project.model';
 import { ReactiveFormsModule } from '@angular/forms';
 import { FormsModule } from '@angular/forms';
 import { Dialog, DialogRef } from '@angular/cdk/dialog';
@@ -10,6 +10,7 @@ import { Router } from '@angular/router';
 import { ActivatedRoute } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { LoadingService } from '../../../services/loading.service';
+import { ISubprojectTasks } from '../../../models/task.model';
 
 
 
@@ -23,6 +24,7 @@ export class AddSubprojectDialogComponent {
 
   statuses: any[] = [];
   projects: Project[] = [];
+  subprojectTaskList: ISubproject[] = [];
   
   projectDetails: Subproject = {
     statusId: 1,
@@ -30,7 +32,7 @@ export class AddSubprojectDialogComponent {
     deadline: new Date(),
     description: 'subproject',
     startline: new Date(),
-    parentId: -1
+    parentId: 0
   };
   
   constructor(
@@ -47,6 +49,30 @@ export class AddSubprojectDialogComponent {
     this.getAllProjectStatuses();
     this.getAllProjects();
     this.getParentId();
+
+    this.projectService.getAllSubprojectsForProject(this.projectDetails.parentId).subscribe(subprojects => this.subprojectTaskList = subprojects)
+  }
+
+  checkTitle()
+  {
+    //console.log(this.projects)
+    for(let sub of this.subprojectTaskList)
+      {
+        console.log(sub.name);
+        if(sub.name.toLowerCase() == this.projectDetails.name.toLowerCase())
+          return true;
+      }
+
+      return false;
+  }
+
+  checkFirstLetter()
+  {
+    const firstChar = this.projectDetails.name?.charAt(0);
+    if(this.projectDetails.name != '' && !firstChar?.match(/[A-Za-z]/))
+      return true;
+
+    return false;
   }
 
   addSubProject(): void {

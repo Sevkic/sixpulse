@@ -21,6 +21,25 @@ export class ProfileComponent implements OnInit {
     this.tempUser = { ...this.user };
   }
 
+  checkParams()
+  {
+    if(this.user.firstName=='' || this.user.lastName == '' || this.user.username == '' || this.user.email == '')
+      return true;
+
+    return false;
+  }
+
+  checkEmail()
+  {
+    if(this.user.email != '')
+      {
+        var pom = String(this.user.email).split("@");
+        if(pom[1] != 'gmail.com' && this.user.email != '')
+          return true;
+      }
+      return false;
+  }
+
   getUserProfile() {
     this.userService.getUserDetails().subscribe({
       next: (userData) => {
@@ -34,7 +53,7 @@ export class ProfileComponent implements OnInit {
   }
 
   getProfileImage() {
-    return this.tempProfileImage || (this.user?.attachment?.attachmentId ? 
+    return this.tempProfileImage || (this.user?.attachment?.attachmentId ?
       `http://localhost:5002/api/attachment/${this.user.attachment.attachmentId}` :
       'assets/images/profilepic.png');
   }
@@ -47,7 +66,7 @@ export class ProfileComponent implements OnInit {
       const file = event.target.files[0];
       const reader = new FileReader();
       reader.onload = (e: any) => {
-        this.tempProfileImage = e.target.result; // ažurira privremenu sliku
+        this.tempProfileImage = e.target.result;
       };
       reader.readAsDataURL(file);
     }
@@ -62,12 +81,12 @@ export class ProfileComponent implements OnInit {
       this.userService.uploadProfileImage(formData).subscribe({
         next: (response: any) => {
           console.log('Profilna slika uspešno učitana.');
-          
+
           // Ako odgovor sadrži attachmentId, ažurirajte user.attachment
           if (response?.attachmentId) {
             this.user.attachment = { attachmentId: response.attachmentId };
           }
-          
+
           // Ponovo učitaj profil da biste osigurali ažuriranje
           this.getUserProfile();
         },
@@ -82,7 +101,6 @@ export class ProfileComponent implements OnInit {
   }
 
   saveChanges() {
-    // Ako je privremena slika postavljena, pošaljite je na backend
     if (this.tempProfileImage) {
       const currentUser = this.authService.getCurrentUser();
       if (currentUser && currentUser.nameid) {
@@ -105,7 +123,10 @@ export class ProfileComponent implements OnInit {
     }
 
     // Spremi ostale podatke
-    this.userService.saveUserDetails(this.user).subscribe({
+    const newUserDetails = {...this.user}
+    delete newUserDetails.globalRole;
+
+    this.userService.saveUserDetails(newUserDetails).subscribe({
       next: (response) => {
         console.log("Promene su uspešno sačuvane.");
         this.tempUser = { ...this.user }; // ažuriraj tempUser

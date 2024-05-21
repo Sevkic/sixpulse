@@ -35,9 +35,9 @@ export interface NewProjectReturn
 {
     id: number;
     name: string;
-    description: string;
-    deadline: Date;
-    startline: Date;
+    description: string | null;
+    deadline: Date | null;
+    startline: Date | null;
     status: number;
 }
 
@@ -49,10 +49,12 @@ export interface ISubproject
 
 export interface IAddProject
 {
-    name: string,
-    description: string,
-    startline: Date,
-    deadline: Date
+    name: string | null,
+    description: any,
+    startline: any,
+    deadline: any,
+    statusId: number
+    parentId: number;
 }
 
 export interface InvitedMember {

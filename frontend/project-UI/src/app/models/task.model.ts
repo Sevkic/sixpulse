@@ -119,9 +119,9 @@ export interface Attachment
 
 export interface TaskMember{
     userId : number,
-    firstName : string, 
+    firstName : string,
     lastName : string,
-    username : string, 
+    username : string,
     profilePhotoPath : string,
 }
 
@@ -134,7 +134,10 @@ export interface ITodo {
 export interface ITaskStatus {
     id: number,
     name: string,
-    //color: string
+    isDefault: boolean,
+    color: string,
+    deleted: boolean
+
 }
 
 export interface ITaskStatusFull
@@ -143,7 +146,9 @@ export interface ITaskStatusFull
     projectId: number,
     name: string,
     color: string,
-    deleted: boolean
+    deleted: boolean,
+    taskStatusName: string,
+    taskColor: string,
 }
 
 export interface IProjectTaskStatus {

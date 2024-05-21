@@ -2,24 +2,25 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { HomeComponent } from './pages/home/home.component';
-import { LoginComponent } from './pages/login/login.component'; 
+import { LoginComponent } from './pages/login/login.component';
 import { RegisterComponent } from './pages/register/register.component';
-import { ProfileComponent } from './pages/profile/profile.component'; 
+import { ProfileComponent } from './pages/profile/profile.component';
 import { ProjectsComponent } from './pages/projects/projects.component';
-import { ProjectComponent } from './pages/project/project.component'; 
+import { ProjectComponent } from './pages/project/project.component';
 import { ProjectDetailsComponent } from './pages/project-details/project-details.component';
-import { NewTaskComponent } from './pages/new-task/new-task.component'; 
-import { TaskDetailsComponent } from './pages/task-details/task-details.component'; 
-import { PeopleComponent } from './pages/people/people.component'; 
+import { NewTaskComponent } from './pages/new-task/new-task.component';
+import { TaskDetailsComponent } from './pages/task-details/task-details.component';
+import { PeopleComponent } from './pages/people/people.component';
 import { authGuard } from './pages/protected/auth.guard';
 import { LandingComponent } from './pages/landing/landing.component';
 import { NotFoundComponent } from './pages/not-found/not-found.component';
-import { NewProjectComponent } from './pages/new-project/new-project.component';
 import { GlobalRole, ProjectRole } from './models/enums';
+import { NewProjectComponent } from './pages/new-project/new-project.component';
+import { OverviewComponent } from './pages/overview/overview.component';
 
 const routes: Routes = [
   {
-    path: '', 
+    path: '',
     redirectTo: '/landing',
     pathMatch: 'full'
   },
@@ -89,9 +90,14 @@ const routes: Routes = [
     data: { projectPermissions: [ProjectRole.BASIC_USER, ProjectRole.PROJECT_MANAGER] }
   },
   {
+    path: "overview",
+    component: OverviewComponent
+  },
+  {
     path: '**',
     component: NotFoundComponent,
-  }
+  },
+  
 ];
 
 @NgModule({

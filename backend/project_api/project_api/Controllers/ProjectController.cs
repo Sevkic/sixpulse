@@ -8,6 +8,7 @@ using project_api.Models;
 using project_api.Models.DTOs;
 using project_api.Services;
 using System.Reflection.Metadata.Ecma335;
+using Task = project_api.Models.Task;
 
 namespace project_api.Controllers
 {
@@ -43,6 +44,13 @@ namespace project_api.Controllers
             return Ok(mapper.Map<List<ProjectDTO>>(projects));
         }
 
+        [HttpPost]
+        [Route("projectTaskStatus/add")]
+        public Task<bool> addProjectTaskStatus([FromBody] ProjectTaskStatusDto projectTaskStatusDto)
+        {
+            return this.projectService.AddTaskStatusToProjectAsync(projectTaskStatusDto);
+        }
+
         [HttpGet]
         [Route("{Id:long}")]
         [ProducesResponseType(200, Type = typeof(ReturnSingleProjectDto))]
@@ -58,7 +66,7 @@ namespace project_api.Controllers
         public async Task<IActionResult> CreateProject([FromBody] AddProjectRequestDto requestDto)
         {
 
-            if (requestDto == null || !ModelState.IsValid)
+            if (requestDto == null)
             {
                 return BadRequest(ModelState);
             }

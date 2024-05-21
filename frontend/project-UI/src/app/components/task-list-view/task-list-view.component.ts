@@ -27,8 +27,8 @@ export class TaskListViewComponent implements OnInit, OnChanges{
   @Input() refresh: boolean = false;
 
   constructor(
-    private taskService: TaskService, 
-    private projectService: ProjectService, 
+    private taskService: TaskService,
+    private projectService: ProjectService,
     private route: ActivatedRoute,
     private router : Router,
     private loadingService: LoadingService,
@@ -51,8 +51,8 @@ export class TaskListViewComponent implements OnInit, OnChanges{
             {
               if(sub.subproject.id == task.projectId)
               {
-                sub.tasks.push(task);  
-                
+                sub.tasks.push(task);
+
                 for(let sub of this.sortedData)
                 {
                   if(sub.subproject.id == task.projectId)
@@ -62,7 +62,7 @@ export class TaskListViewComponent implements OnInit, OnChanges{
                   }
                 }
 
-                this.loadingService.hideLoader(); ///////// 
+                this.loadingService.hideLoader(); /////////
                 break;
               }
             }
@@ -72,7 +72,7 @@ export class TaskListViewComponent implements OnInit, OnChanges{
             console.log("NOVI TASK NIJE UCITAN: ", response);
           }
         }
-       ); 
+       );
       }
     );
 
@@ -86,11 +86,12 @@ export class TaskListViewComponent implements OnInit, OnChanges{
   getTasks(){
     this.subprojectTaskList.forEach((list, index) =>
     {
+      console.log(this.filters);
       this.taskService.getProjectTasks(list.subproject.id,this.filters).subscribe(
         {
           next: (tasks) => {
             list.tasks = tasks.filter(task => task.projectId == list.subproject.id);
-            
+
             for(let item of this.sortedData)
             {
               if(item.subproject.id == list.subproject.id)
@@ -178,7 +179,7 @@ export class TaskListViewComponent implements OnInit, OnChanges{
                 console.log(response);
               }
             }
-          ); 
+          );
 
           this.projectService.getProjectTaskStatus(this.projectId).subscribe(
             {
@@ -196,7 +197,7 @@ export class TaskListViewComponent implements OnInit, OnChanges{
         }
       }
     );
-    
+
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -216,7 +217,7 @@ export class TaskListViewComponent implements OnInit, OnChanges{
     if (!sort.active || sort.direction === '') {
       return;
     }
-  
+
     for(let sub of this.sortedData)
     {
       sub.tasks.sort((a, b) => {

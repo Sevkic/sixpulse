@@ -179,3 +179,9 @@
     display: flex;
     justify-content: center;
 }
+
+.error{
+    color: red;
+    font-size: 13px;
+    font-weight: 600;
+}

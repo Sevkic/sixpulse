@@ -8,7 +8,7 @@ import { IProject, Project } from '../models/project.model';
 import { Link } from '../pages/task-details/task-details.component';
 import { AuthService } from './auth.service';
 import { TaskFilter } from './filter-service.service';
-
+import {ITaskStatusFull} from  '../models/task.model';
 
 @Injectable({
   providedIn: 'root'
@@ -22,8 +22,13 @@ export class TaskService {
     return this.http.get<any>(this.baseUrl + "/Attachment/" + id)
   }
 
-  getTaskById(id: number): Observable<ITaskDto> {
-    return this.http.get<ITaskDto>(this.baseUrl + "/Task/tasks/" + id)
+
+  editTaskStatus(taskStatus: ITaskStatusFull) {
+    return this.http.put<ITaskStatusFull>(this.baseUrl + "/TaskStatus/update",taskStatus );
+  }
+
+  getTaskById(id: number): Observable<any> {
+    return this.http.get<any>(this.baseUrl + "/Task/tasks/" + id)
   }
   addSubproject(subprojectData: any): Observable<any> {
     const token = this.authService.getAuthToken();
@@ -44,12 +49,12 @@ export class TaskService {
     return this.http.post<any>(this.baseUrl + "/ProjectTask/add", taskDto, { headers });
   }
 
-  // https://localhost:5002/api/TaskMember/3
+  // http://localhost:5002/api/TaskMember/3
   getMembersOfTask(id: number): Observable<TaskMember[]> {
     return this.http.get<TaskMember[]>(this.baseUrl + "/TaskMember/" + id);
   }
 
-  // https://localhost:5002/api/TaskMember
+  // http://localhost:5002/api/TaskMember
   addMemberToTask(userId: number, taskId: number): Observable<any> {
 
     const body = {
@@ -65,7 +70,7 @@ export class TaskService {
     return this.http.post<any>(this.baseUrl + "/TaskMember/", body, { headers });
   }
 
-  // https://localhost:5002/api/TaskMember
+  // http://localhost:5002/api/TaskMember
   removeMemberFromTask(userId: number, taskId: number): Observable<any> {
 
     const body = {
@@ -82,12 +87,12 @@ export class TaskService {
   }
 
 
-  // https://localhost:5002/api/Todos/3
+  // http://localhost:5002/api/Todos/3
   getTaskTodos(id: number): Observable<ITodo[]> {
     return this.http.get<ITodo[]>(this.baseUrl + "/Todos/" + id);
   }
 
-  // https://localhost:5002/api/Todos/3/todos/1/toggle-status
+  // http://localhost:5002/api/Todos/3/todos/1/toggle-status
   togleTodoStatus(taskId: number, todoId: number): Observable<any> {
     const token = this.authService.getAuthToken();
     const headers = new HttpHeaders({
@@ -97,7 +102,7 @@ export class TaskService {
     return this.http.put<any>(this.baseUrl + "/Todos/" + todoId + "/todos/" + taskId + "/toggle-status", null, { headers });
   }
 
-  // https://localhost:5002/api/Todos/3/todos
+  // http://localhost:5002/api/Todos/3/todos
   addTodoToTask(taskId: number, description: string): Observable<any> {
     const requestBody = { description: description };
 
@@ -109,7 +114,7 @@ export class TaskService {
     return this.http.post(this.baseUrl + "/Todos/" + taskId + "/todos", requestBody, { headers })
   }
 
-  //https://localhost:5002/api/Todos/3/todos/2
+  //http://localhost:5002/api/Todos/3/todos/2
   deleteTodo(taskId: number, todoId: number): Observable<any> {
     const token = this.authService.getAuthToken();
     const headers = new HttpHeaders({
@@ -118,7 +123,7 @@ export class TaskService {
     return this.http.put(this.baseUrl + "/Todos/" + taskId + "/todos/" + todoId, null, { headers });
   }
 
-  // https://localhost:5002/api/Task/tasks/3/priority
+  // http://localhost:5002/api/Task/tasks/3/priority
   getTaskPriority(id: number): Observable<number> {
     return this.http.get<{ priority: number }>(this.baseUrl + "/Task/tasks/" + id + "/priority")
       .pipe(map((response: { priority: number }) => response.priority));
@@ -130,7 +135,7 @@ export class TaskService {
     );
   }
 
-  // https://localhost:5002/api/Task/tasks/3/priority/2/set
+  // http://localhost:5002/api/Task/tasks/3/priority/2/set
   setTaskPriority(taskId: number, priority: number): Observable<any> {
     const token = this.authService.getAuthToken();
     const headers = new HttpHeaders({
@@ -192,22 +197,22 @@ export class TaskService {
   }
 
 
-  // https://localhost:5002/api/Task/tasks/3/blockedBy
+  // http://localhost:5002/api/Task/tasks/3/blockedBy
   getBlockedByTasks(taskId: number): Observable<TaskDto[]> {
     return this.http.get<TaskDto[]>(this.baseUrl + "/Task/tasks/" + taskId + "/blockedBy");
   }
 
-  // https://localhost:5002/api/Task/tasks/4/blocked
+  // http://localhost:5002/api/Task/tasks/4/blocked
   getBlockingTasks(taskId: number): Observable<TaskDto[]> {
     return this.http.get<TaskDto[]>(this.baseUrl + "/Task/tasks/" + taskId + "/blocked");
   }
 
-  // https://localhost:5002/api/Task/tasks/3/linked
+  // http://localhost:5002/api/Task/tasks/3/linked
   getLinkedTasks(taskId: number): Observable<TaskDto[]> {
     return this.http.get<TaskDto[]>(this.baseUrl + "/Task/tasks/" + taskId + "/linked");
   }
 
-  //https://localhost:5002/api/Task/tasks/block
+  //http://localhost:5002/api/Task/tasks/block
   blockTask(fromTaskId: number, toTaskId: number): Observable<any> {
     const body = { fromTaskId: fromTaskId, toTaskId: toTaskId };
 
@@ -220,7 +225,7 @@ export class TaskService {
     return this.http.post<any>(this.baseUrl + "/Task/tasks/block", body, { headers });
   }
 
-  // https://localhost:5002/api/Task/tasks/unblock
+  // http://localhost:5002/api/Task/tasks/unblock
   unblockTask(fromTaskId: number, toTaskId: number): Observable<any> {
     const body = { fromTaskId: fromTaskId, toTaskId: toTaskId };
 
@@ -232,7 +237,7 @@ export class TaskService {
     return this.http.post<any>(this.baseUrl + "/Task/tasks/unblock", body, { headers });
   }
 
-  // https://localhost:5002/api/Task/tasks/link
+  // http://localhost:5002/api/Task/tasks/link
   linkTask(firstTaskId: number, secondTaskid: number): Observable<any> {
 
     const body = {
@@ -263,7 +268,7 @@ export class TaskService {
     return this.http.post<any>(this.baseUrl + "/Task/tasks/delete/link", send, { headers })
   }
 
-  // https://localhost:5002/api/Gantt/Date/Task/{id}
+  // http://localhost:5002/api/Gantt/Date/Task/{id}
   updateTaskDatGantt(taskId: number, start: number, end: number): Observable<any> {
     const body = { start: start, end: end };
 
@@ -392,7 +397,21 @@ export class TaskService {
     return this.http.get<ITaskDto[]>(`${this.baseUrl}/Task/projects/${id}/tasks`, { params: params });
   }
 
-  getMainProject(taskId: number): Observable<IProject> {
+  getTaskStatusesOnProject(projecId: number)
+  {
+    return this.http.get<ITask[]>(this.baseUrl + "/TaskStatus/project/"+ projecId +"/statuses");
+  }
+  getAllTaskForUser(userId: number)
+  {
+    return this.http.get<ITask[]>(this.baseUrl + "/Task/projects/" + userId + "/tasks");
+  }
+  getAllProjectTasks(projectId: number)
+  {
+    return this.http.get<ITask[]>(this.baseUrl + "/Task/projects/" + projectId + "/tasks")
+  }
+
+  getMainProject(taskId: number): Observable<IProject>
+  {
     return this.http.get<IProject>(this.baseUrl + "/Task/getMainProject/" + taskId);
   }
 }
