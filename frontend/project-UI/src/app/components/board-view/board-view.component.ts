@@ -10,6 +10,8 @@ import { UserService } from '../../services/user-profile-service.service';
 import { FilterServiceService, TaskFilter } from '../../services/filter-service.service';
 import { GlobalRole, ProjectRole } from '../../models/enums';
 import { AuthService } from '../../services/auth.service';
+import { Dialog } from '@angular/cdk/dialog';
+import { AddProjectTaskStatusDialogComponent } from '../add-project-task-status-dialog/add-project-task-status-dialog.component';
 
 export interface taskStatus{
   projectTaskStatusId: number,
@@ -43,7 +45,8 @@ export class BoardViewComponent implements OnInit{
               private userService: UserService,
               private filterService : FilterServiceService,
               private router: Router,
-              protected authService: AuthService) {}
+              protected authService: AuthService,
+              public dialog: Dialog) {}
 
   ngOnInit(){
     this.projectId = Number(this.route.snapshot.paramMap.get('id'));
@@ -99,6 +102,28 @@ export class BoardViewComponent implements OnInit{
   getProfilePic(id:number)
   {
     //treba pozvati endpoint za uzimanje attachmenta
+  }
+
+  openAddTaskStatusDialog()
+  {
+    const dialogRef = this.dialog.open(AddProjectTaskStatusDialogComponent, {
+      width: '400px', data:this.ParentProject
+    });
+
+    dialogRef.closed.subscribe(result => {
+      if(result)
+      {
+        console.log('The dialog was closed YES');
+        location.reload();
+      }
+      else
+      {
+        console.log('The dialog was closed NO');
+        location.reload();
+      }
+    });
+
+    
   }
 
 
