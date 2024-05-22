@@ -12,6 +12,7 @@ import { GlobalRole, ProjectRole } from '../../models/enums';
 import { AuthService } from '../../services/auth.service';
 import { Dialog } from '@angular/cdk/dialog';
 import { AddProjectTaskStatusDialogComponent } from '../add-project-task-status-dialog/add-project-task-status-dialog.component';
+import { LoadingService } from '../../services/loading.service';
 
 export interface taskStatus{
   projectTaskStatusId: number,
@@ -46,7 +47,8 @@ export class BoardViewComponent implements OnInit{
               private filterService : FilterServiceService,
               private router: Router,
               protected authService: AuthService,
-              public dialog: Dialog) {}
+              public dialog: Dialog,
+              private loadingService: LoadingService) {}
 
   ngOnInit(){
     //ucitavanje parent projekta (main projekta)
@@ -80,6 +82,42 @@ export class BoardViewComponent implements OnInit{
       }
     );
 
+    this.projectService.newStatusSubject.subscribe(
+      (response) =>
+      {
+        this.loadingService.showLoader();
+        this.statusService.getAllStatuses(this.projectId).subscribe(
+          {
+            next: (nizStatusa) => {this.statusi = nizStatusa
+              this.statusi.forEach((s, index) => {
+                s.tasks = [];
+                this.statusService.getTasksArrayByStatus(this.projectId,s.projectTaskStatusId,this.filters).subscribe(
+                  {
+                    next: (niz) =>
+                    {
+                      s.tasks = niz
+
+                      if(index + 1 == this.statusi.length)
+                      {
+                        this.loadingService.hideLoader();
+                        console.log("KRAJ DOVLACENJA TASKOVA ZA STATUSE"); 
+                      }
+                    },
+                    error: (error) =>
+                    {
+                      console.log("Error fetching tasks for status: ", s.projectTaskStatusId); 
+                    }
+                  }
+                );
+              });
+            },
+            error: (response) => {
+              console.log("Error fetching statuses!");
+            }
+          }
+        );
+      }
+    );
 
     this.filterService.getFilters().subscribe((filter: TaskFilter | null) => {
       this.filters = filter as TaskFilter;
@@ -141,12 +179,12 @@ export class BoardViewComponent implements OnInit{
       if(result)
       {
         console.log('The dialog was closed YES');
-        location.reload();
+        //location.reload();
       }
       else
       {
         console.log('The dialog was closed NO');
-        location.reload();
+        //location.reload();
       }
     });
 

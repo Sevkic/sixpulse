@@ -30,6 +30,8 @@ export class ProjectService {
 
   newTaskSubject = new Subject<number>();
 
+  newStatusSubject = new Subject<number>();
+
   constructor(protected http: HttpClient, private authService: AuthService) { }
 
   getProjectById(id: number): Observable<Project> {
@@ -238,5 +240,9 @@ export class ProjectService {
 
   notifyAboutNewTask(newTaskId: number) {
     this.newTaskSubject.next(newTaskId);
+  }
+
+  notifyAboutNewTaskStatus(newTaskId: number) {
+    this.newStatusSubject.next(newTaskId);
   }
 }

@@ -16,7 +16,7 @@
                 <!-- Staticki sam dodelio klase za css, smisliti neku ideju kako to da se odradi dinamicki za svaki moguci status, sto ugradjeni, sto custom -->
                 <div *ngFor="let t of s.tasks">
                     <!---->
-                    <div class="row align-items-center task" 
+                    <div class="row align-items-center task throw-shade" 
                     appDroppable (dragStart)="currentBox = t" (click)="viewTask(t.taskId)" >
                         <div class="col-9">
                             <p class="info">{{getSubProject(t)}}</p>

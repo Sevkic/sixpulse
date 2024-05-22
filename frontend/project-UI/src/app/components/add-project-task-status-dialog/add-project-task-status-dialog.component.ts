@@ -19,7 +19,7 @@ export class AddProjectTaskStatusDialogComponent {
   color: string = "#ffffff";
   private projectService: ProjectService = inject(ProjectService);
 
-  constructor(public dialogRef: DialogRef<string>, private route: ActivatedRoute, @Inject(DIALOG_DATA) public data: Project) 
+  constructor(public dialogRef: DialogRef, private route: ActivatedRoute, @Inject(DIALOG_DATA) public data: Project) 
   {}
 
   public saveStatus(statusName: string){
@@ -28,7 +28,8 @@ export class AddProjectTaskStatusDialogComponent {
     this.projectService.addTaskStatusToProject(this.data.id, {projectId: 0, taskStatusName: statusName, taskColor:  this.color}).subscribe(
       {
         next: (response) => {
-          this.dialogRef.close();
+          this.dialogRef.close({result: true});
+          this.projectService.notifyAboutNewTaskStatus(this.data.id);
           //dodaj toast
         },
         error: (response) => {
