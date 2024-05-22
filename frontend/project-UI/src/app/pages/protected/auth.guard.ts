@@ -15,6 +15,12 @@ export const authGuard: CanActivateFn = (
 
   //loader.showLoader(); //
 
+  if (authService.isLoggedIn()) {
+    return true; // Ako je korisnik prijavljen
+  } else {
+    return router.createUrlTree(['/login']); // Preusmerava na login ako nije prijavljen
+  }
+  /*
   return of(authService.isLoggedIn()).pipe(
     switchMap((isLoggedIn: boolean) => {
       if (isLoggedIn) 
@@ -107,4 +113,5 @@ export const authGuard: CanActivateFn = (
       }
     })
   );
+  */
 };

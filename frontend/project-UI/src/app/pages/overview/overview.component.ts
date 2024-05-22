@@ -25,7 +25,7 @@ export class OverviewComponent implements OnInit {
   @Input() chartY: string = '';
   @Input() chartType: string = 'line';
 
-  selectedTab: string = 'PROJECT PROGRESS';
+  selectedTab: string = 'TASK STATUS';
   selectedProject: number;
   statuses: taskStatus[] = [];
   defaultStatuses: taskStatus[] = [
@@ -327,6 +327,18 @@ loadChartData(tabName: string) {
     }
   }
 
+  getProjectTitle(projectId: number)
+  {
+    let p = this.projects.find(pr => pr.id == projectId);
+    if(p)
+    {
+      return p.name; 
+    }
+    else
+    {
+      return "";
+    }
+  }
 }
 
 
