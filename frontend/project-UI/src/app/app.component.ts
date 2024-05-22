@@ -1,34 +1,60 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
-import { UserLoginService } from './services/user-login.service';
 import { AuthService } from './services/auth.service';
+import { NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Router } from '@angular/router';
+import { LoadingService } from './services/loading.service';
 
 @Component({
   selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css']
+  template: `
+    <router-outlet></router-outlet>
+    <app-loader *ngIf="isLoading"></app-loader>
+  `
 })
-export class AppComponent{
-  title = 'project-UI';
+export class AppComponent implements OnInit {
+  isLoggedIn = false;
+  isLoading = true;
 
   constructor(
-    private router: Router,
     private authService: AuthService,
-  )
-  {}
+    private router: Router,
+    private loadingService: LoadingService
+  ) {}
 
-  // ngOnInit(): void {
-  //   if (!this.authService.isLoggedIn()) {
-  //     setTimeout(() => {
-  //       this.router.navigate(["login"]);
-  //     }, 2000);
-  //   } else {
-  //     // Postavljamo timeout na 1 sekundu
-  //     setTimeout(() => {
-  //       this.router.navigate(["home"]);
-  //     }, 1000);
-  //   }
-  // }
+  ngOnInit() {
+    // Pokažemo loader prilikom inicijalizacije
+    this.loadingService.showLoader();
 
-  
+    // Proveravamo status prijave
+    this.isLoggedIn = this.authService.isLoggedIn();
+
+    // Ako je korisnik prijavljen, sakrijemo loader
+    if (this.isLoggedIn) {
+      this.loadingService.hideLoader();
+      this.isLoading = false;
+    }
+
+    // Pretplaćujemo se na promene u stanju prijave korisnika
+    this.authService.isLoggedIn$.subscribe(isLoggedIn => {
+      this.isLoggedIn = isLoggedIn;
+      // Ako korisnik nije prijavljen, sakrijemo loader
+      if (!isLoggedIn) {
+        this.loadingService.hideLoader();
+        this.isLoading = false;
+      }
+    });
+
+    // Pratimo događaje prilikom navigacije
+    this.router.events.subscribe(event => {
+      if (event instanceof NavigationStart) {
+        // Ako je korisnik prijavljen, ne prikazujemo loader
+        if (!this.isLoggedIn) {
+          this.isLoading = true; // Prikaži loader prilikom početka navigacije ako korisnik nije prijavljen
+        }
+      } else if (event instanceof NavigationEnd || event instanceof NavigationCancel || event instanceof NavigationError) {
+        // Nakon što se stranica učita, sakrij loader
+        this.isLoading = false;
+        this.loadingService.hideLoader();
+      }
+    });
+  }
 }

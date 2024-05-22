@@ -23,10 +23,21 @@ namespace project_api.Repository
             return await activities.ToListAsync();
         }
 
-        public async Task SaveUserActivity(UserActivity userActivity)
+        public void SaveUserActivity(UserActivity userActivity)
         {
             _dataContext.UsersActivity.Add(userActivity);
-            await _dataContext.SaveChangesAsync();
+            _dataContext.SaveChanges();
+        }
+
+        public async Task<List<UserActivity>> GetAllActivitiesOnProject(long projctId)
+        {
+            
+            var activities = _dataContext.UsersActivity
+                .Where(x => x.projectId == projctId || (x.taskId != 0 && _dataContext.Tasks.Any(t => t.Project.Id == projctId && t.TaskId == x.taskId )))
+                .Include(u => u.User)
+                .ToListAsync();
+
+            return await activities;
         }
     }
 }

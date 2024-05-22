@@ -4,148 +4,100 @@ import { NavbarComponent } from './components/navbar/navbar.component';
 import { HomeComponent } from './pages/home/home.component';
 import { LoginComponent } from './pages/login/login.component';
 import { RegisterComponent } from './pages/register/register.component';
-import { LandingComponent } from './pages/landing/landing.component';
 import { ProfileComponent } from './pages/profile/profile.component';
 import { ProjectsComponent } from './pages/projects/projects.component';
 import { ProjectComponent } from './pages/project/project.component';
-import { BaseComponent } from './pages/base/base.component';
 import { ProjectDetailsComponent } from './pages/project-details/project-details.component';
-import { ListViewComponent } from './components/list-view/list-view.component';
-import { BoardViewComponent } from './components/board-view/board-view.component';
-import { TimelineViewComponent } from './components/timeline-view/timeline-view.component';
 import { NewTaskComponent } from './pages/new-task/new-task.component';
 import { TaskDetailsComponent } from './pages/task-details/task-details.component';
 import { PeopleComponent } from './pages/people/people.component';
-import { AuthGuard } from './pages/protected/auth.guard';
-import { TaskListViewComponent } from './components/task-list-view/task-list-view.component';
-
-import { AddSubprojectDialogComponent } from './components/dialogs/add-subproject-dialog/add-subproject-dialog.component';
+import { authGuard } from './pages/protected/auth.guard';
+import { LandingComponent } from './pages/landing/landing.component';
+import { NotFoundComponent } from './pages/not-found/not-found.component';
+import { GlobalRole, ProjectRole } from './models/enums';
 import { NewProjectComponent } from './pages/new-project/new-project.component';
+import { OverviewComponent } from './pages/overview/overview.component';
 
 const routes: Routes = [
   {
-    path: "",
-    component: BaseComponent,
-    children: [
-      {
-        path: "home",
-        component: HomeComponent
-      },
-      {
-        path: "projects",
-        component: ProjectsComponent
-      },
-      {
-        path: "profile",
-        component: ProfileComponent
-      },
-      {
-        path: "people",
-        component: PeopleComponent
-      },
-      {
-        path: "projects/project/:id/details",
-        component: ProjectDetailsComponent
-      },
-      {
-        path: "projects/project/:id/newTask",
-        component: NewTaskComponent
-      },
-      {
-        path: "projects/project/:id",
-        component: ProjectComponent
-      },
-      {
-        path: "projects/project/:id/tasks",
-        component: TaskListViewComponent
-      },
-      {
-        path: "projects/newProject",
-        component: NewProjectComponent,
-        title: "New Project"
-      },
-      {
-        path: "projects",
-        component: ProjectsComponent,
-        title: "Projects"
-      },
-      {
-        path: "home/tasks/task/:id/details",
-        component: TaskDetailsComponent
-      },
-      {
-        path: "projects/project/:id",
-        component: AddSubprojectDialogComponent
-      },
-      {
-        path: "projects/project/:id/add-subproject",
-        component: AddSubprojectDialogComponent
-      }
-    ]
+    path: '',
+    redirectTo: '/landing',
+    pathMatch: 'full'
   },
   {
-    path: "landing",
-    component: LandingComponent,
-    data: { title: "Landing" }
+    path:'landing', // Ruta za landing page
+    component:LandingComponent,
+    canActivate: [authGuard], // Auth guard osigurava pristup
+    data: { alreadyLoggedIn: [1] }
   },
   {
-    path: "login",
+    path: 'login', // Ruta za login stranicu
     component: LoginComponent,
-    data: { title: "Sign in" }
+    canActivate: [authGuard], // Auth guard osigurava pristup
+    data: { alreadyLoggedIn: [2] }
   },
   {
-    path: "register",
-    component: RegisterComponent,
-    data: { title: "Register" }
-  },
-  {
-    path: "",
-    redirectTo: "/login",
-    pathMatch: "full"
-  },
-  {
-    path: "home",
+    path: 'home', // Osnovna ruta nakon prijave
     component: HomeComponent,
-    canActivate: [AuthGuard],
-    children: [
-      {
-        path: "",
-        component: NavbarComponent,
-        outlet: "header"
-      }
-    ]
+    canActivate: [authGuard], // Auth guard osigurava pristup
+    data: { globalPermissions: [GlobalRole.BASIC_USER, GlobalRole.PROJECT_MANAGER] }
   },
   {
-    path: "projects",
+    path: 'projects', // Projekti, zaštićena ruta
     component: ProjectsComponent,
-    canActivate: [AuthGuard]
+    canActivate: [authGuard], // Auth guard
+    data: { globalPermissions: [GlobalRole.BASIC_USER, GlobalRole.PROJECT_MANAGER] }
   },
   {
-    path: "profile",
+    path: 'profile', // Profil, zaštićena ruta
     component: ProfileComponent,
-    canActivate: [AuthGuard]
+    canActivate: [authGuard] // Auth guard
   },
   {
-    path: "projects/project/:id/details",
+    path: 'projects/newProject', // Projekti, zaštićena ruta
+    component: NewProjectComponent,
+    canActivate: [authGuard], // Auth guard
+    data: { globalPermissions: [GlobalRole.PROJECT_MANAGER] }
+  },
+  {
+    path: 'projects/project/:id/details', // Detalji projekta, zaštićena ruta
     component: ProjectDetailsComponent,
-    canActivate: [AuthGuard]
+    canActivate: [authGuard], // Auth guard
+    data: { projectPermissions: [ProjectRole.BASIC_USER, ProjectRole.PROJECT_MANAGER] }
   },
   {
-    path: "projects/project/:id/newTask",
+    path: 'projects/project/:id/newTask', // Novi zadatak, zaštićena ruta
     component: NewTaskComponent,
-    canActivate: [AuthGuard]
+    canActivate: [authGuard], // Auth guard
+    data: { projectPermissions: [ProjectRole.PROJECT_MANAGER] }
   },
   {
-    path: "projects/project/:id",
+    path: 'people', // People komponenta, zaštićena ruta
+    component: PeopleComponent,
+    canActivate: [authGuard], // Auth guard
+    data: { globalPermissions: [GlobalRole.ADMIN] }
+  },
+  {
+    path: 'projects/project/:id', // Ruta za pojedinačni projekat
     component: ProjectComponent,
-    canActivate: [AuthGuard]
+    canActivate: [authGuard], // Auth guard
+    data: { projectPermissions: [ProjectRole.BASIC_USER, ProjectRole.PROJECT_MANAGER] }
   },
   {
-    path: "home/tasks/task/:id/details",
+    path: 'projects/project/:projectId/tasks/task/:id/details', // Detalji zadatka, zaštićena ruta
     component: TaskDetailsComponent,
-    canActivate: [AuthGuard]
+    canActivate: [authGuard], // Auth guard
+    data: { projectPermissions: [ProjectRole.BASIC_USER, ProjectRole.PROJECT_MANAGER] }
   },
-  // Dodajte ovde druge rute po potrebi
+  {
+    path: "overview",
+    component: OverviewComponent
+  },
+  {
+    path: '**',
+    component: NotFoundComponent,
+  },
+  
 ];
 
 @NgModule({

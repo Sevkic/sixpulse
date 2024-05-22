@@ -9,6 +9,8 @@ import { response } from 'express';
 import { LoadingService } from '../../services/loading.service';
 import { Sort } from '@angular/material/sort';
 import { formatDate } from '@angular/common';
+import { AuthService } from '../../services/auth.service';
+import { GlobalRole } from '../../models/enums';
 
 interface Status{
   id : number,
@@ -31,9 +33,22 @@ export class ProjectsComponent implements OnInit {
   refresh: number = 1;
   sortedData: IStatusProject[] = [];
 
-  constructor(private projectService: ProjectService, private loadingService : LoadingService){}
+  roleEnum = GlobalRole;
+  userRole: GlobalRole;
+
+  constructor(private projectService: ProjectService, private loadingService : LoadingService, protected authService: AuthService){}
 
   ngOnInit(): void {
+    this.authService.getGlobalRole().subscribe(
+      {
+        next: (role) => {
+          this.userRole = role;
+        },
+        error: (response) => {
+          console.log('Error getting global role');
+        }
+      }
+    )
 
     this.projectService.getAllProjects().subscribe(
       {
@@ -78,6 +93,8 @@ export class ProjectsComponent implements OnInit {
         )
       }
     );
+
+    this.resetAccordion();
   }
 
   getStatusProjectsCount(status: string): number {
@@ -167,7 +184,12 @@ export class ProjectsComponent implements OnInit {
       data.manager
     ).subscribe({
       next : (projects) => {
-        this.projects = projects
+        this.projects = projects;
+
+        for(let i = 0; i < this.statuses.length; i++)
+        {
+          this.sortedData[i].projects = this.projects.filter(p => p.status == this.sortedData[i].status.name);
+        }
       },
       error : (error) => {
         console.log(error)

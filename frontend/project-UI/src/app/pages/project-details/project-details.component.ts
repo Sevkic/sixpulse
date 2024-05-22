@@ -18,6 +18,8 @@ import { formatDate } from '@angular/common';
 import { Sort } from '@angular/material/sort';
 import { EditProjectTaskStatusDialogComponent } from '../../components/dialogs/edit-project-task-status-dialog/edit-project-task-status-dialog.component';
 import { ConfirmDeleteDialogComponent } from '../../components/dialogs/confirm-delete-dialog/confirm-delete-dialog.component';
+import { AuthService } from '../../services/auth.service';
+import { GlobalRole, ProjectRole } from '../../models/enums';
 
 @Component({
   selector: 'app-project-details',
@@ -38,7 +40,15 @@ export class ProjectDetailsComponent implements OnInit {
   public attachments : Attachment[] = [];
   sortedData: Member[] = [];
 
-  constructor(private route: ActivatedRoute, public matDialog: MatDialog, public dialog: Dialog, private toastr: ToastrService, private loadingService: LoadingService)
+  userProjectRole: ProjectRole = ProjectRole.UNDEFINED;
+  roleEnum = ProjectRole;
+
+  constructor(private route: ActivatedRoute,
+    public matDialog: MatDialog,
+    public dialog: Dialog,
+    private toastr: ToastrService,
+    private loadingService: LoadingService,
+    protected authService: AuthService)
   {}
 
   public ngOnInit()
@@ -100,6 +110,14 @@ export class ProjectDetailsComponent implements OnInit {
               }
             }
           );
+
+          this.authService.getProjectRole(this.projectId).subscribe(
+            {
+              next: (response) => {
+                this.userProjectRole = response;
+                console.log("PROJECT COMPONENT USER PROJECT ROLE: ", this.userProjectRole);
+              }
+            });
         },
         error: (response) => {
           console.log(response);
@@ -141,21 +159,21 @@ export class ProjectDetailsComponent implements OnInit {
   /* DRAG AND DROP */
   public dropped_files: NgxFileDropEntry[] = [];
 
-  public dropped(dropped_files: NgxFileDropEntry[]) 
+  public dropped(dropped_files: NgxFileDropEntry[])
   {
-    for (const droppedFile of dropped_files) 
+    for (const droppedFile of dropped_files)
     {
-      if (droppedFile.fileEntry.isFile) 
+      if (droppedFile.fileEntry.isFile)
       {
         const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
-        fileEntry.file((file: File) => 
+        fileEntry.file((file: File) =>
         {
           console.log(droppedFile.relativePath, file);
           this.dropped_files.push(droppedFile);
           this.uploadFile(file)
         });
-      } 
-      else 
+      }
+      else
       {
         const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
         console.log(droppedFile.relativePath, fileEntry);
@@ -203,10 +221,10 @@ export class ProjectDetailsComponent implements OnInit {
     let item = this.attachments.find(a => a.attachmentId == attachmentId);
 
     const dialogRef = this.matDialog.open(ConfirmDeleteDialogComponent, {
-      data: { 
-        header: "Delete attachment", 
+      data: {
+        header: "Delete attachment",
         content: "Permanently delete attachment '"
-        + item?.url.substring(item.url.lastIndexOf('\\') + 1) + 
+        + item?.url.substring(item.url.lastIndexOf('\\') + 1) +
         "'? This action cannot be undone." }
     });
 
@@ -269,7 +287,7 @@ export class ProjectDetailsComponent implements OnInit {
                 }
               }
             );
-            
+
           },
           error: () => {
             console.log("GRESKA - change project status");
@@ -301,10 +319,10 @@ export class ProjectDetailsComponent implements OnInit {
   public removeProjectTaskStatus(statusId: number)
   {
     const dialogRef = this.matDialog.open(ConfirmDeleteDialogComponent, {
-      data: { 
-        header: "Delete task status", 
+      data: {
+        header: "Delete task status",
         content: "Permanently delete task status '"
-        + this.taskStatus.find(t => t.projectTaskStatusId == statusId)?.name + 
+        + this.taskStatus.find(t => t.projectTaskStatusId == statusId)?.name +
         "'? This action cannot be undone." }
     });
 
@@ -328,7 +346,7 @@ export class ProjectDetailsComponent implements OnInit {
     })
   }
 
-  openInviteDialog(): void 
+  openInviteDialog(): void
   {
     let possible_members: Member[] = [];
 
@@ -338,7 +356,7 @@ export class ProjectDetailsComponent implements OnInit {
       {
         next: (response) => {
           possible_members = response;
-          
+
           //dobijanje svih mogucih usera koji koji se vec ne nalaze na projektu
           possible_members = possible_members.filter(member => {
             return this.members.findIndex(existing_member => existing_member.userId === member.userId) === -1;
@@ -347,7 +365,7 @@ export class ProjectDetailsComponent implements OnInit {
           const dialogRef = this.matDialog.open(InviteMemberDialogComponent, {
             data: { members: possible_members, projectId : this.projectId }
           });
-        
+
           dialogRef.afterClosed().subscribe(newMembers => {
             console.log(newMembers);
             if(newMembers)
@@ -390,7 +408,7 @@ export class ProjectDetailsComponent implements OnInit {
             }
           });
         },
-        error: (err) => 
+        error: (err) =>
         {
           console.error('Error occurred while fetching all members for project id:', err);
         }
@@ -453,6 +471,11 @@ export class ProjectDetailsComponent implements OnInit {
       if(result != undefined)
       {
         this.toastr.success("You've successfully edited project task status :)");
+        const swap  = this.taskStatus.find(t => t.projectTaskStatusId == result.projectTaskStatusId);
+        if (swap) {
+          const index = this.taskStatus.indexOf(swap);
+          this.taskStatus[index] = result;
+        }
       }
       console.log('The edit dialog was closed');
     });

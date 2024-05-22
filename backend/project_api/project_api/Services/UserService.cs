@@ -4,6 +4,7 @@ using project_api.Interfaces.RepositoryInterface;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
 using System.Security.Claims;
+using Microsoft.AspNetCore.Mvc;
 
 namespace project_api.Services
 {
@@ -32,6 +33,56 @@ namespace project_api.Services
             _logger = logger;
             _attachmentService = attachmentService;
         }
+        
+        
+        public IActionResult getImage(string url)
+        {
+            var bytes = System.IO.File.ReadAllBytes(url);
+            var filename = Path.GetFileName(url);
+            switch (Path.GetExtension(filename))
+            {
+                case ".png":
+                    return new FileStreamResult(new MemoryStream(bytes), "image/png");
+                case ".pdf":
+                    return new FileStreamResult(new MemoryStream(bytes), "application/pdf");
+                case ".jpg":
+                case ".jpeg":
+                    return new FileStreamResult(new MemoryStream(bytes), "image/jpeg");
+                case ".doc":
+                    return new FileStreamResult(new MemoryStream(bytes), "application/msword");
+                case ".docx":
+                    return new FileStreamResult(new MemoryStream(bytes), "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+                case ".xls":
+                    return new FileStreamResult(new MemoryStream(bytes), "application/vnd.ms-excel");
+                case ".xlsx":
+                    return new FileStreamResult(new MemoryStream(bytes), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+                case ".ppt":
+                    return new FileStreamResult(new MemoryStream(bytes), "application/vnd.ms-powerpoint");
+                case ".pptx":
+                    return new FileStreamResult(new MemoryStream(bytes), "application/vnd.openxmlformats-officedocument.presentationml.presentation");
+                case ".xml":
+                    return new FileStreamResult(new MemoryStream(bytes), "application/xml");
+                case ".txt":
+                    return new FileStreamResult(new MemoryStream(bytes), "text/plain");
+                default:
+                    return new FileStreamResult(new MemoryStream(bytes), "application/octet-stream") { FileDownloadName = filename };
+            }
+
+        }
+
+
+        public void setUserProfilePicture(string url)
+        {
+            string username = _httpContextAccessor.HttpContext.User.FindFirstValue(ClaimTypes.Name);
+
+            User? user = _userRepository.GetByUsername(username).Result;
+
+            if (user != null)
+            {
+                this._userRepository.setUserProfilePicture(user, url);
+            }
+        }
+
 
         public async Task<User> Authenticate(string username, string password)
         {
@@ -172,6 +223,36 @@ namespace project_api.Services
         public User getById(long id)
         {
             return _userRepository.getById(id);
+        }
+
+        public long GetUserGlobalRole()
+        {
+            string username = _httpContextAccessor.HttpContext.User.FindFirstValue(ClaimTypes.Name);
+
+            User? user = _userRepository.GetByUsername(username).Result;
+            if (user != null)
+            {
+                return user.GlobalRoleId;
+            }
+            else
+            {
+                return 0;
+            }
+        }
+
+        public long GetUserId()
+        {
+            string username = _httpContextAccessor.HttpContext.User.FindFirstValue(ClaimTypes.Name);
+
+            User? user = _userRepository.GetByUsername(username).Result;
+            if (user != null)
+            {
+                return user.UserId;
+            }
+            else
+            {
+                return 0;
+            }
         }
     }
 }

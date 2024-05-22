@@ -33,7 +33,7 @@ namespace project_api.Mappings
                 .ForMember(dest => dest.Title, opt => opt.MapFrom(src => src.Name))
                 .ForMember(dest => dest.ResponsibleId, opt => opt.MapFrom(src => src.ResponsibleUserId))
                 .ForMember(dest => dest.ProjectId, opt => opt.MapFrom(src => src.Project.Id))
-                .ForMember(dest => dest.StatusId, opt => opt.MapFrom(src => src.Status.Id))
+                .ForMember(dest => dest.StatusId, opt => opt.MapFrom(src => src.Status.ProjectTaskStatusId))
                 .ForMember(dest => dest.Assignees, opt => opt.Ignore())
                 .ForMember(dest => dest.ToDos, opt => opt.Ignore())
                 .ForMember(dest => dest.Urls, opt => opt.Ignore())

@@ -5,6 +5,7 @@ using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
 using project_api.Models.DTOs;
 using project_api.Services;
+using Task = project_api.Models.Task;
 
 namespace project_api.Controllers
 {
@@ -30,7 +31,7 @@ namespace project_api.Controllers
 
         [HttpGet]
         [Route("user/tasks")]
-        [ProducesResponseType(200, Type = typeof(List<TaskDto>))]
+        [ProducesResponseType(200, Type = typeof(List<Task>))]
         public async Task<IActionResult> getAllTaskForUser([FromQuery] string? filterName, int pageNumber = 1, int pageSize = 1000)
         {
             //proveriti da li User postoji,sacekati UserService
@@ -44,6 +45,13 @@ namespace project_api.Controllers
             //mapirati podatke u DTO
 
             var tasksDto = mapper.Map<List<TaskDto>>(domainTasks);
+
+            foreach(var task in tasksDto)
+            {
+                var parentProject = await _taskService.GetMainProject(task.ProjectId);
+                task.ParentProjectId = parentProject.Id;
+                task.parentProjectName = parentProject.name;
+            }
 
             return Ok(tasksDto);
         }
@@ -63,6 +71,21 @@ namespace project_api.Controllers
 
             var taskDto = mapper.Map<TaskDto>(domainTask);
 
+            var project = domainTask.Project;
+            if (project.parent != null) 
+            {
+                var parentProjectName = project.parent.name;
+                var parentProjectId = project.parent.Id;
+                taskDto.parentProjectName = parentProjectName;
+                taskDto.ParentProjectId = parentProjectId;
+            }
+            else
+            {
+                taskDto.parentProjectName = project.name;
+                taskDto.ParentProjectId = project.Id;
+            }
+            
+            
             var taskProjectName = await _taskService.getProjectName(taskDto.ProjectId);
 
             taskDto.ProjectTitle = taskProjectName;
@@ -73,8 +96,9 @@ namespace project_api.Controllers
         [HttpGet]
         [Route("projects/{Id:long}/tasks")]
         [ProducesResponseType(200, Type = typeof(List<TaskDto>))]
-        public async Task<IActionResult> getAllTasksForProject([FromRoute] long Id, [FromQuery] TaskFilterDto filter)
+        public async Task<IActionResult> getAllTasksForProject([FromRoute] long Id, [FromQuery] TaskFilterDto filter) //
         {
+            /*
             var tasks = await _taskService.GetTasksForProject(Id, filter);
 
             if (tasks == null)
@@ -94,15 +118,26 @@ namespace project_api.Controllers
                     Points = task.Points,
                     Name = task.Name,
                     ProjectId = task.Project != null ? task.Project.Id : 0,
-                    StatusId = task.Status != null ? task.Status.Id : 0,
+                    StatusId = task.Status != null ? task.Status.ProjectTaskStatusId : 0,
                     Description = task.Description,
                     ResponsibleId = task.ResponsibleUserId ?? 0,
-                    ProjectTitle = task.Project.name
+                    ProjectTitle = task.Project.name,
+                    // process = izracunaj
                 };
                 taskDtos.Add(taskDto);
             }
 
             return Ok(taskDtos);
+            */
+
+            var tasks = await _taskService.GetTasksForProject(Id, filter);
+
+            if (tasks == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(tasks);
         }
 
         [HttpPost]
@@ -311,9 +346,9 @@ namespace project_api.Controllers
 
         [HttpGet]
         [Route("task/getAllTasksbyTaskStatus/{taskStatusId}/project/{projectId}")]
-        public Task<List<TaskDto>> getTasksByTaskStatus(long taskStatusId, long projectId)
+        public Task<List<TaskDto>> getTasksByTaskStatus(long taskStatusId, long projectId,[FromQuery] TaskFilterDto filter)
         {
-            return _taskService.GetTasksByTaskStatusId(taskStatusId, projectId);
+            return _taskService.GetTasksByTaskStatusId(taskStatusId, projectId,filter);
         }
 
         // TASK PROJECT

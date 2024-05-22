@@ -88,6 +88,7 @@ namespace project_api.Migrations
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     Color = table.Column<string>(type: "longtext", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
+                    isDefault = table.Column<bool>(type: "tinyint(1)", nullable: false),
                     deleted = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
@@ -139,10 +140,10 @@ namespace project_api.Migrations
                     StatusId = table.Column<int>(type: "int", nullable: false),
                     name = table.Column<string>(type: "longtext", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
-                    description = table.Column<string>(type: "longtext", nullable: false)
+                    description = table.Column<string>(type: "longtext", nullable: true)
                         .Annotation("MySql:CharSet", "utf8mb4"),
-                    deadline = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    startline = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    deadline = table.Column<DateTime>(type: "datetime(6)", nullable: true),
+                    startline = table.Column<DateTime>(type: "datetime(6)", nullable: true),
                     deleted = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
@@ -205,7 +206,10 @@ namespace project_api.Migrations
                     Text = table.Column<string>(type: "longtext", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     CreatedDate = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    UserId = table.Column<long>(type: "bigint", nullable: false)
+                    UserId = table.Column<long>(type: "bigint", nullable: false),
+                    projectId = table.Column<long>(type: "bigint", nullable: false),
+                    taskId = table.Column<long>(type: "bigint", nullable: false),
+                    Type = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -261,11 +265,11 @@ namespace project_api.Migrations
                     ProjectTaskStatusId = table.Column<long>(type: "bigint", nullable: false)
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                     ProjectId = table.Column<long>(type: "bigint", nullable: false),
+                    TaskStatusId = table.Column<long>(type: "bigint", nullable: false),
                     Name = table.Column<string>(type: "longtext", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     Color = table.Column<string>(type: "longtext", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
-                    TaskStatusId = table.Column<long>(type: "bigint", nullable: true),
                     deleted = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
@@ -281,7 +285,8 @@ namespace project_api.Migrations
                         name: "FK_ProjectTaskStatus_TaskStatus_TaskStatusId",
                         column: x => x.TaskStatusId,
                         principalTable: "TaskStatus",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
 
@@ -301,22 +306,22 @@ namespace project_api.Migrations
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     ResponsibleUserId = table.Column<long>(type: "bigint", nullable: true),
                     ProjectId = table.Column<long>(type: "bigint", nullable: false),
-                    StatusId = table.Column<long>(type: "bigint", nullable: false),
+                    StatusProjectTaskStatusId = table.Column<long>(type: "bigint", nullable: false),
                     deleted = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Tasks", x => x.TaskId);
                     table.ForeignKey(
+                        name: "FK_Tasks_ProjectTaskStatus_StatusProjectTaskStatusId",
+                        column: x => x.StatusProjectTaskStatusId,
+                        principalTable: "ProjectTaskStatus",
+                        principalColumn: "ProjectTaskStatusId",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
                         name: "FK_Tasks_Project_ProjectId",
                         column: x => x.ProjectId,
                         principalTable: "Project",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_Tasks_TaskStatus_StatusId",
-                        column: x => x.StatusId,
-                        principalTable: "TaskStatus",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 })
@@ -405,6 +410,32 @@ namespace project_api.Migrations
                 .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
+                name: "Links",
+                columns: table => new
+                {
+                    FirstTaskId = table.Column<long>(type: "bigint", nullable: false),
+                    SecondTaskId = table.Column<long>(type: "bigint", nullable: false),
+                    Type = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Links", x => new { x.FirstTaskId, x.SecondTaskId });
+                    table.ForeignKey(
+                        name: "FK_Links_Tasks_FirstTaskId",
+                        column: x => x.FirstTaskId,
+                        principalTable: "Tasks",
+                        principalColumn: "TaskId",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_Links_Tasks_SecondTaskId",
+                        column: x => x.SecondTaskId,
+                        principalTable: "Tasks",
+                        principalColumn: "TaskId",
+                        onDelete: ReferentialAction.Cascade);
+                })
+                .Annotation("MySql:CharSet", "utf8mb4");
+
+            migrationBuilder.CreateTable(
                 name: "Todos",
                 columns: table => new
                 {
@@ -474,6 +505,11 @@ namespace project_api.Migrations
                 column: "SecondTaskId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Links_SecondTaskId",
+                table: "Links",
+                column: "SecondTaskId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Notifications_ReceiverUserId",
                 table: "Notifications",
                 column: "ReceiverUserId");
@@ -524,9 +560,9 @@ namespace project_api.Migrations
                 column: "ProjectId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Tasks_StatusId",
+                name: "IX_Tasks_StatusProjectTaskStatusId",
                 table: "Tasks",
-                column: "StatusId");
+                column: "StatusProjectTaskStatusId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Todos_TaskId",
@@ -565,13 +601,13 @@ namespace project_api.Migrations
                 name: "LinkedTasks");
 
             migrationBuilder.DropTable(
+                name: "Links");
+
+            migrationBuilder.DropTable(
                 name: "Notifications");
 
             migrationBuilder.DropTable(
                 name: "ProjectRole");
-
-            migrationBuilder.DropTable(
-                name: "ProjectTaskStatus");
 
             migrationBuilder.DropTable(
                 name: "Todos");
@@ -592,13 +628,16 @@ namespace project_api.Migrations
                 name: "User");
 
             migrationBuilder.DropTable(
+                name: "ProjectTaskStatus");
+
+            migrationBuilder.DropTable(
+                name: "GlobalRole");
+
+            migrationBuilder.DropTable(
                 name: "Project");
 
             migrationBuilder.DropTable(
                 name: "TaskStatus");
-
-            migrationBuilder.DropTable(
-                name: "GlobalRole");
 
             migrationBuilder.DropTable(
                 name: "ProjectStatus");

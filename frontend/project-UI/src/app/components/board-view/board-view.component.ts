@@ -7,9 +7,12 @@ import { ProjectService } from '../../services/project.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { User } from '../../models/user.model';
 import { UserService } from '../../services/user-profile-service.service';
+import { FilterServiceService, TaskFilter } from '../../services/filter-service.service';
+import { GlobalRole, ProjectRole } from '../../models/enums';
+import { AuthService } from '../../services/auth.service';
 
 export interface taskStatus{
-  id: number,
+  projectTaskStatusId: number,
   name: string,
   tasks: Task[]
 }
@@ -27,36 +30,52 @@ export class BoardViewComponent implements OnInit{
   projectId: number;
   user: User;
   ParentProject: Project;
+  filters: TaskFilter
+
+
+  userProjectRole: ProjectRole = ProjectRole.UNDEFINED;
+  roleEnum = ProjectRole;
 
   constructor(private statusService: StatusService,
               private taskService: TaskService,
               private projectService: ProjectService,
               private route: ActivatedRoute,
               private userService: UserService,
-              private router: Router) {}
-
-
-
-
-
+              private filterService : FilterServiceService,
+              private router: Router,
+              protected authService: AuthService) {}
 
   ngOnInit(){
     this.projectId = Number(this.route.snapshot.paramMap.get('id'));
-    this.statusService.getAllStatuses().subscribe(nizStatusa => {this.statusi = nizStatusa
-      this.statusi.forEach(s => {
-        this.statusService.getTasksArrayByStatus(this.projectId,s.id).subscribe(niz => s.tasks = niz);
-      });
-    
-      
+
+
+    this.filterService.getFilters().subscribe((filter: TaskFilter | null) => {
+      this.filters = filter as TaskFilter;
+      this.fetchTasks();
     });
-    
+
+    this.authService.getProjectRole(this.projectId).subscribe(
+      {
+        next: (response) => {
+          this.userProjectRole = response;
+          console.log("PROJECT COMPONENT USER PROJECT ROLE: ", this.userProjectRole);
+        }
+    });
+  }
+
+  fetchTasks()
+  {
+    this.statusService.getAllStatuses(this.projectId).subscribe(nizStatusa => {this.statusi = nizStatusa
+      this.statusi.forEach(s => {
+        this.statusService.getTasksArrayByStatus(this.projectId,s.projectTaskStatusId,this.filters).subscribe(niz => s.tasks = niz);
+      });
+    });
   }
 
   getClass(task: Task): string
   {
     return "c"+task.priority;
   }
-
 
   //TODO odredjivanje parent projekta, slike(?) i ukloniti hardkodovanje za projekat
 
@@ -65,18 +84,18 @@ export class BoardViewComponent implements OnInit{
     if(task.parentProjectId != undefined)
     {
       this.projectService.getProjectById(task.parentProjectId).subscribe(val => this.ParentProject = val);
-      return this.ParentProject.name; 
+      return this.ParentProject.name;
     }
     else return 'No parent subproject!';
   }
 
   viewTask(id : any){
-    window.open('http://localhost:4200/home/tasks/task/'+id+'/details')
+    window.open('http://localhost:4200/projects/project/'+ this.projectId +'/tasks/task/'+id+'/details')
   }
 
   getProfilePic(id:number)
   {
-    //treba pozvati endpoint za uzimanje attachmenta 
+    //treba pozvati endpoint za uzimanje attachmenta
   }
 
 
@@ -87,7 +106,7 @@ export class BoardViewComponent implements OnInit{
       remove(task,s.tasks)
     });
     status.tasks.push(task);
-    this.changeStatus(task.taskId,status.id);
+    this.changeStatus(task.taskId,status.projectTaskStatusId);
     //console.log(`pomeren task ${task.taskName} u listu ${status}`)
   }
 

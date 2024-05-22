@@ -9,12 +9,13 @@ import { UserService } from '../../services/user.service';
 import { InviteMemberDialogComponent } from '../../components/invite-member-dialog/invite-member-dialog.component';
 import { IUser, ProjectRole } from '../../models/user.model';
 import { response } from 'express';
-import { concat } from 'rxjs';
+import { concat, first } from 'rxjs';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { IProjectTaskStatus } from '../../models/task.model';
 import { LoadingService } from '../../services/loading.service';
 import { Sort } from '@angular/material/sort';
+import { UserService as UserProfileService } from '../../services/user-profile-service.service';
 
 @Component({
   selector: 'app-new-project',
@@ -27,12 +28,14 @@ export class NewProjectComponent implements OnInit{
     name: "",
     description: "",
     startline: new Date,
-    deadline: new Date
+    deadline: new Date,
+    statusId : 0,
+    parentId : 0
   }
 
   newProjectForm = new FormGroup({
     title: new FormControl('', [Validators.required]),
-    description: new FormControl(''),
+    description: new FormControl(),
     startDate: new FormControl(),
     endDate: new FormControl()
   });
@@ -44,17 +47,20 @@ export class NewProjectComponent implements OnInit{
   defaultStatuses: IProjectTaskStatus[] = [
     {projectId: 0, taskStatusName:'TO DO', taskColor: "#30abdb"}, 
     {projectId: 0, taskStatusName:'IN PROGRESS', taskColor: "#ebf21f"}, 
-    {projectId: 0, taskStatusName:'DONE', taskColor: "#30abdb"}, ]
+    {projectId: 0, taskStatusName:'REVIEW', taskColor: "#30abdb"},
+    {projectId: 0, taskStatusName:'DONE', taskColor: "#30abdb"}]
   public subprojects: [] = [];
   alreadyExistsError: boolean = false;
   sortedData: MemberRole[] = [];
+  user: any = {};
 
   constructor(private projectService: ProjectService, 
     private userService: UserService, 
     public matDialog: MatDialog, 
     private router: Router, 
     private toastr: ToastrService,
-    private loadingService : LoadingService){
+    private loadingService : LoadingService,
+    private userProfileService: UserProfileService){
   }
 
   public ngOnInit()
@@ -73,7 +79,47 @@ export class NewProjectComponent implements OnInit{
         }
       }
     )
+    //this.currentUserId = this.userProfileService.getUserDetails() ? this.userProfileService.getUserDetails().userId : 0;
+    this.userProfileService.getUserDetails().subscribe(
+      {
+        next: (user) =>
+        {
+          this.user = user; 
+          console.log(this.user);
+        },
+        error: (response) =>
+        {
+          console.log("Greska pri dovlacenju detalja o korisniku.");  
+        }
+      }
+    );
+    console.log("CURRENT USER ID: ", this.userProfileService.getUserDetails());
     this.loadingService.hideLoader();
+  }
+
+  checkTitle()
+  {
+    if(this.newProjectForm.value.title?.trim() == '')
+      return true;
+
+    return false;
+  }
+
+  checkFirstLetter()
+  {
+    const firstChar = this.newProjectForm.value.title?.charAt(0);
+    if(this.newProjectForm.value.title != '' && !firstChar?.match(/[A-Za-z]/))
+      return true;
+
+    return false;
+  }
+
+  checkDate()
+  {
+    if(this.newProjectForm.value.startDate > this.newProjectForm.value.endDate)
+      return true;
+
+    return false;
   }
 
   projectId: number = 0;
@@ -81,10 +127,10 @@ export class NewProjectComponent implements OnInit{
   addProject()
   {
     this.alreadyExistsError = false;
-    this.addProjectRequest.name = this.newProjectForm.value.title ?? "";
-    this.addProjectRequest.description = this.newProjectForm.value.description ?? "";
-    this.addProjectRequest.startline = this.newProjectForm.value.startDate ?? "";
-    this.addProjectRequest.deadline = this.newProjectForm.value.endDate ?? "";
+    this.addProjectRequest.name = this.newProjectForm.value.title ?? null;
+    this.addProjectRequest.description = this.newProjectForm.value.description ?? null;
+    this.addProjectRequest.startline = this.newProjectForm.value.startDate ?? null;
+    this.addProjectRequest.deadline = this.newProjectForm.value.endDate ?? null
 
     console.log("ADD PROJECT REQUEST: ", this.addProjectRequest);
     this.loadingService.showLoader();
@@ -118,6 +164,7 @@ export class NewProjectComponent implements OnInit{
         },
         error: (response) => {
           console.log(response); 
+          this.loadingService.hideLoader();
           //Ako ne prodje dodavanje, verovatno je zbog toga sto vec postoji projekat sa istim nazivom
           // NE nego mora da se setuju title, desc, start date i end date
           this.alreadyExistsError = true;
@@ -149,10 +196,8 @@ export class NewProjectComponent implements OnInit{
 
   addStatuses()
   {
-    let taskStatuses2 = [];
-    taskStatuses2 = this.taskStatuses.concat(this.defaultStatuses);
 
-    for(let status of taskStatuses2)
+    for(let status of this.taskStatuses)
     {
       this.projectService.addTaskStatusToProject(this.projectId, status).subscribe(
         {
@@ -244,6 +289,8 @@ export class NewProjectComponent implements OnInit{
         possible_members = possible_members.filter(member => {
           return this.filteredMembers.findIndex((item: MemberRole) => item.member.userId === member.userId) === -1;
         });
+
+        possible_members = possible_members.filter(member => member.username != this.user.username);
 
         const dialogRef = this.matDialog.open(InviteMemberDialogComponent, {
           data: { members: possible_members}

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from 'ngx-file-drop';
-import { ITask, ITaskPriority, Task, TaskDto, TaskMember } from '../../models/task.model';
+import { ITask, ITaskPriority, ITaskStatusFull, Task, TaskDto, TaskMember } from '../../models/task.model';
 import { TaskService } from '../../services/task.service';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ProjectService } from '../../services/project.service';
@@ -39,7 +39,7 @@ export class NewTaskComponent implements OnInit{
     priority: 3,
     subproject: 0,
     projectId: null,
-    statusId: 1,
+    statusId: 0,
     assignees: [],
     toDos: [],
     urls: [],
@@ -83,18 +83,29 @@ export class NewTaskComponent implements OnInit{
   public priorities : number[] = [1,2,3];
 
   public mainProject: IMainProject = {id: 0, name: ""};
+  public taskStatus: ITaskStatusFull[] = [];
+  public selectedTaskStatus: ITaskStatusFull = 
+  {
+    projectTaskStatusId: 0,
+    projectId: 0,
+    name: 'undefined',
+    color: '#ffffff',
+    deleted: false,
+    taskStatusName: "",
+    taskColor: ""
+  }
 
-  constructor(private taskService: TaskService, 
-    private projectService: ProjectService, 
+  constructor(private taskService: TaskService,
+    private projectService: ProjectService,
     private route: ActivatedRoute,
     public dialog: MatDialog,
-    private toastr: ToastrService, 
+    private toastr: ToastrService,
     private router: Router,
     private loadingService : LoadingService
   ){
   }
 
-  ngOnInit(): void 
+  ngOnInit(): void
   {
     this.projectId = Number(this.route.snapshot.paramMap.get('id'));
 
@@ -142,6 +153,18 @@ export class NewTaskComponent implements OnInit{
           this.mainProject.name = project.name;
 
           console.log('MAIN PROJECT: ', this.mainProject);
+
+          this.projectService.getProjectTaskStatus(this.mainProject.id).subscribe(
+            {
+              next: (taskStatuses) => {
+                this.taskStatus = taskStatuses;
+                this.selectedTaskStatus = this.taskStatus[0];
+              },
+              error: (response) => {
+                console.log(response);
+              }
+            }
+          );
         },
         error: (response) => {
           console.log(response);
@@ -149,7 +172,23 @@ export class NewTaskComponent implements OnInit{
       }
     )
   }
-  
+
+  checkDate()
+  {
+    if((this.newTaskForm.value.startDate != null && this.newTaskForm.value.endDate != null) && (new Date(this.newTaskForm.value.startDate) > new Date(this.newTaskForm.value.endDate)))
+      return true;
+
+    return false;
+  }
+
+  checkIsDateSet()
+  {
+    if(this.newTaskForm.value.startDate != "" && this.newTaskForm.value.endDate != "")
+      return true;
+
+    return false;
+  }
+
   addTask() {
     this.addTaskRequest.title = this.newTaskForm.value.title ?? "";
     this.addTaskRequest.description = this.newTaskForm.value.description ?? "";
@@ -157,9 +196,12 @@ export class NewTaskComponent implements OnInit{
     this.addTaskRequest.assignees = this.members.map(member => member.userId);
     this.addTaskRequest.startTime = this.newTaskForm.value.startDate ? new Date(this.newTaskForm.value.startDate) : null;
     this.addTaskRequest.endTime = this.newTaskForm.value.endDate ? new Date(this.newTaskForm.value.endDate) : null;
+    this.addTaskRequest.points = 0;
 
+    this.addTaskRequest.statusId = this.selectedTaskStatus ? this.selectedTaskStatus.projectTaskStatusId : 0; 
+    console.log("ADD TASK REQ TASK STATUS: ", this.addTaskRequest.statusId);  
+    
     this.addTaskRequest.projectId = this.newTaskForm.value.projectId ?? this.projectId;
-    this.addTaskRequest.statusId = this.newTaskForm.value.statusId ?? null;
     this.addTaskRequest.subproject = this.newTaskForm.value.subproject;
     if(this.addTaskRequest.subproject)
     {
@@ -170,7 +212,7 @@ export class NewTaskComponent implements OnInit{
     this.taskService.addTaskToProject(this.addTaskRequest).subscribe(
       { next: async (response) => {
         console.log('Odgovor od servera:', response);
-        
+
         //first
         let firstLinks: Link[] = [];
         firstLinks = firstLinks.concat(this.FirstStartToStart, this.FirstStartToFinish, this.FirstFinishToStart, this.FirstFinishToFinish);
@@ -219,9 +261,9 @@ export class NewTaskComponent implements OnInit{
         console.error('Greška prilikom dodavanja zadatka:', response);
         this.loadingService.hideLoader();
       }}
-    );  
+    );
   }
-  
+
   delay(ms: number) {
     return new Promise( resolve => setTimeout(resolve, ms) );
   }
@@ -229,7 +271,7 @@ export class NewTaskComponent implements OnInit{
   setPoints(point: number)
   {
     this.addTaskRequest.points = point;
-  }  
+  }
 
   /* TODOS */
   public todos: string[] = [];
@@ -241,7 +283,7 @@ export class NewTaskComponent implements OnInit{
 
   openAddTodoDialog(): void {
     const dialogRef = this.dialog.open(NewTodoDialogComponent);
-  
+
     dialogRef.afterClosed().subscribe(result => {
       if(result && result.todo != '')
       {
@@ -253,20 +295,20 @@ export class NewTaskComponent implements OnInit{
   /* DRAG AND DROP */
   public files: NgxFileDropEntry[] = [];
 
-  public dropped(files: NgxFileDropEntry[]) 
+  public dropped(files: NgxFileDropEntry[])
   {
-    for (const droppedFile of files) 
+    for (const droppedFile of files)
     {
-      if (droppedFile.fileEntry.isFile) 
+      if (droppedFile.fileEntry.isFile)
       {
         const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
-        fileEntry.file((file: File) => 
+        fileEntry.file((file: File) =>
         {
           console.log(droppedFile.relativePath, file);
           this.files.push(droppedFile);
         });
-      } 
-      else 
+      }
+      else
       {
         const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
         console.log(droppedFile.relativePath, fileEntry);
@@ -304,16 +346,16 @@ export class NewTaskComponent implements OnInit{
 
   uploadFiles(taskId: number)
   {
-    for (const droppedFile of this.files) 
+    for (const droppedFile of this.files)
       {
-        if (droppedFile.fileEntry.isFile) 
+        if (droppedFile.fileEntry.isFile)
         {
           const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
-          fileEntry.file((file: File) => 
+          fileEntry.file((file: File) =>
           {
             console.log(droppedFile.relativePath, file);
             this.taskService.uploadTaskFile(taskId, file).subscribe(
-              { 
+              {
                 next: (response) => {
                 console.log('File succesfully uploaded');
               },
@@ -322,8 +364,8 @@ export class NewTaskComponent implements OnInit{
               }}
             );
           });
-        } 
-        else 
+        }
+        else
         {
           const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
           console.log(droppedFile.relativePath, fileEntry);
@@ -339,7 +381,7 @@ export class NewTaskComponent implements OnInit{
         {
         next: (response) => {
           possible_members = response;
-          
+
           //dobijanje svih mogucih usera koji koji se vec ne nalaze na tasku
           possible_members = possible_members.filter(member => {
             return this.members.findIndex(existing_member => existing_member.userId === member.userId) === -1;
@@ -348,7 +390,7 @@ export class NewTaskComponent implements OnInit{
           const dialogRef = this.dialog.open(AddMemberToTaskDialogComponent, {
             data: { members: possible_members }
           });
-        
+
           dialogRef.afterClosed().subscribe(newMembers => {
             if(newMembers)
             {
@@ -366,10 +408,10 @@ export class NewTaskComponent implements OnInit{
 
                 if(index == 0 && this.addTaskRequest.responsibleId == 0)
                 {
-                  this.addTaskRequest.responsibleId = member.userId; 
+                  this.addTaskRequest.responsibleId = member.userId;
                 }
               })
-  
+
               console.log("MEMBERS: ", this.members);
               this.loadingService.hideLoader();
             }
@@ -380,7 +422,7 @@ export class NewTaskComponent implements OnInit{
           });
 
         },
-        error: (err) => 
+        error: (err) =>
         {
           console.error('Error occurred while fetching all tasks for project id:', err);
         }
@@ -422,7 +464,7 @@ export class NewTaskComponent implements OnInit{
 
   openTaskToANewTab(taskId: number)
   {
-    window.open(`/home/tasks/task/${taskId}/details`, '_blank');
+    window.open(`/projects/project/'${this.projectId}'/tasks/task/${taskId}/details`, '_blank');
   }
 
   // iz task-details
@@ -483,7 +525,7 @@ export class NewTaskComponent implements OnInit{
         next: (response) => {
 
         // uzeti samo u obzir koji ni nisu u nizu linked
-        possible_tasks = response.filter(task => 
+        possible_tasks = response.filter(task =>
         !this.SecondStartToStart.some(link => link.taskId == task.taskId) &&
         !this.SecondFinishToFinish.some(link => link.taskId == task.taskId) &&
         !this.SecondStartToFinish.some(link => link.taskId == task.taskId) &&
@@ -493,12 +535,12 @@ export class NewTaskComponent implements OnInit{
         !this.FirstStartToFinish.some(link => link.taskId == task.taskId) &&
         !this.FirstFinishToStart.some(link => link.taskId == task.taskId)
         )
-        
+
         const dialogRef = this.dialog.open(AddLinkedTaskDialogComponent, {
           data: { possible_tasks: possible_tasks }
         });
-        
-        dialogRef.afterClosed().subscribe(addedTasks => { 
+
+        dialogRef.afterClosed().subscribe(addedTasks => {
           if(addedTasks)
           {
             let array = [];
@@ -555,11 +597,34 @@ export class NewTaskComponent implements OnInit{
         });
 
       },
-      error: (err) => 
+      error: (err) =>
       {
         console.error('Error occurred while fetching adding linked tasks:', err);
       }
     });
+  }
+
+  checkTitle()
+  {
+    if(this.newTaskForm.value.title?.trim() == '')
+      return true;
+
+    return false;
+  }
+
+  checkFirstLetter()
+  {
+    const firstChar = this.newTaskForm.value.title?.charAt(0);
+    if(this.newTaskForm.value.title != '' && !firstChar?.match(/[A-Za-z]/))
+      return true;
+
+    return false;
+  }
+
+  setTaskStatus(statusId: number)
+  {
+    this.selectedTaskStatus = this.taskStatus.find(t => t.projectTaskStatusId == statusId)!;
+    console.log("SELECTED TASK STATUS: ", this.selectedTaskStatus);
   }
 }
 

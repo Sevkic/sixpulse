@@ -1,3 +1,4 @@
+<app-navbar></app-navbar>
 <app-loader></app-loader>
 <form [formGroup]="newProjectForm" (submit)="addProject()">
     <div class="container-fluid px-5">
@@ -14,8 +15,8 @@
                 <h3 class="fw-light">New Project</h3>
             </div>
             <div class="col">
-                <button mat-raised-button id="createTaskBtn" class="border-0 rounded-pill" type="submit" *ngIf="newProjectForm.valid">Create Project</button>
-                <button mat-raised-button id="createTaskBtn" class="border-0 rounded-pill" type="submit" *ngIf="!newProjectForm.valid"
+                <button mat-raised-button id="createTaskBtn" class="border-0 rounded-pill" type="submit" *ngIf="!checkTitle() && !checkDate() && !checkFirstLetter()">Create Project</button>
+                <button mat-raised-button id="createTaskBtn" class="border-0 rounded-pill" type="submit" *ngIf="checkTitle() || checkDate() || checkFirstLetter()"
                     disabled="true">Create Project</button>
             </div>
         </div>
@@ -25,7 +26,10 @@
         <div class="row">
             <div class="col-md-8">
                 <div class="row">
-                    <h6 class="fw-normal">Title:</h6>
+                    <h6 class="fw-normal">Title
+                        <span *ngIf="!checkFirstLetter() && !checkTitle()" style="color:gray">*</span>
+                        <span *ngIf="checkFirstLetter() || checkTitle()" style="color:red">*</span> 
+                    </h6>
                     <div class="row mx-auto">
                         <input type="text" class="round-border" *ngIf="!alreadyExistsError" formControlName="title">
                         <input type="text" 
@@ -37,16 +41,19 @@
                             <span *ngIf="alreadyExistsError" style="color: red;"><i>This project title is not available! :(</i></span>
                         </div>
                     </div>
+                    <div *ngIf="checkFirstLetter()">
+                        <p class="error">Title must begin with a letter!</p>
+                    </div>
                 </div>
                 <div class="row my-3">
-                    <h6 class="fw-normal">Description:</h6>
+                    <h6 class="fw-normal">Description</h6>
                     <div class="row mx-auto">
                         <textarea class="round-border" formControlName="description"></textarea>
                     </div>
                 </div>
                 <div class="row row-cols-1 my-3">
                     <div class="col my-2 d-flex justify-content-between">
-                        <h6 class="fw-normal">Members:</h6>
+                        <h6 class="fw-normal">Members</h6>
                         <button mat-raised-button class="float-end rounded-pill bg-light-blue" type="button" (click)="openInviteDialog()">+ Invite</button>
                     </div>
                     <div class="col table-responsive rounded">
@@ -88,7 +95,7 @@
                 </div>
                 <div class="row row-cols-1 my-3">
                     <div class="col">
-                        <h6 class="fw-normal">Attachments:</h6>
+                        <h6 class="fw-normal">Attachments</h6>
                     </div>
                     <div class="col mx-auto">
                         <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="dropped($event)"
@@ -122,7 +129,7 @@
                 <div class="row row-cols-2 my-3 rounded throw-shade">
                     <div class="col py-2">
                         <div id="div1">
-                            <h6 class="fw-normal">Start Date:</h6>
+                            <h6 class="fw-normal">Start Date</h6>
                         </div>
                         <div id="div2">
                             <input class="round-border p-1" type="date" style="width: 100%;" formControlName="startDate">
@@ -130,17 +137,20 @@
                     </div>
                     <div class="col border-left py-2">
                         <div id="div1">
-                            <h6 class="fw-normal">End Date:</h6>
+                            <h6 class="fw-normal">End Date</h6>
                         </div>
                         <div id="div2">
                             <input class="round-border p-1" type="date" style="width: 100%;" formControlName="endDate">
                         </div>
                     </div>
                 </div>
+                <div *ngIf="checkDate()">
+                    <p class="error">Invalid date format! Be sure that the end date is after the start date!</p>
+                </div>
 
                 <div class="row my-3 py-2 row-cols-1 rounded throw-shade">
                     <div class="col">
-                        <h6 class="fw-normal">Task statuses:</h6>
+                        <h6 class="fw-normal">Task statuses</h6>
                     </div>
                     <div class="col">
                         <div class="row row-cols-2">
@@ -164,13 +174,10 @@
                         </div>
                         <div class="py-2 myDefault" *ngIf="defaultStatuses.length > 0">
                             <mat-chip-set>
-                                <mat-chip-option *ngFor="let item of defaultStatuses; index as i" (removed)="removeDefaultTaskStatus(i)"
+                                <mat-chip *ngFor="let item of defaultStatuses; index as i"
                                     style="font-size: 13px; height: 25px; background-color: rgba(242, 100, 25, 0.15)">
                                     {{item.taskStatusName}}
-                                    <button type="button" matChipRemove>
-                                        <mat-icon>cancel</mat-icon>
-                                    </button>
-                                </mat-chip-option>
+                                </mat-chip>
                             </mat-chip-set>
                         </div>
                     </div>

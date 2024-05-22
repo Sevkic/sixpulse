@@ -201,14 +201,13 @@ namespace project_api.Migrations
                     b.Property<int>("StatusId")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("deadline")
+                    b.Property<DateTime?>("deadline")
                         .HasColumnType("datetime(6)");
 
                     b.Property<bool>("deleted")
                         .HasColumnType("tinyint(1)");
 
                     b.Property<string>("description")
-                        .IsRequired()
                         .HasColumnType("longtext");
 
                     b.Property<string>("name")
@@ -218,7 +217,7 @@ namespace project_api.Migrations
                     b.Property<long?>("parentId")
                         .HasColumnType("bigint");
 
-                    b.Property<DateTime>("startline")
+                    b.Property<DateTime?>("startline")
                         .HasColumnType("datetime(6)");
 
                     b.HasKey("Id");
@@ -314,6 +313,9 @@ namespace project_api.Migrations
                     b.Property<long>("ProjectId")
                         .HasColumnType("bigint");
 
+                    b.Property<long>("TaskStatusId")
+                        .HasColumnType("bigint");
+
                     b.Property<bool>("deleted")
                         .HasColumnType("tinyint(1)");
 
@@ -358,7 +360,7 @@ namespace project_api.Migrations
                     b.Property<DateTime>("StartTime")
                         .HasColumnType("datetime(6)");
 
-                    b.Property<long>("StatusId")
+                    b.Property<long>("StatusProjectTaskStatusId")
                         .HasColumnType("bigint");
 
                     b.Property<bool>("deleted")
@@ -368,7 +370,7 @@ namespace project_api.Migrations
 
                     b.HasIndex("ProjectId");
 
-                    b.HasIndex("StatusId");
+                    b.HasIndex("StatusProjectTaskStatusId");
 
                     b.ToTable("Tasks");
                 });
@@ -390,6 +392,9 @@ namespace project_api.Migrations
                         .HasColumnType("longtext");
 
                     b.Property<bool>("deleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("isDefault")
                         .HasColumnType("tinyint(1)");
 
                     b.HasKey("Id");
@@ -502,7 +507,16 @@ namespace project_api.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
+
                     b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("projectId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("taskId")
                         .HasColumnType("bigint");
 
                     b.HasKey("Id");
@@ -648,6 +662,14 @@ namespace project_api.Migrations
                         .HasForeignKey("ProjectId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("project_api.Models.TaskStatus", "TaskStatus")
+                        .WithMany()
+                        .HasForeignKey("TaskStatusId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("TaskStatus");
                 });
 
             modelBuilder.Entity("project_api.Models.Task", b =>
@@ -658,9 +680,9 @@ namespace project_api.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("project_api.Models.TaskStatus", "Status")
+                    b.HasOne("project_api.Models.ProjectTaskStatus", "Status")
                         .WithMany()
-                        .HasForeignKey("StatusId")
+                        .HasForeignKey("StatusProjectTaskStatusId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 

@@ -16,6 +16,8 @@ export class EditTaskDialogComponent implements OnInit {
 
   taskId: number = 0;
   update: ITaskEdit = { name: "", description: "", startline: new Date(), deadline: new Date()};
+  startSet: boolean = true;
+  endSet: boolean = true;
 
   constructor(
     public dialogRef: DialogRef<string>, 
@@ -31,6 +33,30 @@ export class EditTaskDialogComponent implements OnInit {
     this.update.description = this.data.description;
     this.update.startline = this.data.startTime;
     this.update.deadline = this.data.endTime;
+  }
+
+  public checkTitle()
+  {
+    if(this.update.name?.trim() == '')
+      return true;
+
+    return false;
+  }
+
+  public checkDate()
+  {
+    if(new Date(this.update.startline) > new Date(this.update.deadline))
+      return true;
+
+    return false;
+  }
+
+  checkIsDateSet()
+  {
+    if(this.update.startline != null && this.update.deadline != null)
+      return true;
+
+    return false;
   }
 
   public editTask()
@@ -58,15 +84,42 @@ export class EditTaskDialogComponent implements OnInit {
 
   changeStart(date: string)
   {
-    console.log(date);
-    this.update.startline = new Date(date);
-    console.log(this.update.startline);
+    if(date != "")
+    {
+      console.log(date);
+      this.update.startline = new Date(date);
+      console.log(this.update.startline);
+      this.startSet = true;
+    }
+    else
+    {
+      console.log("START DATE prazan string");
+      this.startSet = false;
+    }
   }
 
   changeEnd(date: string)
   {
-    console.log(date);
-    this.update.deadline = new Date(date);
-    console.log(this.update.deadline);
+    if(date != "")
+    {
+      console.log(date);
+      this.update.deadline = new Date(date);
+      console.log(this.update.deadline);
+      this.endSet = true;
+    }
+    else
+    {
+      console.log("END DATE prazan string");
+      this.endSet = false;
+    }
+  }
+
+  checkFirstLetter()
+  {
+    const firstChar = this.update.name?.charAt(0);
+    if(this.update.name != '' && !firstChar?.match(/[A-Za-z]/))
+      return true;
+
+    return false;
   }
 }

@@ -75,25 +75,29 @@ namespace project_api.Data
                     {
                         Id = 1,
                         Name = "TO DO",
-                        Color = "#30abdb"
+                        Color = "#30abdb",
+                        isDefault = true
                     },
                     new Models.TaskStatus
                     {
                         Id = 2,
                         Name = "IN PROGRESS",
-                        Color = "#ebf21f"
+                        Color = "#ebf21f",
+                        isDefault = true
                     },
                     new Models.TaskStatus
                     {
                         Id = 3,
                         Name = "REVIEW",
-                        Color = "#f59b33"
+                        Color = "#f59b33",
+                        isDefault = true
                     },
                     new Models.TaskStatus
                     {
                         Id = 4,
                         Name = "DONE",
-                        Color = "#26d42f"
+                        Color = "#26d42f",
+                        isDefault = true
                     },
                 };
 
@@ -406,6 +410,85 @@ namespace project_api.Data
 
             }
 
+            
+            
+            if (!_dataContext.ProjectTaskStatus.Any() && _dataContext.TaskStatus.Any())
+            {
+
+                var statuses = new List<Models.ProjectTaskStatus>
+                {
+                    new Models.ProjectTaskStatus
+                    {
+                        ProjectTaskStatusId = 1,
+                        ProjectId = 1,
+                        Name = "TO DO",
+                        Color = "#30abdb",
+                        TaskStatus = _dataContext.TaskStatus.FirstOrDefault(p => p.Id == 1),
+                        
+                    },
+                    new Models.ProjectTaskStatus
+                    {
+                        ProjectTaskStatusId = 2,
+                        ProjectId = 1,
+                        Name = "IN PROGRESS",
+                        Color = "#ebf21f",
+                        TaskStatus = _dataContext.TaskStatus.FirstOrDefault(p => p.Id == 2),
+                    },
+                    new Models.ProjectTaskStatus
+                    {
+                        ProjectTaskStatusId = 3,
+                        ProjectId = 1,
+                        Name = "REVIEW",
+                        Color = "#f59b33",
+                        TaskStatus = _dataContext.TaskStatus.FirstOrDefault(p => p.Id == 3),
+                    },
+                    new Models.ProjectTaskStatus
+                    {
+                        ProjectTaskStatusId = 4,
+                        ProjectId = 1,
+                        Name = "DONE",
+                        Color = "#26d42f",
+                        TaskStatus = _dataContext.TaskStatus.FirstOrDefault(p => p.Id == 4),
+                    },
+                    new Models.ProjectTaskStatus
+                    {
+                        ProjectTaskStatusId = 5,
+                        ProjectId = 3,
+                        Name = "TO DO",
+                        Color = "#30abdb",
+                        TaskStatus = _dataContext.TaskStatus.FirstOrDefault(p => p.Id == 1),
+                        
+                    },
+                    new Models.ProjectTaskStatus
+                    {
+                        ProjectTaskStatusId = 6,
+                        ProjectId = 3,
+                        Name = "IN PROGRESS",
+                        Color = "#ebf21f",
+                        TaskStatus = _dataContext.TaskStatus.FirstOrDefault(p => p.Id == 2),
+                    },
+                    new Models.ProjectTaskStatus
+                    {
+                        ProjectTaskStatusId = 7,
+                        ProjectId = 3,
+                        Name = "REVIEW",
+                        Color = "#f59b33",
+                        TaskStatus = _dataContext.TaskStatus.FirstOrDefault(p => p.Id == 3),
+                    },
+                    new Models.ProjectTaskStatus
+                    {
+                        ProjectTaskStatusId = 8,
+                        ProjectId = 3,
+                        Name = "DONE",
+                        Color = "#26d42f",
+                        TaskStatus = _dataContext.TaskStatus.FirstOrDefault(p => p.Id == 4),
+                    },
+                  
+                };
+
+                _dataContext.ProjectTaskStatus.AddRange(statuses);
+                _dataContext.SaveChanges();
+            }
 
             if (!_dataContext.Tasks.Any())
             {
@@ -419,7 +502,7 @@ namespace project_api.Data
                     Priority = PriorityEnum.High,
                     Description = "Conduct user surveys and interviews to understand user needs and preferences.",
                     Points = 5,
-                    Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 1),
+                    Status = _dataContext.ProjectTaskStatus.FirstOrDefault(ac => ac.ProjectTaskStatusId == 5),
                     Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 2)
                 },
                 new Models.Task
@@ -430,7 +513,7 @@ namespace project_api.Data
                     EndTime = DateTime.Now.AddHours(180),
                     Priority = PriorityEnum.Low,
                     Points = 2,
-                    Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 1),
+                    Status = _dataContext.ProjectTaskStatus.FirstOrDefault(ac => ac.ProjectTaskStatusId == 5),
                     Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 2)
                 },
                 new Models.Task
@@ -441,7 +524,7 @@ namespace project_api.Data
                     EndTime = DateTime.Now.AddHours(300),
                     Priority = PriorityEnum.High,
                     Points = 5,
-                    Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 2),
+                    Status = _dataContext.ProjectTaskStatus.FirstOrDefault(ac => ac.ProjectTaskStatusId == 5),
                     Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 2)
                 },
                 new Models.Task
@@ -452,7 +535,7 @@ namespace project_api.Data
                     EndTime = DateTime.Now.AddHours(30),
                     Priority = PriorityEnum.Low,
                     Points = 1,
-                    Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 1),
+                    Status = _dataContext.ProjectTaskStatus.FirstOrDefault(ac => ac.ProjectTaskStatusId == 5),
                     Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 3)
                 },
                 new Models.Task
@@ -463,7 +546,7 @@ namespace project_api.Data
                     EndTime = DateTime.Now.AddHours(-30),
                     Priority = PriorityEnum.Low,
                     Points = 3,
-                    Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 1),
+                    Status = _dataContext.ProjectTaskStatus.FirstOrDefault(ac => ac.ProjectTaskStatusId == 5),
                     Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 3)
                 },
                 new Models.Task
@@ -474,7 +557,7 @@ namespace project_api.Data
                     EndTime = DateTime.Now.AddHours(130),
                     Priority = PriorityEnum.Low,
                     Points = 3,
-                    Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 1),
+                    Status = _dataContext.ProjectTaskStatus.FirstOrDefault(ac => ac.ProjectTaskStatusId == 5),
                     Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 3)
                 },
                 new Models.Task
@@ -485,7 +568,7 @@ namespace project_api.Data
                     EndTime = DateTime.Now.AddDays(130),
                     Priority = PriorityEnum.High,
                     Points = 3,
-                    Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 1),
+                    Status = _dataContext.ProjectTaskStatus.FirstOrDefault(ac => ac.ProjectTaskStatusId == 1),
                     Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 4)
                 },
                 new Models.Task
@@ -496,7 +579,7 @@ namespace project_api.Data
                     EndTime = DateTime.Now.AddDays(230),
                     Priority = PriorityEnum.High,
                     Points = 3,
-                    Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 1),
+                    Status = _dataContext.ProjectTaskStatus.FirstOrDefault(ac => ac.ProjectTaskStatusId == 1),
                     Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 4)
                 },
                 new Models.Task
@@ -507,7 +590,7 @@ namespace project_api.Data
                     EndTime = DateTime.Now.AddDays(230),
                     Priority = PriorityEnum.High,
                     Points = 3,
-                    Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 1),
+                    Status = _dataContext.ProjectTaskStatus.FirstOrDefault(ac => ac.ProjectTaskStatusId == 1),
                     Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 4)
                 },
                 new Models.Task
@@ -518,7 +601,7 @@ namespace project_api.Data
                     EndTime = DateTime.Now.AddDays(230),
                     Priority = PriorityEnum.Medium,
                     Points = 3,
-                    Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 1),
+                    Status = _dataContext.ProjectTaskStatus.FirstOrDefault(ac => ac.ProjectTaskStatusId == 1),
                     Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 4)
                 },
                 new Models.Task
@@ -529,7 +612,7 @@ namespace project_api.Data
                     EndTime = DateTime.Now.AddDays(330),
                     Priority = PriorityEnum.Medium,
                     Points = 3,
-                    Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 1),
+                    Status = _dataContext.ProjectTaskStatus.FirstOrDefault(ac => ac.ProjectTaskStatusId == 1),
                     Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 4)
                 },
                 new Models.Task
@@ -540,7 +623,7 @@ namespace project_api.Data
                     EndTime = DateTime.Now.AddDays(80),
                     Priority = PriorityEnum.Medium,
                     Points = 3,
-                    Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 1),
+                    Status = _dataContext.ProjectTaskStatus.FirstOrDefault(ac => ac.ProjectTaskStatusId == 1),
                     Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 5)
                 },
                 new Models.Task
@@ -551,7 +634,7 @@ namespace project_api.Data
                     EndTime = DateTime.Now.AddDays(80),
                     Priority = PriorityEnum.Medium,
                     Points = 3,
-                    Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 1),
+                    Status = _dataContext.ProjectTaskStatus.FirstOrDefault(ac => ac.ProjectTaskStatusId == 1),
                     Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 5)
                 },
                 new Models.Task
@@ -562,7 +645,7 @@ namespace project_api.Data
                     EndTime = DateTime.Now.AddDays(80),
                     Priority = PriorityEnum.Medium,
                     Points = 3,
-                    Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 1),
+                    Status = _dataContext.ProjectTaskStatus.FirstOrDefault(ac => ac.ProjectTaskStatusId == 1),
                     Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 5)
                 },
                 new Models.Task
@@ -573,7 +656,7 @@ namespace project_api.Data
                     EndTime = DateTime.Now.AddDays(110),
                     Priority = PriorityEnum.High,
                     Points = 2,
-                    Status = _dataContext.TaskStatus.FirstOrDefault(ac => ac.Id == 1),
+                    Status = _dataContext.ProjectTaskStatus.FirstOrDefault(ac => ac.ProjectTaskStatusId == 1),
                     Project = _dataContext.Project.FirstOrDefault(pr => pr.Id == 5)
                 },
             };
@@ -795,65 +878,7 @@ namespace project_api.Data
                 _dataContext.SaveChanges();
             }
 
-            if (!_dataContext.ProjectTaskStatus.Any() && _dataContext.TaskStatus.Any())
-            {
-
-                var statuses = new List<Models.ProjectTaskStatus>
-                {
-                    new Models.ProjectTaskStatus
-                    {
-                        ProjectTaskStatusId = 1,
-                        ProjectId = 1,
-                        Name = "TO DO",
-                        Color = "#30abdb"
-                    },
-                    new Models.ProjectTaskStatus
-                    {
-                        ProjectTaskStatusId = 2,
-                        ProjectId = 1,
-                        Name = "IN PROGRESS",
-                        Color = "#ebf21f"
-                    },
-                    new Models.ProjectTaskStatus
-                    {
-                        ProjectTaskStatusId = 3,
-                        ProjectId = 1,
-                        Name = "REVIEW",
-                        Color = "#f59b33"
-                    },
-                    new Models.ProjectTaskStatus
-                    {
-                        ProjectTaskStatusId = 4,
-                        ProjectId = 1,
-                        Name = "DONE",
-                        Color = "#26d42f"
-                    },
-                    new Models.ProjectTaskStatus
-                    {
-                        ProjectTaskStatusId = 5,
-                        ProjectId = 1,
-                        Name = "TESTING",
-                        Color = "#26d42f"
-                    },
-                    new Models.ProjectTaskStatus
-                    {
-                        ProjectTaskStatusId = 6,
-                        ProjectId = 1,
-                        Name = "NEEDS CLARIFICATION",
-                        Color = "#03adfc"
-                    },
-                    new Models.ProjectTaskStatus
-                    {
-                        ProjectTaskStatusId = 7,
-                        ProjectId = 1,
-                        Name = "CANCELLED",
-                        Color = "#ad03fc"
-                    },
-                };
-
-                _dataContext.ProjectTaskStatus.AddRange(statuses);
-                _dataContext.SaveChanges();
-            }
+            
         }
     }
 }
