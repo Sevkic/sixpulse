@@ -12,7 +12,7 @@ using project_api.Data;
 namespace project_api.Migrations
 {
     [DbContext(typeof(DataContext))]
-    [Migration("20240520122922_initial")]
+    [Migration("20240522081959_initial")]
     partial class initial
     {
         /// <inheritdoc />
