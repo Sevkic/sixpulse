@@ -25,7 +25,6 @@ import { AuthService } from '../../services/auth.service';
 import { response } from 'express';
 import { ConfirmDeleteDialogComponent } from '../../components/dialogs/confirm-delete-dialog/confirm-delete-dialog.component';
 import { ProjectRole } from '../../models/enums';
-import { AuthService } from '../../services/auth.service';
 
 interface Assignee {
   userId: number;
@@ -103,6 +102,8 @@ export class TaskDetailsComponent implements OnInit {
   userProjectRole: ProjectRole = ProjectRole.UNDEFINED;
   roleEnum = ProjectRole;
 
+  public projectMembers: Member[];
+
   constructor(private route: ActivatedRoute,
     public dialog: MatDialog,
     private loadingService : LoadingService,
@@ -135,9 +136,11 @@ export class TaskDetailsComponent implements OnInit {
       },
       error: (error) => {
         this.loadingService.hideLoader();
+        /*
         setTimeout(() => {
           this.toastr.error('Error while fetching data');
         }, 1000)
+        */
       },
       complete: () => {
         this.loadingService.hideLoader();
@@ -225,37 +228,49 @@ export class TaskDetailsComponent implements OnInit {
         this.mainProject.id = task.parentProjectId;
         this.mainProject.name = task.parentProjectName;
         this.task = task;
+        this.authService.getProjectRole(this.mainProject.id).subscribe(
+          {
+            next: (role) => {
+              this.userProjectRole = role;
+            },
+            error: (error) => {
+              console.log("Error fetching user project role!");
+            }
+          }
+        )
         this.projectService.getProjectTaskStatus(this.mainProject.id).subscribe(
           {
             next: (taskStatuses) => {
               this.taskStatus = taskStatuses;
 
-          console.log('MAIN PROJECT: ', this.mainProject);
+              console.log('MAIN PROJECT: ', this.mainProject);
 
-          this.projectService.getAllProjectMembers(this.mainProject.id).subscribe(
-            {
-              next: (members) => {
-                this.projectMembers = members;
-                
-                this.getTaskComments();
-              },
-              error: (response) => {
-                console.log(response);
-              }
+              this.projectService.getAllProjectMembers(this.mainProject.id).subscribe(
+                {
+                  next: (members) => {
+                    this.projectMembers = members;
+                    
+                    this.getTaskComments();
+                  },
+                  error: (response) => {
+                    console.log(response);
+                  }
+                }
+              );
+            },
+            error: (error) => {
+              this.loadingService.hideLoader();
+              /*
+              setTimeout(() => {
+                this.toastr.error('Error while fetching data');
+              },1000)
+              */
+            },
+            complete: () => {
+              this.loadingService.hideLoader();
             }
-          );
-        },
-        error: (error) => {
-          this.loadingService.hideLoader();
-          setTimeout(() => {
-            this.toastr.error('Error while fetching data');
-          },1000)
-        },
-        complete: () => {
-          this.loadingService.hideLoader();
-        }
-        }
-      }
+        });
+      }}
     );
   }
 
@@ -345,8 +360,6 @@ export class TaskDetailsComponent implements OnInit {
     const dialogRef = this.dialog.open(ConfirmDeleteDialogComponent, {
       data: {
         header: "Delete to-do",
-      data: {
-        header: "Delete to-do",
         content: "Permanently delete to-do '"
           + item?.description +
           "'? This action cannot be undone."
@@ -365,6 +378,7 @@ export class TaskDetailsComponent implements OnInit {
               this.taskService.getTaskTodos(this.taskId).subscribe(
                 {
                   next: (todos) => {
+                    this.todos = [];
                     this.todos = todos;
                   },
                   error: (response) => {
@@ -394,11 +408,13 @@ export class TaskDetailsComponent implements OnInit {
       if (result && result.todo != '') {
         this.taskService.addTodoToTask(this.taskId, result.todo).subscribe({
           next: (response: any) => {
-            this.toastr.success('Successfully added todo');
+            
             this.taskService.getTaskTodos(this.taskId).subscribe(
               {
                 next: (todos) => {
+                  this.todos = [];
                   this.todos = todos;
+                  this.toastr.success('Successfully added todo');
                 },
                 error: (response) => {
                   console.log(response);
@@ -886,10 +902,6 @@ export class TaskDetailsComponent implements OnInit {
   isResponsible(userId: number): boolean {
     return this.task?.responsibleId === userId;
 }
-
-  }
-
-
 
   getImageUrl(priority: number): string {
     switch (priority) {

@@ -323,6 +323,8 @@ namespace project_api.Migrations
 
                     b.HasIndex("ProjectId");
 
+                    b.HasIndex("TaskStatusId");
+
                     b.ToTable("ProjectTaskStatus");
                 });
 
