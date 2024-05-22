@@ -71,23 +71,29 @@
                     <ng-template #group let-group="group" let-items="items">
                         <span class="text-primary">{{ group.title }} </span>
                     </ng-template>
-                        <ngx-gantt-column name="Title" width="160px">
+                        <ngx-gantt-column name="Title" width="300px">
                             <ng-template #cell let-item="item"> {{ item.title }} </ng-template>
                         </ngx-gantt-column>
-                        <ngx-gantt-column name="Start Time" width="200px">
+                        <ngx-gantt-column name="Priority" width="100px">
                             <ng-template #cell let-item="item">
-                                {{ item.start * 1000 | date : 'yyyy-MM-dd HH:mm' }}
+                                <div [ngSwitch]="item.priority">
+                                    <img *ngSwitchCase="3" class="priority" matTooltip="Low" style="width: 30px;" src="assets/images/low-priority.svg">
+                                    <img *ngSwitchCase="2" class="priority" matTooltip="Medium" style="width: 30px;" src="assets/images/medium-priority.svg">
+                                    <img *ngSwitchCase="1" class="priority" matTooltip="High" style="width: 30px;" src="assets/images/high-priority.svg">
+                                </div>
                             </ng-template>
                         </ngx-gantt-column>
-                        <ngx-gantt-column name="End Time" width="200px">
+                        <ngx-gantt-column name="Status" width="100px">
                             <ng-template #cell let-item="item">
-                                {{ item.end * 1000 | date : 'yyyy-MM-dd HH:mm' }}
+                                <div class="status-wrap rounded text-center" style="padding: 0px;" [ngStyle]="{'background-color': ''+ item.statusColor}">
+                                    <span class="status">{{item.statusName}}</span>
+                                </div>
                             </ng-template>
                         </ngx-gantt-column>
                     </ngx-gantt-table>
 
                     <ng-template #bar let-item="item">
-                        <span style="color: #fff">&nbsp;&nbsp;{{ item.title }} </span>
+                        <span style="color: #363030; text-align: center; font-size: 15px; font-weight: bold;" [matTooltip]="item.title" [matTooltipPosition]="'left'" >&nbsp;&nbsp;{{ item.title }} </span>
                     </ng-template>
                 </ngx-gantt>
             </div>

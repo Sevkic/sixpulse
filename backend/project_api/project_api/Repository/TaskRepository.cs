@@ -686,6 +686,10 @@ namespace project_api.Repository
                 start = new DateTimeOffset(t.StartTime).ToUnixTimeSeconds(),
                 end = new DateTimeOffset(t.EndTime).ToUnixTimeSeconds(),
                 group_id = t.Project.Id.ToString(),
+                color = t.Status.Color,
+                priority = t.Priority,
+                statusName = t.Status.Name,
+                statusColor = t.Status.Color,
                 links = t.Links
                     .Where(link => link.FirstTaskId == t.TaskId)
                     .Select(link => new GanttLink
