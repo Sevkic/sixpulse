@@ -1,4 +1,5 @@
-﻿using project_api.Models;
+﻿using project_api.dto.User;
+using project_api.Models;
 
 namespace project_api.Interfaces.RepositoryInterface
 {
@@ -6,6 +7,7 @@ namespace project_api.Interfaces.RepositoryInterface
     {
         Task<User> Get(string username, string password);
         Task<User> GetByUsername(string username, string password);
+        Task<UserInfoDto> getUserById(long userId);
         Task<User> Add(User user);
         Task<IEnumerable<User>> GetAllUsersAsync();
         Task<User> GetByUsername(string username);

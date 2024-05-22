@@ -37,7 +37,7 @@ namespace project_api.Controllers
                return NotFound();
             }
 
-            var activitiesDTO = mapper.Map<UserActivityDTO>(activities);
+            var activitiesDTO = mapper.Map<List<UserActivityDTO>>(activities);
 
             return Ok(activitiesDTO);
         }

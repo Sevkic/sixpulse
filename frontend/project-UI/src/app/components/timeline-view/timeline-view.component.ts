@@ -39,7 +39,6 @@ export class TimelineViewComponent implements OnInit {
     views = [
         { name: 'Day', value: GanttViewType.day },
         { name: 'Week', value: GanttViewType.week },
-        { name: 'Month', value: GanttViewType.month },
         { name: 'Year', value: GanttViewType.year }
     ];
 
@@ -74,10 +73,16 @@ export class TimelineViewComponent implements OnInit {
         this.getAllProjectTasks();
         
         this.filterService.getFilters().subscribe((filter: TaskFilter | null) => {
-            console.log(filter);
             this.filters = filter as TaskFilter;
             this.getAllProjectTasks();
           });
+
+        this.projectService.newProjectSubject.subscribe(
+        () => this.getAllSubProjects())
+
+        this.projectService.newTaskSubject.subscribe(
+        () => this.getAllProjectTasks())
+
     }
 
     // Funkcija za dobijanje svih zadataka projekta

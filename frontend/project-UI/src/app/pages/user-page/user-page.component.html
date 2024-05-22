@@ -1,4 +1,4 @@
-<!-- <app-navbar></app-navbar>
+<app-navbar></app-navbar>
 <app-loader></app-loader>
 
 <div class="container-fluid px-5">
@@ -17,47 +17,70 @@
     <div class="row">
         <hr>
     </div>
-    <div class="row">
-        <div class="d-flex flex-row justify-content-sm-start align-items-center mb-4">
-            <div class="profile_slika" (click)="onProfileImageClick()">
-                <img class="pic" [src]="getProfileImage()" alt="Profilna slika">
+    <div class="row" style="display: flex; flex-direction: row; gap: 20px;">
+        <div class="col-lg-6 border rounded" style="border-radius: 15px; width: 49%;">
+            <div class="d-flex flex-row align-items-center mb-4 mt-2">
+                <div style="width: 15%;">
+                    <img class="pic img-thumbnail" src="../../../assets/images/profilepic.png" alt="Profilna slika">
+                </div>
+                <div style="margin-left: 20px;">
+                    <div class="h5 mb-0">{{ user.firstName }} {{ user.lastName }}</div>
+                    <div class="text-muted">{{ user.username }}</div>
+                </div>
             </div>
-
-            <div class="profile_username_name">
-                <div class="profle_name">{{ tempUser.firstName }} {{ tempUser.lastName }}</div>
-                <div class="profile_username">{{ tempUser.username }}</div>
+            <div class="row">
+                <div class="col-md-6">
+                    <label class="form-label">First name:</label>
+                    <p class="form-control-plaintext mb-3 p-2 border rounded">{{ user.firstName }}</p>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Last name:</label>
+                    <p class="form-control-plaintext mb-3 p-2 border rounded">{{ user.lastName }}</p>
+                </div>
+            </div>
+            <div>
+                <label class="form-label">Username:</label>
+                <p class="form-control-plaintext mb-3 p-2 border rounded">{{ user.username }}</p>
+            </div>
+            <div>
+                <label class="form-label">E-mail:</label>
+                <p class="form-control-plaintext mb-3 p-2 border rounded">{{ user.email }}</p>
+            </div>
+            <div>
+                <label class="form-label">Role:</label>
+                <p class="form-control-plaintext mb-3 p-2 border rounded">{{ user.globalRole }}</p>
             </div>
         </div>
-    </div>
-    <div class="row mb-3">
-        <div class="col-3">
-            <label for="First">First name:</label>
-            <input type="text" class="form-control" [(ngModel)]="user.firstName">
+        <div class="col-lg-6 border rounded" style="border-radius: 15px; width: 49%;">
+            <div class="row">
+                <div class="row">
+                    <div class="col-lg-4 mt-2">
+                        <div class="mb-2 p-1 border rounded d-flex flex-column justify-content-center align-items-center h-100">
+                            <p class="form-control-plaintext text-center fs-5">Currently member in</p>
+                            <p class="form-control-plaintext text-center" style="font-size: 32px; font-weight: 900;">{{ user.numberOfActiveProject }}</p>
+                            <p class="form-control-plaintext text-center fs-5">projects</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 mt-2">
+                        <div class="mb-2 p-1 border rounded d-flex flex-column justify-content-center align-items-center h-100">
+                            <p class="form-control-plaintext text-center fs-5">Currently assigned</p>
+                            <p class="form-control-plaintext text-center" style="font-size: 32px; font-weight: 900;">{{ user.currentTaskAssigned }}</p>
+                            <p class="form-control-plaintext text-center fs-5">tasks</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 mt-2">
+                        <div class="mb-2 p-1 border rounded d-flex flex-column justify-content-center align-items-center h-100">
+                            <p class="form-control-plaintext text-center fs-5">Currently activity</p>
+                            <p class="form-control-plaintext text-center"  style="font-size: 32px; font-weight: 900;">{{ user.currentWorkload }}</p>
+                            <p class="form-control-plaintext text-center fs-5">number</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div [chart]="chart"></div>
         </div>
-        <div class="col-3">
-            <label for="Last">Last name:</label>
-            <input type="text" class="form-control" [(ngModel)]="user.lastName">
-        </div>
     </div>
-    <div class="row mb-3">
-        <div class="col-3">
-            <label for="User">Username:</label>
-            <input type="text" class="form-control" [(ngModel)]="user.username">
-        </div>
-        <div class="col-3">
-            <label for="Email">E-mail:</label>
-            <input type="text" class="form-control" [(ngModel)]="user.email">
-        </div>
-    </div>
-    <div class="row d-flex mb-5">
-        <div class="col-3">
-            <label for="Role">Role:</label>
-            <input type="text" class="form-control" [(ngModel)]="user.globalRole" disabled>
-        </div>
-    </div>
-    <div class="row">
-    </div>
-    <div class="row">
+    <div class="row mt-3">
         <div class="col">
             <h3 class="fw-normal">Activity</h3>
         </div>
@@ -65,6 +88,31 @@
     <div class="row">
         <hr>
     </div>
-    <app-user-activity-box></app-user-activity-box>
-    <div class="row"></div>
-</div> -->
+    <div class="row">
+        <div *ngIf="activities.length == 0">No recent activities....</div>
+        <div class="container-fluid mb-3" style="max-height: 500px; overflow-y: auto;">
+            <div *ngFor="let activity of activities; let i = index;"
+                class="activity-box d-flex justify-content-between align-items-start p-3 border"
+                [class.mb-2]="i !== activities.length - 1">
+                <div class="d-flex flex-row">
+                    <div class="user-picture me-3">
+                        <img src="../../../assets/images/profilepic.png" alt="Profilna slika" class="rounded-circle"
+                            style="width: 35px; height: 35px;">
+                    </div>
+                    <div class="user-info">
+                        <div class="username-name d-flex flex-row">
+                                <div class="name">{{ user.firstName }} {{ user.lastName }}</div>
+                            <div class="username ps-3">&#64;{{ activity.createdBy }}</div>
+                        </div>
+                        <div class="info text-wrap">
+                            <div class="info-2 pt-2">{{ activity.text }}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ago-text flex-shrink-0 text-end">
+                    {{ getTimeAgo(activity.created) }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

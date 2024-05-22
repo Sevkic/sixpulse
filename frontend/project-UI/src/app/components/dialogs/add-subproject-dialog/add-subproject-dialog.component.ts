@@ -50,7 +50,7 @@ export class AddSubprojectDialogComponent {
     this.getAllProjects();
     this.getParentId();
 
-    this.projectService.getAllSubprojectsForProject(this.projectDetails.parentId).subscribe(subprojects => this.subprojectTaskList = subprojects)
+    // this.projectService.getAllSubprojectsForProject(this.projectDetails.parentId).subscribe(subprojects => this.subprojectTaskList = subprojects)
   }
 
   checkTitle()
@@ -83,6 +83,11 @@ export class AddSubprojectDialogComponent {
         console.log('Novi podprojekat uspešno dodat:', response);
         this.dialogRef.close(true);
         this.toastService.success("You've successfully added the subproject! :)");
+      },
+      (error) => {
+        this.loadingService.hideLoader()
+        this.dialogRef.close(false);
+        this.toastService.error("Subproject with that name already exists!")
       }
     );
   }
