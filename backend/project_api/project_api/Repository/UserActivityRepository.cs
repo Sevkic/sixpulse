@@ -18,7 +18,8 @@ namespace project_api.Repository
         {
             var activities = _dataContext.UsersActivity
                              .Where(x => x.User.UserId == UserId)
-                             .Include(u => u.User);
+                             .Include(u => u.User)
+                              .OrderByDescending(x => x.CreatedDate);
 
             return await activities.ToListAsync();
         }

@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using project_api.dto;
+using project_api.dto.User;
 using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
 using project_api.Services;
@@ -67,6 +68,22 @@ namespace project_api.Controllers
             }
 
             return Ok(users);
+        }
+
+        [HttpGet]
+        [Route("{Id:long}")]
+        [ProducesResponseType(200, Type = typeof(UserInfoDto))]
+
+        public async Task<IActionResult> geyUserById(long Id)
+        {
+            var user = await userService.getUserById(Id);
+
+            if(user == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(user);
         }
 
         [HttpGet("NumberOfUsers")]

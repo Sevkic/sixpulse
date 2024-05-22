@@ -9,6 +9,7 @@ namespace project_api.Mappings
         public AutoMapperUserActivity()
         {
             CreateMap<UserActivity, UserActivityDTO>()
+                .ForMember(dest => dest.Text, opt => opt.MapFrom(src => src.Text))
                 .ForMember(dest => dest.Created, opt => opt.MapFrom(src => src.CreatedDate))
                 .ForMember(dest => dest.CreatedBy, opt => opt.MapFrom(src => src.User.FirstName))
                 .ForMember(dest => dest.projectId, opt => opt.MapFrom(src => src.projectId))

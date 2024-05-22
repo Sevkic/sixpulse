@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { UserActivityService, Notification } from '../../services/user-activity.service';
+import { UserActivityService, Activities } from '../../services/user-activity.service';
 import { AuthService } from '../../services/auth.service';
 import { UserService } from '../../services/user-profile-service.service';
 import { Observable } from 'rxjs';
@@ -10,8 +10,9 @@ import { Observable } from 'rxjs';
   styleUrls: ['./user-activity-box.component.css'],
 })
 export class UserActivityBoxComponent implements OnInit {
-  notifications: Notification[] = []; 
+  activities: Activities[] = []; 
   userId: number | null = null;
+  username: string;
   token: string | null = null;
   userNames: {[key: string]: Observable<any>} = {}; // Object to cache user names
 
@@ -27,16 +28,16 @@ export class UserActivityBoxComponent implements OnInit {
   
     if (currentUser) {
       this.userId = currentUser.nameid;
-      //this.loadNotifications();
+      this.username = currentUser.unique_name;
+      this.loadActivities();
     }
   }
   
-  loadNotifications(): void {
+  loadActivities(): void {
     if (this.userId !== null && this.token !== null) {
-      this.userActivityService.getUserNotifications(this.userId, this.token).subscribe({
-        next: (data: Notification[]) => {
-          this.notifications = data; 
-          console.log(this.notifications);
+      this.userActivityService.getUserActivities(this.username, this.token).subscribe({
+        next: (data: Activities[]) => {
+          this.activities = data; 
         },
         error: (error) => {
           console.error('Greška pri dobijanju obaveštenja:', error); 

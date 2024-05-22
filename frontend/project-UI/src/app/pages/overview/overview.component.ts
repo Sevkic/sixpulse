@@ -23,7 +23,7 @@ export class OverviewComponent implements OnInit {
   @Input() chartTitle: string = '';
   @Input() chartX: string[] = [];
   @Input() chartY: string = '';
-  @Input() chartType: string = '';
+  @Input() chartType: string = 'line';
 
   selectedTab: string = 'PROJECT PROGRESS';
   selectedProject: number;

@@ -332,7 +332,7 @@
                             <ng-container *ngFor="let assignee of members">
                                 <div class="list-group-item mb-2 d-flex align-items-end"
                                     [ngClass]="{'responsible': isResponsible(assignee.userId)}">
-                                    <div class="me-2">
+                                    <div class="me-2" [routerLink]="['/user',assignee.userId]">
                                         <img class="pic small-pic me-2" *ngIf="!assignee.profilePhotoPath"
                                             src="assets/images/profilepic.png" alt="Default Profile Picture">
                                         <img class="pic small-pic me-2" *ngIf="assignee.profilePhotoPath"

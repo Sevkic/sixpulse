@@ -10,11 +10,14 @@ import { UserService } from '../../services/user-profile-service.service';
 import { FilterServiceService, TaskFilter } from '../../services/filter-service.service';
 import { GlobalRole, ProjectRole } from '../../models/enums';
 import { AuthService } from '../../services/auth.service';
+import { Dialog } from '@angular/cdk/dialog';
+import { AddProjectTaskStatusDialogComponent } from '../add-project-task-status-dialog/add-project-task-status-dialog.component';
+import { LoadingService } from '../../services/loading.service';
 
 export interface taskStatus{
   projectTaskStatusId: number,
   name: string,
-  tasks: Task[]
+  tasks: Task[];
 }
 
 @Component({
@@ -43,11 +46,78 @@ export class BoardViewComponent implements OnInit{
               private userService: UserService,
               private filterService : FilterServiceService,
               private router: Router,
-              protected authService: AuthService) {}
+              protected authService: AuthService,
+              public dialog: Dialog,
+              private loadingService: LoadingService) {}
 
   ngOnInit(){
+    //ucitavanje parent projekta (main projekta)
     this.projectId = Number(this.route.snapshot.paramMap.get('id'));
+    console.log("OVO JE PROJEKAT ID: "+this.projectId);
+    this.projectService.getProjectById(this.projectId).subscribe(val => this.ParentProject = val);
 
+
+    //ucitavanje dodatog taska na board-view komponentu bez refreshovanja
+
+    this.projectService.newTaskSubject.subscribe(
+      (newTaskId) =>
+      {
+       this.taskService.getTaskById(newTaskId).subscribe(
+        {
+          next: (task) =>
+          {
+            console.log("NOVI TASK USPESNO UCITAN: ", task);
+            for(let status of this.statusi)
+              {
+                if(status.name === task.statusName)
+                  status.tasks.push(task);
+              }
+          },
+          error: (response) =>
+          {
+            console.log("NOVI TASK NIJE UCITAN: ", response);
+          }
+        }
+       );
+      }
+    );
+
+    this.projectService.newStatusSubject.subscribe(
+      (response) =>
+      {
+        this.loadingService.showLoader();
+        this.statusService.getAllStatuses(this.projectId).subscribe(
+          {
+            next: (nizStatusa) => {this.statusi = nizStatusa
+              this.statusi.forEach((s, index) => {
+                s.tasks = [];
+                this.statusService.getTasksArrayByStatus(this.projectId,s.projectTaskStatusId,this.filters).subscribe(
+                  {
+                    next: (niz) =>
+                    {
+                      s.tasks = niz
+
+                      if(index + 1 == this.statusi.length)
+                      {
+                        this.loadingService.hideLoader();
+                        console.log("KRAJ DOVLACENJA TASKOVA ZA STATUSE"); 
+                      }
+                    },
+                    error: (error) =>
+                    {
+                      console.log("Error fetching tasks for status: ", s.projectTaskStatusId); 
+                    }
+                  }
+                );
+              });
+            },
+            error: (response) => {
+              console.log("Error fetching statuses!");
+            }
+          }
+        );
+      }
+    );
 
     this.filterService.getFilters().subscribe((filter: TaskFilter | null) => {
       this.filters = filter as TaskFilter;
@@ -67,26 +137,27 @@ export class BoardViewComponent implements OnInit{
   {
     this.statusService.getAllStatuses(this.projectId).subscribe(nizStatusa => {this.statusi = nizStatusa
       this.statusi.forEach(s => {
+        s.tasks = [];
         this.statusService.getTasksArrayByStatus(this.projectId,s.projectTaskStatusId,this.filters).subscribe(niz => s.tasks = niz);
       });
     });
   }
 
-  getClass(task: Task): string
+  getPriority(task: Task): string
   {
-    return "c"+task.priority;
+    return task.priority;
   }
 
   //TODO odredjivanje parent projekta, slike(?) i ukloniti hardkodovanje za projekat
 
   getSubProject(task: Task)
   {
-    if(task.parentProjectId != undefined)
+    //this.projectService.getProjectById(this.projectId).subscribe(val => this.ParentProject = val);
+    if(task.projectTitle != this.ParentProject.name)
     {
-      this.projectService.getProjectById(task.parentProjectId).subscribe(val => this.ParentProject = val);
-      return this.ParentProject.name;
+      return task.projectTitle;
     }
-    else return 'No parent subproject!';
+    else return '';
   }
 
   viewTask(id : any){
@@ -96,6 +167,28 @@ export class BoardViewComponent implements OnInit{
   getProfilePic(id:number)
   {
     //treba pozvati endpoint za uzimanje attachmenta
+  }
+
+  openAddTaskStatusDialog()
+  {
+    const dialogRef = this.dialog.open(AddProjectTaskStatusDialogComponent, {
+      width: '400px', data:this.ParentProject
+    });
+
+    dialogRef.closed.subscribe(result => {
+      if(result)
+      {
+        console.log('The dialog was closed YES');
+        //location.reload();
+      }
+      else
+      {
+        console.log('The dialog was closed NO');
+        //location.reload();
+      }
+    });
+
+    
   }
 
 
@@ -113,6 +206,11 @@ export class BoardViewComponent implements OnInit{
   changeStatus(taskId: number, newStatusId: number)
   {
     this.taskService.setTaskStatus(taskId,newStatusId).subscribe();
+  }
+
+  count(status: taskStatus)
+  {
+    return status.tasks.length;
   }
 
 }
