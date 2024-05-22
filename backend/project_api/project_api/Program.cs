@@ -45,6 +45,7 @@ namespace project_api
             builder.Services.AddScoped<IUserActivityRepository, UserActivityRepository>();
             builder.Services.AddScoped<IAttachmentRepository, AttachmentRepository>();
             builder.Services.AddScoped<ILinkRepository, LinkRepository>();
+            builder.Services.AddScoped<CommentRepository>();
 
             //Services
             builder.Services.AddScoped<IUserService, UserService>();
@@ -52,8 +53,9 @@ namespace project_api
             builder.Services.AddScoped<ITaskService, TaskService>();
             builder.Services.AddScoped<IProjectService, ProjectService>();
             builder.Services.AddScoped<INotificationService, NotificationService>();
-            builder.Services.AddScoped<IEmailService,EmailService>();
+            builder.Services.AddScoped<IEmailService, EmailService>();
             builder.Services.AddScoped<FileService>();
+            builder.Services.AddScoped<CommentService>();
             builder.Services.AddScoped<ITodoRepository, TodoRepository>();
             builder.Services.AddScoped<IUserActivityService, UserActivityService>();
             builder.Services.AddScoped<IAttachmentService, AttachmentService>();
@@ -78,7 +80,7 @@ namespace project_api
                         {
                             ValidateIssuerSigningKey = true,
                             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"])),
-                            ValidateIssuer = false, 
+                            ValidateIssuer = false,
                             ValidateAudience = false,
                             ValidateLifetime = true,
                             ClockSkew = TimeSpan.Zero

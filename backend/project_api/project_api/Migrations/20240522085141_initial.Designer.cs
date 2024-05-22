@@ -12,7 +12,7 @@ using project_api.Data;
 namespace project_api.Migrations
 {
     [DbContext(typeof(DataContext))]
-    [Migration("20240522081959_initial")]
+    [Migration("20240522085141_initial")]
     partial class initial
     {
         /// <inheritdoc />
@@ -77,6 +77,9 @@ namespace project_api.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("CommentId"));
 
+                    b.Property<bool>("Deleted")
+                        .HasColumnType("tinyint(1)");
+
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasColumnType("longtext");
@@ -93,8 +96,6 @@ namespace project_api.Migrations
                     b.HasKey("CommentId");
 
                     b.HasIndex("TaskId");
-
-                    b.HasIndex("UserId");
 
                     b.ToTable("Comment");
                 });
@@ -551,21 +552,11 @@ namespace project_api.Migrations
 
             modelBuilder.Entity("project_api.Models.Comment", b =>
                 {
-                    b.HasOne("project_api.Models.Task", "Task")
+                    b.HasOne("project_api.Models.Task", null)
                         .WithMany("Comments")
                         .HasForeignKey("TaskId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.HasOne("project_api.Models.User", "User")
-                        .WithMany("Comments")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Task");
-
-                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("project_api.Models.Link", b =>
@@ -775,8 +766,6 @@ namespace project_api.Migrations
 
             modelBuilder.Entity("project_api.Models.User", b =>
                 {
-                    b.Navigation("Comments");
-
                     b.Navigation("ProjectRoles");
 
                     b.Navigation("UserTasks");

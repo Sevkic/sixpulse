@@ -11,7 +11,6 @@
         public string? ProfilePhotoPath { get; set; }
         public long GlobalRoleId { get; set; }
         public GlobalRole GlobalRole { get; set; }
-        public ICollection<Comment> Comments { get; set; }
         public ICollection<UserTask> UserTasks { get; set; }
         public ICollection<ProjectRole> ProjectRoles { get; set; }
         public bool deleted { get; set; } = false;

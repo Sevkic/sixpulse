@@ -23,6 +23,11 @@ namespace project_api.Services
             return repository.GetAttachmentsForProject(projectId);
         }
 
+        public List<Attachment> GetAttachmentForComment(int commentId) 
+        {
+            return repository.GetAttachmentForComment(commentId);
+        }
+
         public Attachment GetAttachment(long attachmentId)
         {
             return repository.GetAttachment(attachmentId);

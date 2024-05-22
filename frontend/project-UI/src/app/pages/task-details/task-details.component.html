@@ -131,6 +131,100 @@
                     </ngx-file-drop>
                 </div>
             </div>
+            <div class="row my-3">
+                <div class="row">
+                    <h6 class="fw-normal">Comments</h6>
+                </div>
+                <div class="mb-3" *ngIf="comments">
+                    <div class="row mx-auto" *ngFor="let comment of comments">
+                        <div class="py-2 my-1 border round-border">
+                            <div class="row align-items-center">
+                                <div class="col-auto">
+                                    <img style="width: 25px;" class="pic" src="assets/images/profilepic.png">
+                                </div>
+                                <div *ngIf="editCommentId !== comment.commentId" class="col">
+                                    <div class="row">
+                                        <p class="fw-bold">{{getUsername(comment.userId)}}</p>
+                                    </div>
+                                    <div class="row">
+                                        <p>{{comment.description}}</p>
+                                    </div>
+                                </div>
+                                <div *ngIf="editCommentId == comment.commentId" class="col">
+                                    <div class="col">
+                                        <textarea [(ngModel)]="editedComment" type="text"
+                                            class="form-control w-100"></textarea>
+                                    </div>
+                                    <div class="col">
+                                        <button (click)="editComment(comment)" type="button" mat-raised-button
+                                            class="mt-1 rounded-pill throw-shade bg-light-blue">Save</button>
+                                    </div>
+                                </div>
+                                <div class="col-auto">
+                                    <div *ngIf="getUserId() == comment.userId" class="mb-2"
+                                        style="text-align: center; cursor: pointer;"
+                                        (click)="openEditCommentModal(comment)"><mat-icon>edit</mat-icon>
+                                    </div>
+                                </div>
+                                <div class="col-auto">
+                                    <div *ngIf="getUserId() == comment.userId" class="mb-2"
+                                        style="text-align: center; cursor: pointer;"
+                                        (click)="deleteComment(comment.commentId)"><mat-icon>delete</mat-icon>
+                                    </div>
+                                </div>
+                                <div class="col-auto">
+                                    <p>{{formatDate(comment.startTime)}}</p>
+                                </div>
+                            </div>
+                            <div class="row h-10 mx-auto align-items-center">
+                                <div class="col-auto" id="chips" *ngIf="commentsAttachedFiles">
+                                    <mat-chip-set>
+                                        <mat-chip-option *ngFor="let item of commentsAttachedFiles[comment.commentId]"
+                                            style="font-size: 13px; height: 25px;"
+                                            (click)="openFileInNewTab(item.attachmentId)" class="throw-shade">
+                                            {{item.url.substring(item.url.lastIndexOf('\\') + 1)}}
+                                            <button type="button" matChipRemove (click)="removeFile(item.attachmentId)">
+                                                <mat-icon>cancel</mat-icon>
+                                            </button>
+                                        </mat-chip-option>
+                                    </mat-chip-set>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mx-auto">
+                    <div class="py-2 border round-border">
+                        <div class="row align-items-center">
+                            <div class="col-auto">
+                                <img style="width: 25px;" class="pic" src="assets/images/profilepic.png">
+                            </div>
+                            <div class="col">
+                                <textarea [(ngModel)]="comment" type="text" class="form-control w-100"
+                                    placeholder="Leave a comment"></textarea>
+                            </div>
+                            <div class="col-auto">
+                                <label class="file-upload-comment">
+                                    <input type="file" style="display: none" (change)="onFileSelected($event)" multiple
+                                        #fileInput />
+                                    <mat-icon>attach_file</mat-icon>
+                                </label>
+                            </div>
+                            <div class="col-auto">
+                                <button (click)="addComment()" type="button" mat-raised-button
+                                    class="float-end rounded-pill throw-shade bg-light-blue">Send</button>
+                            </div>
+                        </div>
+                        <div class="row mt-2 align-items-center file-comment" *ngFor="let file of commentFiles">
+                            {{file.name}}
+                            <button mat-icon-button (click)="deleteCommentFile(file)">
+                                <mat-icon>clear</mat-icon>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
         </div>
         <div class="col-md-4">
             <div class="row row-cols-2 my-3 bg-white rounded throw-shade">

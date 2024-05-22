@@ -102,11 +102,15 @@ export class AuthService {
     this.clearAuthToken();
     this.clearCurrentUser();
     this.userRole = GlobalRole.UNDEFINED;
+    this.router.navigate(['/login']).then(() => {
+      this.loadingService.hideLoader();})
+    /*
     setTimeout(() => {
       this.router.navigate(['/login']).then(() => {
         this.loadingService.hideLoader(); // Sakrij loader nakon navigacije na stranicu za prijavu
       });
     }, 200); // Dodatno kašnjenje pre nego što se navigacija izvrši, prilagodite po potrebi
+    */
   }
 
   getGlobalRole()  // if logged in and userrole undef ----> get

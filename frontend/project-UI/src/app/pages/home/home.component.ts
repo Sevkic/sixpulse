@@ -28,7 +28,7 @@ export class HomeComponent implements OnInit {
     private authService: AuthService,
     private userService: UserService,
     private loadingService: LoadingService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.fetchTasks();

@@ -201,7 +201,7 @@ export class NewTaskComponent implements OnInit{
     this.addTaskRequest.statusId = this.selectedTaskStatus ? this.selectedTaskStatus.projectTaskStatusId : 0; 
     console.log("ADD TASK REQ TASK STATUS: ", this.addTaskRequest.statusId);  
     
-    this.addTaskRequest.projectId = this.newTaskForm.value.projectId ?? this.projectId;
+    this.addTaskRequest.projectId = this.mainProject.id;
     this.addTaskRequest.subproject = this.newTaskForm.value.subproject;
     if(this.addTaskRequest.subproject)
     {
@@ -537,7 +537,7 @@ export class NewTaskComponent implements OnInit{
         )
 
         const dialogRef = this.dialog.open(AddLinkedTaskDialogComponent, {
-          data: { possible_tasks: possible_tasks }
+          data: { possible_tasks: possible_tasks, projectStatuses: this.taskStatus }
         });
 
         dialogRef.afterClosed().subscribe(addedTasks => {

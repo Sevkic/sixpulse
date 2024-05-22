@@ -1,6 +1,6 @@
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Task, Priority, Status, Type, ITask, ITodo, TaskMember, TaskDto, Attachment, ITaskEdit, ITaskPriority, ITaskDto } from '../models/task.model';
+import { Task, Priority,Status,Type, ITask, ITodo, TaskMember, TaskDto, Attachment, ITaskEdit, ITaskPriority, ITaskDto, Comments } from '../models/task.model';
 import { Observable } from 'rxjs';
 import { first, map } from 'rxjs/operators';
 import { AddTaskToProjectDto } from '../models/addTaskToProjectDto';
@@ -413,5 +413,56 @@ export class TaskService {
   getMainProject(taskId: number): Observable<IProject>
   {
     return this.http.get<IProject>(this.baseUrl + "/Task/getMainProject/" + taskId);
+  }
+
+  getTaskComments(id: number): Observable<Comments[]> {
+    return this.http.get<Comments[]>(this.baseUrl + "/Comment", { params: { taskId: id } });
+  }
+
+  addTaskComment(taskId: number, description: string): Observable<Comments>{
+
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    const comment = {
+      TaskId: taskId,
+      Description : description
+    }
+    return this.http.post<Comments>(this.baseUrl + "/Comment", comment, {headers});
+  }
+
+  deleteComment(commentId: number) {
+    return this.http.delete(this.baseUrl + "/Comment", {params: {commentId: commentId}});
+  }
+
+  editComment(commentId: number, taskId: number, description: string) {
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    const comment = {
+      CommentId: commentId,
+      TaskId: taskId,
+      Description : description
+    }
+    return this.http.put(this.baseUrl + "/Comment", comment, {headers});
+  }
+
+  uploadCommentFile(commentId: number, file : File) {
+    const formData = new FormData();
+    formData.append('file', file);
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    return this.http.post(this.baseUrl + "/Comment/upload/" + commentId, formData, {headers});
+  }
+
+  getFilesForComment(commentId: number): Observable<Attachment[]> {
+    return this.http.get<Attachment[]>(this.baseUrl + "/Comment/getAllCommentAttachments/" + commentId)
   }
 }

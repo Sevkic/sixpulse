@@ -7,6 +7,7 @@ namespace project_api.Interfaces.ServiceInterface
         public List<Attachment> GetAttachmentsForTask(long taskId);
 
         public List<Attachment> GetAttachmentsForProject(long projectId);
+        public List<Attachment> GetAttachmentForComment(int commentId);
         public Task<bool> Delete(long id);
 
         public Attachment GetAttachment(long attachmentId);

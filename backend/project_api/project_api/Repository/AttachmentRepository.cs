@@ -25,6 +25,11 @@ namespace project_api.Repository
             return _context.Attachments.Where(a => a.EntityType == EntityAttachmentType.Task && a.EntityId == taskId && a.deleted == false).ToList();
         }
 
+        public List<Attachment> GetAttachmentForComment(int commentId)
+        {
+            return _context.Attachments.Where(a => a.EntityType == EntityAttachmentType.Comment && a.EntityId == commentId && a.deleted == false).ToList();
+        }
+
         public Attachment? GetAttachment(long id)
         {
             return _context.Attachments.FirstOrDefault(a => a.AttachmentId == id);

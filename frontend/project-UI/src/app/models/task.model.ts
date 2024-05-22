@@ -1,8 +1,7 @@
 import { ISubproject } from "./project.model";
 import { User } from "./user.model";
 
-export class TaskBoard
-{
+export class TaskBoard {
     taskId: number = 0;
     parentId: number = 0;
     taskName: string = "";
@@ -59,10 +58,10 @@ export enum Type {
 
 export interface TaskDto {
     isVisible?: boolean;
-    taskId : number,
-    startTime : Date,
-    endTime : Date,
-    priority : number,
+    taskId: number,
+    startTime: Date,
+    endTime: Date,
+    priority: number,
     points: number,
     name: string,
     projectId: number,
@@ -112,18 +111,17 @@ export interface ITask {
     linkedTasks: number[];
 }
 
-export interface Attachment
-{
+export interface Attachment {
     attachmentId: number,
     url: string
 }
 
-export interface TaskMember{
-    userId : number,
-    firstName : string,
-    lastName : string,
-    username : string,
-    profilePhotoPath : string,
+export interface TaskMember {
+    userId: number,
+    firstName: string,
+    lastName: string,
+    username: string,
+    profilePhotoPath: string
 }
 
 export interface ITodo {
@@ -158,16 +156,14 @@ export interface IProjectTaskStatus {
     taskColor: string
 }
 
-export interface ITaskEdit
-{
+export interface ITaskEdit {
     name: string;
     description: string;
     deadline: Date;
     startline: Date;
 }
 
-export interface ISubprojectTasks
-{
+export interface ISubprojectTasks {
     subproject: ISubproject;
     tasks: ITaskDto[];
 }
@@ -175,7 +171,15 @@ export interface ISubprojectTasks
 export interface ITaskPriority {
     id: number;
     name: string;
-    color:string;
+    color: string;
+}
+
+export interface Comments {
+    commentId: number;
+    description: string;
+    startTime: Date;
+    userId: number;
+    taskId: number;
 }
 
 export interface UserTasksDto {

@@ -1,13 +1,13 @@
 import { Component, OnInit, inject, numberAttribute } from '@angular/core';
 import { TaskService } from '../../services/task.service';
-import { Attachment, ITaskStatus, ITaskStatusFull, ITodo, Task, TaskDto, TaskMember } from '../../models/task.model';
+import { Attachment, Comments, ITaskStatus, ITaskStatusFull, ITodo, Task, TaskDto, TaskMember } from '../../models/task.model';
 import { ActivatedRoute } from '@angular/router';
 import { formatDate } from '@angular/common';
 import { LoadingService } from '../../services/loading.service';
 import { ToastrService } from 'ngx-toastr';
 import { NewTodoDialogComponent } from '../../components/dialogs/new-todo-dialog/new-todo-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
-import {MatIconModule} from '@angular/material/icon'
+import { MatIconModule } from '@angular/material/icon'
 import { ProjectService } from '../../services/project.service';
 import { Member } from '../../models/member.model';
 import { AddMemberToTaskDialogComponent } from '../../components/dialogs/add-member-to-task-dialog/add-member-to-task-dialog.component';
@@ -20,9 +20,11 @@ import { AccordionModule } from 'primeng/accordion';
 
 import { first, last } from 'rxjs';
 import { IMainProject, Project } from '../../models/project.model';
+import { User } from '../../models/user.model';
+import { AuthService } from '../../services/auth.service';
+import { response } from 'express';
 import { ConfirmDeleteDialogComponent } from '../../components/dialogs/confirm-delete-dialog/confirm-delete-dialog.component';
 import { ProjectRole } from '../../models/enums';
-import { AuthService } from '../../services/auth.service';
 
 interface Assignee {
   userId: number;
@@ -39,13 +41,13 @@ export enum TYPE {
   START_TO_FINISH = 4
 }
 
-export interface Link{
-  taskId : number,
-  startTime : Date,
-  endTime : Date,
-  description : string,
-  name : string,
-  type : TYPE
+export interface Link {
+  taskId: number,
+  startTime: Date,
+  endTime: Date,
+  description: string,
+  name: string,
+  type: TYPE
 }
 
 @Component({
@@ -53,19 +55,19 @@ export interface Link{
   templateUrl: './task-details.component.html',
   styleUrl: './task-details.component.css'
 })
-export class TaskDetailsComponent implements OnInit{
+export class TaskDetailsComponent implements OnInit {
 
   private taskService: TaskService = inject(TaskService);
-  private projectService : ProjectService = inject(ProjectService);
+  private projectService: ProjectService = inject(ProjectService);
 
   public task?: any | undefined;
   taskId: number = 0;
 
   public members: TaskMember[] = [];
-  public priorities : number[] = [1,2,3];
+  public priorities: number[] = [1, 2, 3];
   public todos: ITodo[] = [];
-  public priority : number | undefined;
-  public attachments : Attachment[] = [];
+  public priority: number | undefined;
+  public attachments: Attachment[] = [];
   public taskStatus: ITaskStatusFull[] = [];
   public status: { deleted: boolean; color: string; name: string; projectTaskStatusId: number; projectId: number } = {projectTaskStatusId: 0, name: "", projectId: 0, color: '#ffffff', deleted: false};
 
@@ -73,10 +75,17 @@ export class TaskDetailsComponent implements OnInit{
   public BlockingBy: TaskDto[] = [];
   public LinkedTasks: TaskDto[] = [];
 
-  public SecondStartToStart : Link[] = [];
-  public SecondFinishToFinish : Link[] = [];
-  public SecondStartToFinish : Link[] = [];
-  public SecondFinishToStart : Link[] = [];
+  public SecondStartToStart: Link[] = [];
+  public SecondFinishToFinish: Link[] = [];
+  public SecondStartToFinish: Link[] = [];
+  public SecondFinishToStart: Link[] = [];
+
+  public comments: Comments[] = [];
+  public comment: string = "";
+  public editedComment: string = "";
+  public editCommentId: number | null = null;
+  public commentFiles: File[] = [];
+  public commentsAttachedFiles: { [key: number]: Attachment[] } = {};
 
   public FirstStartToStart : Link[] = [];
   public FirstFinishToFinish : Link[] = [];
@@ -93,6 +102,8 @@ export class TaskDetailsComponent implements OnInit{
   userProjectRole: ProjectRole = ProjectRole.UNDEFINED;
   roleEnum = ProjectRole;
 
+  public projectMembers: Member[];
+
   constructor(private route: ActivatedRoute,
     public dialog: MatDialog,
     private loadingService : LoadingService,
@@ -100,13 +111,41 @@ export class TaskDetailsComponent implements OnInit{
     private authService: AuthService)
   {}
 
-  public ngOnInit()
-  {
+  public ngOnInit() {
     this.loadingService.showLoader();
 
     this.taskId = Number(this.route.snapshot.paramMap.get('id'));
 
-
+    this.taskService.getTaskById(this.taskId).subscribe({
+      next: (task) => {
+        this.task = task;
+        console.log("task: ", this.task);
+        this.projectService.getProjectTaskStatus(this.task.projectId).subscribe(
+          {
+            next: (taskStatuses) => {
+              this.taskStatus = taskStatuses;
+              this.status = this.taskStatus[this.taskStatus.findIndex(s => s.projectTaskStatusId === this.task!.statusId)];
+              console.log("taskStatus: ", taskStatuses);
+              console.log("status: ", this.status);
+            },
+            error: (response) => {
+              console.log(response);
+            }
+          }
+        );
+      },
+      error: (error) => {
+        this.loadingService.hideLoader();
+        /*
+        setTimeout(() => {
+          this.toastr.error('Error while fetching data');
+        }, 1000)
+        */
+      },
+      complete: () => {
+        this.loadingService.hideLoader();
+      }
+    })
 
     this.taskService.getTaskTodos(this.taskId).subscribe(
       {
@@ -167,6 +206,7 @@ export class TaskDetailsComponent implements OnInit{
     );
 
 
+
     this.taskService.getFirstLinks(this.taskId).subscribe(
       {
         next: (links) => {
@@ -188,61 +228,85 @@ export class TaskDetailsComponent implements OnInit{
         this.mainProject.id = task.parentProjectId;
         this.mainProject.name = task.parentProjectName;
         this.task = task;
+        this.authService.getProjectRole(this.mainProject.id).subscribe(
+          {
+            next: (role) => {
+              this.userProjectRole = role;
+            },
+            error: (error) => {
+              console.log("Error fetching user project role!");
+            }
+          }
+        )
         this.projectService.getProjectTaskStatus(this.mainProject.id).subscribe(
           {
             next: (taskStatuses) => {
               this.taskStatus = taskStatuses;
 
               console.log('MAIN PROJECT: ', this.mainProject);
-              this.authService.getProjectRole(this.mainProject.id).subscribe(
+
+              this.projectService.getAllProjectMembers(this.mainProject.id).subscribe(
                 {
-                  next: (response) => {
-                    this.userProjectRole = response;
-                    console.log("PROJECT COMPONENT USER PROJECT ROLE: ", this.userProjectRole);
+                  next: (members) => {
+                    this.projectMembers = members;
+                    
+                    this.getTaskComments();
+                  },
+                  error: (response) => {
+                    console.log(response);
                   }
-                });
-              },
-            error: (response) => {
-              console.log(response);
+                }
+              );
+            },
+            error: (error) => {
+              this.loadingService.hideLoader();
+              /*
+              setTimeout(() => {
+                this.toastr.error('Error while fetching data');
+              },1000)
+              */
+            },
+            complete: () => {
+              this.loadingService.hideLoader();
             }
-          }
-        );
-      },
-      error: (error) => {
-        this.loadingService.hideLoader();
-        setTimeout(() => {
-          this.toastr.error('Error while fetching data');
-        },1000)
-      },
-      complete: () => {
-        this.loadingService.hideLoader();
+        });
+      }}
+    );
+  }
+
+  getTaskComments() {
+    this.taskService.getTaskComments(this.taskId).subscribe(
+      {
+        next: (comment) => {
+          this.comments = comment;
+          this.getAttachmentsForComments();
+        },
+        error: (response) => {
+          console.log(response);
+        }
       }
-    })
+    );
   }
 
   ChangeTaskPriority(taskId: number | undefined, new_priority: number): void {
-    if (taskId !== undefined)
-    {
+    if (taskId !== undefined) {
       this.taskService.setTaskPriority(taskId, new_priority).subscribe(
         {
-        next: (response) => {
-          this.priority = new_priority;
-          this.toastr.success('Succesfully changed priority for task');
-        },
-        error: (err) =>
-        {
-          // izbacuje gresku ali prolazi?
-          this.toastr.error('Unsuccesfully changed priority for task');
-          console.error('Error occurred while updating task priority:', err);
-        }
-      });
+          next: (response) => {
+            this.priority = new_priority;
+            this.toastr.success('Succesfully changed priority for task');
+          },
+          error: (err) => {
+            // izbacuje gresku ali prolazi?
+            this.toastr.error('Unsuccesfully changed priority for task');
+            console.error('Error occurred while updating task priority:', err);
+          }
+        });
     }
   }
 
-  changeTaskStatus(newStatusId: number)
-  {
-    if(this.task !== undefined)
-    {
+  changeTaskStatus(newStatusId: number) {
+    if (this.task !== undefined) {
       this.taskService.setTaskStatus(this.taskId, newStatusId).subscribe({
         next: (response) => {
 
@@ -265,8 +329,7 @@ export class TaskDetailsComponent implements OnInit{
   }
 
   onTodoChecked(todoId: number, taskId: number | undefined): void {
-    if (taskId !== undefined)
-    {
+    if (taskId !== undefined) {
       this.taskService.togleTodoStatus(todoId, taskId).subscribe(
         {
         next: (response) => {
@@ -298,8 +361,9 @@ export class TaskDetailsComponent implements OnInit{
       data: {
         header: "Delete to-do",
         content: "Permanently delete to-do '"
-        + item?.description +
-        "'? This action cannot be undone." }
+          + item?.description +
+          "'? This action cannot be undone."
+      }
     });
 
     dialogRef.afterClosed().subscribe(confirm => {
@@ -314,6 +378,7 @@ export class TaskDetailsComponent implements OnInit{
               this.taskService.getTaskTodos(this.taskId).subscribe(
                 {
                   next: (todos) => {
+                    this.todos = [];
                     this.todos = todos;
                   },
                   error: (response) => {
@@ -339,17 +404,17 @@ export class TaskDetailsComponent implements OnInit{
       data: { taskId: this.taskId }
     });
 
-
     dialogRef.afterClosed().subscribe(result => {
-      if(result && result.todo != '')
-      {
+      if (result && result.todo != '') {
         this.taskService.addTodoToTask(this.taskId, result.todo).subscribe({
           next: (response: any) => {
-            this.toastr.success('Successfully added todo');
+            
             this.taskService.getTaskTodos(this.taskId).subscribe(
               {
                 next: (todos) => {
+                  this.todos = [];
                   this.todos = todos;
+                  this.toastr.success('Successfully added todo');
                 },
                 error: (response) => {
                   console.log(response);
@@ -456,8 +521,7 @@ export class TaskDetailsComponent implements OnInit{
 
     dialogRef.afterClosed().subscribe(confirm => {
       console.log(confirm);
-      if(confirm)
-      {
+      if (confirm) {
         this.taskService.removeMemberFromTask(memberId, this.taskId).subscribe(
           {
           next: (response) => {
@@ -497,14 +561,13 @@ export class TaskDetailsComponent implements OnInit{
 
 
 
+
   }
 
-  deleteFirstLink(taskId : number, type: TYPE)
-  {
+  deleteFirstLink(taskId: number, type: TYPE) {
     let item: Link;
 
-    switch(type)
-    {
+    switch (type) {
       case TYPE.FINISH_TO_FINISH:
         item = this.FirstFinishToFinish.find(l => l.taskId == taskId)!;
         break;
@@ -529,42 +592,38 @@ export class TaskDetailsComponent implements OnInit{
 
     dialogRef.afterClosed().subscribe(confirm => {
       console.log(confirm);
-      if(confirm)
-      {
+      if (confirm) {
         this.taskService.removeLinkBetweenTasks(this.taskId, taskId).subscribe(
           {
-          next: (response) => {
-            this.taskService.getFirstLinks(this.taskId).subscribe(
-              {
-                next: (links) => {
+            next: (response) => {
+              this.taskService.getFirstLinks(this.taskId).subscribe(
+                {
+                  next: (links) => {
                     this.FirstStartToStart = links.filter((link) => link.type == TYPE.START_TO_START)
                     this.FirstFinishToFinish = links.filter((link) => link.type == TYPE.FINISH_TO_FINISH)
                     this.FirstStartToFinish = links.filter((link) => link.type == TYPE.START_TO_FINISH)
                     this.FirstFinishToStart = links.filter((link) => link.type == TYPE.FINISH_TO_START)
-                },
-                error: (response) => {
-                  console.log(response);
+                  },
+                  error: (response) => {
+                    console.log(response);
+                  }
                 }
-              }
-            );
-            this.toastr.success('Link Succesfully removed! by');
-          },
-          error: (err) =>
-          {
-            this.toastr.error('Link unsuccesfully removed!');
-            console.error('Error occurred while deleting link:', err);
-          }
-        });
+              );
+              this.toastr.success('Link Succesfully removed! by');
+            },
+            error: (err) => {
+              this.toastr.error('Link unsuccesfully removed!');
+              console.error('Error occurred while deleting link:', err);
+            }
+          });
       }
     });
   }
 
-  deleteSecondLink(taskId : number, type: TYPE)
-  {
+  deleteSecondLink(taskId: number, type: TYPE) {
     let item: Link;
 
-    switch(type)
-    {
+    switch (type) {
       case TYPE.FINISH_TO_FINISH:
         item = this.SecondFinishToFinish.find(l => l.taskId == taskId)!;
         break;
@@ -583,20 +642,20 @@ export class TaskDetailsComponent implements OnInit{
       data: {
         header: "Delete link",
         content: "Permanently delete link with task '"
-        + item.name +
-        "'? This action cannot be undone." }
+          + item.name +
+          "'? This action cannot be undone."
+      }
     });
 
     dialogRef.afterClosed().subscribe(confirm => {
       console.log(confirm);
-      if(confirm)
-      {
+      if (confirm) {
         this.taskService.removeLinkBetweenTasks(taskId, this.taskId).subscribe(
           {
-          next: (response) => {
-            this.taskService.getSecondsLinks(this.taskId).subscribe(
-              {
-                next: (links) => {
+            next: (response) => {
+              this.taskService.getSecondsLinks(this.taskId).subscribe(
+                {
+                  next: (links) => {
                     this.SecondStartToStart = links.filter((link) => link.type == TYPE.START_TO_START)
                     this.SecondFinishToFinish = links.filter((link) => link.type == TYPE.FINISH_TO_FINISH)
                     this.SecondStartToFinish = links.filter((link) => link.type == TYPE.START_TO_FINISH)
@@ -728,8 +787,7 @@ export class TaskDetailsComponent implements OnInit{
     }
   }
 
-  uploadFile(file : File)
-  {
+  uploadFile(file: File) {
     this.taskService.uploadTaskFile(this.taskId, file).subscribe(
       response => {
         this.taskService.getAllFilesForTask(this.taskId).subscribe(
@@ -752,18 +810,15 @@ export class TaskDetailsComponent implements OnInit{
     );
   }
 
-  public fileOver(event: Event)
-  {
+  public fileOver(event: Event) {
     console.log(event);
   }
 
-  public fileLeave(event: Event)
-  {
+  public fileLeave(event: Event) {
     console.log(event);
   }
 
-  public removeFile(attachmentId : number)
-  {
+  public removeFile(attachmentId: number) {
     let item = this.attachments.find(a => a.attachmentId == attachmentId);
 
     const dialogRef = this.dialog.open(ConfirmDeleteDialogComponent, {
@@ -776,8 +831,7 @@ export class TaskDetailsComponent implements OnInit{
 
     dialogRef.afterClosed().subscribe(confirm => {
       console.log(confirm);
-      if(confirm)
-      {
+      if (confirm) {
         console.log(attachmentId)
         this.taskService.deleteAttachment(attachmentId).subscribe(
           response => {
@@ -818,9 +872,13 @@ export class TaskDetailsComponent implements OnInit{
     return date ? formatDate(date, 'yyyy-MM-dd', 'en-US') : '';
   }
 
+  formatDate(date: Date | undefined): string {
+    return date ? formatDate(date, "MMMM dd, yyyy HH:mm", 'en-US') : '';
+  }
+
   getCompletionPercentage(): string {
     if (!this.todos || this.todos.length === 0) {
-        return "0%";
+      return "0%";
     }
 
     const completedTodos = this.todos.filter(todo => todo.checked).length;
@@ -833,20 +891,17 @@ export class TaskDetailsComponent implements OnInit{
   getStatusBarColor(): string {
     const percentage = parseFloat(this.getCompletionPercentage().replace('%', ''));
     if (percentage < 20) {
-        return '#DC143C';
+      return '#DC143C';
     } else if (percentage < 70) {
-        return 'orange';
+      return 'orange';
     } else {
-        return '#7FFF00';
+      return '#7FFF00';
     }
   }
 
   isResponsible(userId: number): boolean {
     return this.task?.responsibleId === userId;
 }
-
-
-
 
   getImageUrl(priority: number): string {
     switch (priority) {
@@ -878,19 +933,18 @@ export class TaskDetailsComponent implements OnInit{
 
     dialogRef.afterClosed().subscribe(result => {
       this.taskService.getTaskById(this.taskId).subscribe(
-      {
-        next: (task) => {
-          this.task = task;
-        },
-        error: (response) => {
-          console.log(response);
-        },
-      });
+        {
+          next: (task) => {
+            this.task = task;
+          },
+          error: (response) => {
+            console.log(response);
+          },
+        });
     });
   }
 
-  public setResponsibleMember(userIdString: string)
-  {
+  public setResponsibleMember(userIdString: string) {
     let userId = parseInt(userIdString);
 
     this.taskService.updateResponsibleAssignee(this.taskId, userId).subscribe(
@@ -905,5 +959,137 @@ export class TaskDetailsComponent implements OnInit{
         }
       }
     );
+  }
+
+  public getUsername(id: number): string {
+    if(id)
+    {
+      const user = this.projectMembers.filter(user => user.userId == id);
+      return user && user[0] ? user[0].firstName + " " + user[0].lastName : "";
+    }
+    
+    return "";
+  }
+
+  public getUserId() {
+    const token = this.authService.getAuthToken();
+    if (token) {
+      const decodedToken = this.authService.decodeToken(token);
+      if (decodedToken && decodedToken.nameid) {
+        return decodedToken.nameid;
+      }
+    }
+
+    return null;
+  }
+
+  public addComment() {
+    if (this.comment.trim() == "") {
+      this.toastr.error("Cannot save empty comment");
+      return;
+    }
+    this.taskService.addTaskComment(this.taskId, this.comment).subscribe(
+      {
+        next: (response) => {
+          if(this.commentFiles.length > 0)
+          {
+            this.uploadCommentFiles(response.commentId);
+          }
+          else
+          {
+            this.getTaskComments();
+          }
+          
+          this.comment = "";
+          this.commentFiles = [];
+        },
+        error: (reponse) => {
+          console.log("Could not add comment");
+        }
+      }
+    );
+  }
+
+  public deleteComment(commentId: number) {
+    this.taskService.deleteComment(commentId).subscribe({
+      next: (response) => {
+        this.getTaskComments();
+      },
+      error: (response) => {
+        console.log("Unsuccessful");
+      }
+    });
+  }
+
+  openEditCommentModal(comment: Comments) {
+    this.editCommentId = comment.commentId;
+    this.editedComment = comment.description;
+  }
+
+  editComment(comment: Comments) {
+    this.taskService.editComment(comment.commentId, comment.taskId, this.editedComment).subscribe({
+      next: (response) => {
+        this.editCommentId = null;
+        this.editedComment = "";
+        this.getTaskComments();
+      },
+      error: (response) => {
+        console.log("Could not edit comment");
+      }
+    });
+  }
+
+  onFileSelected(event: any) {
+    this.commentFiles = [];
+    const files: FileList = event.target.files;
+    if (files) {
+      let fs: File[] = [];
+      for (let i = 0; i < files.length; i++) {
+        if (files.item(i)) {
+          fs.push(files.item(i)!);
+        }
+      }
+      this.commentFiles = fs;
+    }
+  }
+
+  deleteCommentFile(file: File) {
+    const index = this.commentFiles.indexOf(file);
+    if (index !== -1) {
+      this.commentFiles.splice(index, 1);
+    }
+  }
+
+  uploadCommentFiles(commentId: number) {
+    for (let i = 0; i < this.commentFiles.length; i++) {
+      this.taskService.uploadCommentFile(commentId, this.commentFiles[i]).subscribe(
+        {
+          next: (response) => {
+            if(i + 1 == this.commentFiles.length)
+            {
+              this.getTaskComments();
+            }
+          },
+          error: (response) => {
+            console.log("Could not add file to comment");
+          }
+        }
+      );
+    }
+  }
+
+  getAttachmentsForComments() {
+    this.commentsAttachedFiles = [];
+    for (let i = 0; i < this.comments.length; i++) {
+      const commentId = this.comments[i].commentId;
+      this.taskService.getFilesForComment(commentId).subscribe({
+        next: (response) => {
+          this.commentsAttachedFiles[commentId] = response;
+        },
+        error: (response) => {
+          console.log("Could not get attachments for comment");
+        }
+      });
+    }
   }
 }

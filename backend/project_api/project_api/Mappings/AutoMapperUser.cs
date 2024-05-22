@@ -12,7 +12,6 @@ namespace project_api.Mappings
             CreateMap<UserDetailsDTO, User>()
                 .ForMember(dest => dest.UserId, opt => opt.Ignore())
                 .ForMember(dest => dest.Password, opt => opt.Ignore())
-                .ForMember(dest => dest.Comments, opt => opt.Ignore())
                 .ForMember(dest => dest.UserTasks, opt => opt.Ignore())
                 .ForMember(dest => dest.ProjectRoles, opt => opt.Ignore());
 

@@ -153,7 +153,7 @@ export class BoardViewComponent implements OnInit{
   getSubProject(task: Task)
   {
     //this.projectService.getProjectById(this.projectId).subscribe(val => this.ParentProject = val);
-    if(task.projectTitle != this.ParentProject.name)
+    if(this.ParentProject && task.projectTitle != this.ParentProject.name)
     {
       return task.projectTitle;
     }
