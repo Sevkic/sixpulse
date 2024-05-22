@@ -991,8 +991,15 @@ export class TaskDetailsComponent implements OnInit {
     this.taskService.addTaskComment(this.taskId, this.comment).subscribe(
       {
         next: (response) => {
-          this.uploadCommentFiles(response.commentId);
-          this.getTaskComments();
+          if(this.commentFiles.length > 0)
+          {
+            this.uploadCommentFiles(response.commentId);
+          }
+          else
+          {
+            this.getTaskComments();
+          }
+          
           this.comment = "";
           this.commentFiles = [];
         },
@@ -1058,7 +1065,10 @@ export class TaskDetailsComponent implements OnInit {
       this.taskService.uploadCommentFile(commentId, this.commentFiles[i]).subscribe(
         {
           next: (response) => {
-            this.getTaskComments();
+            if(i + 1 == this.commentFiles.length)
+            {
+              this.getTaskComments();
+            }
           },
           error: (response) => {
             console.log("Could not add file to comment");

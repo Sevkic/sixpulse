@@ -454,8 +454,12 @@ export class TaskService {
   uploadCommentFile(commentId: number, file : File) {
     const formData = new FormData();
     formData.append('file', file);
+    const token = this.authService.getAuthToken();
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
 
-    return this.http.post(this.baseUrl + "/Comment/upload/" + commentId, formData);
+    return this.http.post(this.baseUrl + "/Comment/upload/" + commentId, formData, {headers});
   }
 
   getFilesForComment(commentId: number): Observable<Attachment[]> {
