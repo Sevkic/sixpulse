@@ -1,16 +1,17 @@
 
 
 .containerBorder{
-    border: 1px solid rgb(177, 172, 172);
     margin-top: 15px;
     border-radius: 5px;
 }
+
+
 
 .row{
     margin-top: 5px;
     border-radius: 5px;
     &.dragging {
-        background: coral;
+        background-color: rgb(209, 209, 209);;
       }
     
 }
@@ -38,25 +39,29 @@
 .outer > .board {
     width: 25%;
     float: none;
-    height: 400px;
+    vertical-align: top;
+    max-height: 400px;
     margin: 0 10px;
     margin-bottom: 20px;
     display: inline-block;
-    border: 1px solid rgb(177, 172, 172);
+    background: lightgray;
     justify-content: center;
     overflow: auto;
     border-radius: 5px;
     /*&.dropzone-activated{
         TODO
     }*/
-    /*&.dropzone-entered{
-        TODO
-    }*/
+    &.dropzone-entered{
+        background-color: #efefef;
+        .board-header{
+            background-color: #efefef;
+        }
+    }
 }
 
-.board > div{
-    width: 90%;
-    margin: 5px auto;
+.board  .task{
+    width: 95%;
+    margin: 10px auto;
 }
 
 
@@ -64,6 +69,7 @@
     width: 57%;
     height: 100%;
     pointer-events: none;
+    margin-bottom: 10px;
 }
 
 p{
@@ -71,36 +77,47 @@ p{
 }
 
 .taskname{
-    margin-bottom: 0px;
-    font-weight: normal;
+    
+    margin: 3px 0px;
+    font-weight: bold;
     padding-bottom: 1%;
     max-width: 90%;
-    overflow: hidden;
-    text-overflow: ellipsis;
 }
 
 .info{
     font-size: 0.8em;
+    margin: 3px 0px;
 }
 
 
 .draggable{
-    cursor: move;
+    cursor: grab;
     user-select: none;
 }
 
-/*.dragging{
-    TODO
-}*/
-
-.c1{
-    background-color: rgb(255, 147, 147,0.4);
+.dragging{
+    cursor: grabbing;
 }
 
-.c2{
-    background-color: rgb(246, 174, 45,0.4);
+
+.board-header {
+    background: lightgray;
+    position: sticky;
+    top: 0px;
+    padding: 10px 0px;
+    margin: 0px;
+    width: 100%;
 }
 
-.c3{
-    background-color: rgb(76, 175, 80,0.12);
+.task{
+    border: none;
+    /*box-shadow: 4px 4px 6px black;*/
+    background-color: white;
+    transition: background-color 0.2s;
+    text-wrap: wrap;
+}
+
+
+.task:hover{
+    background-color: rgb(209, 209, 209);
 }

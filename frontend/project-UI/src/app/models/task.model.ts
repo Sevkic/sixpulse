@@ -24,6 +24,7 @@ export class Task {
     responsibleId: number = 0;
     type: Type = Type.task;
     due: number = 0;
+    projectTitle: string = "";
 
     //Assignees ?
 
