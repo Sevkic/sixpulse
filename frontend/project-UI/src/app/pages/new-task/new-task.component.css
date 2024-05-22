@@ -215,3 +215,10 @@
     font-size: 13px;
     font-weight: 600;
 }
+
+.dropdown-item
+{
+  border-radius:6px;
+  width: 97%;
+  margin-bottom: 2px;
+}

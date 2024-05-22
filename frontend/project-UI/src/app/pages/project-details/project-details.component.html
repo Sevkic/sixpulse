@@ -51,13 +51,13 @@
                         </thead>
                         <tbody>
                             <ng-container *ngFor="let member of sortedData; index as i">
-                                <tr *ngIf="i + 1 < sortedData.length" class="tr-data-hover">
+                                <tr *ngIf="i + 1 < sortedData.length" class="tr-data-hover" [routerLink]="['/user',member.userId]">
                                     <td class="border-right px-2">
                                         {{member.firstName}} {{member.lastName}}
                                     </td>
                                     <td class="border-right px-2">{{member.roleName}}</td>
                                 </tr>
-                                <tr *ngIf="i + 1 == sortedData.length" class="tr-data-hover">
+                                <tr *ngIf="i + 1 == sortedData.length" class="tr-data-hover" [routerLink]="['/user',member.userId]">
                                     <td class="border-right px-2" style="border-bottom-left-radius: 5px;">
                                         {{member.firstName}} {{member.lastName}}</td>
                                     <td class="border-right px-2" style="border-bottom-right-radius: 5px;">

@@ -5,6 +5,7 @@ using project_api.Interfaces.ServiceInterface;
 using project_api.Models;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Mvc;
+using project_api.dto.User;
 
 namespace project_api.Services
 {
@@ -253,6 +254,11 @@ namespace project_api.Services
             {
                 return 0;
             }
+        }
+
+        public Task<UserInfoDto> getUserById(long userId)
+        {
+            return _userRepository.getUserById(userId);
         }
     }
 }

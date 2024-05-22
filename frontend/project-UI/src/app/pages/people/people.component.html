@@ -64,11 +64,11 @@
                         <td class="border-right px-2">{{globalRoleName(user.globalRoleId)}}</td>
                         <td class="text-center" *ngIf="i + 1 < users.length">
                             <button mat-raised-button class="rounded-pill bg-yellow"
-                                style="font-size: 0.9em; height: 1.8em;" routerLink="details">View</button>
+                                style="font-size: 0.9em; height: 1.8em;" [routerLink]="['/user', user.userId]">View</button>
                         </td>
                         <td class="text-center" *ngIf="i + 1 == users.length" style="border-bottom-right-radius: 5px;">
                             <button mat-raised-button class="rounded-pill bg-yellow"
-                                style="font-size: 0.9em; height: 1.8em;" routerLink="details">View</button>
+                                style="font-size: 0.9em; height: 1.8em;"  [routerLink]="['/user', user.userId]">View</button>
                         </td>
                     </tr>
                     <tr *ngIf="users.length == 0">

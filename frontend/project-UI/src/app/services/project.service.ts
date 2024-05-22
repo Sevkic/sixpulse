@@ -167,7 +167,7 @@ export class ProjectService {
 
   getProjectTaskStatus(projectId: number) : Observable<ITaskStatusFull[]>
   {
-    return this.http.get<ITaskStatusFull[]>(this.url + "/ProjectStatus/projectstatus/" + projectId + "/taskstatuses");
+    return this.http.get<ITaskStatusFull[]>(this.url + "/TaskStatus/project/" + projectId + "/statuses");
   }
 
   // http://localhost:5002/api/ProjectStatus/projectstatus/get/allstatuses

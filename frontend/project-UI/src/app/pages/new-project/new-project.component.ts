@@ -15,6 +15,7 @@ import { ToastrService } from 'ngx-toastr';
 import { IProjectTaskStatus } from '../../models/task.model';
 import { LoadingService } from '../../services/loading.service';
 import { Sort } from '@angular/material/sort';
+import { UserService as UserProfileService } from '../../services/user-profile-service.service';
 
 @Component({
   selector: 'app-new-project',
@@ -51,13 +52,15 @@ export class NewProjectComponent implements OnInit{
   public subprojects: [] = [];
   alreadyExistsError: boolean = false;
   sortedData: MemberRole[] = [];
+  user: any = {};
 
   constructor(private projectService: ProjectService, 
     private userService: UserService, 
     public matDialog: MatDialog, 
     private router: Router, 
     private toastr: ToastrService,
-    private loadingService : LoadingService){
+    private loadingService : LoadingService,
+    private userProfileService: UserProfileService){
   }
 
   public ngOnInit()
@@ -76,6 +79,21 @@ export class NewProjectComponent implements OnInit{
         }
       }
     )
+    //this.currentUserId = this.userProfileService.getUserDetails() ? this.userProfileService.getUserDetails().userId : 0;
+    this.userProfileService.getUserDetails().subscribe(
+      {
+        next: (user) =>
+        {
+          this.user = user; 
+          console.log(this.user);
+        },
+        error: (response) =>
+        {
+          console.log("Greska pri dovlacenju detalja o korisniku.");  
+        }
+      }
+    );
+    console.log("CURRENT USER ID: ", this.userProfileService.getUserDetails());
     this.loadingService.hideLoader();
   }
 
@@ -271,6 +289,8 @@ export class NewProjectComponent implements OnInit{
         possible_members = possible_members.filter(member => {
           return this.filteredMembers.findIndex((item: MemberRole) => item.member.userId === member.userId) === -1;
         });
+
+        possible_members = possible_members.filter(member => member.username != this.user.username);
 
         const dialogRef = this.matDialog.open(InviteMemberDialogComponent, {
           data: { members: possible_members}

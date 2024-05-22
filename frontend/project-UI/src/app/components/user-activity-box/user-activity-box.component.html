@@ -1,7 +1,7 @@
-<div class="container-fluid mb-3">
-    <div *ngFor="let notification of notifications; let i = index; let last = last"
+<div class="container-fluid mb-3" style="max-height: 500px; overflow-y: auto;">
+    <div *ngFor="let activity of activities; let i = index; let last = last"
         class="activity-box d-flex justify-content-between align-items-start p-3 border"
-        [class.mb-2]="i !== notifications.length - 1">
+        [class.mb-2]="i !== activities.length - 1">
         <div class="d-flex flex-row">
             <div class="user-picture me-3">
                 <img src="../../../assets/images/profilepic.png" alt="Profilna slika" class="rounded-circle"
@@ -9,19 +9,18 @@
             </div>
             <div class="user-info">
                 <div class="username-name d-flex flex-row">
-                    <ng-container *ngIf="getUserName(notification.senderUsername) | async as userInfo">
+                    <ng-container *ngIf="getUserName(activity.createdBy) | async as userInfo">
                         <div class="name">{{ userInfo.firstName }} {{ userInfo.lastName }}</div>
                     </ng-container>
-                    <div class="username ps-3">&#64;{{ notification.senderUsername }}</div>
+                    <div class="username ps-3">&#64;{{ activity.createdBy }}</div>
                 </div>
                 <div class="info text-wrap">
-                    <div class="info-1 pt-3">{{ notification.title }}</div>
-                    <div class="info-2 pt-2">{{ notification.content }}</div>
+                    <div class="info-2 pt-2">{{ activity.text }}</div>
                 </div>
             </div>
         </div>
         <div class="ago-text flex-shrink-0 text-end">
-            {{ getTimeAgo(notification.startTime) }}
+            {{ getTimeAgo(activity.created) }}
         </div>
     </div>
 </div>

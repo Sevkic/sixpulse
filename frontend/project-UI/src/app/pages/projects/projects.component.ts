@@ -93,6 +93,8 @@ export class ProjectsComponent implements OnInit {
         )
       }
     );
+
+    this.resetAccordion();
   }
 
   getStatusProjectsCount(status: string): number {
@@ -182,7 +184,12 @@ export class ProjectsComponent implements OnInit {
       data.manager
     ).subscribe({
       next : (projects) => {
-        this.projects = projects
+        this.projects = projects;
+
+        for(let i = 0; i < this.statuses.length; i++)
+        {
+          this.sortedData[i].projects = this.projects.filter(p => p.status == this.sortedData[i].status.name);
+        }
       },
       error : (error) => {
         console.log(error)

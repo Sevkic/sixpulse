@@ -100,15 +100,17 @@
                 Startline</td>
               <td mat-sort-header="deadline" scope="col" style="width: 20%;" class="border-right not-selectable">
                 Deadline</td>
-              <td scope="col" style="width: 10%;" class="border-right not-selectable">Leaders</td>
+              <td scope="col" style="width: 20%;" class="border-right not-selectable">Leaders</td>
+              <!--
               <td scope="col" style="width: 10%;"></td>
+              -->
             </tr>
           </thead>
           <tbody>
             <ng-container *ngFor="let project of item.projects; index as i">
               <tr
                 [ngClass]="i + 1 == item.projects.length ? 'text-center tr-data-hover border-bottom-0' : 'text-center tr-data-hover'">
-                <td class="text-start border-right px-2"> {{project.name}}</td>
+                <td class="text-start border-right px-2" style="user-select: none; cursor: pointer;" routerLink="project/{{project.id}}"> {{project.name}}</td>
                 <td class="border-right">
                   <span *ngIf="project.startline == null">not set</span>
                   {{ formatSpecifiedDate(project.startline) }}
@@ -117,24 +119,47 @@
                   <span *ngIf="project.deadline == null">not set</span>
                   {{ formatSpecifiedDate(project.deadline) }}
                 </td>
-                <td class="border-right">
+                <td class="border-right d-flex justify-content-center align-items-center">
+
+                  <!--
                   <ng-container *ngIf="project.leaders && project.leaders.length > 0">
                     <ng-container *ngFor="let leader of project.leaders">
-                      <img class="pic small-pic me-2" *ngIf="!leader.profilePicture || leader.profilePicture === ''"
+                      <img [routerLink]="['/user',leader.creatorId]" class="pic small-pic me-2" *ngIf="!leader.profilePicture || leader.profilePicture === ''"
                         src="assets/images/profilepic.png" style="width: 13%; height: 13%;"
                         alt="Default Profile Picture" matTooltip={{leader.username}}>
-                      <img class="pic small-pic me-2" style="width: 7%; height: 7%;" *ngIf="leader.profilePicture"
+                      <img [routerLink]="['/user',leader.creatorId]" class="pic small-pic me-2" style="width: 7%; height: 7%;" *ngIf="leader.profilePicture"
                         [src]="leader.profilePicture" alt="Profile Picture">
                     </ng-container>
                   </ng-container>
                   <ng-container *ngIf="!project.leaders || project.leaders.length === 0">
                     No leaders
                   </ng-container>
+                  -->
+                  <p-avatarGroup>
+                    <ng-container *ngFor="let leader of project.leaders; index as i">
+                        <p-avatar *ngIf="i < 3"
+                            image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png" 
+                            size="normal" 
+                            shape="circle" matTooltip={{leader.username}} />
+                    </ng-container>
+                    <ng-container *ngIf="project.leaders.length > 3">
+                        <p-avatar 
+                            label="+{{project.leaders.length - 3}}" 
+                            shape="circle"
+                            size="normal" 
+                            [style]="{ 'background-color': '#F26419', color: '#ffffff' }" />
+                    </ng-container>
+                  </p-avatarGroup>
+                  <ng-container *ngIf="project.leaders.length == 0">
+                      <span class="text-center" style="color: rgb(179, 179, 179);">No leaders</span>
+                  </ng-container>
                 </td>
+                <!--
                 <td class="align-middle">
                   <button mat-raised-button class="rounded-pill bg-yellow" style="font-size: 0.9em; height: 1.8em;"
                     routerLink="project/{{project.id}}">View</button>
                 </td>
+                -->
               </tr>
             </ng-container>
             <tr *ngIf="item.projects.length == 0" class="text-center border-bottom-0">

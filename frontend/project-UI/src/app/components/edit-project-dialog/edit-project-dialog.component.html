@@ -6,15 +6,14 @@
         <form>
             <div class="col">
                 <label>Title</label>
+                <span *ngIf="!checkFirstLetter() && !checkTitle()" style="color:gray">*</span>
+                <span *ngIf="checkFirstLetter() || checkTitle()" style="color:red">*</span>
             </div>
             <div class="col">
                 <input type="text" class="form-control" name="name" [(ngModel)]="project.name">
             </div>
             <div class="col" *ngIf="checkFirstLetter()">
                 <p class="error">Title must begin with a letter!</p>
-            </div>
-            <div class="col" *ngIf="checkTitle()">
-                <p class="error">Project title must be set!</p>
             </div>
             <div class="col">
                 <label>Description</label>
