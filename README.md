@@ -284,3 +284,17 @@ pristup logovima containera
 
 `docker logs sixpulse-backend-c`
 
+# Kredencijali
+
+Project manager
+username: jane.smith
+password: password2
+
+Basic user
+username: mike.johnson
+password: password3
+
+Administrator
+username: john.doe
+password: password1
+
