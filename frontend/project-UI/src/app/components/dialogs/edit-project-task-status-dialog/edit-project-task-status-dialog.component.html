@@ -5,9 +5,16 @@
     <div class="row row-cols-1 mb-2">
         <div class="col d-flex align-center mb-1">
             <label>Change status name</label>
+            <span *ngIf="checkFirstLetter() && checkName()" style="color:gray">*</span>
+            <span *ngIf="!checkFirstLetter() || !checkName()" style="color:red">*</span>
         </div>
         <div class="col">
             <input type="text" [(ngModel)]="taskStatus.name">
+        </div>
+    </div>
+    <div class="row">
+        <div class="col d-flex align-start mb-1">
+            <span *ngIf="!checkFirstLetter()" style="color: red;">Status name must begin with a letter!</span>
         </div>
     </div>
     <div class="row">
@@ -40,7 +47,7 @@
     <div class="row">
         <div class="col text-end mt-2">
             <button class="btn cancel-btn rounded-pill" (click)="dialogRef.close()" style="cursor: pointer;">Cancel</button>
-            <button class="btn confirm-btn rounded-pill"  (click)="editStatus()" type="submit" style="cursor: pointer;">Save changes</button>
+            <button class="btn confirm-btn rounded-pill" [disabled]="!checkName() || !checkFirstLetter()" (click)="editStatus()" type="submit" style="cursor: pointer;">Save changes</button>
         </div>
     </div>
 </div>

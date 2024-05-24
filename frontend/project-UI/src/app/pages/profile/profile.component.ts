@@ -75,9 +75,10 @@ export class ProfileComponent implements OnInit {
   uploadProfileImage(file: File) {
     const formData = new FormData();
     formData.append('file', file);
-
+    /*
     const currentUser = this.authService.getCurrentUser();
     if (currentUser && currentUser.nameid) {
+      
       this.userService.uploadProfileImage(formData).subscribe({
         next: (response: any) => {
           console.log('Profilna slika uspešno učitana.');
@@ -95,9 +96,11 @@ export class ProfileComponent implements OnInit {
           this.fileInput.nativeElement.value = ''; // Resetujte input nakon greške
         }
       });
+      
     } else {
       console.error("User ID nije pronađen.");
     }
+    */
   }
 
   saveChanges() {
@@ -108,6 +111,7 @@ export class ProfileComponent implements OnInit {
         const imageFile = this.fileInput.nativeElement.files[0];
         formData.append('file', imageFile);
 
+        /*
         this.userService.uploadProfileImage(formData).subscribe({
           next: (response: any) => {
             if (response?.attachmentId) {
@@ -119,6 +123,7 @@ export class ProfileComponent implements OnInit {
             this.fileInput.nativeElement.value = ''; // reset
           }
         });
+        */
       }
     }
 

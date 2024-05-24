@@ -58,7 +58,7 @@
           <ul class="recent-activity-list">
             <li class="activity-item rounded" *ngFor="let activity of projectActivites">
               <div class="activity" (click)="goTo(activity)" >
-                <img src="{{ activity.profilePictureUrl }}" alt="User Image" class="user-image">
+                <!--<img src="{{ activity.profilePictureUrl }}" alt="User Image" class="user-image">-->
                 <div class="activity-details">
                   <p>{{ activity.text }}</p>
                   <div>{{ formatDate(activity.date) }}</div>

@@ -46,4 +46,21 @@ export class EditProjectTaskStatusDialogComponent {
   {
     this.taskStatus.color = color;
   }
+
+  checkName():boolean
+  {
+    if(this.taskStatus.name.trim() == '')
+      return false;
+
+    return true;
+  }
+
+  checkFirstLetter()
+  {
+    const firstChar = this.taskStatus.name.charAt(0);
+    if(this.taskStatus.name != '' && !firstChar?.match(/[A-Za-z]/))
+      return false;
+
+    return true;
+  }
 }

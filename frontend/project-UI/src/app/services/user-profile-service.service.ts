@@ -81,12 +81,14 @@ export class UserService {
   }
 
   uploadProfileImage(formData: FormData) {
+    /*
     const token = this.authService.getAuthToken();
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${token}`
     });
     const uploadUrl = `${this.baseUrl}/user/upload`;
     return this.http.post(uploadUrl, formData, { headers });
+    */
   }
 
   getImage(url : string) : Observable<Blob> {

@@ -252,6 +252,7 @@ loadChartData(tabName: string) {
     this.projectService.getAllProjectActivities(projectId).subscribe(
       activities => {
         this.projectActivites = activities.map(activity => {
+          /*
           this.userService.getImage(activity.profilePictureUrl).subscribe(
             (imageByte: Blob) => {
               const imageURL = URL.createObjectURL(imageByte);
@@ -262,6 +263,7 @@ loadChartData(tabName: string) {
               console.log('Error fetching image:', error);
             }
           );
+          */
           return activity;
         });
       },
