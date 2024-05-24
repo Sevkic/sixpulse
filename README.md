@@ -286,15 +286,15 @@ pristup logovima containera
 
 # Kredencijali
 
-Project manager
-username: jane.smith
-password: password2
+### Project manager
+* username: _jane.smith_
+* password: _password2_
 
-Basic user
-username: mike.johnson
-password: password3
+### Basic user
+* username: _mike.johnson_
+* password: _password3_
 
-Administrator
-username: john.doe
-password: password1
+### Administrator
+* username: _john.doe_
+* password: _password1_
 
