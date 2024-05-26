@@ -1,0 +1,33 @@
+<div class="bar-content">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="input-group mb-3">
+                <span class="input-group-text">Start Date</span>
+                <input type="date" class="form-control" aria-label="startDate" [(ngModel)]="startdate">
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="input-group mb-3">
+                <span class="input-group-text">End Date</span>
+                <input type="date" class="form-control" aria-label="endDate" [(ngModel)]="enddate">
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="input-group mb-3">
+                <span class="input-group-text">Project Manager</span>
+                <select class="form-select" aria-label="status" [(ngModel)]="managerId">
+                    <option value="0">All</option>
+                    <option value="{{manager.userId}}" *ngFor="let manager of managers">{{manager.firstName + " " + manager.lastName}}</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col d-flex justify-content-end">
+            <div class="button-group">
+                <button mat-raised-button class="rounded-pill me-2" (click)="clearFilters()">CLEAR</button>
+                <button mat-raised-button class="rounded-pill bg-light-gray" (click)="applyFilters()">APPLY FILTERS</button>
+            </div>
+        </div>
+    </div>
+</div>

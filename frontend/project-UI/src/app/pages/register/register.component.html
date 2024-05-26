@@ -1,0 +1,50 @@
+<div class="container">
+    <div class="form">
+        <div class="logo"></div>
+        <form (submit)="signUp()" class="formContainer" [formGroup]="registerForm">
+            <div class="firstName">
+                <label for="firstname" class="textUsername">First Name:</label>
+                <input placeholder="John" type="text" id="firstname" name="firstName" required formControlName="firstName">
+            </div>
+            <div class="LastName">
+                <label for="lastname" class="textUsername">Last Name:</label>
+                <input placeholder="Doe" type="text" id="lastname" name="lastName" required formControlName="lastName">
+            </div>
+            <div class="username">
+                <label for="username" class="textUsername">Username:</label>
+                <input placeholder="john.doe" type="text" id="username" name="username" required formControlName="username">
+            </div>
+            <div class="email">
+                <label for="email" class="textUsername">E-mail:</label>
+                <input placeholder="john.doe@gmail.com" type="text" id="email" name="email" required formControlName="email">
+            </div>
+            <div class="password">
+                <label for="password" class="textUsername">Password:</label>
+                <input placeholder="*************" type="password" id="password" name="password" required formControlName="password">
+            </div>
+            <div class="confirmPassword">
+                <label for="confirmPassword" class="textUsername">Confirm Password:</label>
+                <input placeholder="*************" type="password" id="confirmpassword" name="confirmpassword"
+                    required formControlName="confirmPassword">
+            </div>
+            <div class="role">
+                <label for="role" class="textUsername">Role:</label>
+                <div class="custom-select">
+                    <select name="role" formControlName="role">
+                        <option value="" disabled>Select role</option>
+                        <option value="1">Admin</option>
+                        <option value="2">User</option>
+                        <option value="3">Student</option>
+                    </select>
+                </div>
+            </div>
+            <div class="buttonContainer">
+                <button type="submit" mat-stroked-button class="sgnButton">Sign up</button>
+            </div>
+            <div class="register">
+                Already have an account?
+                <a href="" routerLink="../login" class="buttonRegister">Sign in</a>
+            </div>
+        </form>
+    </div>
+</div>

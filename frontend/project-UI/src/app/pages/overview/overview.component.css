@@ -1,0 +1,244 @@
+/* activities.component.css */
+.container {
+  max-width: 1980px;
+  margin: 20px auto 0;
+  padding: 0 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.card-body {
+  width: 100%;
+}
+
+.card-title {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.recent-activity-list {
+  list-style-type: none;
+  margin-top: 30px;
+  padding: 0;
+}
+
+.recent-activity-list li {
+  margin-bottom: 10px;
+}
+
+.project-item {
+  text-align: center;
+  text-decoration: none;
+  display: flex;
+  justify-content: center;
+  font-size: 13px;
+  border-radius: 12px;
+  padding: 5px 35px;
+  align-items: center;
+  user-select: none;
+  width: 166px;
+  height: 30px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color 0.3s;
+}
+
+.project-item:hover {
+  background-color: #D6E0E6;
+  color: black;
+  font-weight: normal;
+}
+
+.list-group {
+  margin-top: 40px;
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+#project-list {
+  list-style-type: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 0;
+  width: auto;
+}
+
+.list-group-item {
+  border-radius: 20px;
+  margin: 0 10px;
+  font-size: 11px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.activity-item
+{
+  border-radius: 20px;
+  border: rgb(172, 172, 172) solid 1px;
+  padding: 10px;
+  font-size: 12px;
+}
+.user-image {
+  width: 100%;
+  border-radius: 50%;
+  height: auto;
+  max-width: 30px;
+  max-height: 30px;
+  object-fit: cover;
+
+}
+#title {
+  text-align: center;
+}
+
+.active {
+  background-color: #F6AE2D;
+  color: black;
+  font-weight: normal;
+  border-color: transparent;
+}
+
+.projectSelected {
+  background-color: #86BBD8;
+  color: black;
+  font-weight: normal;
+  transition: background-color 0.3s;
+}
+
+.projectSelected:hover {
+  background-color: #5887ac;
+  color: black;
+  font-weight: normal;
+}
+
+
+
+.activity {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  user-select: none; /* Onemogućava selektovanje teksta */
+  cursor: pointer; /* Menja kursor kada se pređe preko elementa */
+}
+.activity-item:hover {
+  background-color: #f0f0f0; /* Promena boje pozadine prilikom hovera */
+}
+.activity-icons {
+  pointer-events: none;
+}
+
+#recent-act
+{
+  overflow-y:scroll;
+  max-height: 500px;
+}
+#recent-act-title {
+  padding-top: 30px;
+  padding-bottom: 20px;
+  position: sticky;
+  top: -20px;
+  background-color: white;
+  z-index: 100;
+}
+
+
+
+.activity-icons {
+  display: flex;
+  align-items: center;
+  margin-right: 10px;
+  position:absolute;
+  bottom: 0px;
+  right: 25px;
+}
+
+.user-image {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}
+
+.activity-details {
+  flex: 1;
+}
+
+.activity-type {
+  margin-left: 10px;
+}
+
+.fa-comment::before {
+  content: "\f075";
+}
+
+.fa-plus-circle {
+}
+
+.fa-tasks {
+}
+
+.fa-exchange-alt {
+}
+
+.fa-project-diagram {
+}
+
+.fa-question-circle {
+}
+
+@media (max-width: 1200px) {
+  .container {
+    padding: 0 15px; /* Prilagodi padding za ekrane manje od 1200px */
+  }
+}
+
+@media (max-width: 992px) {
+  .container {
+    padding: 0 10px; /* Prilagodi padding za ekrane manje od 992px */
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 5px; /* Prilagodi padding za ekrane manje od 768px */
+  }
+}
+
+@media (max-width: 576px) {
+  .container {
+    padding: 0 2px; /* Prilagodi padding za ekrane manje od 576px */
+  }
+
+  .col-md-2,
+  .col-md-8 {
+    flex: 0 0 100%; /* Postavi širinu kolona na 100% za ekrane manje od 576px */
+    max-width: 100%;
+  }
+
+  .list-group {
+    flex-direction: column; /* Promeni orijentaciju liste na vertikalnu za male ekrane */
+    align-items: center; /* Centriraj stavke liste */
+  }
+
+  .list-group-item {
+    margin: 5px 0; /* Dodaj malo margine između stavki na malim ekranima */
+
+  }
+}
+
+

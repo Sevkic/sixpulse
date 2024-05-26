@@ -1,0 +1,74 @@
+<div class="container-fluid containerBorder">
+    <div class="row clearfix">
+        <div class="col-md-12">
+            <button type="button" mat-raised-button class="btn btn-sm float-end rounded-pill" *ngIf="userProjectRole == roleEnum.PROJECT_MANAGER || userProjectRole == roleEnum.OWNER"
+            (click)="openAddTaskStatusDialog()">+ Add board</button>
+        </div>
+    </div>
+    <div class="horizontal-scrollable">
+        <div class="outer">
+            <div *ngFor="let s of statusi" class="board" appDropzone (drop)="move(currentBox,s)" >
+                <div class="board-header">
+                    <p style="margin-top: 15px;text-align: center;user-select: none;font-weight: bolder;">{{s.name}} ({{count(s)}})</p>
+                </div>
+                
+                
+                <!-- Staticki sam dodelio klase za css, smisliti neku ideju kako to da se odradi dinamicki za svaki moguci status, sto ugradjeni, sto custom -->
+                <div *ngFor="let t of s.tasks">
+                    <!---->
+                    <div class="row align-items-center task throw-shade" 
+                    appDroppable (dragStart)="currentBox = t" (click)="viewTask(t.taskId)" >
+                        <div class="col-9">
+                            <p class="info">{{getSubProject(t)}}</p>
+                            <h6 class="taskname">{{t.name}}</h6>
+                        </div>
+                        <div class="col-3" [ngSwitch]="t.priority">
+                            <div *ngSwitchCase="1">
+                                <img class="img float-end" src="/assets/images/high-priority.svg" alt="">
+                            </div>
+                            <div *ngSwitchCase="2">
+                                <img class="img float-end" src="/assets/images/medium-priority.svg" alt="">
+                            </div>
+                            <div *ngSwitchCase="3">
+                                <img class="img float-end" src="/assets/images/low-priority.svg" alt="">
+                            </div>
+                        </div>
+                        <div class="col-9">
+                            <p class="info">{{t.endTime | date : 'MMMM/dd/yyyy'}}</p>
+                        </div>
+                        <div class="col-3">
+                            <img class="img float-end" src="/assets/images/profilepic.png" alt="">
+                        </div>
+                        <!-- helper -->
+                        
+                        <div *appDraggableHelper class="row align-items-center task"  style="width: 300px;">
+                            <div class="col-9">
+                                <p class="info">{{getSubProject(t)}}</p>
+                                <h6 class="taskname">{{t.name}}</h6>
+                            </div>
+                            <div class="col-3" [ngSwitch]="t.priority">
+                                <div *ngSwitchCase="1">
+                                    <img class="img float-end" src="/assets/images/high-priority.svg" alt="">
+                                </div>
+                                <div *ngSwitchCase="2">
+                                    <img class="img float-end" src="/assets/images/medium-priority.svg" alt="">
+                                </div>
+                                <div *ngSwitchCase="3">
+                                    <img class="img float-end" src="/assets/images/low-priority.svg" alt="">
+                                </div>
+                            </div>
+                            <div class="col-9">
+                                <p class="info">{{t.endTime | date : 'MMMM/dd/yyyy'}}</p>
+                            </div>
+                            <div class="col-3">
+                                <img class="img float-end" src="/assets/images/profilepic.png" alt="">
+                            </div>
+                        </div>    
+                    </div>
+                </div>
+                
+            </div> 
+        </div>
+    </div>
+</div>
+

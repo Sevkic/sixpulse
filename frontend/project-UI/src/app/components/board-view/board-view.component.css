@@ -1,0 +1,123 @@
+
+
+.containerBorder{
+    margin-top: 15px;
+    border-radius: 5px;
+}
+
+
+
+.row{
+    margin-top: 5px;
+    border-radius: 5px;
+    &.dragging {
+        background-color: rgb(209, 209, 209);;
+      }
+    
+}
+
+.col{
+    border: 1px solid black;
+    margin: 0 15px;
+}
+
+.horizontal-scrollable > .row { 
+    display: inline;
+    overflow-x: auto; 
+    white-space: nowrap; 
+}
+
+.outer {
+    white-space: nowrap;
+    position: relative;
+    overflow-x: scroll;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    margin-top: 5px;
+}
+
+.outer > .board {
+    width: 25%;
+    float: none;
+    vertical-align: top;
+    max-height: 400px;
+    margin: 0 10px;
+    margin-bottom: 20px;
+    display: inline-block;
+    background: #D6E0E6;
+    justify-content: center;
+    overflow: auto;
+    border-radius: 5px;
+    /*&.dropzone-activated{
+        TODO
+    }*/
+    &.dropzone-entered{
+        background-color: #efefef;
+        .board-header{
+            background-color: #efefef;
+        }
+    }
+}
+
+.board  .task{
+    width: 95%;
+    margin: 10px auto;
+}
+
+
+.img{
+    width: 57%;
+    height: 100%;
+    pointer-events: none;
+    margin-bottom: 10px;
+}
+
+p{
+    margin-bottom: 0px;
+}
+
+.taskname{
+    
+    margin: 3px 0px;
+    font-weight: bold;
+    padding-bottom: 1%;
+    max-width: 90%;
+}
+
+.info{
+    font-size: 0.8em;
+    margin: 3px 0px;
+}
+
+
+.draggable{
+    cursor: grab;
+    user-select: none;
+}
+
+.dragging{
+    cursor: grabbing;
+}
+
+
+.board-header {
+    background: #D6E0E6;
+    position: sticky;
+    top: 0px;
+    padding: 10px 0px;
+    margin: 0px;
+    width: 100%;
+}
+
+.task{
+    border: none;
+    /*box-shadow: 4px 4px 6px black;*/
+    background-color: white;
+    transition: background-color 0.2s;
+    text-wrap: wrap;
+}
+
+
+.task:hover{
+    background-color: rgb(209, 209, 209);
+}

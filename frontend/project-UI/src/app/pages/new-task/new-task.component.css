@@ -1,0 +1,224 @@
+
+.checkIcon
+{
+    transform: scale(0.65);
+    color: green;
+}
+
+.cancelIcon
+{
+    transform: scale(0.75);
+    color: rgb(128, 0, 0); 
+}
+
+#addTodoBtn, #removeTodoBtn{
+    background-color: transparent;
+    border: none;
+    height: 27px;
+}
+
+#addTodoBtn:hover, #removeTodoBtn:hover{
+    background-color: rgb(184, 184, 184);
+}
+
+#addedTodoTextarea{
+    border: 1px solid gray;
+    border-radius: 4px;
+    background-color: transparent;
+    resize: none;
+    width: 100%;
+    height: fit-content;
+}
+
+/*   MULTISELECT   */
+
+.customMultiselect{
+    border: 1px solid rgb(72, 72, 72);
+    height: 27.6px;
+    display: flex;
+    justify-content: right;
+    align-content: right;
+}
+
+#customMultiselectOptions{
+    border: 1px solid rgb(72, 72, 72);
+    display: none;
+    position: absolute; /*???*/
+    z-index: 1;
+    background-color: #ffffff;
+}
+
+.expandIcon{
+    transform: scale(0.75);
+    /*
+    position: absolute;
+    right: 0px;
+    top: 3px;
+    */
+}
+
+.option{
+    padding: 3px 5px;
+    font-size: 13px;
+    position: relative;
+    margin: 3px 0px;
+
+    input[type='checkbox']{
+        position: absolute;
+        right: 0px;
+        bottom: 5px;
+        width: 30px;
+    }
+}
+
+.dateDivs{
+    margin: 10px;
+    display: flex;
+    justify-content: center;
+    align-content: center;
+
+    div{
+        display: inline;
+        
+    }
+
+    #div1{
+        width: 20%;
+    }
+
+    #div2{
+        width: 80%;
+        margin-right: 10px;
+        display: inline-flex;
+        justify-content: center;
+        align-content: center;
+        input{
+            width: 100%;
+        }
+    }
+
+    h6{
+        margin: 0px;
+    }
+}
+
+.border-left{
+    border-left: 1px solid gray;
+}
+
+#createTaskBtn{
+    float: right;
+    border: 1px solid gray;
+}
+
+
+.small-pic {
+    max-width: 7%;
+    max-height: 7%;
+  }
+  
+  .ocean {
+    height: 80px; /* promenite visinu talasa ovde */
+    width: 100%;
+    position: fixed; /* promenjeno sa 'absolute' na 'fixed' */
+    bottom: 0;
+    left: 0;
+    right: 0;
+    overflow-x: hidden;
+    z-index: -1; /* Postavljanje z-indexa na negativnu vrijednost */
+  }
+  
+  .responsible {
+    border: 3px solid lightblue; /* Dodajte željeni border */
+    border-radius: 4px; /* Opciono: Dodajte zaobljeni ugao oko bordera */
+  }
+  
+  .responsible-text {
+    font-style: italic;
+    font-weight: normal;
+    color: rgb(141, 141, 141);
+  }
+  
+  .image-container img
+  {
+    width: 25px;
+  }
+  
+  #respBtn:hover
+  {
+    border: 1px solid gray;
+  }
+
+  #respBtn:disabled
+  {
+    border: 1px solid transparent;
+    color: rgb(174, 174, 174);
+  }
+
+  
+.table-class
+{
+    width: 100%;
+
+    thead td
+    {
+        text-align: center;
+    }
+
+    tr
+    {
+        /*border: 1px solid rgb(215, 215, 215);*/
+        height: 37px;
+    }
+
+    tbody tr
+    {
+        border-top: 1px solid rgb(215, 215, 215);
+    }
+}
+
+.border-right
+{
+    border-right: 1px solid rgb(215, 215, 215);
+}
+
+.border-left
+{
+    border-left: 1px solid rgb(215, 215, 215);
+}
+
+.tr-data-hover
+{
+    background-color: #ffffff;
+    transition: background-color 0.2s;
+}
+
+.tr-data-hover:hover
+{
+    background-color: #f3f3f3;
+}
+
+::ng-deep .mat-sort-header-container {
+    display: flex;
+    justify-content: center;
+}
+
+::ng-deep .p-accordion-tab {
+    /* Apply box-shadow */
+    box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.error{
+    color: red;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.dropdown-item
+{
+  border-radius:6px;
+  width: 97%;
+  margin-bottom: 2px;
+}

@@ -1,0 +1,30 @@
+.viewButtons{
+    border-radius: 50px;
+}
+
+#addButton{
+    float: right;
+}
+
+#titleButton{
+    position: relative;
+    display: flex;
+    margin-top: 50px;
+}
+
+#projectDetailsButton{
+    float: right;
+    border-radius: 50px;
+}
+
+#taskViewButtons{
+    position: relative;
+
+    button{
+        margin-left: 10px;
+    }
+}
+
+.mat-light-blue{
+    background-color: rgb(160, 192, 239);
+}

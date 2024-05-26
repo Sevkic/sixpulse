@@ -1,0 +1,62 @@
+.content
+{
+    background-image: url("./../../../assets/images/background.png");
+    background-size: cover;
+    background-position: center;
+    height: 100%;
+}
+
+.spacer {
+    flex: 1 1 auto;
+}
+
+.someLinks{
+    margin-right: 30px;
+}
+
+.landingNav
+{
+    background-color: transparent;
+}
+
+.main
+{
+    width: 800px;
+    margin: auto;
+    margin-top: 180px;
+    display: flex;
+}
+
+.inner
+{
+    width: 350px;
+}
+
+.accentColor
+{
+    color: rgb(125, 125, 125);
+}
+
+.check-display
+{
+    transform: scale(0.8);
+    position: relative;
+    top: 5px;
+}
+
+.gif
+{
+    width: 400px;
+    margin: auto;
+}
+
+.gif img
+{
+    width: 100%;
+    margin-left: 50px;
+}
+
+.logo img
+{
+    width: 120px;
+}

@@ -1,0 +1,235 @@
+.main-container {
+    margin: 0 auto;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: flex-start;
+    width: 80%;
+    flex-direction: column;
+}
+
+.wrapper {
+    /*This part is important for centering*/
+    display: grid;
+    place-items: left;
+}
+
+.typing-demo {
+    width: 20ch;
+    animation: typing 2s steps(11), blink .6s step-end infinite alternate;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 3px solid;
+    font-family: monospace;
+    font-size: 2em;
+}
+
+@keyframes typing {
+    from {
+        width: 0
+    }
+}
+
+@keyframes blink {
+    50% {
+        border-color: transparent
+    }
+}
+
+.your-tasks {
+    font-size: 18px;
+}
+
+.boxes {
+    margin: 10px 0px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-direction: row;
+    text-align: center;
+    border-top: 1px solid #86BBD8;
+    padding-top: 40px;
+}
+
+.task-boxes {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    border-radius: 14px;
+    color: #1F2D36;
+    width: 140px;
+    height: 135px;
+    background-color: #D6E0E6;
+    justify-content: space-around;
+    transition: box-shadow 0.2s;
+}
+
+.task-boxes:hover {
+    box-shadow: rgba(0, 0, 0, 0.19) 0px 10px 20px, rgba(0, 0, 0, 0.23) 0px 6px 6px;
+}
+
+.text-box {
+    font-size: 15px;
+    border-bottom: 1px solid #1F2D36;
+    padding-bottom: 15px;
+}
+
+.box-number {
+    font-size: 30px;
+    margin-bottom: 16px;
+    font-weight: 500;
+}
+
+.selected-box {
+    background-color: #F6AE2D;
+}
+
+.task-bars {
+    margin-top: 25px;
+}
+
+.task-bar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 7px;
+    color: #14213D;
+    align-items: center;
+    border-bottom: none;
+}
+
+.task-bar:first-child {
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    border-bottom: none;
+}
+
+.task-bar:last-child {
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+}
+
+.task-bar:nth-child(even) {
+    background-color: white;
+    transition: background-color 0.2s;
+}
+
+.task-bar:nth-child(even):hover {
+    background-color: rgb(209, 209, 209);
+}
+
+.task-bar:nth-child(odd) {
+    background-color: #D6E0E6;
+    transition: background-color 0.2s;
+}
+
+.task-bar:nth-child(odd):hover {
+    background-color: #adbac2;
+}
+
+.task-name {
+    margin-left: 20px;
+    font-size: 16px;
+    font-weight: 400;
+    width: 150px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* Dodano za prikazivanje elipse ako je tekst predugačak */
+}
+
+.task-name a {
+    text-decoration: none;
+    color: #14213D;
+}
+
+.task-duo {
+    display: flex;
+    align-items: center;
+    width: 210px;
+}
+
+.task-duo fa-icon {
+    margin-right: 10px;
+}
+
+.task-view {
+    margin-right: 15px;
+}
+
+.task-view-button {
+    background-color: #F6AE2D;
+    cursor: pointer;
+    /*font-family: monospace;*/
+    font-variant: small-caps;
+    font-size: 0.9em;
+    height: 2em;
+}
+
+.task-subproject a {
+    text-decoration: none;
+    color: #14213D;
+}
+
+.no-tasks-message {
+    font-size: larger;
+    /*font-weight: bold;*/
+    color: #a1a1a1;
+    padding-top: 20px;
+    /*border-top: 1px solid #86BBD8;*/
+    margin-top: 20px;
+}
+
+.your-task-and-search-bar {
+    margin-top: 20px;
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.form-control {
+    width: 300px;
+}
+
+/* Media Queries for Responsive Design */
+
+@media only screen and (max-width: 768px) {
+    .main-container {
+        width: 90%;
+    }
+    .boxes {
+        flex-wrap: wrap;
+    }
+    
+    .your-task-and-search-bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .searchbar {
+        margin-top: 20px;
+    }
+    
+    .task-boxes {
+        width: 120px;
+        height: 115px;
+        margin: 5px;
+    }
+    
+    .task-name {
+        width: 50px;
+        margin: 0px
+    }
+
+    .task-bar {
+        flex-direction: column;
+    }
+    
+    .task-duo {
+        width: 180px;
+        justify-content: center;
+    }
+
+    .form-control {
+        width: 100%;
+    }
+}

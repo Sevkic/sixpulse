@@ -1,0 +1,147 @@
+import { DialogRef } from '@angular/cdk/dialog';
+import { Component, Inject } from '@angular/core';
+import { TaskService } from '../../../services/task.service';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { ToastrService } from 'ngx-toastr';
+import { formatDate } from '@angular/common';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { TaskDto } from '../../../models/task.model';
+
+
+interface TasksWithCheckStatus {
+  id: number;
+  checked: boolean;
+}
+
+@Component({
+  selector: 'app-add-blocked-by-task-dialog',
+  templateUrl: './add-blocked-by-task-dialog.component.html',
+  styleUrl: './add-blocked-by-task-dialog.component.css'
+})
+export class AddBlockedByTaskDialogComponent {
+
+  tasksWithCheckStatus: TasksWithCheckStatus[] = [];
+  filtered: TaskDto[] = [];
+  blocked: TaskDto[];
+  pageSize: number = 5;
+  currentPage: number = 1;
+  totalPages: number;
+
+  constructor(
+    public dialogRef: MatDialogRef<string>, 
+    private taskService: TaskService,  
+    @Inject(MAT_DIALOG_DATA) public data: any,
+    private toastr: ToastrService
+    ) 
+    {
+      this.tasksWithCheckStatus = data.possible_tasks.map((task: any) => ({ id: task.taskId, checked: false }));
+      console.log(data.possible_tasks);
+      this.filtered = data.possible_tasks.map((task: TaskDto) => (task));
+      this.totalPages = Math.ceil(this.filtered.length / this.pageSize);
+      this.loadPage(this.currentPage);
+    }
+
+    checkTask(taskId: number): void {
+      const TaskIndex = this.tasksWithCheckStatus.findIndex(task => task.id === taskId);
+      if (TaskIndex !== -1) {
+        this.tasksWithCheckStatus[TaskIndex].checked = !this.tasksWithCheckStatus[TaskIndex].checked;
+      }
+    }
+  
+    hasCheckedTasks(): boolean {
+      return this.tasksWithCheckStatus.some(task => task.checked);
+    }
+
+    isChecked(taskId: number) : boolean
+    {
+      const taskIndex = this.tasksWithCheckStatus.findIndex(task => task.id === taskId);
+      if (taskIndex !== -1) {
+        return this.tasksWithCheckStatus[taskIndex].checked;
+      }
+      return false;
+    }
+  
+    addBlockedByTasks()
+    {
+      let addedTasks: number[] = [];
+
+      this.tasksWithCheckStatus.map((newTask) =>
+      {
+        if(newTask.checked == false)
+          return
+
+        addedTasks.push(newTask.id);
+      })
+      console.log("DIALOG: ", addedTasks);
+      this.dialogRef.close(addedTasks);
+    }
+
+    formatDate(date: string | undefined): string {
+      if (!date) return '';
+      const parsedDate = new Date(date);
+  
+      if (isNaN(parsedDate.getTime())) {
+          return '';
+      }
+      return formatDate(parsedDate, 'yyyy-MM-dd HH:mm', 'en-US');
+  }
+
+    differenceDate(startTime: string | undefined, endTime: string | undefined): string {
+      if (!startTime || !endTime) return '';
+  
+      const startDate = new Date(startTime);
+      const endDate = new Date(endTime);
+  
+      if (isNaN(startDate.getTime()) || isNaN(endDate.getTime())) {
+          // Provjeravamo jesu li parsirani datumi valjani
+          return '';
+      }
+  
+      const diffTime = Math.abs(startDate.getTime() - endDate.getTime());
+      const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+      const diffHours = Math.floor((diffTime % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  
+      return `${diffDays}d : ${diffHours}h`;
+  }
+
+  public search(searchInput: string)
+  {
+    if(searchInput.trim() != "")
+    {
+      this.filtered = [];
+      let regex = new RegExp(searchInput.trim(), "i");
+      for(let task of this.data.possible_tasks)
+      {
+        if(regex.test(task.name))
+        {
+          this.filtered.push(task);
+        }
+      }
+    }
+    else
+    {
+      this.filtered = this.data.possible_tasks.map((task: TaskDto) => (task));
+    }
+    this.loadPage(this.currentPage);
+  }
+
+  loadPage(page: number) {
+    const startIndex = (page - 1) * this.pageSize;
+    const endIndex = startIndex + this.pageSize;
+    this.blocked = this.filtered.slice(startIndex, endIndex);
+  }
+
+  nextPage() {
+    if (this.currentPage < Math.ceil(this.filtered.length / this.pageSize)) {
+        this.currentPage++;
+        this.loadPage(this.currentPage);
+    }
+  }
+
+  prevPage() {
+    if (this.currentPage > 1) {
+        this.currentPage--;
+        this.loadPage(this.currentPage);
+    }
+  }
+}

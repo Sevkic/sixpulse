@@ -1,0 +1,88 @@
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col">
+            <span>Title</span>
+        </div>
+        <div class="col">
+            <span>Priority</span>
+        </div>
+        <div class="col">
+            <span>Status</span>
+        </div>
+        <div class="col">
+            <span>Process</span>
+        </div>
+        <div class="col">
+            <span>Type</span>
+        </div>
+        <div class="col">
+            <span>Due</span>
+        </div>
+        <div class="col">
+            <span>Assignees</span>
+        </div>
+        <div class="col">
+            <span> </span>
+        </div>
+    </div>
+
+    <div *ngFor="let pp of podProjekti; index as i" class="row-wrap">
+        <div class="row" (click)="divClick(i)">
+            <div class="subproject-left">
+                <span>{{pp.name}}</span>
+            </div>
+            <div class="subproject-right">
+                <span id="{{i}}">></span>
+            </div>
+        </div>
+        <!---->
+
+        <div *ngIf="show[i]" class="task-wrap">
+            <div *ngFor="let task of taskovi" class="row">
+                <div class="col">
+                    <span>{{task.name}}</span>
+                </div>
+                <div [ngSwitch]="task.priority" class="col">
+                    <img *ngSwitchCase="'high'" class="priority" src="assets/images/priority-high.png" >
+                    <img *ngSwitchCase="'very_high'" class="priority" src="assets/images/priority-very high.png" >
+                    <img *ngSwitchCase="'medium'" class="priority" src="assets/images/priority-medium.png" >
+                    <img *ngSwitchCase="'low'" class="priority" src="assets/images/priority-low.png" >
+                    <img *ngSwitchCase="'very_low'" class="priority" src="assets/images/priority-very low.png" >
+                </div>
+                <div [ngSwitch]="task.status" class="col">
+                    <div *ngSwitchCase="'past_due'" class="status-wrap" style="background-color: red;">
+                        <span class="status">Past due</span>
+                    </div>
+                    <div *ngSwitchCase="'in_progress'" class="status-wrap" style="background-color: greenyellow;">
+                        <span class="status">In progress</span>
+                    </div>
+                    <div *ngSwitchCase="'on_hold'" class="status-wrap" style="background-color: rgb(244, 220, 10);">
+                        <span class="status">On Hold</span>
+                    </div>
+                    <div *ngSwitchCase="'done'" class="status-wrap" style="background-color: blue;">
+                        <span class="status">Done</span>
+                    </div>
+                </div>
+                <div class="col">
+                    <span>{{task.process}}%</span>
+                </div>
+                <div [ngSwitch]="task.type" class="col">
+                    <span *ngSwitchCase="'task'" >Task</span>
+                    <span *ngSwitchCase="'milestone'" >Milestone</span>
+                </div>
+                <div class="col">
+                    <span>{{task.due}} days</span>
+                </div>
+                <div class="col">
+                    <img src="assets/images/profilepic-overlap.png" >
+                </div>
+                <div class="col">
+                    <button class="btn btn-default btn-xs">View</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
